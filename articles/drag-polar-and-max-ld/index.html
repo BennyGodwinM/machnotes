@@ -10,7 +10,7 @@
 <main class="mn-article">
   <!-- @byline -->
 
-  <p class="lede">Drag, part 2 of 4. We add the drag that lift causes, join it to the zero-lift drag of Part 1 in a single curve, and read from that curve the speeds and the efficiency on which performance depends.</p>
+  <p class="lede">Drag, part 2 of 4. This note considers the drag due to lift, combines it with the zero-lift drag of Part 1 in the drag polar, and derives from the polar the speeds and the lift-to-drag ratio on which performance depends.</p>
 
   <nav class="series" aria-label="Series">
     <ol>
@@ -36,24 +36,24 @@
   </nav>
   <div class="content">
 
-  <p>An airplane that produced no lift would be a simple thing to analyse and of no use to anyone. As soon as the wing is asked to carry weight, a second family of drag appears. It behaves quite differently from the first: where parasite drag grows with dynamic pressure, drag due to lift shrinks with it. The whole subject of performance rests on the balance between the two.</p>
-  <p>We proceed as before, from the physics towards the engineering approximation. Induced drag comes first, because it has a clean theory. We then ask how far real airplanes depart from that theory, introduce the Oswald factor that absorbs the departure, and assemble the two-term drag polar. The reward is a handful of closed results for the best speeds and the maximum lift-to-drag ratio, which the reader may then explore interactively.</p>
-  <p>The running examples are those of Part 1. For the <strong>Skyhawk</strong> we take $W = 2{,}300$ lb, $S = 175.6$ ft² and $C_{D_0} = 0.0319$ from Loftin, with $A = 7.45$ and $e = 0.750$ from the values collected by Nita and Scholz. For the <strong>747-100</strong> we take $S = 5{,}500$ ft², $b = 195.68$ ft and $C_{D_0} = 0.0139$, with Torenbeek's typical jetliner value $e = 0.85$.</p>
+  <p>When the wing produces lift, a second type of drag appears in addition to that considered in Part 1. Its behaviour is quite different: parasite drag increases with dynamic pressure, whereas drag due to lift decreases with it. The performance of the airplane depends largely on the balance between the two.</p>
+  <p>As in Part 1, the discussion proceeds from the physical mechanism to the engineering approximation. Induced drag is treated first, since a well-established theory is available for it. The departure of real airplanes from this theory is then considered, the Oswald factor which accounts for it is introduced, and the two-term drag polar is assembled. The polar yields simple closed-form expressions for the characteristic speeds and the maximum lift-to-drag ratio, which can be explored with the interactive plots.</p>
+  <p>The examples of Part 1 are continued. For the <strong>Skyhawk</strong>, $W = 2{,}300$ lb, $S = 175.6$ ft² and $C_{D_0} = 0.0319$ are taken from Loftin, with $A = 7.45$ and $e = 0.750$ from the values collected by Nita and Scholz. For the <strong>747-100</strong>, $S = 5{,}500$ ft², $b = 195.68$ ft and $C_{D_0} = 0.0139$, with Torenbeek's typical jetliner value $e = 0.85$.</p>
 
   <h2 id="induced">1. Induced Drag</h2>
   <h3>1.1 Definition</h3>
-  <p><strong>Induced drag</strong> is the drag caused by the generation of lift. On a lifting wing the higher pressure beneath tends to escape around the tips to the upper surface. The result is a sheet of vortical flow trailing behind the wing, strongest near the tips, whose strength follows the spanwise distribution of lift. The rotational energy left in that wake does nothing useful for the airplane, yet it was paid for in fuel. In subcritical flight, induced drag and vortex drag are the same thing.</p>
+  <p><strong>Induced drag</strong> is the drag caused by the generation of lift. On a lifting wing, the higher pressure on the lower surface causes a flow around the tips towards the upper surface. As a result a trailing vortex sheet is formed behind the wing, which is strongest near the tips and whose strength is related to the spanwise lift distribution. The rotational energy contained in the wake is of no use to the airplane, but it must be supplied by the engines. In subcritical flight, induced drag is identical to vortex drag.</p>
   <h3>1.2 Significance</h3>
-  <p>In cruise, induced drag is a large share of the total, and at the low speeds of take-off and climb it dominates. It is also the part of drag over which the configuration designer has the most direct control, since it is set chiefly by span.</p>
+  <p>Induced drag is a large part of the total drag in cruise, and it is the dominant part at the low speeds of take-off and climb. It is also the part over which the configuration designer has the most direct control, since it is determined chiefly by the wing span.</p>
   <figure class="photo">
     <img src="https://images-assets.nasa.gov/image/EC01-0328-17/EC01-0328-17~large.jpg" width="1920" height="1536" alt="Two F/A-18 aircraft seen from above, smoke marking the path of a wingtip vortex" loading="lazy">
     <figcaption><span class="fig">PHOTO 2.1</span> Two F/A-18s with smoke marking the wingtip vortex paths, Autonomous Formation Flight program. NASA/Carla Thomas, 2001, EC01-0328-17.</figcaption>
   </figure>
   <h3>1.3 Method</h3>
-  <p>A useful physical picture is due to momentum theory. The wing is imagined to deflect downward a stream of air whose cross-section is a circle with the span as its diameter. A wider stream contains more air, so less downward velocity is needed for the same lift, and less energy is left behind. The picture says little about wing shape, but it delivers one result without ambiguity: for a given lift, induced drag varies inversely with the square of the span.</p>
-  <p>Lifting line theory makes this precise. For an untwisted monoplane with elliptical lift distribution (Torenbeek Eq. 4.11), and with the span efficiency factor $e_v$ added for other distributions (Eq. 4.12):</p>
+  <p>A useful physical interpretation is provided by momentum theory. The wing is assumed to deflect downward a stream of air with a circular cross-section whose diameter equals the span. A wider stream contains a larger mass of air, so that a smaller downward velocity is required for the same lift and less energy is left behind. This model gives little information on the effect of wing shape, but it shows clearly that, for a given lift, induced drag is inversely proportional to the square of the span.</p>
+  <p>Lifting line theory gives a more precise result. For an untwisted monoplane with elliptical lift distribution (Torenbeek Eq. 4.11), with the span efficiency factor $e_v$ added for other distributions (Eq. 4.12):</p>
   $$ C_{D_i} = \frac{C_L^2}{\pi A e_v} $$
-  <p>It is instructive to remove the coefficients and see what the force itself depends on. We write the steps with $e_v$; the same algebra holds for the Oswald factor of Section 3.</p>
+  <p>It is instructive to eliminate the coefficients and examine which parameters determine the induced drag force. The derivation is written with $e_v$; the same algebra applies to the Oswald factor of Section 3.</p>
   <p class="cap">Multiply the coefficient by $qS$ to obtain the force</p>
   $$ D_i = qS\,\frac{C_L^2}{\pi A e_v} $$
   <p class="cap">Substitute $C_L = L/(qS)$</p>
@@ -62,7 +62,7 @@
   $$ D_i = \frac{L^2}{qS\,\pi A e_v} $$
   <p class="cap">Substitute $A = b^2/S$, so that $SA = b^2$</p>
   $$ D_i = \frac{L^2}{q\,\pi e_v\,b^2} = \frac{1}{q\,\pi e_v}\left(\frac{L}{b}\right)^2 $$
-  <p>The wing area has disappeared. At a given dynamic pressure, induced drag is fixed by the <strong>span loading</strong> $L/b$ and by the efficiency factor. Aspect ratio matters only when wing area is held constant, a point that is often overlooked when two airplanes of different size are compared.</p>
+  <p>The wing area does not appear in the result. At a given dynamic pressure, induced drag is determined by the <strong>span loading</strong> $L/b$ and the efficiency factor. Aspect ratio is significant only if the wing area is held constant. This is often overlooked when airplanes of different size are compared.</p>
   <h4>Worked Example</h4>
   <p>The Skyhawk at 121.4 ft/s, sea level, using $e = 0.750$. This is its minimum-drag speed, which Section 5 derives.</p>
   <p class="cap">Span from aspect ratio and area</p>
@@ -73,16 +73,16 @@
   $$ q = \tfrac12 (0.002377)(121.4)^2 = 17.51\ \text{lb/ft}^2 $$
   <p class="cap">Induced drag</p>
   $$ D_i = \frac{(63.59)^2}{17.51 \times \pi \times 0.750} = \frac{4044}{41.26} = 98.0\ \text{lb} $$
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Induced drag depends on aspect ratio.</s> At fixed weight and dynamic pressure it depends on span and efficiency. Increasing aspect ratio by cutting wing area, with span unchanged, leaves induced drag where it was.</p></div>
-  <div class="mn-callout key"><p><strong>Bridge.</strong> Everything uncertain has been gathered into the efficiency factor. We now ask what it is.</p></div>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Induced drag depends on aspect ratio.</s> At a given weight and dynamic pressure it depends on span and efficiency. If the aspect ratio is increased by reducing the wing area at constant span, the induced drag is unchanged.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> All uncertainty is now contained in the efficiency factor, which is considered next.</p></div>
 
   <h2 id="span">2. Span Efficiency</h2>
   <h3>2.1 Definition</h3>
-  <p>The <strong>span efficiency factor</strong> $e_v$ compares the vortex drag of a lifting system with that of an elliptically loaded planar monoplane of the same span and lift. For a planar monoplane it cannot exceed 1.0. Non-planar systems can.</p>
+  <p>The <strong>span efficiency factor</strong> $e_v$ relates the vortex drag of a lifting system to that of an elliptically loaded planar monoplane with the same span and lift. For a planar monoplane it cannot exceed 1.0, but for non-planar systems it can.</p>
   <h3>2.2 Significance</h3>
-  <p>The elliptical wing is a reference, not a description of any airplane we are likely to build. The fuselage interrupts the wing, nacelles disturb the flow, and twist alters the loading. Each of these moves the efficiency away from unity, and the designer should know roughly by how much.</p>
+  <p>The elliptically loaded wing is a reference case and does not represent a practical airplane. The wing is interrupted by the fuselage, the flow is disturbed by nacelles, and the loading is modified by twist. Each of these effects changes the efficiency, and the designer should know its approximate magnitude.</p>
   <h3>2.3 Method</h3>
-  <p>For a given lift distribution on a symmetrical untwisted wing, Torenbeek (§4.3.2), following Kroo, relates efficiency to the spanwise position $\eta_c$ of the centre of lift on the semi-span (Eq. 4.13):</p>
+  <p>For a given lift distribution on a symmetrical untwisted wing, Torenbeek (§4.3.2), following Kroo, relates the efficiency to the spanwise position $\eta_c$ of the centre of lift on the semi-span (Eq. 4.13):</p>
   $$ e_v = \left\{4.5(\pi\eta_c)^2 - 12\pi\eta_c + 9\right\}^{-1} $$
   <p class="cap">Check with elliptical loading, for which $\pi\eta_c = 4/3$</p>
   $$ e_v = \left\{4.5\left(\tfrac{16}{9}\right) - 12\left(\tfrac{4}{3}\right) + 9\right\}^{-1} = (8 - 16 + 9)^{-1} = 1.0 $$
@@ -99,25 +99,25 @@
       </tbody>
     </table></div>
   </figure>
-  <p>A well-designed trapezoidal wing therefore comes within a few percent of the ideal. The larger penalties come from the things attached to it. The lift carried across the fuselage is in effect reduced wing lift, and raises induced drag in cruise by about 5%.</p>
-  <p>Twist adds a complication. A twisted wing sheds trailing vortices even at zero total lift, so its induced drag is better represented by a parabola whose vertex is displaced from the origin (Eq. 4.14).</p>
+  <p>A well-designed trapezoidal wing therefore approaches the ideal within a few percent. Larger penalties are caused by the components attached to it. The lift carried over the fuselage is effectively a reduction of wing lift, which increases the induced drag in cruise by about 5%.</p>
+  <p>Twist introduces a further effect. A twisted wing sheds trailing vortices even when the total lift is zero, so that its induced drag is better represented by a parabola with its vertex displaced from the origin (Eq. 4.14).</p>
   <h4>Non-Planar and Two-Surface Systems</h4>
-  <p>Spreading the lift vertically helps. Prandtl's biplane result, for two wings of equal span $b$ carrying equal lift with a vertical gap of 20% of span, gives an interference factor of 0.485 and $e_v = 1.35$, or 26% less induced drag than a monoplane of the same span and lift. A boxplane, in which the tips are joined, reaches 60% of the monoplane's minimum induced drag at a height-to-span ratio of 0.3. These are inviscid results; the added surface and structure must be paid for separately.</p>
-  <p>A horizontal tail is a second lifting surface and obeys the same theory. With the tail in the wing plane, any tail load, up or down, costs drag. A high-set stabilizer may give a small reduction if it lifts upward by about 3% of the total, but even a small download is expensive. A canard carries so much load on its small foreplane that its induced drag penalty is relatively high.</p>
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>A second lifting surface adds lift cheaply.</s> Only a particular share of load, in a particular position, reduces vortex drag. For a canard, the lowest vortex drag comes when the large-span wing carries as much of the lift as possible.</p></div>
-  <div class="mn-callout key"><p><strong>Bridge.</strong> $e_v$ concerns vortex drag alone. A real airplane has other drag that also rises with lift.</p></div>
+  <p>A vertical distribution of lift is beneficial. According to Prandtl's biplane theory, two wings of equal span $b$ carrying equal lift, with a vertical gap of 20% of the span, have an interference factor of 0.485 and $e_v = 1.35$, that is, 26% less induced drag than a monoplane of the same span and lift. A boxplane, in which the wing tips are joined, attains 60% of the minimum induced drag of the monoplane at a height-to-span ratio of 0.3. These are inviscid results; the penalties of the additional surface and structure must be assessed separately.</p>
+  <p>The horizontal tail is a second lifting surface to which the same theory applies. When the tail is located in the plane of the wing, any tail load, upward or downward, increases the drag. A high-set stabilizer may give a small reduction if it carries an upward load of about 3% of the total, but even a small download causes a considerable penalty. A canard configuration has a relatively high induced drag because of the large load carried by the small foreplane.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>A second lifting surface adds lift cheaply.</s> Vortex drag is reduced only by a suitable share of the load on a suitably located surface. For a canard configuration, the lowest vortex drag is obtained when the wing, which has the larger span, carries as much of the lift as possible.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> The factor $e_v$ applies to vortex drag only. A real airplane has other drag contributions which also increase with lift.</p></div>
 
   <h2 id="oswald">3. Oswald Factor</h2>
   <h3>3.1 Definition</h3>
-  <p>Drag due to lift is the broader term: it includes every part of drag that changes when lift changes. Besides vortex drag there is the change in viscous drag as the angle of attack rises and separation creeps forward, and on laminar wings the forward movement of transition. In NASA tests of a Cessna P-210, laminar flow on the upper surface fell from 44% of chord to 29% as the lift coefficient rose only from 0.26 to 0.28, and to 5% at 0.35 (Raymer §12.6).</p>
-  <p>These extra parts vary roughly with the square of lift. We may therefore absorb them into a single <strong>Oswald factor</strong> $e$, named after W. B. Oswald, and write the drag-due-to-lift factor as (Raymer Eq. 12.47):</p>
+  <p>Drag due to lift is a broader term than induced drag: it includes all drag contributions that vary with lift. In addition to vortex drag, these include the increase of viscous drag as the angle of attack is increased and separation progresses forward, and, on laminar flow wings, the forward movement of transition. In NASA tests of a Cessna P-210, the extent of laminar flow on the upper surface decreased from 44% of chord to 29% when the lift coefficient increased only from 0.26 to 0.28, and to 5% at 0.35 (Raymer §12.6).</p>
+  <p>These additional contributions vary approximately with the square of the lift. They can therefore be included in a single <strong>Oswald factor</strong> $e$, named after W. B. Oswald, and the drag-due-to-lift factor is written as (Raymer Eq. 12.47):</p>
   $$ K = \frac{1}{\pi A e} $$
   <h3>3.2 Significance</h3>
-  <p>Raymer gives $e$ as typically between 0.7 and 0.85. Torenbeek gives trimmed airliners values between 0.75 for turboprops and 0.85 for jetliners. The range looks narrow, yet maximum lift-to-drag ratio varies with its square root, and induced drag with its inverse.</p>
+  <p>According to Raymer, $e$ is typically between 0.7 and 0.85. For trimmed airliners Torenbeek gives values from 0.75 for turboprops to 0.85 for jetliners. Although this range appears narrow, the maximum lift-to-drag ratio varies with the square root of $e$, and the induced drag is inversely proportional to it.</p>
   <h3>3.3 Method</h3>
-  <p>Applying a lift-dependent parasite drag, $C_{D_p} = C_{D_0}(1 + k_L C_L^2)$, to the whole airplane and adding the vortex drag gives Torenbeek's Eq. 4.22:</p>
+  <p>If a lift-dependent parasite drag, $C_{D_p} = C_{D_0}(1 + k_L C_L^2)$, is assumed for the complete airplane and added to the vortex drag, Torenbeek's Eq. 4.22 is obtained:</p>
   $$ e = \frac{e_v}{1 + k_L\,C_{D_0}\,\pi A\,e_v} $$
-  <p>He suggests $e_v = 0.95$, with $k_L = 0.38$ for straight wings, 0.40 at 20° and 0.45 at 35° of sweep; as an alternative, $k_L C_{D_0} = 0.007$. Raymer instead fits statistics from real aircraft (Eqs. 12.48 and 12.49):</p>
+  <p>Torenbeek suggests $e_v = 0.95$, with $k_L = 0.38$ for straight wings, 0.40 at 20° and 0.45 at 35° of sweep, or alternatively $k_L C_{D_0} = 0.007$. Raymer uses statistical fits to data of real aircraft (Eqs. 12.48 and 12.49):</p>
   <p class="cap">Straight wing</p>
   $$ e = 1.78\,(1 - 0.045 A^{0.68}) - 0.64 $$
   <p class="cap">Swept wing, leading-edge sweep above 30°</p>
@@ -142,25 +142,25 @@
       </tbody>
     </table></div>
   </figure>
-  <p>This comparison repays study. The fixed value 0.007 corresponds to a much cleaner airplane than a fixed-gear Skyhawk. When the airplane's own zero-lift drag is used, the same equation lands within a rounding error of the published factor. The lift-dependent parasite drag of a draggy airplane is itself larger, and the estimate ought to know that.</p>
-  <p>Nita and Scholz report an average deviation of 15% for Raymer's equations against their reference aircraft, and under 4% for the more elaborate method they propose. Raymer himself calls the method simplistic, warns that the fits are not valid for sailplane-like aspect ratios, and recommends the leading-edge suction method (Eq. 12.57) for better work:</p>
+  <p>This comparison merits attention. The fixed value of 0.007 corresponds to a much cleaner airplane than a Skyhawk with fixed landing gear. When the zero-lift drag of the airplane itself is used, the same equation agrees with the published factor almost exactly. An airplane with high parasite drag also has a larger lift-dependent parasite drag, and the estimate should reflect this.</p>
+  <p>Nita and Scholz report an average deviation of 15% for Raymer's equations with respect to their reference aircraft, and less than 4% for the more elaborate method which they propose. Raymer himself describes the method as simplistic, warns that the fits are not valid for aspect ratios typical of sailplanes, and recommends the leading-edge suction method (Eq. 12.57) for more accurate work:</p>
   $$ K = S\,K_{100} + (1 - S)\,K_0 $$
-  <p>Here $S$ is the fraction of leading-edge suction attained (not wing area), $K_{100} = 1/(\pi A)$, and $K_0$ is the inverse of the lift-curve slope. For a moderately swept wing with a generous leading-edge radius in subsonic cruise, the suction fraction is about 0.85 to 0.95.</p>
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>The Oswald factor is a property of the wing.</s> It is one of two constants in a curve fit. Torenbeek quotes McMasters on exactly this: only the span efficiency factor has a full physical meaning. A point-optimized airplane can return a fitted $e$ near or above 1.0, and a very high aspect ratio wing can return less than expected.</p></div>
-  <div class="mn-callout key"><p><strong>Bridge.</strong> We now have both coefficients, and can join them.</p></div>
+  <p>where $S$ is the fraction of leading-edge suction attained (not the wing area), $K_{100} = 1/(\pi A)$, and $K_0$ is the inverse of the lift-curve slope. For a moderately swept wing with a large leading-edge radius in subsonic cruise, the suction fraction is about 0.85 to 0.95.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>The Oswald factor is a property of the wing.</s> It is one of two constants obtained from a curve fit. Torenbeek quotes McMasters on this point: only the span efficiency factor has a full physical meaning. For a point-optimized airplane the fitted value of $e$ may be near or above 1.0, whereas for a very high aspect ratio wing it may be lower than expected.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> Both coefficients are now available and can be combined.</p></div>
 
   <div class="stepback">
-    <p><strong>Step back.</strong> Part 1 supplied $C_{D_0}$. This part has so far supplied the drag due to lift: a clean theory for vortex drag in terms of span, and a single fitted factor $e$ that carries everything else which grows with lift.</p>
+    <p><strong>Step back.</strong> Part 1 provided $C_{D_0}$. This part has so far provided the drag due to lift: a theory of vortex drag in terms of span, and a single fitted factor $e$ which accounts for all other contributions that increase with lift.</p>
   </div>
 
   <h2 id="polar">4. Drag Polar</h2>
   <h3>4.1 Definition</h3>
-  <p>For a given configuration and Reynolds number in subcritical flight, lift and drag coefficients depend only on angle of attack. The angle itself is of little interest in performance work and can be eliminated, which leaves drag coefficient as a function of lift coefficient: the <strong>drag polar</strong>. The classical approximation has two terms (Torenbeek Eq. 4.20):</p>
+  <p>For a given configuration and Reynolds number in subcritical flight, the lift and drag coefficients depend only on the angle of attack. Since the angle of attack itself is of little interest in performance analysis, it can be eliminated, giving the drag coefficient as a function of the lift coefficient: the <strong>drag polar</strong>. The classical approximation has two terms (Torenbeek Eq. 4.20):</p>
   $$ C_D = C_{D_0} + K C_L^2 = C_{D_0} + \frac{C_L^2}{\pi A e} $$
   <h3>4.2 Significance</h3>
-  <p>Two numbers now describe the airplane's drag over its normal operating range. Climb, cruise, range, glide and the constraint diagram of initial sizing are all read from them. Torenbeek is careful to call the split artificial, since it has no fundamental justification, and equally clear that it has proven to be of considerable practical value.</p>
+  <p>Two parameters now describe the drag of the airplane over its normal operating range. Climb, cruise, range, glide performance and the constraint diagram used in initial sizing are all derived from them. Torenbeek points out that the subdivision is artificial, having no fundamental justification, but also that it has proven to be of considerable practical value.</p>
   <h3>4.3 Method</h3>
-  <p>Where is the aerodynamic efficiency greatest? We maximize $C_L/C_D$, which is the same as minimizing its inverse.</p>
+  <p>The condition for maximum aerodynamic efficiency is found by maximizing $C_L/C_D$, which is equivalent to minimizing its inverse.</p>
   <p class="cap">Inverse of the efficiency</p>
   $$ \frac{C_D}{C_L} = \frac{C_{D_0}}{C_L} + K C_L $$
   <p class="cap">Differentiate with respect to $C_L$ and set to zero</p>
@@ -179,7 +179,7 @@
   $$ \left(\frac{L}{D}\right)_{max} = \frac12\sqrt{\frac{\pi e\,b^2/S}{C_{f_{eq}}\,S_{wet}/S}} $$
   <p class="cap">The wing area cancels (Torenbeek Eq. 4.29)</p>
   $$ \left(\frac{L}{D}\right)_{max} = \frac{b}{2}\sqrt{\frac{\pi e}{C_{f_{eq}}\,S_{wet}}} $$
-  <p>Four quantities set the best efficiency an airplane can reach: span, Oswald factor, equivalent friction and wetted area. Span enters directly, the others through a square root. Each is expensive to change, and each in a different way.</p>
+  <p>Four parameters therefore determine the maximum aerodynamic efficiency of an airplane: span, Oswald factor, equivalent friction coefficient and wetted area. The span appears linearly, the others under a square root. Improvement of any of them is costly, in a different way for each.</p>
   <h4>Worked Example</h4>
   <p><strong>Skyhawk.</strong></p>
   $$ K = \frac{1}{\pi(7.45)(0.750)} = \frac{1}{17.55} = 0.0570 $$
@@ -191,37 +191,37 @@
   <p class="cap">Drag-due-to-lift factor and maximum efficiency</p>
   $$ K = \frac{1}{\pi(6.96)(0.85)} = 0.0538, \qquad \left(\frac{L}{D}\right)_{max} = \frac{1}{2\sqrt{0.0538 \times 0.0139}} = 18.3 $$
   <p>Loftin, discussing the later 747-200B, estimates a maximum of about 18.</p>
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>The fitted $C_{D_0}$ is the drag coefficient at zero lift.</s> The true polar is not symmetrical about zero lift, and the straight-line extrapolation that gives $C_{D_0}$ usually lands below the true value there.</p></div>
-  <div class="mn-callout key"><p><strong>Bridge.</strong> A coefficient is not yet a speed. We now turn the polar into forces at a given weight.</p></div>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>The fitted $C_{D_0}$ is the drag coefficient at zero lift.</s> The actual polar is not symmetrical about zero lift, and the linear extrapolation which yields $C_{D_0}$ usually gives a value below the actual drag coefficient at zero lift.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> The polar is expressed in coefficients. It is next converted into forces and speeds at a given weight.</p></div>
 
   <h2 id="speeds">5. Characteristic Speeds</h2>
   <h3>5.1 Definition</h3>
-  <p>In level flight the lift equals the weight, so each speed corresponds to one lift coefficient. Three speeds are of particular interest: the speed for minimum drag, the speed for minimum power, and the speed at which $\sqrt{C_L}/C_D$ is greatest.</p>
+  <p>In level flight lift equals weight, so that each speed corresponds to one lift coefficient. Three speeds are of particular interest: the minimum-drag speed, the minimum-power speed, and the speed at which $\sqrt{C_L}/C_D$ is a maximum.</p>
   <h3>5.2 Significance</h3>
-  <p>Drag is the thrust required; drag times speed is the power required. A jet engine is naturally described by thrust and a piston or electric propeller drive by power, so the speed that is best depends on what is being supplied.</p>
+  <p>Drag determines the thrust required, and the product of drag and speed the power required. The output of a jet engine is naturally expressed as thrust, and that of a piston or electric propeller drive as power. The optimum speed therefore depends on the type of propulsion.</p>
   <h3>5.3 Method</h3>
   <p class="cap">Drag from the polar, with $L = W$</p>
   $$ D = qS\,C_{D_0} + \frac{K W^2}{qS} $$
   <p class="cap">Insert $q = \tfrac12\rho V^2$</p>
   $$ D = \tfrac12\rho V^2 S\,C_{D_0} + \frac{2KW^2}{\rho V^2 S} $$
-  <p>The first term rises as $V^2$ and the second falls as $1/V^2$. Their sum has the familiar U shape.</p>
+  <p>The first term increases with $V^2$ and the second decreases with $1/V^2$. Their sum has the familiar U-shaped variation with speed.</p>
   <p class="cap">Minimum drag: lift coefficient from Section 4, solved for speed</p>
   $$ V_{md} = \sqrt{\frac{2W}{\rho S\,C_{L,md}}} $$
   <p class="cap">The drag there</p>
   $$ D_{min} = \frac{W}{(L/D)_{max}} = 2W\sqrt{K C_{D_0}} $$
-  <p>Notice what is missing from the last expression. Minimum drag does not contain the air density. So long as the coefficients hold, it is the same at every altitude, while the true airspeed at which it occurs rises as the air thins. Weight enters directly: a heavier airplane has more minimum drag and a higher minimum-drag speed, but the same maximum lift-to-drag ratio.</p>
+  <p>Note that the air density does not appear in the last expression. As long as the coefficients remain valid, the minimum drag is the same at all altitudes, whereas the true airspeed at which it occurs increases with altitude. A heavier airplane has a higher minimum drag and a higher minimum-drag speed, but the same maximum lift-to-drag ratio.</p>
   <p class="cap">Power required, $P = DV$</p>
   $$ P = \tfrac12\rho V^3 S\,C_{D_0} + \frac{2KW^2}{\rho V S} $$
   <p class="cap">Differentiate with respect to $V$ and set to zero</p>
   $$ \tfrac32\rho V^2 S\,C_{D_0} - \frac{2KW^2}{\rho V^2 S} = 0 $$
   <p class="cap">Divide by $\tfrac12\rho V^2 S$ and use $C_L = 2W/(\rho V^2 S)$</p>
   $$ 3C_{D_0} = K C_L^2 \quad\Rightarrow\quad C_{L,mp} = \sqrt{\frac{3C_{D_0}}{K}} $$
-  <p>At minimum power the induced drag is three times the zero-lift drag. Because speed varies as $1/\sqrt{C_L}$, the minimum-power speed is $3^{-1/4} = 0.760$ times the minimum-drag speed. The third speed follows in the same way.</p>
+  <p>At the minimum-power condition the induced drag is three times the zero-lift drag. Since speed varies with $1/\sqrt{C_L}$, the minimum-power speed is $3^{-1/4} = 0.760$ times the minimum-drag speed. The third speed is derived in a similar manner.</p>
   <p class="cap">Maximize $\sqrt{C_L}/C_D$: differentiate and set to zero</p>
   $$ \frac{1}{2\sqrt{C_L}}\,(C_{D_0} + K C_L^2) - \sqrt{C_L}\,(2KC_L) = 0 $$
   <p class="cap">Multiply by $2\sqrt{C_L}$ and collect terms</p>
   $$ C_{D_0} = 3K C_L^2 \quad\Rightarrow\quad C_L = \sqrt{\frac{C_{D_0}}{3K}} $$
-  <p>This speed is $3^{1/4} = 1.316$ times the minimum-drag speed. At both the second and the third speed the lift-to-drag ratio is 86.6% of its maximum.</p>
+  <p>This speed is $3^{1/4} = 1.316$ times the minimum-drag speed. At both the second and the third speed the lift-to-drag ratio is 86.6% of its maximum value.</p>
   <h4>Worked Example</h4>
   <p>The Skyhawk at sea level.</p>
   <p class="cap">Minimum-drag lift coefficient and speed</p>
@@ -239,12 +239,12 @@
       </tbody>
     </table></div>
   </figure>
-  <p>The powers are aerodynamic powers required, not engine ratings; propeller efficiency must still be applied. A minimum-power lift coefficient near 1.3 is also high enough that the parabolic polar deserves suspicion there.</p>
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>The gliding ratio quoted to pilots must equal $(L/D)_{max}$.</s> An FAA Safety Team leaflet gives a rule of thumb for the Cessna 152 and 172 of 1.5 nautical miles per 1,000 ft, about 9 to 1. That is an operating rule for a real power-off glide, not the polar's maximum, and the two should not be quoted as the same quantity.</p></div>
-  <div class="mn-callout key"><p><strong>Bridge.</strong> The formulas are compact. Their behaviour is easier to feel by moving them.</p></div>
+  <p>The power values are the aerodynamic power required, not engine ratings; the propeller efficiency must still be taken into account. It should also be noted that a lift coefficient near 1.3, found for minimum power, is so high that the accuracy of the parabolic polar is doubtful.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>The gliding ratio quoted to pilots must equal $(L/D)_{max}$.</s> An FAA Safety Team leaflet gives a rule of thumb for the Cessna 152 and 172 of 1.5 nautical miles per 1,000 ft, about 9 to 1. This is an operating rule for an actual power-off glide and not the maximum obtained from the polar; the two should not be quoted as the same quantity.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> The effect of each parameter in these expressions can be examined interactively.</p></div>
 
   <h2 id="explore">6. Polar Explorer</h2>
-  <p>Choose an airplane and change one quantity at a time. The three plots are drawn from the same two-term polar. Move the pointer, or use the arrow keys on a focused plot, to read values.</p>
+  <p>Select an airplane and vary one parameter at a time. All three plots are based on the same two-term polar. Values can be read by moving the pointer over a plot, or by using the arrow keys on a focused plot.</p>
   <section class="calc" id="calc" aria-labelledby="calc-title">
     <h3 id="calc-title"><span class="fig">FIG 2.1</span> Drag Polar Explorer</h3>
     <fieldset>
@@ -281,21 +281,21 @@
     <details><summary>Table of plotted values</summary><div class="scroll"><table id="data"><thead><tr><th class="n">Speed, ft/s</th><th class="n">C<sub>L</sub></th><th class="n">C<sub>D</sub></th><th class="n">Zero-lift, lb</th><th class="n">Induced, lb</th><th class="n">Total, lb</th><th class="n">L/D</th></tr></thead><tbody></tbody></table></div></details>
     <p class="note">Model: two-term polar in level flight with constant coefficients. No compressibility drag and no stall model; curves start at a lift coefficient of 1.6. Densities are standard atmosphere values. The 747 preset weight of 636,600 lb is the value labelled on plots in NASA CR-2144.</p>
   </section>
-  <p>Try increasing nothing but span, then nothing but weight. With span the minimum of the drag curve moves down and to the left; with weight it moves up and to the right while the maximum lift-to-drag ratio stays where it was.</p>
+  <p>As an exercise, increase only the span, and then only the weight. With increasing span the minimum of the drag curve moves downward and to the left; with increasing weight it moves upward and to the right, while the maximum lift-to-drag ratio is unchanged.</p>
 
   <h2 id="beyond">7. Beyond Two Terms</h2>
   <h3>Three-Term Polar</h3>
-  <p>A real polar has its minimum drag at a positive lift coefficient, which the symmetrical parabola ignores. A displaced parabola follows it over a wider range (Torenbeek Eq. 4.24):</p>
+  <p>The minimum drag of a real airplane occurs at a positive lift coefficient, which is not represented by the symmetrical parabola. A displaced parabola gives a good approximation over a wider range (Torenbeek Eq. 4.24):</p>
   $$ C_D = C_{D_{min}} + K\,(C_L - C_{L_{min}})^2 $$
-  <p>It is particularly suitable at transonic Mach numbers, for highly cambered wings and with high-lift devices deflected. Its constants are numerically different from those of the two-term form, so the two must not be mixed.</p>
+  <p>This form is particularly suitable at transonic Mach numbers, for highly cambered wings and with high-lift devices deflected. Its constants differ numerically from those of the two-term polar, and the two sets must not be mixed.</p>
   <h3>Fitting from One Point</h3>
-  <p>If only the maximum efficiency and the lift coefficient at which it occurs are known, both constants follow (Torenbeek Eq. 4.23). The fit is then accurate where cruise analysis needs it.</p>
+  <p>If only the maximum aerodynamic efficiency and the corresponding lift coefficient are known, both constants can be derived from them (Torenbeek Eq. 4.23). The resulting polar is accurate in the region of interest for cruise analysis.</p>
   $$ C_{D_0} = \frac{C_{L,md}}{2\,(C_L/C_D)_{max}}, \qquad \pi A e = 2\,C_{L,md}\left(\frac{C_L}{C_D}\right)_{max} $$
   <h3>Reynolds Number</h3>
-  <p>In level flight the Reynolds number varies as the inverse square root of lift coefficient, whereas wind tunnel polars are usually measured at constant Reynolds number. A tunnel polar must therefore be corrected before it is treated as a flight polar.</p>
+  <p>In level flight the Reynolds number is inversely proportional to the square root of the lift coefficient, whereas wind tunnel polars are usually measured at a constant Reynolds number. A tunnel polar must therefore be corrected before it can be used as a flight polar.</p>
   <h3>Trim, Propellers and Ground Effect</h3>
-  <p>The drag used for performance should include <strong>trim drag</strong>. A tail that trims with a download requires extra wing lift; the cost in cruise should amount to no more than a few counts. For propeller transports, slipstream effects typically reduce the Oswald factor by about 4%.</p>
-  <p>Near the ground, within less than about half a span, drag due to lift falls markedly. Raymer's factor on $K$ (Eq. 12.60) is</p>
+  <p>The drag used in performance calculations should include <strong>trim drag</strong>. A tail which trims the airplane with a download requires additional wing lift; the resulting penalty in cruise should not exceed a few counts. For propeller transports, slipstream effects typically reduce the Oswald factor by about 4%.</p>
+  <p>Close to the ground, at heights below about half the span, drag due to lift is markedly reduced. Raymer's correction factor on $K$ (Eq. 12.60) is</p>
   $$ \frac{K_{effective}}{K} = \frac{33\,(h/b)^{1.5}}{1 + 33\,(h/b)^{1.5}} $$
   <figure class="tbl narrow">
     <figcaption><span class="fig">TBL 2.4</span> Ground effect factor computed from Eq. 12.60.</figcaption>
@@ -311,7 +311,7 @@
 
   <h2>Source Differences</h2>
   <figure class="tbl">
-    <figcaption><span class="fig">TBL 2.5</span> Differences met in preparing this note.</figcaption>
+    <figcaption><span class="fig">TBL 2.5</span> Differences between sources found in preparing this note.</figcaption>
     <div class="scroll"><table>
       <thead><tr><th>Topic</th><th>Difference</th></tr></thead>
       <tbody>
@@ -324,7 +324,7 @@
   </figure>
 
   <h2>Outlook</h2>
-  <p>Our polar has so far ignored Mach number. For the Skyhawk that is quite proper; for the 747 it is not. Part 3 turns to compressibility drag, the low-speed configuration, and the means by which drag has actually been reduced.</p>
+  <p>The effect of Mach number has so far been neglected in the drag polar. This is justified for the Skyhawk but not for the 747. Part 3 considers compressibility drag, the low-speed configuration, and the methods by which drag has been reduced in practice.</p>
 
   <section class="mn-sources">
     <h2>Sources</h2>

@@ -10,7 +10,7 @@
 <main class="mn-article">
   <!-- @byline -->
 
-  <p class="lede">Drag, part 4 of 4. So far the airplane has had a tube, a wing and a tail. Here we question that arrangement, ask where each component is best put, and close by considering how a drag estimate is carried, with its uncertainty, through a program.</p>
+  <p class="lede">Drag, part 4 of 4. The preceding parts assumed an airplane with a fuselage, a wing and a tail. This note examines alternative arrangements, considers the location of each major component, and concludes with the management of a drag estimate and its uncertainty during a development program.</p>
 
   <nav class="series" aria-label="Series">
     <ol>
@@ -37,33 +37,33 @@
   </nav>
   <div class="content">
 
-  <p>Within a given arrangement the designer polishes: a thinner section here, a better fairing there. A change of arrangement is a different order of decision. It can move wetted area by tens of percent, and it is made early, often for reasons of loading, structure or operations, with the drag consequence fixed along with it.</p>
-  <p>A word of caution governs the whole of this note. Claims for unconventional configurations are easy to make and hard to check, because the comparison basis can be chosen to flatter. We shall try always to say what is held equal.</p>
+  <p>Within a given configuration the designer can make many refinements, such as a thinner section or an improved fairing. A change of configuration is a decision of a different order. It can change the wetted area by tens of percent, and it is made early in the design, often for reasons of loading, structure or operations, but it determines the drag consequences as well.</p>
+  <p>A word of caution applies to this entire note. Claims made for unconventional configurations are easily put forward but difficult to verify, because the basis of comparison can be chosen favourably. An attempt is therefore made throughout to state which quantities are held constant.</p>
 
   <h2 id="lever">1. Configuration as a Lever</h2>
   <h3>1.1 Definition</h3>
-  <p>Seen from drag, configuration is first a decision about where to put the useful volume. Torenbeek (§5.2) measures it by the <strong>volume ratio</strong> $X$, the useful volume in the wing divided by the total useful volume. A discrete wing and body has $X$ up to 0.2, an integrated wing body from 0.2 to 0.9, and an all-wing airplane above 0.9.</p>
+  <p>From the point of view of drag, the configuration is first of all a decision on the location of the useful volume. Torenbeek (§5.2) characterizes this by the <strong>volume ratio</strong> $X$, defined as the useful volume contained in the wing divided by the total useful volume. A discrete wing and body configuration has $X$ up to 0.2, an integrated wing body from 0.2 to 0.9, and an all-wing airplane above 0.9.</p>
   <h3>1.2 Significance</h3>
-  <p>From Part 2, minimum drag may be written (Torenbeek Eq. 4.37)</p>
+  <p>From the results of Part 2, the minimum drag can be written as (Torenbeek Eq. 4.37)</p>
   $$ D_{min} = \frac{2W}{b}\sqrt{\frac{C_{f_{eq}}\,S_{wet}}{\pi e}} $$
-  <p>Weight and span enter through span loading, geometry through wetted area, and design quality through $C_{f_{eq}}$ and $e$. A configuration claim is only meaningful when we can say which of these it changes.</p>
+  <p>Weight and span appear through the span loading, the geometry through the wetted area, and the quality of the design through $C_{f_{eq}}$ and $e$. A claim made for a configuration is meaningful only if it is stated which of these quantities is changed.</p>
   <h3>1.3 Method</h3>
-  <p>A body of revolution encloses volume with less surface than a wing does, and at a lower drag. Torenbeek expresses this with a drag parameter $k_{bw}$, essentially the ratio of body to wing parasite drag at equal volume, typically 0.30. The zero-lift drag coefficient then varies with volume ratio as (Eq. 5.5)</p>
+  <p>A body of revolution encloses a given volume with less surface area than a wing, and has less drag. Torenbeek represents this by a drag parameter $k_{bw}$, which is essentially the ratio of body to wing parasite drag at equal volume, with a typical value of 0.30. The zero-lift drag coefficient then varies with the volume ratio as (Eq. 5.5)</p>
   $$ C_{D_0} = (C_{D_p})_w\left[k_{bw}\left(\frac{1}{X} - 1\right)^{2/3} + 1\right] $$
-  <p>and the maximum efficiency, relative to that of an all-wing airplane of the same useful volume, as (Eq. 5.16)</p>
+  <p>and the maximum aerodynamic efficiency, relative to that of an all-wing airplane with the same useful volume, as (Eq. 5.16)</p>
   $$ \frac{(C_L/C_D)_{max}}{(C_L/C_D)_{ref}} = \left[k_{bw}\left(\frac{1}{X} - 1\right)^{2/3} + 1\right]^{-1/2} $$
   <h4>Worked Example</h4>
-  <p>A conventional layout with $X = 0.18$ and $k_{bw} = 0.30$.</p>
+  <p>Consider a conventional layout with $X = 0.18$ and $k_{bw} = 0.30$.</p>
   <p class="cap">Volume ratio term</p>
   $$ \left(\frac{1}{0.18} - 1\right)^{2/3} = (4.556)^{2/3} = 2.748 $$
   <p class="cap">Bracket</p>
   $$ 0.30 \times 2.748 + 1 = 1.824 $$
   <p class="cap">Efficiency relative to the all-wing reference</p>
   $$ 1.824^{-1/2} = 0.740 $$
-  <p>The book's survey case has an all-wing reference of 27.5 and a conventional baseline maximum of 20.6, a ratio of 0.749. The simple expression is close.</p>
-  <p>The catch is in the words "maximum" and "reference". The all-wing airplane reaches its full value only at its own best flight condition. Its large wing, cruising at 35,000 ft, flies far below its best lift coefficient, and in the survey it then does no better than the conventional baseline. To reach 27.5 it needs engines with 45% more thrust and a higher cruise.</p>
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>A flying wing wets half the area, so it has 40% more L/D.</s> Compare at equal useful volume and span limit, with each concept at the flight condition and engine thrust it would actually have.</p></div>
-  <div class="mn-callout key"><p><strong>Bridge.</strong> The survey treats idealized shapes. Torenbeek also compares five laid-out concepts.</p></div>
+  <p>In the survey case presented by Torenbeek, the all-wing reference has a value of 27.5 and the conventional baseline a maximum of 20.6, a ratio of 0.749. The simple expression is therefore in close agreement.</p>
+  <p>It should be noted, however, that these are maximum values relative to an ideal reference. The all-wing airplane attains its full efficiency only at its own optimum flight condition. Because of its large wing area, at a cruise altitude of 35,000 ft it flies far below its optimum lift coefficient, and in the survey its efficiency is then no better than that of the conventional baseline. To attain the value of 27.5 it requires engines with 45% more thrust and a higher cruise altitude.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>A flying wing wets half the area, so it has 40% more L/D.</s> The comparison should be made at equal useful volume and span limit, with each concept at the flight condition and engine thrust which it would actually have.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> The survey is based on idealized shapes. Torenbeek also compares five configurations which have been laid out in more detail.</p></div>
 
   <h2 id="concepts">2. Integrated Concepts</h2>
   <figure class="diagram">
@@ -89,52 +89,52 @@
       </tbody>
     </table></div>
   </figure>
-  <p>The span loader is a freighter with twice the useful volume of the others, so its areas are not comparable with theirs.</p>
+  <p>The span loader is a freighter with twice the useful volume of the other concepts, so that its areas cannot be compared directly with theirs.</p>
   <figure class="photo">
     <img src="https://images-assets.nasa.gov/image/ED07-0164-04/ED07-0164-04~medium.jpg" width="1280" height="977" alt="X-48B blended wing body research aircraft seen from below in flight" loading="lazy">
     <figcaption><span class="fig">PHOTO 4.1</span> The X-48B blended wing body on its first test flight over Edwards. NASA/Carla Thomas, 2007, ED07-0164-04.</figcaption>
   </figure>
   <h4>Blended Wing Body</h4>
-  <p>The gain comes chiefly from a favourable ratio of wetted area to cabin volume once the horizontal tail is eliminated. Wetted area is 21% less than for the conventional design, and the airplane achieves 93.5% of its own maximum efficiency at the conventional cruise condition. Its price is a far more complex design process, with pitch instability to be managed artificially.</p>
+  <p>The gain is mainly due to a favourable ratio of wetted area to cabin volume, obtained by eliminating the horizontal tail. The wetted area is 21% less than that of the conventional design, and at the conventional cruise condition the airplane attains 93.5% of its own maximum aerodynamic efficiency. The disadvantages are a much more complex design process and a longitudinal instability which must be controlled artificially.</p>
   <h4>All-Wing</h4>
-  <p>The all-wing concept as drawn has a negative stability margin of 15% of mean aerodynamic chord, which Torenbeek judges unacceptable. Its estimated efficiency is therefore, in his word, unrealistic.</p>
+  <p>The all-wing concept shown has a negative stability margin of 15% of the mean aerodynamic chord, which Torenbeek considers unacceptable. He therefore describes its estimated efficiency as unrealistic.</p>
   <h4>Hybrid Flying Wing</h4>
-  <p>It keeps a smaller body, which preserves the ability to stretch the fuselage and eases evacuation. Its maximum efficiency is 19% above the conventional baseline, but Torenbeek adds that the gain would largely disappear if the baseline were given the same 295 ft span.</p>
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Credit the whole gain to the shape.</s> Some of it is span, and a conventional airplane can be given span too.</p></div>
+  <p>The hybrid flying wing retains a smaller body, which preserves the possibility of stretching the fuselage and facilitates emergency evacuation. Its maximum aerodynamic efficiency is 19% higher than that of the conventional baseline, but Torenbeek adds that the gain would largely disappear if the baseline were given the same span of 295 ft.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Credit the whole gain to the shape.</s> Part of the gain is due to span, and the span of a conventional airplane can also be increased.</p></div>
 
   <h2 id="lifting">3. Lifting Systems</h2>
-  <p>Where Section 2 attacked wetted area, these arrangements attack the other terms: span efficiency, trim and structural weight.</p>
+  <p>The concepts of Section 2 are aimed at reducing the wetted area. The arrangements considered here are aimed at the other factors: span efficiency, trim drag and structural weight.</p>
   <figure class="diagram">
     <figcaption><span class="fig">FIG 4.2</span> Lifting systems in front view. Schematics drawn for this note.</figcaption>
     <div class="cards">
       <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Monoplane front view"><path class="line" d="M6 50h108"/><circle class="body" cx="60" cy="52" r="11"/></svg><h4>Monoplane</h4><p>The reference: span efficiency at most 1.0 when planar.</p></div>
-      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Boxplane front view"><path class="key" d="M8 28h104v34H8z"/><circle class="body" cx="60" cy="56" r="11"/></svg><h4>Boxplane</h4><p>Low vortex drag. Lockheed's transonic study met flutter and saved no weight.</p></div>
+      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Boxplane front view"><path class="key" d="M8 28h104v34H8z"/><circle class="body" cx="60" cy="56" r="11"/></svg><h4>Boxplane</h4><p>Low vortex drag. Lockheed's transonic study encountered flutter and found no weight saving.</p></div>
       <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Joined wing front view"><path class="key" d="M8 55l52-34 52 34"/><path class="line" d="M8 55h104"/><circle class="body" cx="60" cy="58" r="11"/></svg><h4>Joined wing</h4><p>Span efficiency <b>1.05 to 1.10</b>.</p></div>
-      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="C-wing front view"><path class="line" d="M10 62h100"/><path class="key" d="M10 62V30h20M110 62V30H90"/><circle class="body" cx="60" cy="64" r="11"/></svg><h4>C-wing</h4><p>Meets a span limit; structural dynamics are formidable.</p></div>
-      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Strut-braced wing front view"><path class="line" d="M4 34h112"/><path class="key" d="M52 60L22 35M68 60l30-25"/><circle class="body" cx="60" cy="48" r="13"/></svg><h4>Strut-braced</h4><p>Trades strut drag for span or thinness at equal wing weight.</p></div>
-      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Twin fuselage front view"><path class="line" d="M4 48h112"/><circle class="key-fill" cx="40" cy="50" r="10"/><circle class="key-fill" cx="80" cy="50" r="10"/></svg><h4>Twin fuselage</h4><p>Spreads load along the span and relieves wing bending.</p></div>
+      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="C-wing front view"><path class="line" d="M10 62h100"/><path class="key" d="M10 62V30h20M110 62V30H90"/><circle class="body" cx="60" cy="64" r="11"/></svg><h4>C-wing</h4><p>Satisfies a span limit; the structural dynamic problems are severe.</p></div>
+      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Strut-braced wing front view"><path class="line" d="M4 34h112"/><path class="key" d="M52 60L22 35M68 60l30-25"/><circle class="body" cx="60" cy="48" r="13"/></svg><h4>Strut-braced</h4><p>Strut drag is accepted in exchange for more span or a thinner wing at equal wing weight.</p></div>
+      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Twin fuselage front view"><path class="line" d="M4 48h112"/><circle class="key-fill" cx="40" cy="50" r="10"/><circle class="key-fill" cx="80" cy="50" r="10"/></svg><h4>Twin fuselage</h4><p>Distributes the load along the span, which relieves wing bending.</p></div>
     </div>
   </figure>
   <h4>Joined Wing</h4>
-  <p>A closed system, but because the tip vorticity is released over a small region its span efficiency is only slightly above that of a monoplane: 5 to 10% less minimum vortex drag at equal span. Some studies report primary structure weight savings of 20 to 35%; others find buckling of the rear wing critical. Joined wings are not invariably lighter.</p>
+  <p>The joined wing is a closed lifting system, but because the tip vorticity is released over a small region its span efficiency is only slightly higher than that of a monoplane, giving 5 to 10% less minimum vortex drag at equal span. Some studies report primary structure weight savings of 20 to 35%, whereas others find buckling of the rear wing to be critical. A joined wing is therefore not necessarily lighter.</p>
   <h4>Foreplanes</h4>
-  <p>Part 2 showed why a foreplane tends to cost induced drag. Torenbeek concludes that the pure canard will not lead to a viable airliner, though the Beechcraft Starship showed that a business airplane of canard layout could be certified. The three-surface Piaggio P.180 places the wing behind the cabin, minimizing frontal area, wetted area and interference, and its pusher arrangement keeps all lifting surfaces out of the propeller slipstream.</p>
+  <p>The reason why a foreplane tends to increase induced drag was explained in Part 2. Torenbeek concludes that the pure canard configuration will not lead to a viable airliner, although the Beechcraft Starship demonstrated that a business airplane of canard layout could be certificated. In the three-surface Piaggio P.180, the wing is located behind the cabin, which minimizes frontal area, wetted area and interference, and the pusher arrangement keeps all lifting surfaces out of the propeller slipstream.</p>
   <h4>C-Wing, Boxplane and Truss</h4>
-  <p>The C-wing study's own comparison shows weight and performance inferior to a conventional airplane, a conclusion that may hold only up to about 600 passengers. For a strut-braced wide-body, Virginia Tech studies quoted by Torenbeek give up to 9% lower take-off weight, 11 to 16% less fuel and more than 20% less installed thrust than a cantilever design, with optimum aspect ratios of 9.7 to 12.2.</p>
+  <p>The comparison made in the C-wing study itself shows a weight and performance inferior to those of a conventional airplane, a conclusion which may apply only up to about 600 passengers. For a strut-braced wide-body airplane, Virginia Tech studies quoted by Torenbeek give up to 9% lower take-off weight, 11 to 16% less fuel and more than 20% less installed thrust than a cantilever design, with optimum aspect ratios of 9.7 to 12.2.</p>
   <h4>Twin Fuselage</h4>
-  <p>Two narrow bodies have 15 to 20% less wetted area than one wide body with the same number of seats, and the bending relief allows a longer optimum span. The skin of a pressure cabin weighs in proportion to its volume, so the layout can also save structure when it eliminates unused space.</p>
-  <div class="mn-callout key"><p><strong>Bridge.</strong> Few designers choose among these. Every designer chooses where the wing, tail and engines go.</p></div>
+  <p>Two narrow fuselages have 15 to 20% less wetted area than a single wide fuselage with the same number of seats, and the bending relief which they provide permits a larger optimum span. Since the skin weight of a pressure cabin is proportional to its volume, this layout can also save structure weight where it eliminates unused space.</p>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> Few designers are in a position to choose among these arrangements, whereas every designer must decide on the location of the wing, tail and engines.</p></div>
 
   <h2 id="wingpos">4. Wing Position</h2>
   <figure class="diagram">
     <figcaption><span class="fig">FIG 4.3</span> Wing vertical position, front view. Schematics drawn for this note.</figcaption>
     <div class="cards">
-      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="High wing"><circle class="body" cx="60" cy="50" r="22"/><path class="line" d="M4 28h112"/><path class="thin" d="M40 40l-8-11M80 40l8-11"/></svg><h4>High wing</h4><p>Needs a fairing for low interference. A box carried over the fuselage adds frontal area.</p></div>
-      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Mid wing"><path class="key" d="M4 50h112"/><circle class="body" cx="60" cy="50" r="22"/></svg><h4>Mid wing</h4><p>Lowest drag on a circular fuselage without fairings. Carry-through is the problem.</p></div>
-      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Low wing"><circle class="body" cx="60" cy="48" r="22"/><path class="line" d="M4 70h112"/><path class="thin" d="M40 58l-8 11M80 58l8 11"/></svg><h4>Low wing</h4><p>Needs fillets. Interference factor <b>1.1 to 1.4</b> without. Allows less aft upsweep.</p></div>
+      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="High wing"><circle class="body" cx="60" cy="50" r="22"/><path class="line" d="M4 28h112"/><path class="thin" d="M40 40l-8-11M80 40l8-11"/></svg><h4>High wing</h4><p>Requires a fairing for low interference. A wing box passing over the fuselage adds frontal area.</p></div>
+      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Mid wing"><path class="key" d="M4 50h112"/><circle class="body" cx="60" cy="50" r="22"/></svg><h4>Mid wing</h4><p>Lowest drag on a circular fuselage without fairings. The carry-through structure is the main difficulty.</p></div>
+      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Low wing"><circle class="body" cx="60" cy="48" r="22"/><path class="line" d="M4 70h112"/><path class="thin" d="M40 58l-8 11M80 58l8 11"/></svg><h4>Low wing</h4><p>Requires fillets; without them the interference factor is <b>1.1 to 1.4</b>. Permits less aft upsweep.</p></div>
     </div>
   </figure>
-  <p>Raymer's interference factor is about 1.0 for a high wing, a mid wing or a well-filleted low wing. External struts greatly reduce wing weight but add substantially to drag. Because the upper surface contributes about two thirds of the lift, a strut below the wing does less harm than one above it. The low wing has a drag advantage that is easy to miss: by raising the fuselage it reduces the upsweep needed for take-off rotation.</p>
+  <p>According to Raymer, the interference factor is about 1.0 for a high wing, a mid wing or a well-filleted low wing. External struts reduce the wing weight considerably but add substantially to drag. Since the upper surface contributes about two thirds of the lift, a strut located below the wing is less harmful than one above it. A less obvious drag advantage of the low wing is that it raises the fuselage, which reduces the upsweep required for take-off rotation.</p>
 
   <h2 id="tail">5. Tail Arrangement</h2>
   <figure class="diagram">
@@ -142,17 +142,17 @@
     <div class="cards">
       <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Conventional tail"><path class="line" d="M60 62V18M22 62h76"/><circle class="body" cx="60" cy="66" r="9"/></svg><h4>Conventional</h4><p>Usually the lightest. Interference <b>4 to 5%</b>.</p></div>
       <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="T-tail"><path class="line" d="M60 62V18M28 18h64"/><circle class="body" cx="60" cy="66" r="9"/></svg><h4>T-tail</h4><p>Endplate effect allows a smaller fin; the fin is heavier.</p></div>
-      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="H-tail"><path class="line" d="M22 64h76M22 78V40M98 78V40"/><circle class="body" cx="60" cy="66" r="9"/></svg><h4>H-tail</h4><p>Smaller horizontal surface; heavier. Interference about <b>8%</b>.</p></div>
+      <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="H-tail"><path class="line" d="M22 64h76M22 78V40M98 78V40"/><circle class="body" cx="60" cy="66" r="9"/></svg><h4>H-tail</h4><p>Permits a smaller horizontal surface but is heavier. Interference about <b>8%</b>.</p></div>
       <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="V-tail"><path class="key" d="M60 64L24 24M60 64l36-40"/><circle class="body" cx="60" cy="66" r="9"/></svg><h4>V-tail</h4><p>Interference about <b>3%</b>. Little real wetted area saving.</p></div>
       <div><svg class="schem" viewBox="0 0 120 90" role="img" aria-label="Y-tail"><path class="line" d="M60 62L26 28M60 62l34-34M60 70v16"/><circle class="body" cx="60" cy="66" r="9"/></svg><h4>Y-tail</h4><p>Less interference than conventional, without mixed controls.</p></div>
     </div>
   </figure>
-  <p>The V-tail deserves a note, because its attraction is so plausible. In theory the two surfaces need less area than a separate fin and tailplane. Raymer reports that NACA research found otherwise: to obtain satisfactory stability and control they must be enlarged to about the same total area. What remains is a reduction in interference.</p>
-  <p>Trim belongs here too. A tail in the plane of the wing adds induced drag with any load, and tail size follows from the centre of gravity range. Balance is therefore a drag decision.</p>
+  <p>The V-tail merits particular attention, since its apparent advantage is so plausible. In theory the two surfaces require less area than a separate fin and tailplane. Raymer reports, however, that NACA research showed otherwise: to obtain satisfactory stability and control, the surfaces must be enlarged to about the same total area. The remaining advantage is a reduction of interference drag.</p>
+  <p>Trim drag must also be considered here. A tail in the plane of the wing increases the induced drag when it carries any load, and the size of the tail is determined by the range of centre of gravity positions. The balance of the airplane therefore affects its drag.</p>
 
   <h2 id="fuselage">6. Fuselage and Propulsion</h2>
   <h3>Fineness Ratio</h3>
-  <p>Raymer calls total wetted area the most powerful aerodynamic consideration for virtually all aircraft. For a given volume a short body wets less, but a short, fat one separates at the rear. If the cross-section is fixed by the layout, as with two seats side by side, a fineness ratio of about 3 is best. If the contents can be rearranged, the subsonic optimum lies between 6 and 8.</p>
+  <p>Raymer describes the total wetted area as the most powerful aerodynamic consideration for virtually all aircraft. For a given volume a short body has less wetted area, but a short and thick body suffers from flow separation at the rear. If the cross-section is fixed by the layout, as in the case of side-by-side seating of two occupants, a fineness ratio of about 3 is best. If the contents can be rearranged, the optimum fineness ratio in subsonic flight lies between 6 and 8.</p>
   <h3>Aft Body</h3>
   <figure class="diagram">
     <figcaption><span class="fig">FIG 4.5</span> Aft fuselage closure limits from Raymer §8.2, side view drawn for this note.</figcaption>
@@ -164,15 +164,15 @@
       <text x="262" y="128" fill="#cbd5e1" font-size="12">bottom: up to 15 deg</text>
     </svg>
   </figure>
-  <p>The higher pressure beneath helps the flow round the lower corner, hence the larger angle there. A running pusher propeller pulls the flow in and can prevent separation at 30° or more. When it stops, the flow separates and the drag rise compounds the loss of thrust. Where a transport needs rear loading, an upsweep of about 25° can be tolerated if the lower corners are fairly sharp, since they form vortices that limit the penalty. A square cross-section raises fuselage drag by 30 to 40%, and any unfaired rearward-facing area is very costly.</p>
-  <p>Discontinuities matter as much as angles. Breaks in slope along the body are very harmful, and even a jump in curvature invites separation.</p>
+  <p>The higher pressure on the lower side assists the flow around the lower corner, so that a larger angle is permissible there. An operating pusher propeller draws the flow inward and can prevent separation at angles of 30° or more. If the engine stops, the flow separates and the resulting drag rise aggravates the loss of thrust. Where a transport airplane requires rear loading, an upsweep of about 25° is acceptable if the lower corners are fairly sharp, because they generate vortices which limit the penalty. A square cross-section increases the fuselage drag by 30 to 40%, and any unfaired rearward-facing area is very costly.</p>
+  <p>Discontinuities are as important as angles. Breaks in the slope of the body contour are very harmful, and even a discontinuity in curvature may cause separation.</p>
   <h3>Engines and Propellers</h3>
-  <p>A nacelle or store mounted directly on the wing or fuselage carries an interference factor of about 1.5; within one diameter about 1.3; much farther away about 1.0. A tractor propeller bathes the wing in its slipstream, raising dynamic pressure and parasite drag, and for propeller transports the Oswald factor is typically about 4% lower.</p>
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Choose a pusher for the airframe drag and size the aft body around it.</s> The attached flow depends on the engine running. Check the engine-out case with the separated drag.</p></div>
+  <p>For a nacelle or store mounted directly on the wing or fuselage, the interference factor is about 1.5; if it is mounted within one diameter, about 1.3; and if much farther away, about 1.0. The slipstream of a tractor propeller increases the dynamic pressure over the wing, and hence its parasite drag, and for propeller transports the Oswald factor is typically about 4% lower.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Choose a pusher for the airframe drag and size the aft body around it.</s> Attached flow depends on the engine being in operation. The engine-out case should be checked with the drag of the separated flow.</p></div>
 
   <h2 id="uav">7. Unmanned Aircraft</h2>
-  <p>Class statistics drawn from piloted airplanes should not be carried over to unmanned ones without checking. Götten and co-authors derived a new equivalent skin friction coefficient from simulations of ten short-to-medium range surveillance, reconnaissance and search-and-rescue aircraft. Their abstract reports that it is notably higher than for other categories, that fixed landing gear and sensor turrets are responsible for almost half of total parasite drag, and that sizing with piloted-aircraft data gives a much lighter, and therefore optimistic, airplane.</p>
-  <p>At the other extreme, high-altitude aircraft fly at low dynamic pressure. From Part 2, induced drag is span loading squared divided by dynamic pressure, so low density must be answered with very low span loading.</p>
+  <p>Statistical data for classes of piloted airplanes should not be applied to unmanned aircraft without verification. Götten and co-authors derived a new equivalent skin friction coefficient from simulations of ten short-to-medium range surveillance, reconnaissance and search-and-rescue aircraft. According to their abstract, it is notably higher than for other categories, fixed landing gear and sensor turrets account for almost half of the total parasite drag, and sizing based on data for piloted aircraft yields a much lighter, and therefore optimistic, design.</p>
+  <p>At the other extreme, high-altitude aircraft fly at low dynamic pressure. As shown in Part 2, induced drag is proportional to the square of the span loading divided by the dynamic pressure, so that flight at low air density requires a very low span loading.</p>
   <figure class="photo">
     <img src="https://images-assets.nasa.gov/image/ED01-0209-5/ED01-0209-5~medium.jpg" width="1280" height="845" alt="Helios solar-powered flying wing with very long span over the Pacific" loading="lazy">
     <figcaption><span class="fig">PHOTO 4.2</span> The Helios solar-powered aircraft on a checkout flight over the Pacific. NASA/Nick Galante/PMRF, 2001, ED01-0209-5.</figcaption>
@@ -180,12 +180,12 @@
 
   <h2 id="reviews">8. Drag in Reviews</h2>
   <h3>8.1 Definition</h3>
-  <p>A drag or lift-to-drag target is a natural <strong>technical measure</strong>: a quantity tracked to show how a program is performing. The NASA Systems Engineering Handbook says such measures are assessed mainly at technical reviews, naming the preliminary and critical design reviews, and monitored with trends in between.</p>
+  <p>A drag or lift-to-drag target is a natural <strong>technical measure</strong>, that is, a quantity which is tracked to show the performance of a program. According to the NASA Systems Engineering Handbook, such measures are assessed mainly at technical reviews, including the preliminary and critical design reviews, and their trends are monitored between reviews.</p>
   <h3>8.2 Significance</h3>
-  <p>A drag number with no stated definition, method or margin gives a review board nothing to judge. Torenbeek describes prediction maturing from semi-empirical methods to quasi-analytical and numerical ones as the design is defined. The evidence offered should mature with it.</p>
+  <p>A drag value quoted without definition, method or margin does not give a review board a basis for judgement. Torenbeek describes how prediction methods develop from semi-empirical to quasi-analytical and numerical methods as the design becomes better defined. The evidence presented should develop accordingly.</p>
   <h3>8.3 Method</h3>
   <figure class="tbl">
-    <figcaption><span class="fig">TBL 4.2</span> Review purposes after the NASA handbook, with the drag evidence this note suggests. The last column is a suggestion, not a NASA requirement.</figcaption>
+    <figcaption><span class="fig">TBL 4.2</span> Purposes of reviews according to the NASA handbook, with the drag evidence suggested in this note. The last column is a suggestion, not a NASA requirement.</figcaption>
     <div class="scroll"><table>
       <thead><tr><th>Review</th><th>Purpose</th><th>Drag evidence to bring</th></tr></thead>
       <tbody>
@@ -196,17 +196,17 @@
       </tbody>
     </table></div>
   </figure>
-  <p>Even good tunnel data are not the flight polar. A NASA correlation for the Boeing 737-100 found trimmed drag polars agreeing closely below Mach 0.67; above that speed the tunnel predicted larger compressibility drag increments than flight showed.</p>
-  <p>For the Skyhawk of this series a measure might read: maximum lift-to-drag ratio at least 11.6, minimum drag no more than 198 lb at 2,300 lb, with the method and margin stated beside it.</p>
-  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Report the coefficient alone.</s> State the reference area, the condition, the bookkeeping and the method, as Part 1 began by insisting. Without them two correct numbers can disagree.</p></div>
+  <p>Even accurate wind tunnel data do not represent the flight polar directly. A NASA correlation for the Boeing 737-100 showed close agreement of trimmed drag polars below Mach 0.67; above this speed the tunnel tests predicted larger compressibility drag increments than were found in flight.</p>
+  <p>For the Skyhawk considered in this series, a technical measure might be formulated as follows: maximum lift-to-drag ratio at least 11.6 and minimum drag no more than 198 lb at 2,300 lb, with the method and margin stated.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Report the coefficient alone.</s> The reference area, flight condition, drag bookkeeping and method should be stated, as emphasized at the beginning of Part 1. Without this information, two correct values may disagree.</p></div>
 
   <div class="stepback">
-    <p><strong>Step back, over the series.</strong> Zero-lift drag is friction on wetted area with corrections. Drag due to lift is set chiefly by span. Their sum fixes the best efficiency and the speeds at which it occurs. Mach number constrains sweep and thickness, reductions are bought with weight and cost, and configuration decides how large each term can be.</p>
+    <p><strong>Step back, over the series.</strong> Zero-lift drag consists of friction on the wetted area, with corrections. Drag due to lift is determined chiefly by the span. Their sum fixes the maximum aerodynamic efficiency and the speeds at which it occurs. Mach number imposes constraints on sweep and thickness, drag reductions are obtained at the expense of weight and cost, and the configuration determines the magnitude which each contribution can attain.</p>
   </div>
 
   <h2>Source Differences</h2>
   <figure class="tbl">
-    <figcaption><span class="fig">TBL 4.3</span> Differences met in preparing this note.</figcaption>
+    <figcaption><span class="fig">TBL 4.3</span> Differences between sources found in preparing this note.</figcaption>
     <div class="scroll"><table>
       <thead><tr><th>Topic</th><th>Difference</th></tr></thead>
       <tbody>
