@@ -486,7 +486,7 @@ $$\frac{\Delta L}{\Delta L_{rig}}=\frac{1-q/q_R}{1-q/q_D}$$
 <li>The typical section amplifies incidence by \(1/(1-q/q_D)\), so that the effect of a divergence limit is experienced long before the limit is reached.</li>
 <li>The jig shape is the flight shape with the predicted elastic twist subtracted, and its accuracy is no better than that of the prediction.</li>
 <li>Control effectiveness varies as \((1-q/q_R)/(1-q/q_D)\); reversal speed rises as the square root of torsional stiffness.</li>
-<li>Stiffness may be added, given a suitable direction, or rendered unnecessary by other means. The choice of the least costly solution is a decision on configuration.</li>
+<li>Stiffness may be added, given a suitable direction, or worked around by other means. The choice of the least costly solution is a decision on configuration.</li>
 </ul>
 <p>The mass of the structure and the speed of its motion did not enter into any of these results. They do enter into the limits which are treated next. The character of the analysis also changes, since a static limit is determined from stiffness and aerodynamic slopes, whereas a dynamic limit depends on the location of every pound of mass.</p>
 </section>
@@ -586,7 +586,7 @@ $$\begin{aligned}V_{e,flutter}&=\frac{k}{\sqrt{\rho_H}}\sqrt{\frac{\rho_H}{\rho_
 </tbody>
 </table></div>
 <h3>13.4 Method</h3>
-<p>Flutter margin is obtained by means of torsional stiffness and mass balance. Where balance weights are used they are placed in the leading edge, near the tips, or on streamlined brackets at the tips; a significant rise in flutter limit this way can cost an increase in wing structural mass of 10 percent or more [P Wing §5.2]. Torenbeek's figure for the other route is of similar size: on some high-speed airplanes torsional requirements dominate and the extra structure against flutter may reach 20 percent of wing weight [T §11.5.6]. Weight penalties become likely when high speed and high aspect ratio are combined. Older analytical criteria based on torsional strain energy were made obsolete by the non-linear transonic aerodynamics of supercritical wings, although adequate torsional rigidity remains a sound principle [T §11.5.6].</p>
+<p>Flutter margin should be obtained by means of torsional stiffness and mass balance. Where balance weights are used they are placed in the leading edge, near the tips, or on streamlined brackets at the tips; a significant rise in flutter limit this way can cost an increase in wing structural mass of 10 percent or more [P Wing §5.2]. Torenbeek's figure for the other route is of similar size: on some high-speed airplanes torsional requirements dominate and the extra structure against flutter may reach 20 percent of wing weight [T §11.5.6]. Weight penalties become likely when high speed and high aspect ratio are combined. Older analytical criteria based on torsional strain energy were made obsolete by the non-linear transonic aerodynamics of supercritical wings, although adequate torsional rigidity remains a sound principle [T §11.5.6].</p>
 <div class="mn-callout trap"><p><strong>Trap.</strong> Eq. 62 should not be quoted as a flutter clearance. It serves to rank design changes. A clearance requires the mode shapes, frequencies, damping and unsteady aerodynamics of the actual structure, followed by testing.</p></div>
 <div class="mn-callout key"><p><strong>Bridge.</strong> The offset \(\bar r\) expresses the location of the mass, and control surfaces, engines and tip devices all contribute to that mass.</p></div>
 </section>
@@ -595,7 +595,7 @@ $$\begin{aligned}V_{e,flutter}&=\frac{k}{\sqrt{\rho_H}}\sqrt{\frac{\rho_H}{\rho_
 <section id="mass">
 <h2>14. Mass Placement</h2>
 <h3>14.1 Control Surfaces</h3>
-<p>If the centre of mass of a control surface lies behind the hinge line, the surface lags when the hinge is accelerated by oscillatory bending of the wing or tail. This lag has the effect of a flap deflection which adds lift in the direction of the motion, so that the next half cycle is driven more strongly [R §8.3, Fig. 8.15]. The same may occur with elevators and rudders, and even with a trim or servo tab. Early Learjets were lost in accidents because water froze inside the elevators behind the hinge, and the evidence had melted before the investigators arrived [R §8.3].</p>
+<p>If the centre of mass of a control surface lies behind the hinge line, the surface lags when the hinge is accelerated by oscillatory bending of the wing or tail. This lag has the effect of a flap deflection which adds lift in the direction of the motion, so that the next half cycle is driven more strongly [R §8.3, Fig. 8.15]. Elevators and rudders behave in the same way, and even a trim or servo tab can do so. Early Learjets were lost in accidents because water froze inside the elevators behind the hinge, and the evidence had melted before the investigators arrived [R §8.3].</p>
 <figure class="wp-figure" id="fig-lag">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 8.</b> The lag mechanism. The hinge is accelerated upward together with the bending surface. A centre of mass located aft of the hinge resists this acceleration, the trailing edge moves downward, and the additional lift acts in the same direction as the motion. Original drawing after the description in [R §8.3].</figcaption>
@@ -1040,7 +1040,7 @@ $$\begin{aligned}\varepsilon_SS&=(4.4)(1{,}300)=5{,}700\\W_w&=16{,}400\ \text{lb
   <figcaption><b>Figure 12.</b> Wing weight from T Eq. 8.1 against aspect ratio for the chosen transport of Section 19.3 (area and design weights held). Stiffening penalties are not included. Cantilever ratio from T Eq. 11.39 with the elastic-axis sweep taken equal to the chosen sweep.</figcaption>
 </figure>
 <div class="mn-callout trap"><p><strong>Trap.</strong> If the aspect ratio is optimised with a weight equation which contains no stiffness term, a reversal problem may be discovered subsequently. The equation accounts for the weight required for strength, whereas the weight required for stiffness must be assessed separately.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Sweep and configuration affect several of these limits simultaneously, and it is therefore useful to compare them together.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Sweep and configuration affect several of these limits simultaneously, and they should therefore be compared together.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1110,7 +1110,7 @@ $$(1.15)^2-1=0.32$$
 </div>
 <p>Here \(q_D'\) denotes dynamic pressure at the design dive speed. For the static cases treated in this note, compliance with the enlarged envelope therefore requires about a third more stiffness than would be needed merely to reach \(V_D\).</p>
 <h3>21.3 Method</h3>
-<p>At the conceptual level the following procedure may be adopted: the design speeds are established from the V-n diagram; the sweep and the roll-control scheme are chosen with knowledge of the instability which each makes critical; the stiffness requirements are estimated from comparable aircraft, from charts such as those of Report 799 or from a beam model; the corresponding weight is entered in the weight statement; the control surfaces are balanced on the drawing from the first mass estimate; and the programme of analysis and testing which will replace all of these estimates is planned.</p>
+<p>At the conceptual level the following procedure should be adopted: the design speeds are established from the V-n diagram; the sweep and the roll-control scheme are chosen with knowledge of the instability which each makes critical; the stiffness requirements are estimated from comparable aircraft, from charts such as those of Report 799 or from a beam model; the corresponding weight is entered in the weight statement; the control surfaces are balanced on the drawing from the first mass estimate; and the programme of analysis and testing which will replace all of these estimates is planned.</p>
 <div class="mn-callout trap"><p><strong>Trap.</strong> The figure of "15 percent" should not be read as a factor on true airspeed at every altitude with no other change. The rule is expressed in equivalent airspeed at constant Mach and constant altitude, and it includes its own Mach limit and failure cases.</p></div>
 <div class="mn-callout key"><p><strong>Bridge.</strong> The individual results may now be brought together.</p></div>
 </section>
