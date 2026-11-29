@@ -9,7 +9,7 @@
 <main class="wp">
   <header class="wp-hero">
     <!-- @byline -->
-    <p class="wp-lede">An airplane that flies fast enough stops pushing the air gently out of its way and starts to hit it. Shocks appear first as small patches on a wing, then as a system that wraps the whole vehicle, reaches the ground as a boom, and finally lies so close to the skin that heating decides the shape. This note follows that progression from the critical Mach number to atmospheric entry, derives each relation line by line, and lets you move the inputs.</p>
+    <p class="wp-lede">At sufficiently high speed the air can no longer be displaced gradually by an airplane, and shock waves are formed. Shocks appear first as small regions on a wing and then as a system that surrounds the whole vehicle and reaches the ground as a boom. Finally they lie so close to the surface that heating decides the shape. This note treats that progression from the critical Mach number to atmospheric entry. Each relation is derived line by line, and the inputs may be varied by the reader.</p>
   </header>
 
   <div class="wp-shell">
@@ -43,9 +43,9 @@
 <!-- ============================================================ -->
 <section id="hook">
 <h2>1. Overview</h2>
-<p>Put two airplanes of the same weight side by side, one built to cruise at Mach 0.8 and one at Mach 2, and they hardly look like relatives. The first has long, moderately swept wings with rounded noses on every surface. The second is slender, thin, sharp where it can be and highly swept where it cannot, and its fuselage may be pinched at the middle as if someone had squeezed it. None of this is styling. Each feature answers a particular thing that the air does when it can no longer get out of the way in time.</p>
-<p>The subject is easier to hold if you keep one question in front of you: where are the shocks, and what are they costing? In the transonic range they sit on top of the wing and cost drag, buffet and control. Supersonically they leave the airplane as a wave system that carries energy away, shows up as wave drag and arrives at the ground as a boom. Hypersonically they press so close to the surface that the problem is as much thermal as aerodynamic.</p>
-<p>The answers a designer has are few: thin the surfaces, sweep them, shape the distribution of volume along the length, choose what kind of leading edge the wing presents to the flow, and, at the far end, choose materials and a nose radius that survive. The rest of the note takes these in order of rising speed.</p>
+<p>Two airplanes of the same weight, one designed to cruise at Mach 0.8 and one at Mach 2, differ greatly in appearance. The first has long, moderately swept wings with rounded noses on every surface. The second is slender, thin, sharp where it can be and highly swept where it cannot, and its fuselage may be narrowed at the middle. None of these features is a matter of styling. Each is a response to a particular behaviour of air which can no longer be displaced in time.</p>
+<p>The subject is more easily understood if one question is kept in view, namely the location of the shocks and the penalties that they impose. In the transonic range they are situated on the upper surface of the wing and cause penalties in drag, buffet and control. In supersonic flight they leave the airplane as a wave system that carries energy away, appears as wave drag and arrives at the ground as a boom. In hypersonic flight they lie so close to the surface that the problem is as much thermal as aerodynamic.</p>
+<p>The means available to the designer are few. The surfaces may be made thin and may be swept, the distribution of volume along the length may be shaped, the type of leading edge presented to the flow may be chosen and, at the highest speeds, materials and a nose radius that survive may be selected. The remainder of the note treats these in order of increasing speed.</p>
 <aside class="wp-notation">
 <h3>Nomenclature</h3>
 <dl>
@@ -88,7 +88,7 @@
 <h3>2.1 Definition</h3>
 <p>The four regimes are separated by what the flow does, and the Mach numbers attached to them are only labels of convenience. Every source cited below states its boundaries as approximate.</p>
 <div class="wp-table"><table>
-<caption><b>Table 1.</b> Speed regimes and what drives the configuration in each.</caption>
+<caption><b>Table 1.</b> Speed regimes and the principal influences on the configuration in each.</caption>
 <thead><tr><th scope="col">Regime</th><th scope="col">Range as stated</th><th scope="col">What drives the shape</th></tr></thead>
 <tbody>
 <tr><th scope="row">Subsonic</th><td>Below the critical Mach number, where shocks first form [R §12.5.10]</td><td>Induced and friction drag, volume, structure, stall</td></tr>
@@ -103,24 +103,24 @@
   <figcaption><b>Figure 1.</b> The order of the regimes. The highlighted pair is where most of the geometry in this note is decided.</figcaption>
 </figure>
 <h3>2.2 Significance</h3>
-<p>A configuration rarely lives in one regime. A fighter that dashes supersonically spends most of its life subsonic, and a vehicle returning from orbit must pass through all four and still land. The useful habit is to name the regime that sizes each surface before choosing its sweep, thickness or nose radius. A wing may be sized by a subsonic turn, its leading edge by a Mach 2 dash and its structure by neither.</p>
+<p>A configuration rarely operates in only one regime. A fighter with a supersonic dash capability spends most of its life at subsonic speed, and a vehicle returning from orbit must pass through all four regimes and still land. It is useful practice to identify the regime that sizes each surface before its sweep, thickness or nose radius is chosen. A wing may be sized by a subsonic turn, its leading edge by a Mach 2 dash and its structure by neither.</p>
 <h3>2.3 Method</h3>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/sequence -->
   <ol class="wp-flow" aria-label="Order of high-speed design questions"><li>Cruise Mach</li><li>Sweep, t/c</li><li>Area plot</li><li>Leading edge</li><li>Boom, heating</li></ol>
   <p class="wp-flow-loop">A boom or heating limit can send the cruise Mach number back.</p>
-  <figcaption><b>Figure 2.</b> A working order for the questions in this note. The return path matters: an operating limit found late can change the design Mach number.</figcaption>
+  <figcaption><b>Figure 2.</b> A working order for the questions in this note. The return path is important, since an operating limit found late can change the design Mach number.</figcaption>
 </figure>
 <p>Chapters 3 to 7 deal with the transonic problem, chapters 8 to 14 with supersonic flight, and chapters 15 and 16 with heat and hypersonics. The choice of area, aspect ratio and wing loading is not repeated here; see <a href="{{base}}articles/requirements/">Requirements</a> and <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a>.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Treating Mach 1 as the place where compressibility begins. Local flow over a thick, lifting section reaches Mach 1 well below that, and the drag rise is under way before the airplane is anywhere near the speed of sound.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Everything that follows comes from one object, the shock wave, so start with what it is.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Treating Mach 1 as the place where compressibility begins. Local flow over a thick, lifting section reaches Mach 1 well below that, and the drag rise has begun before the airplane approaches the speed of sound.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> All that follows arises from the shock wave, and its nature is therefore considered first.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="shocks">
 <h2>3. Shock Waves</h2>
 <h3>3.1 Definition</h3>
-<p>A small pressure disturbance travels at the speed of sound. If its source moves faster than that, the disturbances cannot run ahead, and their fronts pile up along a cone. Nothing outside the cone can know the source is coming [N §2.16].</p>
+<p>A small pressure disturbance travels at the speed of sound. If its source moves faster than that, the disturbances cannot travel ahead of it, and their fronts accumulate along a cone. No information about the approaching source reaches the region outside the cone [N §2.16].</p>
 <div class="wp-derive">
 <p>In time \(\Delta t\) the source moves a distance \(V\Delta t\) and the first disturbance spreads to radius \(a\Delta t\)</p>
 $$r=a\,\Delta t,\qquad s=V\,\Delta t$$
@@ -158,20 +158,20 @@ $$\frac{\rho_2}{\rho_1}=\frac{(\gamma+1)M_1^2}{(\gamma-1)M_1^2+2}$$
 <p>Total pressure is \(p_t=p(1+kM^2)^{\gamma/(\gamma-1)}\). Name the density ratio \(R_\rho\) and the pressure ratio \(R_p\); then \(T_1/T_2=R_\rho/R_p\) and</p>
 $$\begin{aligned}\frac{p_{t2}}{p_{t1}}&=R_p\left(\frac{R_\rho}{R_p}\right)^{\gamma/(\gamma-1)}\\&=R_\rho^{\gamma/(\gamma-1)}\,R_p^{-1/(\gamma-1)}\end{aligned}$$
 </div>
-<p>These agree with the forms NASA Glenn publishes. At \(M_1=2\) they give \(p_2/p_1=4.50\), \(\rho_2/\rho_1=2.67\), \(T_2/T_1=1.69\), \(M_2=0.577\) and \(p_{t2}/p_{t1}=0.721\): more than a quarter of the total pressure is gone in one step.</p>
+<p>These agree with the forms NASA Glenn publishes. At \(M_1=2\) they give \(p_2/p_1=4.50\), \(\rho_2/\rho_1=2.67\), \(T_2/T_1=1.69\), \(M_2=0.577\) and \(p_{t2}/p_{t1}=0.721\): more than a quarter of the total pressure is lost in a single step.</p>
 <figure class="wp-figure" id="fig-shock">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 3.</b> Downstream Mach number and total pressure ratio across a normal shock, computed from the relations above with \(\gamma=1.4\).</figcaption>
 </figure>
 <p>The curve explains a rule of inlet design. A series of oblique or conical shocks ending in a weak normal shock loses less total pressure than one strong normal shock, and the engine face wants the flow slowed to about Mach 0.4 [N §15.2]. Inlets are treated in <a href="{{base}}articles/propulsion-integration/">Propulsion Integration</a>.</p>
 <h3>3.3 Significance</h3>
-<p>On a wing the flow accelerates over the upper surface and can exceed Mach 1 locally while the airplane does not. The <strong>critical Mach number</strong> is the flight Mach number at which shocks first form [R §12.5.10]. Beyond it a supersonic pocket grows, closed by a shock. The pressure rise at the foot of a strong shock thickens the boundary layer or separates it, so the shock costs drag twice: once through its own entropy loss, and again through shock-induced form drag [T §4.2.4].</p>
+<p>On a wing the flow accelerates over the upper surface and can exceed Mach 1 locally while the airplane does not. The <strong>critical Mach number</strong> is the flight Mach number at which shocks first form [R §12.5.10]. Beyond it a supersonic pocket grows, closed by a shock. The pressure rise at the foot of a strong shock thickens the boundary layer or separates it, so that the shock causes drag in two ways: through its own entropy loss, and through shock-induced form drag [T §4.2.4].</p>
 <figure class="wp-figure" id="fig-stages">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 4.</b> Growth of the supersonic regions about a section as Mach number rises. The sequence of Mach numbers follows the example in [N Fig. 2.19]; the shapes here are original schematics and not computed.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reading the critical Mach number as the speed at which drag jumps. The first sonic patch is weak and nearly free. For most airfoils the force-divergence Mach number is 5 to 10 percent higher [N §2.11].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> What a designer can promise is therefore a Mach number tied to a stated amount of drag, and that needs a definition.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Reading the critical Mach number as the speed at which drag jumps. The first sonic region is weak and causes very little drag. For most airfoils the force-divergence Mach number is 5 to 10 percent higher [N §2.11].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> What a designer can guarantee is therefore a Mach number associated with a stated amount of drag, and this requires a definition.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -191,7 +191,7 @@ $$\begin{aligned}\frac{p_{t2}}{p_{t1}}&=R_p\left(\frac{R_\rho}{R_p}\right)^{\gam
 </tbody>
 </table></div>
 <h3>4.2 Significance</h3>
-<p>Lift raises the local velocity on the upper surface, so divergence comes earlier at higher lift coefficient. Raymer's example is the Boeing 727: about Mach 0.86 at \(C_L=0.1\) and about 0.82 at \(C_L=0.3\) [R §12.5.10]. A quoted \(M_{dd}\) therefore carries two silent conditions, the definition and the lift coefficient.</p>
+<p>Lift raises the local velocity on the upper surface, so divergence comes earlier at higher lift coefficient. Raymer's example is the Boeing 727: about Mach 0.86 at \(C_L=0.1\) and about 0.82 at \(C_L=0.3\) [R §12.5.10]. A quoted \(M_{dd}\) therefore implies two unstated conditions, namely the definition and the lift coefficient.</p>
 <h3>4.3 Method</h3>
 <p>Torenbeek places the design Mach number below divergence by a margin, and builds the wing drag at the design point from profile drag, drag due to lift and compressibility drag [T §10.6.2, Eqs. 10.41, 10.42]:</p>
 $$\begin{aligned}M_{dd}&=M_{des}+\Delta M\\C_{Dw}&=C_{Dp}+C_{DL}+C_{Dc}\end{aligned}$$
@@ -210,7 +210,7 @@ $$\begin{aligned}M_{dd}&=M_{des}+\Delta M\\C_{Dw}&=C_{Dp}+C_{DL}+C_{Dc}\end{alig
 </table></div>
 <p>The sweep and thickness trade that follows from the Korn family, including its derivation and the optimum sweep, is worked in full in <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a>; the section form is in <a href="{{base}}articles/airfoils/">Airfoils</a>. Neither is repeated here. A blunt fuselage can shock before the wing does, in which case the body sets \(M_{dd}\); Raymer's advice is to estimate both and take the lower [R §12.5.10, Fig. 12.31].</p>
 <h3>4.4 Handling</h3>
-<p>Drag is only part of the price. Most of the difficulties of transonic flight come from shock-induced separation [N §2.11].</p>
+<p>Drag is only part of the penalty. Most of the difficulties of transonic flight come from shock-induced separation [N §2.11].</p>
 <div class="wp-table"><table>
 <caption><b>Table 4.</b> Transonic handling effects described in [N §2.11].</caption>
 <thead><tr><th scope="col">Event</th><th scope="col">Effect</th><th scope="col">What to design for</th></tr></thead>
@@ -226,14 +226,14 @@ $$\begin{aligned}M_{dd}&=M_{des}+\Delta M\\C_{Dw}&=C_{Dp}+C_{DL}+C_{Dc}\end{alig
 <h3>4.5 Buffet Boundary</h3>
 <p>Torenbeek states that freedom from buffet is normally required for a manoeuvre load factor of at least 1.30, or a vertical gust of 41.0 ft/s (converted from 12.5 m/s), from the trimmed condition [T §10.7.2]. The lift coefficient for buffet onset is hard to predict early and usually comes from tunnel and flight tests. For the book's study aircraft an onset of \(C_L=0.80\) at Mach 0.81 is assumed for a 12 percent supercritical wing. If the flow breaks down over the outer wing instead, the centre of pressure moves forward and inboard and the aircraft tends to pitch up, more strongly with more sweep and aspect ratio; an aspect ratio of 10 is taken as the limit at 30 deg of sweep [T §10.7.2].</p>
 <div class="mn-callout trap"><p><strong>Trap.</strong> Comparing two aircraft by drag-divergence Mach number without asking which definition was used. The Boeing and Douglas values for one wing differ by about 0.06, and both are correct.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> A single number locates the drag rise. A mission analysis needs the whole curve through Mach 1.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The drag rise may be located by a single number. A mission analysis, however, requires the complete curve through Mach 1.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="rise">
 <h2>5. Transonic Drag Rise</h2>
 <h3>5.1 Definition</h3>
-<p>Torenbeek separates wave drag into a part due to volume, which depends on how the cross-sectional area develops along the body, and a part due to lift, which depends mainly on how lift is distributed over the planform [T §4.2.4, Fig. 4.1]. The zero-lift drag rise is the first of these arriving.</p>
+<p>Torenbeek separates wave drag into a part due to volume, which depends on how the cross-sectional area develops along the body, and a part due to lift, which depends mainly on how lift is distributed over the planform [T §4.2.4, Fig. 4.1]. The zero-lift drag rise represents the onset of the first of these.</p>
 <h3>5.2 Significance</h3>
 <p>Thrust often grows slowly near Mach 1 while drag climbs fast, leaving little excess thrust: the thrust pinch [N §2.15]. Wave drag can only be computed accurately by CFD in the mixed flow [T §4.2.4], and linear theory is completely wrong in the transonic range because the terms that cause the rise are the ones it drops [R §12.5.10].</p>
 <h3>5.3 Method</h3>
@@ -260,8 +260,8 @@ $$\begin{aligned}M_{dd}&=M_{des}+\Delta M\\C_{Dw}&=C_{Dp}+C_{DL}+C_{Dc}\end{alig
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 5.</b> Wave-drag rise built by the five-point rule, with the supersonic branch from [R Eq. 12.45]. The faired segments are smooth curves chosen for this drawing; only the points and the branch above Mach 1.2 follow the source. All inputs are chosen values.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Using this curve as a drag prediction. It is a way to run a first thrust-required check. Empirical build-ups that treat wing and fuselage separately also miss the benefit of area ruling entirely [R §12.5.10].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The two geometric levers that move this curve for a wing are sweep and the section.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Using this curve as a drag prediction. It is a means of making a first check of the thrust required. Empirical build-ups that treat wing and fuselage separately also miss the benefit of area ruling entirely [R §12.5.10].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> In the case of a wing, the two geometric means of altering this curve are sweep and the section.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -285,7 +285,7 @@ $$C_L=c_{l\alpha}\frac{\alpha}{\cos\Lambda}\cos^2\Lambda$$
 $$(C_{L\alpha})_\Lambda=(C_{L\alpha})_{\Lambda=0}\cos\Lambda$$
 </div>
 <h3>6.2 Significance</h3>
-<p>Sweep delays the drag rise and also softens it, since the pressure forces scale with the reduced normal component [N §2.13]. The costs are lower lift-curve slope, lower maximum lift and tip stall. Nicolai adds that small angles do little: if sweep is used at all, use at least 35 to 45 deg [N §2.13]. Torenbeek's transport statistics, \(M_{des}\cos\Lambda\approx0.70\), give about 31 deg at Mach 0.82, so the two statements do not sit easily together.</p>
+<p>Sweep delays the drag rise and also softens it, since the pressure forces scale with the reduced normal component [N §2.13]. The costs are lower lift-curve slope, lower maximum lift and tip stall. Nicolai adds that small angles do little: if sweep is used at all, use at least 35 to 45 deg [N §2.13]. Torenbeek's transport statistics, \(M_{des}\cos\Lambda\approx0.70\), give about 31 deg at Mach 0.82, so that the two statements are not easily reconciled.</p>
 <h3>6.3 Drag Peak</h3>
 <p>The wave drag of a wing peaks where the normal Mach number is about 1.2 [N §2.17]. Nicolai gives two estimates in terms of the sweep of the maximum-thickness line [N Eqs. 7.5, 7.6]. The second reads</p>
 $$\frac{C_{D,peak}(\Lambda_{t})}{C_{D,peak}(0)}=\cos^{2.5}\Lambda_{t}$$
@@ -297,16 +297,16 @@ $$M_{peak}=\frac{1.2}{\sqrt{\cos\Lambda_t}}\quad\text{or}\quad\frac{1.2}{\cos\La
   <figcaption><b>Figure 6.</b> Mach number of the zero-lift drag peak, in the two readings of [N Eq. 7.5], and peak height relative to unswept from [N Eq. 7.6].</figcaption>
 </figure>
 <h3>6.4 Supercritical Sections</h3>
-<p>The other lever is the section. A supercritical airfoil has a large leading-edge radius, a flat upper surface with reduced curvature, considerable aft camber and a cusp on the lower surface near the trailing edge [T §10.6.4; K §3.13]. It keeps a large supercritical region closed by a weak shock. For a given thickness the critical Mach number is unchanged but divergence is delayed [N §2.14], and the gain can be spent on thickness instead of speed. The cost is a strong nose-down moment from the rear loading, which may need more tail [R §4.2]; see <a href="{{base}}articles/empennage-and-controls/">Empennage and Controls</a>. The wind-tunnel record and the shaping guidelines are in <a href="{{base}}articles/airfoils/">Airfoils</a>.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Treating sweep as free once the airplane is fast enough to need it. Every degree is paid for in lift slope, maximum lift, structure and pitch-up margin. Buy only what the Mach number requires.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Before leaving the wing for the whole airplane, check the transonic relations against a real geometry.</p></div>
+<p>The second means is the section. A supercritical airfoil has a large leading-edge radius, a flat upper surface with reduced curvature, considerable aft camber and a cusp on the lower surface near the trailing edge [T §10.6.4; K §3.13]. It keeps a large supercritical region closed by a weak shock. For a given thickness the critical Mach number is unchanged but divergence is delayed [N §2.14], and the gain can be spent on thickness instead of speed. The cost is a strong nose-down moment from the rear loading, which may need more tail [R §4.2]; see <a href="{{base}}articles/empennage-and-controls/">Empennage and Controls</a>. The wind-tunnel record and the shaping guidelines are in <a href="{{base}}articles/airfoils/">Airfoils</a>.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Treating sweep as free once the airplane is fast enough to need it. Every degree of sweep incurs a penalty in lift slope, maximum lift, structure and pitch-up margin. No more sweep should be used than the Mach number requires.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Before attention passes from the wing to the complete airplane, the transonic relations are checked against a real geometry.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="stepback">
 <h2>7. Midpoint Review</h2>
-<p>So far the argument runs in one line. Local flow goes supersonic before the airplane does. The resulting shock grows, separates the boundary layer and raises drag. A stated amount of that rise defines \(M_{dd}\). Thickness, lift, sweep and section technology move it.</p>
-<p>The NASA Common Research Model, an open transport geometry, makes a convenient check: design Mach 0.85 at \(C_L=0.50\), quarter-chord sweep 35 deg, aspect ratio 9.0, taper 0.275 and about 10.8 percent average exposed-wing thickness [Vassberg et al.]. The Torenbeek relation wants the mid-chord sweep; the trapezoid conversion gives about 32.6 deg. Solve the swept relation [T Eq. 10.49] backwards for \(M_{dd}\).</p>
+<p>The argument to this point may be summarised as follows. The local flow becomes supersonic before the flight speed does. The resulting shock grows, separates the boundary layer and raises drag. A stated amount of that rise defines \(M_{dd}\). Thickness, lift, sweep and section technology move it.</p>
+<p>The NASA Common Research Model, an open transport geometry, makes a convenient check: design Mach 0.85 at \(C_L=0.50\), quarter-chord sweep 35 deg, aspect ratio 9.0, taper 0.275 and about 10.8 percent average exposed-wing thickness [Vassberg et al.]. The Torenbeek relation wants the mid-chord sweep; the trapezoid conversion gives about 32.6 deg. The swept relation [T Eq. 10.49] is solved in the reverse direction for \(M_{dd}\).</p>
 <div class="wp-derive">
 <p>The swept relation</p>
 $$\begin{aligned}(t/c)\cos^2\Lambda={}&\cos^3\Lambda\\&\times(M^*-M_{dd}\cos\Lambda)\\&-0.115\,C_L^{1.5}\end{aligned}$$
@@ -317,24 +317,24 @@ $$\frac{0.0766+0.0407}{0.598}=0.196$$
 <p>Take \(M^*=0.935\) and divide by the cosine</p>
 $$M_{dd}=\frac{0.935-0.196}{0.8425}=0.877$$
 </div>
-<p>That is 0.027 above the design Mach number, inside Torenbeek's 0 to 0.05. The same thickness and lift in an unswept section with the linear Korn form give only \(0.95-0.108-0.050=0.792\), so sweep supplies the rest. Treat the result as indicative: the inputs are a mixture of a published geometry and an empirical relation fitted for other purposes, and the buffet-onset curve for this wing was not found in the sources read, so the 1.3 load-factor margin cannot be checked.</p>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Above Mach 1 the wing stops being the whole story. The shock system belongs to the entire airplane, and so does the first remedy.</p></div>
+<p>That is 0.027 above the design Mach number, inside Torenbeek's 0 to 0.05. The same thickness and lift in an unswept section with the linear Korn form give only \(0.95-0.108-0.050=0.792\), so sweep supplies the rest. The result should be treated as indicative: the inputs are a mixture of a published geometry and an empirical relation fitted for other purposes, and the buffet-onset curve for this wing was not found in the sources read, so the 1.3 load-factor margin cannot be checked.</p>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Above Mach 1 the wing can no longer be considered alone. The shock system is that of the entire airplane, and the first remedy likewise applies to the entire airplane.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="arearule">
 <h2>8. Area Rule</h2>
 <h3>8.1 Definition</h3>
-<p>Take the airplane, slice it from nose to tail, and plot the area of each slice against station. Linear theory says that the wave drag at Mach 1.0 equals that of a body of revolution with the same area plot, whatever the actual shape of each slice, and that it depends on the curvature of the plot, its second derivative [R §§8.2, 12.5.9]. Air passing through the engine is left out of the area [N §8.4].</p>
+<p>Suppose that the airplane is divided into slices from nose to tail and that the area of each slice is plotted against station. Linear theory says that the wave drag at Mach 1.0 equals that of a body of revolution with the same area plot, whatever the actual shape of each slice, and that it depends on the curvature of the plot, its second derivative [R §§8.2, 12.5.9]. Air passing through the engine is left out of the area [N §8.4].</p>
 <p>Above Mach 1 the slices are no longer square to the flight direction. They are cut by planes inclined at the Mach angle. Such a plane can be rolled about the flight direction to any angle, each roll angle gives a different area plot, and the drag is found for each and averaged [R §12.5.9; N §8.4]. This is the basis of the Harris wave-drag code.</p>
 <figure class="wp-figure" id="fig-planes">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 7.</b> Area cuts at Mach 1 are square to the flow; at Mach 2 they are inclined at the 30 deg Mach angle. Original schematic; compare [R Fig. 12.28] and [N Fig. 8.14].</figcaption>
 </figure>
 <h3>8.2 Significance</h3>
-<p>A wing added to a smooth fuselage puts a bump in the area plot. Pinching the fuselage there smooths the plot and lowers its maximum, the "coke-bottle" shape. Raymer credits Whitcomb with the technique and says it can reduce wave drag by as much as 50 percent [R §8.2]. Whitcomb's NACA report shows that near the speed of sound the drag rise of a thin, low-aspect-ratio wing and body depends mainly on the axial area distribution, and that indenting the body so the combination matched the original body greatly reduced or removed the wing's share of the rise [NACA Report 1273]. The Convair YF-102 could not reach Mach 1; after area ruling it reached Mach 1.22 at 53,000 ft [N Ch. 8; K §3.13].</p>
+<p>A wing added to a smooth fuselage produces a bump in the area plot. Pinching the fuselage there smooths the plot and lowers its maximum, the "coke-bottle" shape. Raymer credits Whitcomb with the technique and says it can reduce wave drag by as much as 50 percent [R §8.2]. Whitcomb's NACA report shows that near the speed of sound the drag rise of a thin, low-aspect-ratio wing and body depends mainly on the axial area distribution, and that indenting the body so the combination matched the original body greatly reduced or removed the wing's share of the rise [NACA Report 1273]. The Convair YF-102 could not reach Mach 1; after area ruling it reached Mach 1.22 at 53,000 ft [N Ch. 8; K §3.13].</p>
 <h3>8.3 Method</h3>
-<p>The volume taken from the waist must go somewhere, by lengthening the body or fattening it elsewhere [R §8.2]. The interactive below does the calculation that chapter 9 derives: it resolves the area plot into harmonics and sums their drag. Move the waist out from under the wing and watch the benefit vanish.</p>
+<p>The volume removed at the waist must be restored elsewhere, by lengthening the body or fattening it elsewhere [R §8.2]. The interactive figure below performs the calculation that chapter 9 derives: it resolves the area plot into harmonics and sums their drag. If the waist is moved from its position under the wing, the benefit is seen to disappear.</p>
 <figure class="wp-figure wp-tool" id="fig-area">
   <div class="wp-controls">
     <label>Wing area bump, % of body max <output></output><input type="range" data-k="aw" min="0" max="50" step="1" value="35"></label>
@@ -347,10 +347,10 @@ $$M_{dd}=\frac{0.935-0.196}{0.8425}=0.877$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 8.</b> Area plot and Mach 1 linear-theory wave drag for a 60 ft body with a 25 ft² maximum area, plus a wing bump. The shapes are illustrative choices. The Sears-Haack curve has the same length and volume as the current plot.</figcaption>
 </figure>
-<p>Practical points follow from the same picture. Subtract the inlet capture area from \(A_{max}\) before estimating drag [R §12.5.9], which means the inlet must be sized first. At high Mach numbers, area ruling by eye is very difficult because every roll angle differs; Raymer's advice is to blend the whole configuration instead, as on the B-1B [R §12.5.9]. Raymer also notes that even slow aircraft may gain a little, since a fuselage that grows toward the wing trailing edge can discourage separation there [R Ch. 8].</p>
-<p>A different use of shocks is compression lift: the B-70 placed its wing above the shocks from a widening central nacelle, and folded its tips down to reflect them. Raymer states the higher pressure supplied roughly 30 percent of the lift [R Ch. 8].</p>
+<p>Some practical points follow from the same considerations. Subtract the inlet capture area from \(A_{max}\) before estimating drag [R §12.5.9], which means the inlet must be sized first. At high Mach numbers, area ruling by eye is very difficult because every roll angle differs; Raymer's advice is to blend the whole configuration instead, as on the B-1B [R §12.5.9]. Raymer also notes that even slow aircraft may gain a little, since a fuselage that grows toward the wing trailing edge can discourage separation there [R Ch. 8].</p>
+<p>A different use of shocks is made in compression lift: the B-70 placed its wing above the shocks from a widening central nacelle, and folded its tips down to reflect them. Raymer states the higher pressure supplied roughly 30 percent of the lift [R Ch. 8].</p>
 <div class="mn-callout trap"><p><strong>Trap.</strong> Area ruling at one Mach number and assuming the benefit carries to all. A configuration can be arranged for minimum wave drag at one Mach number and will usually make others worse [N §8.4, Fig. 8.15].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> "Smooth" is not yet a number. The next step is to find the drag of any area plot, and the plot that has the least.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The term "smooth" has not yet been expressed quantitatively. The next step is to find the drag of any area plot, and the plot that has the least drag.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -383,7 +383,7 @@ $$\begin{aligned}I&=-\sum_n n^2A_n^2\,\frac2n\left(\frac\pi2\right)^2\\&=-\frac{
 $$\frac Dq=\frac\pi4\sum_{n\ge1}n\,A_n^2$$
 </div>
 <h3>9.3 Minimum Body</h3>
-<p>Every harmonic adds drag, since each term is positive. The question is which harmonics are needed to close the body and enclose volume.</p>
+<p>Every harmonic adds drag, since each term is positive. It is therefore necessary to determine which harmonics are needed to close the body and enclose volume.</p>
 <div class="wp-derive">
 <p>A body closed at both ends has no net change of area</p>
 $$\begin{aligned}\int_0^\ell S'\,dx&=\frac\ell2\sum A_n\\&\quad\times\int_0^\pi\sin n\theta\sin\theta\,d\theta=0\end{aligned}$$
@@ -413,9 +413,9 @@ $$\begin{aligned}V&=\frac{\pi\ell^2}{16}\cdot\frac{3A_{max}}{\ell}\\&=\frac{3\pi
 $$\begin{aligned}\frac Dq&=\frac\pi4\cdot2\left(\frac{3A_{max}}{\ell}\right)^2\\&=\frac{9\pi}{2}\left(\frac{A_{max}}{\ell}\right)^2\end{aligned}$$
 </div>
 <p>That last line is Raymer's Eq. 12.44, and referenced to \(A_{max}\) it is Nicolai's coefficient, \(9\pi^2S_{max}/(2\ell^2)\). Nicolai's volume as read for this note, \((3/16)\ell S_{max}\), lacks the \(\pi\) that the integration requires.</p>
-<p>The same sum gives a second classical result for free. A forebody of length \(\ell\) ending flat at area \(S_{max}\), with zero slope there, needs only the first harmonic. Then \(S_{max}=\pi\ell A_1/4\) and \(D/q=\pi A_1^2/4=4S_{max}^2/(\pi\ell^2)\): the von Kármán ogive, with \(C_{Dw}=4S_{max}/(\pi\ell^2)\) and volume \(\tfrac12\ell S_{max}\) [N §8.3.4]. Nicolai also notes that in the power-series family of noses, \(R\propto x^n\), the exponent 3/4 has the least wave drag [N §8.3.3].</p>
+<p>A second classical result is obtained from the same sum without further analysis. A forebody of length \(\ell\) ending flat at area \(S_{max}\), with zero slope there, needs only the first harmonic. Then \(S_{max}=\pi\ell A_1/4\) and \(D/q=\pi A_1^2/4=4S_{max}^2/(\pi\ell^2)\): the von Kármán ogive, with \(C_{Dw}=4S_{max}/(\pi\ell^2)\) and volume \(\tfrac12\ell S_{max}\) [N §8.3.4]. Nicolai also notes that in the power-series family of noses, \(R\propto x^n\), the exponent 3/4 has the least wave drag [N §8.3.3].</p>
 <h3>9.4 Method</h3>
-<p>No real airplane has a Sears-Haack area plot. Raymer scales the ideal by an efficiency factor and corrects for Mach number and sweep [R Eq. 12.45]:</p>
+<p>No actual airplane has a Sears-Haack area plot. Raymer scales the ideal by an efficiency factor and corrects for Mach number and sweep [R Eq. 12.45]:</p>
 $$\begin{aligned}\left(\frac Dq\right)_w&=E_{WD}\,F_M\left(\frac Dq\right)_{SH}\\F_M&=1-0.386\,(M-1.2)^{0.57}\\&\qquad\times\left(1-\frac{\pi\,\Lambda_{LE}^{0.77}}{100}\right)\end{aligned}$$
 <p>\(\Lambda_{LE}\) is in degrees, and the relation applies from Mach 1.2 up. Raymer calls the correlation seemingly optimistic and reports better results with 0.2 in place of 0.386. \(A_{max}\) is taken from the area plot less the inlet capture area. The length is the aircraft length less any stretch of constant area; if the maximum area sits far aft, use twice the distance from the nose to it, and expect more base drag.</p>
 <div class="wp-table"><table>
@@ -443,8 +443,8 @@ $$C_{Dw}=\frac{6.40}{400}=0.0160$$
 <p>In supersonic flight Raymer drops the subsonic form and interference factors and puts all pressure drag from shocks into this term, so that zero-lift drag is supersonic skin friction, miscellaneous items, leaks and protuberances, and wave drag [R Eq. 12.41]. The friction part is built up as in <a href="{{base}}articles/drag-bookkeeping-and-zero-lift/">Zero-Lift Drag</a>.</p>
 <h3>9.5 Fineness Ratio</h3>
 <p>For a streamlined body alone, wave drag falls and friction rises as it is made more slender. Nicolai reads a minimum supersonic zero-lift drag near a fineness ratio (length over diameter) of 14, a near-minimum subsonic value near 3, and recommends 8 to 10 for a fighter that splits its time [N Ch. 8, Fig. 8.11].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Polishing the shape while leaving \(A_{max}\) alone. \(A_{max}/\ell\) enters squared, so an area rule that actually lowers the maximum gains far more than one that only smooths the plot [R §12.5.9].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Volume is half of supersonic wave drag. The other half belongs to the wing's own thickness and lift, and a thin section yields to simple theory.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Refining the shape while leaving \(A_{max}\) unchanged. \(A_{max}/\ell\) enters squared, so an area rule that actually lowers the maximum gains far more than one that only smooths the plot [R §12.5.9].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Volume accounts for half of supersonic wave drag. The other half is associated with the thickness and lift of the wing itself, and a thin section may be treated by simple theory.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -516,9 +516,9 @@ $$\frac4\beta\alpha^2=\frac4\beta\left(\frac{\beta c_l}{4}\right)^2=\frac\beta4c
 <p>So the polar is [N Eqs. 2.30 to 2.32]</p>
 $$c_d=c_{d0}+K\,c_l^2,\qquad K=\frac\beta4$$
 </div>
-<p>Everything that does not depend on lift (friction, camber, thickness and any base drag) sits in \(c_{d0}\). The theory assumes attached shocks; a blunt nose with a detached shock adds a further term [N §2.19].</p>
+<p>All terms that do not depend on lift (friction, camber, thickness and any base drag) are contained in \(c_{d0}\). The theory assumes attached shocks; a blunt nose with a detached shock adds a further term [N §2.19].</p>
 <h3>10.5 Significance</h3>
-<p>Two conclusions shape supersonic wings. Thickness drag goes as the square, so halving \(t/c\) cuts it to a quarter. And at a given Mach number the drag due to lift of a two-dimensional section is fixed by \(\beta\) alone, with no shape that can recover leading-edge suction. At Mach 2 and 4 percent thickness the formulas give 0.0037 for a double wedge and 0.0049 for a biconvex.</p>
+<p>Two conclusions have an important influence on supersonic wings. Thickness drag varies as the square, so that halving \(t/c\) reduces it to a quarter. And at a given Mach number the drag due to lift of a two-dimensional section is fixed by \(\beta\) alone, with no shape that can recover leading-edge suction. At Mach 2 and 4 percent thickness the formulas give 0.0037 for a double wedge and 0.0049 for a biconvex.</p>
 <p>Nicolai advises 4 to 6 percent for an aircraft that spends much of its mission supersonic. Three percent is attractive for drag but is a lower bound, because the wing grows heavy and holds little fuel; the B-58 used a NACA 0003 section and carried a large external fuel pod [N §7.2]. The F-104's biconvex section was 3.36 percent thick [S §5.2.4]. Camber is not normally used for supersonic flight because of its wave-drag penalty [N §7.5].</p>
 <figure class="wp-figure wp-tool" id="fig-section">
   <div class="wp-controls">
@@ -533,7 +533,7 @@ $$c_d=c_{d0}+K\,c_l^2,\qquad K=\frac\beta4$$
 </figure>
 <p>On a real wing the slope is lower than \(4/\beta\), and there is a transition near Mach 1 [R §12.4]. Raymer gives charts of normal-force slope for finite wings [R Fig. 12.7]. Pogosyan's text notes that by Mach 2 sweep and aspect ratio affect the slope only weakly. Two-dimensional theory applies to the parts of a finite wing outside the Mach cones from its root and tips; inside them the flow is three-dimensional [N §2.20].</p>
 <div class="mn-callout trap"><p><strong>Trap.</strong> Applying \(4/\beta\) near Mach 1. It grows without limit as \(\beta\to0\), where the linear assumption has already failed.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> All of this assumed the flow arrives at the leading edge supersonically. Sweep can arrange that it does not.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The foregoing has assumed that the flow arrives at the leading edge at supersonic speed. By the use of sweep this condition can be avoided.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -553,7 +553,7 @@ $$\Lambda\lt90^\circ-\mu$$
 </div>
 <p>Sweep is measured from the spanwise direction and the Mach angle from the flight direction, which is why the complement appears [R §4.3]. Nicolai's example: at Mach 2, \(\mu=30\) deg; a straight wing sees a normal Mach number of 2.0, a wing swept 65 deg sees 0.85 [N §2.17].</p>
 <h3>11.2 Significance</h3>
-<p>The choice fixes the nose shape and much else.</p>
+<p>The choice determines the nose shape and many other features.</p>
 <div class="wp-table"><table>
 <caption><b>Table 7.</b> Supersonic and subsonic leading edges [N §§2.17, 7.4; R §12.6].</caption>
 <thead><tr><th scope="col">Item</th><th scope="col">Supersonic edge</th><th scope="col">Subsonic edge</th></tr></thead>
@@ -566,15 +566,15 @@ $$\Lambda\lt90^\circ-\mu$$
 </table></div>
 <p>Above Mach 2.5 heating forces a larger radius than aerodynamics would like, whichever kind of edge it is [N §7.4]. A sharp edge that gives low drag at Mach 2 stalls early at landing speed; the double wedge reaches a section maximum lift of only about 0.83 unaided [N §7.4]. See <a href="{{base}}articles/high-lift/">High Lift</a> and <a href="{{base}}articles/stall/">Stall</a>.</p>
 <h3>11.3 Bluntness Drag</h3>
-<p>A rounded nose pays a drag that Nicolai estimates as [N Eq. 7.2]</p>
+<p>A rounded nose incurs a drag that Nicolai estimates as [N Eq. 7.2]</p>
 $$\begin{aligned}C_{DLE}=\;&\frac{2.56\;r_{LE}\,A\cos^2\Lambda}{b}\\&\times\frac{1}{1+1/(M\cos\Lambda)^3}\end{aligned}$$
 <p>with nose radius \(r_{LE}\) and span \(b\) in the same units, and the coefficient referred to exposed wing planform area. The total thickness-related drag of a section is then written [N Eq. 7.1]</p>
 $$C_{Dw}=C_{DLE}+\frac{B}{\beta}\left(\frac tc\right)^2$$
 <p>where \(B\) depends on the thickness distribution: 4 for a double wedge and \(16/3\) for a biconvex section, from chapter 10. Low aspect ratio, high sweep and a small radius all reduce the first term, at the expense of low-speed qualities.</p>
 <h3>11.4 Method</h3>
-<p>Raymer's historical trend of sweep against maximum Mach number sits below the line \(\Lambda=90^\circ-\mu\) at high speed, because sweeping past the Mach cone becomes structurally impractical: at Mach 2.5 it would take over 66 deg, and about 60 deg is more practical, leaving a supersonic edge that wants a sharp or nearly sharp section. The alternative, a round nose and a large drag penalty, is sometimes forced by heating, as on the Space Shuttle [R §4.3]. If the edge is to be subsonic, Nicolai's rule is to sweep it about 5 deg behind the Mach line, and in general "just enough sweep to do the job" [N §§2.17, 7.7]. The F-111's sweep schedule kept its round edge at a subsonic normal Mach number [N §2.17].</p>
+<p>Raymer's historical trend of sweep against maximum Mach number sits below the line \(\Lambda=90^\circ-\mu\) at high speed, because sweeping past the Mach cone becomes structurally impractical: at Mach 2.5 it would take over 66 deg, and about 60 deg is more practical, leaving a supersonic edge that requires a sharp or nearly sharp section. The alternative, a round nose and a large drag penalty, is sometimes forced by heating, as on the Space Shuttle [R §4.3]. If the edge is to be subsonic, Nicolai's rule is to sweep it about 5 deg behind the Mach line, and in general "just enough sweep to do the job" [N §§2.17, 7.7]. The F-111's sweep schedule kept its round edge at a subsonic normal Mach number [N §2.17].</p>
 <div class="mn-callout trap"><p><strong>Trap.</strong> Saying a swept wing has a subsonic leading edge. Any swept wing has a supersonic edge above \(M=1/\cos\Lambda\). The F-104, with an unswept and sharp edge in Nicolai's description, had one from Mach 1.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The edge type shows up most clearly in the cost of making lift.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The effect of the edge type is seen most clearly in the drag penalty associated with lift.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -622,8 +622,8 @@ $$K_{100}=\frac1{3\pi}=0.106$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 10.</b> Leading edge against the Mach line, and the drag-due-to-lift factor from [R Eq. 12.51] beside the zero-suction value \(\beta/4\) and the subsonic ideal \(1/(\pi A)\). The \(\beta/4\) line uses the two-dimensional slope and is strictly a supersonic-edge result.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Carrying the subsonic \(K\) into a supersonic turn or cruise calculation. At Mach 2 it is several times larger, and induced thrust required follows.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Sweep, thickness, volume and edge type now combine into a handful of planform families.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Carrying the subsonic \(K\) into a supersonic turn or cruise calculation. At Mach 2 it is several times larger, and the induced thrust required is increased accordingly.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Sweep, thickness, volume and edge type may now be combined into a few planform families.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -635,7 +635,7 @@ $$K_{100}=\frac1{3\pi}=0.106$$
   <figcaption><b>Figure 11.</b> Five planform families. Original sketches, not to scale.</figcaption>
 </figure>
 <div class="wp-table"><table>
-<caption><b>Table 8.</b> What the sources say about each family.</caption>
+<caption><b>Table 8.</b> Statements in the sources concerning each family.</caption>
 <thead><tr><th scope="col">Family</th><th scope="col">Properties</th><th scope="col">Examples and sources</th></tr></thead>
 <tbody>
 <tr><th scope="row">Thin straight</th><td>Sharp supersonic edge, little bluntness drag, poor low-speed handling</td><td>F-104 [N §7.4; S §5.2.4]</td></tr>
@@ -656,7 +656,7 @@ $$A=\frac{4}{\tan\Lambda_{LE}}=4\cot\Lambda_{LE}$$
 </div>
 <p>So a delta's aspect ratio is not a free choice: 60 deg of sweep means \(A=2.3\). Nicolai observes that supersonic zero-lift drag rises with aspect ratio and limits supersonic designs to below about 5 [N §7.6]. For the same area and thickness ratio a delta has the longer root chord and roughly 40 percent more fuel volume than a rectangle, and at the same aspect ratio and thickness its wing weighs about the same as a straight one [N §§7.7, 7.8]. Raymer, comparing against swept wings, applies a statistical wing weight factor of 0.768 and a fuselage factor of 0.774, because the spars need not be swept [R §23.3].</p>
 <h3>13.3 Significance</h3>
-<p>The centre of lift moves aft at supersonic speed, and a surface that adds lift well forward only when the speed is high helps to hold it. That is the logic of the double delta and of fuselage chines [R §23.3]. The B-70 folded its tips down for the same reason [R Ch. 8]. Variable sweep avoids the compromise altogether at a weight cost, and forward sweep and oblique wings are further options: an oblique wing tends to have lower wave drag through a better volume distribution [R §4.3]. Their structural penalties are discussed in <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a> and <a href="{{base}}articles/aeroelasticity/">Aeroelasticity</a>.</p>
+<p>The centre of lift moves aft at supersonic speed, and a surface that adds lift well forward only when the speed is high helps to hold it. This is the reasoning behind the double delta and fuselage chines [R §23.3]. The B-70 folded its tips down for the same reason [R Ch. 8]. Variable sweep avoids the compromise altogether at a weight cost, and forward sweep and oblique wings are further options: an oblique wing tends to have lower wave drag through a better volume distribution [R §4.3]. Their structural penalties are discussed in <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a> and <a href="{{base}}articles/aeroelasticity/">Aeroelasticity</a>.</p>
 <h3>13.4 Method</h3>
 <p>For the F-16XL-1 the sonic-edge Mach numbers follow directly from the published sweeps:</p>
 <div class="wp-derive">
@@ -665,10 +665,10 @@ $$M=\frac1{\cos70^\circ}=2.92$$
 <p>Outboard edge, 50 deg</p>
 $$M=\frac1{\cos50^\circ}=1.56$$
 </div>
-<p>At Mach 2 its inboard panel has a subsonic edge (normal Mach 0.68) and its outboard panel a supersonic one (1.29). One wing carries both kinds, and the two need different noses.</p>
-<p>A thin section with a somewhat rounded nose on a supersonic aircraft usually betrays a compromise: some supersonic drag is accepted for better behaviour and handling subsonically [S §5.2.4]. Choose the planform from the Mach number and the subsonic mission together.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Choosing a planform from the dash condition alone. Most fast military jets spend most of their time subsonic [S §5.2.4], and takeoff and landing sit at the far end of the same wing's behaviour.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The waves that cost drag do not stop at the airplane. Some of them reach the ground.</p></div>
+<p>At Mach 2 its inboard panel has a subsonic edge (normal Mach 0.68) and its outboard panel a supersonic one (1.29). A single wing thus has both kinds of edge, and the two require different nose shapes.</p>
+<p>A thin section with a somewhat rounded nose on a supersonic aircraft usually indicates a compromise: some supersonic drag is accepted for better behaviour and handling subsonically [S §5.2.4]. The planform should be chosen with the Mach number and the subsonic mission considered together.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Choosing a planform from the dash condition alone. Most fast military jets spend most of their time subsonic [S §5.2.4], and takeoff and landing lie at the opposite extreme of the behaviour of the same wing.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The waves responsible for drag are not confined to the neighbourhood of the airplane. Some of them reach the ground.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -677,7 +677,7 @@ $$M=\frac1{\cos50^\circ}=1.56$$
 <h3>14.1 Definition</h3>
 <p>The shock system of a supersonic aircraft reaches the ground as a sudden change of pressure, the <strong>overpressure</strong>, heard as a bang. In Pogosyan's account the waves reach the ground above about Mach 1.2, and the intensity depends on speed, altitude, mass and shape.</p>
 <h3>14.2 Significance</h3>
-<p>The boom is an operating limit before it is an aerodynamic one. A minimum altitude for supersonic flight has to be set, and Concorde and the Tu-144 were never able to negotiate their limits with the countries they overflew [N §4.6].</p>
+<p>The boom is first an operating limit and only then an aerodynamic one. A minimum altitude for supersonic flight has to be set, and Concorde and the Tu-144 were never able to negotiate their limits with the countries they overflew [N §4.6].</p>
 <p>In the United States, 14 CFR 91.817, as read on 2026-11-29, bars a civil aircraft from exceeding a true Mach number of 1 except under an authorization issued under § 91.818. It also requires that an aircraft able to exceed Mach 1 flying to or from a U.S. airport operate under limits that keep a boom from reaching the surface within the country, or under such an authorization. The FAA has proposed to replace the ban: Notice No. 26-07 (docket FAA-2026-6935, scheduled for publication on 2026-07-02), also read on 2026-11-29, would permit supersonic flight where the boom overpressure at the surface does not exceed 0.11 lb/ft² and other conditions are met. That is a proposal, not the rule in force, and no final rule was found.</p>
 <h3>14.3 Two-Term Estimate</h3>
 <p>Pogosyan's chapter combines a volume contribution and a lift contribution:</p>
@@ -713,16 +713,16 @@ $$\begin{aligned}\Delta p=\;&K_P\,K_R\,\sqrt{p_v\,p_g}\,(M^2-1)^{1/8}\\&\times h
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 12.</b> Bow-shock overpressure under a level flight path from [NASA TP-1122, Eq. 1], reflection factor 2.0, pressures from the NASA Glenn atmosphere model. \(K_S\) and \(K_P\) are held at the chosen values, although in reality both change with condition. The defaults reproduce the report's sample.</figcaption>
 </figure>
-<p>The two methods share their skeleton: the geometric mean of two pressures, the one-eighth power of \(\beta^2\), the three-quarter power of distance. Length and lift help or hurt through the shape factor, so weight and length matter as much as Mach number. Low-boom shaping itself is not covered by the sources read for this note.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Treating the boom as a function of Mach number alone. Between Mach 1.5 and 3 the factor \((M^2-1)^{1/8}\) changes by only about 26 percent. Altitude, size and weight do far more.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Go faster still and the limit comes not from the ground below but from the temperature of the skin.</p></div>
+<p>The two methods have the same basic structure: the geometric mean of two pressures, the one-eighth power of \(\beta^2\), the three-quarter power of distance. The influence of length and lift, favourable or unfavourable, enters through the shape factor, so that weight and length are as important as Mach number. Low-boom shaping itself is not covered by the sources read for this note.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Treating the boom as a function of Mach number alone. Between Mach 1.5 and 3 the factor \((M^2-1)^{1/8}\) changes by only about 26 percent. The effects of altitude, size and weight are far greater.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> At still higher speeds the limit is set not by conditions on the ground but by the temperature of the skin.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="heating">
 <h2>15. Aerodynamic Heating</h2>
 <h3>15.1 Definition</h3>
-<p>Air brought to rest against a surface turns its kinetic energy into thermal energy. The ceiling on that temperature is the <strong>stagnation temperature</strong>.</p>
+<p>Air brought to rest against a surface turns its kinetic energy into thermal energy. The upper limit of that temperature is the <strong>stagnation temperature</strong>.</p>
 <div class="wp-derive">
 <p>Energy per unit mass along a streamline with no heat or work exchanged</p>
 $$c_pT+\frac{V^2}{2}=c_pT_0$$
@@ -762,7 +762,7 @@ $$\frac{T_0}{T}=1+0.2\,M^2$$
 <tr><th scope="row">Nickel alloy</th><td>Inconel 718: 1,300 / 1,800</td><td>Steels above Mach 3.2</td></tr>
 </tbody>
 </table></div>
-<p>Raymer adds the operating side: the SR-71 used its fuel as a heat sink and its paint to radiate, and its flight profile was limited by how much heat could be absorbed [R §22.3].</p>
+<p>Raymer adds an operational consideration: the SR-71 used its fuel as a heat sink and its paint to radiate, and its flight profile was limited by how much heat could be absorbed [R §22.3].</p>
 <h3>15.3 Radiation Equilibrium</h3>
 <p>Above about Mach 3 a hot surface radiates much of the incoming heat away and settles well below \(T_0\) [P, Dudar and Timoshenko §2.3]. Nicolai estimates the convective heating at a nose or swept leading edge as [N Eq. 4.3]</p>
 $$\dot q=15\sqrt{\frac{\rho}{R_0}}\left(\frac{V}{1000}\right)^3\cos^{1.5}\Lambda$$
@@ -785,7 +785,7 @@ $$\dot q=15(0.00567)(8)^3=43.6$$
 $$\theta_w=\left[\frac{43.6}{0.8(0.481\times10^{-12})}\right]^{1/4}$$
 $$\theta_w=3260\ ^\circ\text{R}=2800\ ^\circ\text{F}$$
 </div>
-<p>Equation 4.3 does not contain the wall temperature, so it is a cold-wall estimate; used at low speed it can return a wall hotter than the air could ever make it. Pogosyan's companion form, valid from 1,000 to 9,000 m/s (3,300 to 29,500 ft/s), multiplies by \((T_0-T_w)/T_0\), which removes that fault [P, Dudar and Timoshenko, Eq. 54], and gives a swept cylindrical leading edge about 0.71 of the spherical-nose value before the sweep correction.</p>
+<p>Equation 4.3 does not contain the wall temperature, so it is a cold-wall estimate; used at low speed it can give a wall temperature higher than the air could ever produce. Pogosyan's companion form, valid from 1,000 to 9,000 m/s (3,300 to 29,500 ft/s), multiplies by \((T_0-T_w)/T_0\), which removes that fault [P, Dudar and Timoshenko, Eq. 54], and gives a swept cylindrical leading edge about 0.71 of the spherical-nose value before the sweep correction.</p>
 <figure class="wp-figure wp-tool" id="fig-heat">
   <div class="wp-controls">
     <label>Speed, ft/s <output></output><input type="range" data-k="V" min="6000" max="24000" step="500" value="8000"></label>
@@ -798,8 +798,8 @@ $$\theta_w=3260\ ^\circ\text{R}=2800\ ^\circ\text{F}$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 14.</b> Radiation-equilibrium temperature from [N Eqs. 4.3, 4.4a] with the NASA Glenn atmosphere. No real-gas effects, cold-wall heating, laminar stagnation estimate only.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Choosing a material from the stagnation temperature. Use the equilibrium wall temperature, with the time spent there: a short dash may never reach it.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Heating is one of the features that mark hypersonic flight. The others change the aerodynamics themselves.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Choosing a material from the stagnation temperature. The equilibrium wall temperature should be used, together with the time spent at the condition, since this temperature may never be reached in a short dash.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Heating is one of the features that mark hypersonic flight. The other features alter the aerodynamics themselves.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -818,7 +818,7 @@ $$\theta_w=3260\ ^\circ\text{R}=2800\ ^\circ\text{F}$$
 </tbody>
 </table></div>
 <h3>16.2 Newtonian Theory</h3>
-<p>Newton pictured a fluid as a stream of pellets. The picture is badly wrong at low speed and reasonably correct at Mach 5 or more: particles striking the surface are turned parallel to it, and the lost normal momentum appears as pressure [R §22.3].</p>
+<p>Newton represented a fluid as a stream of pellets. This representation is seriously in error at low speed and reasonably correct at Mach 5 or more: particles striking the surface are turned parallel to it, and the lost normal momentum appears as pressure [R §22.3].</p>
 <div class="wp-derive">
 <p>A surface element of area \(dA\) inclined at \(\delta\) to the stream intercepts mass flow</p>
 $$d\dot m=\rho V\,(dA\sin\delta)$$
@@ -849,7 +849,7 @@ $$\alpha^*=C_{Df}^{1/3}$$
 <p>Substitute back</p>
 $$\left(\frac LD\right)_{max}\approx\frac23\,C_{Df}^{-1/3}$$
 </div>
-<p>This is a teaching model: one flat surface, a constant friction coefficient chosen by you, no viscous interaction. It does show why hypersonic lift-to-drag ratios are modest and why friction matters at all.</p>
+<p>This is a model intended for instruction: one flat surface, a constant friction coefficient chosen by the reader, no viscous interaction. It does show why hypersonic lift-to-drag ratios are modest and why friction matters at all.</p>
 <h3>16.4 Descent Range</h3>
 <p>For an unpowered return from orbit, the reachable area on the ground depends on hypersonic lift-to-drag ratio [P, Dudar and Timoshenko §2.2]. The downrange and maximum crossrange estimates are [P Eqs. 50, 51]</p>
 $$s=\frac{r_0}{2}\,E\cos\sigma\,\ln\frac{1-\bar V_f^2}{1-\bar V_0^2}$$
@@ -890,12 +890,12 @@ $$Y=r_0\,\frac{\pi^2}{48}\,E^2\sin2\sigma$$
 </figure>
 <h3>16.5 Configuration</h3>
 <p>From the Newtonian assumption, the hypersonic centre of lift is roughly the centroid of the total planform area, fuselage included [R §22.3]. That centroid must sit near the centre of gravity. Subsonic stability usually wants the wing farther aft than this balance does, which leads to strakes or double deltas. Many such vehicles keep fairly conventional wing and fuselage layouts, with planform chosen as a compromise between landing speed and high-speed drag, and for a reentry vehicle the deceleration load often limits wing loading [R §22.3].</p>
-<p>A <strong>waverider</strong> takes the other course: a highly swept flying wing whose leading edges define and hold the shocks, so that it rides on top of them. The viscous-optimised shape looks like a thumbnail from above and a downward bow in cross section, with a hypersonic \(L/D\) substantially better than a simple wing-fuselage vehicle; no number is given, and fitting engines, gear, cockpit and payload into it is left to the designer [R §22.3].</p>
+<p>A <strong>waverider</strong> represents the alternative approach: it is a highly swept flying wing whose leading edges define and hold the shocks, so that it rides on top of them. The viscous-optimised shape looks like a thumbnail from above and a downward bow in cross section, with a hypersonic \(L/D\) substantially better than a simple wing-fuselage vehicle; no number is given, and fitting engines, gear, cockpit and payload into it is left to the designer [R §22.3].</p>
 <figure class="wp-figure" id="fig-wave">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 16.</b> Waverider cross section and plan view. Original schematic after the description in [R §22.3].</figcaption>
 </figure>
-<p>One way to design one works backwards from the flow. In the osculating-cones method the designer draws the upper-surface contour at the rear plane and, separately, the shock shape wanted there, which the engine intake sets; cone-flow solutions fitted along the shock then trace the lower surface along streamlines [S §2.4].</p>
+<p>In one method of designing such a shape, the procedure starts from the flow and works backward to the geometry. In the osculating-cones method the designer draws the upper-surface contour at the rear plane and, separately, the shock shape wanted there, which the engine intake sets; cone-flow solutions fitted along the shock then trace the lower surface along streamlines [S §2.4].</p>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/waverider -->
   <ol class="wp-flow" aria-label="Osculating cones inverse design"><li>Shock shape</li><li>Upper contour</li><li>Osculating cones</li><li>Trace streamlines</li><li>Lower surface</li></ol>
@@ -917,9 +917,9 @@ $$Y=r_0\,\frac{\pi^2}{48}\,E^2\sin2\sigma$$
 <tr><th scope="row">Attachment</th><td>add about 0.25 to 1.0 lb/ft²</td></tr>
 </tbody>
 </table></div>
-<p>The Shuttle and various other designs use a conventional aluminium structure under such protection. Exotic hot structure without it usually weighs more in trade studies. Air-breathing propulsion is harder still: net thrust becomes the small difference of two very large numbers, which makes forebody and afterbody part of the engine [R §22.3].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Drawing the vehicle first and adding thermal protection later. Its thickness changes the lines and its weight changes the sizing, so it belongs in the first layout.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Step back to the whole ladder of speeds and collect what was decided at each rung.</p></div>
+<p>The Shuttle and various other designs use a conventional aluminium structure under such protection. Exotic hot structure without it usually weighs more in trade studies. Air-breathing propulsion presents still greater difficulty: net thrust becomes the small difference of two very large numbers, which makes forebody and afterbody part of the engine [R §22.3].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Drawing the vehicle first and adding thermal protection later. The thickness of the protection changes the lines and its weight changes the sizing, and it should therefore be included in the first layout.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The whole range of speeds may now be reviewed and the decisions taken in each part of it collected.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -949,7 +949,7 @@ $$Y=r_0\,\frac{\pi^2}{48}\,E^2\sin2\sigma$$
 <li>No waverider lift-to-drag value, and no curve of hypersonic maximum \(L/D\) against Mach number, is quoted.</li>
 <li>The radical in [N Eq. 7.5] needs checking against the printed page.</li>
 </ul>
-<p>The recurring pattern is that each speed range has one dominant length or angle: the pocket on the wing, then the area plot and the Mach angle, then the nose radius. Find it first.</p>
+<p>The recurring pattern is that each speed range has one dominant length or angle: the pocket on the wing, then the area plot and the Mach angle, then the nose radius. This quantity should be identified first.</p>
 </section>
 
 <!-- ============================================================ -->

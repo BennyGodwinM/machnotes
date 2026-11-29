@@ -9,7 +9,7 @@
 <main class="wp">
   <header class="wp-hero">
     <!-- @byline -->
-    <p class="wp-lede">An airship that weighs nothing on a spring scale can still take a minute to stop. A fighter makes its best lift from a vortex that also tries to tear its fins about. A model airplane lives where the boundary layer cannot decide what it is, and an electric air taxi spends its battery budget on how much air its rotors touch. Aerodynamics is one subject, but each class of vehicle is limited by a different part of it. This note works through the airship first, where buoyancy changes almost every habit learned on airplanes, and then through the other classes and layouts, with each relation derived and the inputs left for you to move.</p>
+    <p class="wp-lede">An airship which weighs nothing on a spring scale can still take a minute to stop. A fighter obtains its best lift from a vortex which also subjects its fins to severe loading. A model airplane operates in a range of Reynolds number in which the character of the boundary layer is uncertain, and the battery capacity required by an electric air taxi depends upon the quantity of air acted on by its rotors. Aerodynamics is a single subject, but each class of vehicle is limited by a different part of it. This note treats the airship first, since buoyancy changes almost every practice learned in the design of airplanes, and then the other classes and layouts. Each relation is derived, and the inputs may be varied by the reader.</p>
   </header>
 
   <div class="wp-shell">
@@ -49,8 +49,8 @@
 <!-- ============================================================ -->
 <section id="hook">
 <h2>1. Overview</h2>
-<p>Most of conventional aircraft design rests on a quiet assumption: the wing carries the weight, and the vehicle is far denser than the air it moves through. Change either half of that assumption and familiar rules stop being safe. A buoyant vehicle gets most of its lift from the air it displaces, so lift no longer vanishes at zero speed, the mass of the surrounding air enters the equations of motion, and the reference area that makes coefficients comparable is no longer a wing. Change the mission instead of the physics and the same thing happens more gently. The transport rules for tail sizing, wing loading and stall order do not carry over unchanged to a pusher homebuilt, a fighter with a leading-edge extension, a flying wing, a soaring glider, a solar airplane meant to stay up for weeks, or a machine that must hover.</p>
-<p>The purpose of this note is practical. For each class it asks what limits the design, which numbers the published sources give as starting points, and which tempting shortcut turns out to be wrong. Where a source gives only a chart, or gives nothing, the note says so and leaves the gap open.</p>
+<p>The greater part of conventional aircraft design rests on an unstated assumption, namely that the wing carries the weight and that the vehicle is far denser than the air through which it moves. If either part of this assumption is changed, the familiar rules can no longer be relied upon. A buoyant vehicle gets most of its lift from the air it displaces, so lift no longer vanishes at zero speed, the mass of the surrounding air enters the equations of motion, and the reference area that makes coefficients comparable is no longer a wing. A similar difficulty arises, though in a less pronounced form, when the mission is changed and the physics is not. The transport rules for tail sizing, wing loading and stall order do not carry over unchanged to a pusher homebuilt, a fighter with a leading-edge extension, a flying wing, a soaring glider, a solar airplane meant to stay up for weeks, or a machine that must hover.</p>
+<p>The purpose of this note is practical. For each class it considers what limits the design, which numbers are given by the published sources as starting points, and which apparently attractive shortcut proves to be wrong. Where a source gives only a chart, or gives nothing, this is stated in the note and the gap is left open.</p>
 <aside class="wp-notation">
 <h3>Nomenclature</h3>
 <dl>
@@ -88,19 +88,19 @@
 <!-- ============================================================ -->
 <section id="map">
 <h2>2. Subject Map</h2>
-<p>The note has two halves. Chapters 3 to 12 follow an airship from lifting gas to ballonets, in roughly the order a conceptual designer meets the questions. Gross weight fixes envelope volume; volume and a choice of fineness ratio fix the hull; the hull fixes most of the drag; the tails are sized from volume and then checked against turn and trim requirements; and the answers feed back into weight.</p>
+<p>The note is divided into two halves. Chapters 3 to 12 follow an airship from lifting gas to ballonets, in approximately the order in which the questions are met by a conceptual designer. The gross weight determines the envelope volume, and the volume together with a chosen fineness ratio determines the hull, which in turn determines most of the drag. The tails are sized from the volume and then checked against turn and trim requirements, after which the results are returned to the weight estimate.</p>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/sizing -->
   <ol class="wp-flow" aria-label="Airship conceptual sizing chain"><li>Gross weight</li><li>Envelope volume</li><li>Hull shape</li><li>Drag build-up</li><li>Tail size</li><li>Trim, control</li></ol>
   <p class="wp-flow-loop">Tail and structure weight return to the gross weight.</p>
-  <figcaption><b>Figure 1.</b> The airship sizing chain, after the order of [N2 Chs. 3, 7, 9 to 11]. The dashed return is the normal weight iteration.</figcaption>
+  <figcaption><b>Figure 1.</b> The airship sizing chain, after the order of [N2 Chs. 3, 7, 9 to 11]. The dashed return path represents the normal weight iteration.</figcaption>
 </figure>
-<p>Chapters 14 to 22 turn to vehicle classes and layouts: propeller aircraft, fighters, tailless and multi-surface arrangements, model aircraft, sailplanes, unmanned aircraft, and vertical flight. General tail sizing, high lift, stall and propulsion installation are treated in their own notes and are linked rather than repeated.</p>
+<p>Chapters 14 to 22 turn to vehicle classes and layouts: propeller aircraft, fighters, tailless and multi-surface arrangements, model aircraft, sailplanes, unmanned aircraft, and vertical flight. General tail sizing, high lift, stall and propulsion installation are treated in separate notes, to which links are given, and the material is not repeated here.</p>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/classes -->
   <ol class="wp-flow" aria-label="Order of class and layout choice"><li>Mission</li><li>Vehicle class</li><li>Typical loading</li><li>Layout</li><li>Hidden penalty</li><li>Trade study</li></ol>
-  <p class="wp-flow-loop">A trade study that fails sends you back to the layout.</p>
-  <figcaption><b>Figure 2.</b> The working order for the second half. "Hidden penalty" is the cost a layout carries that its headline benefit does not mention.</figcaption>
+  <p class="wp-flow-loop">If the trade study is unsuccessful, the layout must be reconsidered.</p>
+  <figcaption><b>Figure 2.</b> The working order which is followed in the second half. The term "Hidden penalty" denotes a cost which is carried by a layout and is not mentioned when its principal benefit is stated.</figcaption>
 </figure>
 </section>
 
@@ -110,10 +110,10 @@
 <h3>3.1 Definition</h3>
 <p>Buoyant lift is the weight of the air a body displaces, less the weight of the gas it holds. With densities written as weight per unit volume,</p>
 $$L_{buoy}=Vol\,(\rho_{air}-\rho_{gas})$$
-<p>[N2 Eq. 2.6]. If densities are in slug/ft³, multiply by \(g\). The structure, payload and fuel are what this force has to carry. An airship is usually a body whose shape is held by gas pressure (non-rigid), with internal air bags called <em>ballonets</em> that fill and empty so the lifting gas can expand and contract without being vented.</p>
+<p>[N2 Eq. 2.6]. If densities are in slug/ft³, multiply by \(g\). The structure, payload and fuel have to be carried by this force. An airship is usually a body whose shape is held by gas pressure (non-rigid), with internal air bags called <em>ballonets</em> that fill and empty so the lifting gas can expand and contract without being vented.</p>
 <h3>3.2 Significance</h3>
-<p>Volume does for an airship what wing area does for an airplane: it is the single most important sizing parameter [N2 §11.4]. It is set by weight and by the highest altitude, not by the room the payload needs [N2 Ch. 12]. And unlike aerodynamic lift it cannot be switched off. Everything done to climb, descend or absorb fuel burn has to be done with something else.</p>
-<p>Two gases are practical. At sea level, helium lifts about 0.0659 lb per cubic foot when pure and 0.0646 lb/ft³ at 98 percent purity; hydrogen lifts 0.0711 lb/ft³ [N2 Ex. 2.1]. Hydrogen therefore has about 8 percent more lift, and is not used because it is flammable when mixed with air; the book states that it is banned as an airship lifting gas worldwide [N2 Ch. 2]. For sizing, the working figure is 0.065 lb/ft³ for 98 percent helium [N2 §3.3.1].</p>
+<p>Volume does for an airship what wing area does for an airplane: it is the single most important sizing parameter [N2 §11.4]. It is determined by the weight and by the highest altitude, and not by the space required for the payload [N2 Ch. 12]. Unlike aerodynamic lift, moreover, buoyant lift cannot be switched off, and consequently climb, descent and the absorption of fuel burn must all be accomplished by other means.</p>
+<p>Two lifting gases are practical. At sea level, helium lifts about 0.0659 lb per cubic foot when pure and 0.0646 lb/ft³ at 98 percent purity; hydrogen lifts 0.0711 lb/ft³ [N2 Ex. 2.1]. Hydrogen therefore has about 8 percent more lift, and is not used because it is flammable when mixed with air; the book states that it is banned as an airship lifting gas worldwide [N2 Ch. 2]. For sizing, the working figure is 0.065 lb/ft³ for 98 percent helium [N2 §3.3.1].</p>
 <div class="wp-table"><table>
 <caption><b>Table 1.</b> Gas properties used for airship work. Densities in lb/ft³ [N2 Tables 2.2 and 2.3]. \(G=\rho_0T_0/P_0\), with \(T\) in degrees Rankine and \(P\) in lb/ft².</caption>
 <thead><tr><th scope="col">Gas</th><th scope="col">Density at 32 °F</th><th scope="col">Density at 59 °F</th><th scope="col">\(G\), sea level 59 °F</th></tr></thead>
@@ -123,15 +123,15 @@ $$L_{buoy}=Vol\,(\rho_{air}-\rho_{gas})$$
 <tr><th scope="row">Hydrogen</th><td>0.00562</td><td>0.00533</td><td>0.001306</td></tr>
 </tbody></table></div>
 <h3>3.3 Pressure and Temperature Form</h3>
-<p>Density is hard to measure in flight; pressure and temperature are not. Substituting the perfect-gas law gives a form in measurable quantities [N2 Eqs. 2.7 to 2.10].</p>
+<p>Density is difficult to measure in flight, whereas pressure and temperature are readily measured. Substituting the perfect-gas law gives a form in measurable quantities [N2 Eqs. 2.7 to 2.10].</p>
 <div class="wp-derive">
-<p>Perfect gas, then evaluate it at a reference state to eliminate the gas constant \(R\).</p>
+<p>The perfect gas law is written and then evaluated at a reference state in order to eliminate the gas constant \(R\).</p>
 $$\begin{gathered}\rho=\frac{P}{RT}\\ R=\frac{P_0}{\rho_0T_0}\end{gathered}$$
-<p>Substitute \(R\) and name the constant group \(G\).</p>
+<p>Substituting for \(R\), and denoting the constant group by \(G\)</p>
 $$\rho=\frac{\rho_0T_0}{P_0}\,\frac{P}{T}=G\,\frac{P}{T}$$
-<p>Insert into the buoyancy equation, air and gas at the same \(P\) and \(T\).</p>
+<p>This is inserted into the buoyancy equation, with air and gas at the same \(P\) and \(T\).</p>
 $$L=Vol\,\frac{P}{T}\,(G_a-G_g)$$
-<p>Define specific gravity \(S=\rho_g/\rho_a\). At equal \(P\) and \(T\) this is \(G_g/G_a\), so \(G_g=SG_a\).</p>
+<p>The specific gravity is defined as \(S=\rho_g/\rho_a\). At equal \(P\) and \(T\) this is \(G_g/G_a\), so \(G_g=SG_a\).</p>
 $$L=\frac{G_a\,P\,Vol}{T}\,(1-S)$$
 </div>
 <p>Humid air is lighter than dry air, because water vapor has molecular weight 18 against 28.8 for air.</p>
@@ -140,33 +140,33 @@ $$L=\frac{G_a\,P\,Vol}{T}\,(1-S)$$
 $$\rho_{da}=\frac{G_a(P-\omega)}{T}$$
 <p>Vapor weighs \(18/28.8=5/8\) as much as air at the same pressure.</p>
 $$\rho_{wv}=\frac{5}{8}\,\frac{G_a\,\omega}{T}$$
-<p>Add the two and collect the terms in \(\omega\).</p>
+<p>Adding the two and collecting the terms in \(\omega\)</p>
 $$\begin{aligned}\rho_a&=\frac{G_a}{T}\left(P-\omega+\tfrac58\omega\right)\\ &=\frac{G_a}{T}\left(P-\tfrac38\omega\right)\end{aligned}$$
 <p>With a fraction \(F\) of the volume filled by gas of purity \(Y\), the book writes [N2 Eqs. 2.14, 2.15]:</p>
 $$L=\frac{G_aFY\,Vol\,(P-\frac38\omega)}{T}\,(1-S)$$
 </div>
-<p>One caution on that last line: moisture changes the weight of the displaced air, not the weight of the gas, so multiplying the whole bracket \(1-S\) by the reduced pressure is a small approximation. It hardly matters. In the book's example (1,000,000 ft³, \(S=0.213\), 60 °F, 2116 lb/ft²) dry air gives 60,081 lb and 60 percent relative humidity gives 59,851 lb, a change of about 0.4 percent [N2 Sample Probs. 2.4, 2.5]. The usual practice is to ignore humidity.</p>
+<p>One caution on that last line: moisture changes the weight of the displaced air, not the weight of the gas, so multiplying the whole bracket \(1-S\) by the reduced pressure is a small approximation. The error is of very little consequence. In the book's example (1,000,000 ft³, \(S=0.213\), 60 °F, 2116 lb/ft²) dry air gives 60,081 lb and 60 percent relative humidity gives 59,851 lb, a change of about 0.4 percent [N2 Sample Probs. 2.4, 2.5]. The usual practice is to ignore humidity.</p>
 <h3>3.4 Temperature, Superheat and Ballonets</h3>
-<p>Three thermal statements are worth keeping apart.</p>
+<p>Three statements concerning thermal effects should be distinguished from one another.</p>
 <div class="wp-derive">
-<p>Warm air and gas by the same amount in a cell <em>free to expand</em> at constant pressure. Volume grows as \(T\) and both densities fall as \(1/T\).</p>
+<p>Let air and gas be warmed by the same amount in a cell <em>free to expand</em> at constant pressure. The volume then increases as \(T\) and both densities decrease as \(1/T\).</p>
 $$\begin{aligned}L&=Vol_0\frac{T}{T_0}\left(\rho_{a0}\frac{T_0}{T}-\rho_{g0}\frac{T_0}{T}\right)\\ &=Vol_0\,(\rho_{a0}-\rho_{g0})\end{aligned}$$
 </div>
 <p>So an equal temperature change of air and gas leaves lift unchanged [N2 §2.2], on the condition that the gas can expand. <strong>Superheat</strong> is different: sunlight warms the gas above the outside air, and lift rises. In the book's example a 30 °F superheat, treated as near the maximum seen, takes the lift from 60,081 to 60,969 lb [N2 Sample Prob. 2.6]. That is 888 lb, about 1.5 percent; the text calls it 1.3 percent.</p>
-<p>The third statement concerns altitude. A ballonet holding a constant pressure difference keeps buoyant lift constant as the airship climbs [N2 Fig. 2.6]. The reason can be shown in four lines.</p>
+<p>The third statement concerns altitude. A ballonet holding a constant pressure difference keeps buoyant lift constant as the airship climbs [N2 Fig. 2.6]. The reason can be demonstrated in four lines.</p>
 <div class="wp-derive">
-<p>No gas is vented, so the gas mass \(m_g\) is fixed. Its volume follows its density.</p>
+<p>Since no gas is vented, the gas mass \(m_g\) is fixed, and its volume is determined by its density.</p>
 $$Vol_g=\frac{m_g}{\rho_g}$$
-<p>Buoyancy on that volume, in force units.</p>
+<p>The buoyancy acting on that volume, in force units, is</p>
 $$L=(\rho_a-\rho_g)\,g\,Vol_g$$
-<p>Substitute the volume.</p>
+<p>Substituting for the volume</p>
 $$L=m_g\,g\left(\frac{\rho_a}{\rho_g}-1\right)$$
 <p>With gas and air at about the same pressure and temperature, \(\rho_a/\rho_g\) is a constant of the two gases, so \(L\) does not depend on altitude.</p>
 $$\frac{\rho_a}{\rho_g}=\frac{1}{S}\;\Rightarrow\;L=m_gg\left(\frac1S-1\right)$$
 </div>
 <p>The practical limit is envelope pressure. A closed envelope with no ballonet would have to hold a large pressure difference; typical fabrics stand only about 30 to 40 lb/ft², and a 40 lb/ft² change is produced by about 500 ft of altitude [N2 Ch. 2].</p>
 <h3>3.5 Volume Sizing</h3>
-<p>Turn the lift equation round. With \(\sigma\) the density ratio at the highest altitude to be flown,</p>
+<p>The lift equation may be inverted to give the required volume. With \(\sigma\) the density ratio at the highest altitude to be flown,</p>
 $$Vol=\frac{W}{0.065\,\sigma}$$
 <p>[N2 §3.3.1, Eq. 11.1], where \(W\) is the part of the weight carried by buoyancy. <strong>Worked example</strong> [N2 Sample Prob. 9.1]: a 50,000 lb airship with a pressure altitude of 10,000 ft (\(\sigma=0.7385\)).</p>
 <div class="wp-derive">
@@ -179,8 +179,8 @@ $$1{,}041{,}600-769{,}200=272{,}400\ \text{ft}^3$$
 <p>At 4,000 ft (\(\sigma=0.8881\)) the gas needs 866,200 ft³, leaving the ballonet at 175,500 ft³. Descending to sea level at 1,200 ft/min takes 200 s, so the blowers must supply</p>
 $$\frac{272{,}400-175{,}500}{200}\approx485\ \text{ft}^3/\text{s}$$
 </div>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Sizing the envelope from the volume the payload occupies. Payload hangs below or sits in a small car. The envelope is sized by weight and ceiling, and a higher ceiling makes it grow even though nothing about the payload has changed.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Buoyancy rarely carries exactly the whole weight. What it does not carry, or carries in excess, has to come from the air flowing over the hull.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to size the envelope from the volume occupied by the payload, since the payload is suspended below the envelope or carried in a small car. The envelope is sized by weight and ceiling, and a higher ceiling increases its size even though nothing about the payload has changed.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> It is rare for buoyancy to carry exactly the whole weight. Any deficiency or excess has to be balanced by forces arising from the flow of air over the hull.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -192,7 +192,7 @@ $$\begin{aligned}W&=C_{L,aero}\,q\,Vol^{2/3}+L_{buoy}\\ T&=D=C_D\,q\,Vol^{2/3}\e
 <p>The <strong>buoyancy ratio</strong> is the buoyant share of the total lift [N2 §3.3.3]:</p>
 $$BR=\frac{L_{buoy}}{L_{buoy}+L_{aero}}$$
 <h3>4.2 Significance</h3>
-<p>Because buoyancy cannot be turned off, aerodynamic lift is how the total is modulated for climb, descent and fuel burn [N2 §3.3.3]. The chosen buoyancy ratio decides how much lift, and therefore how much drag due to lift, the hull must make.</p>
+<p>Because buoyancy cannot be turned off, aerodynamic lift is how the total is modulated for climb, descent and fuel burn [N2 §3.3.3]. The chosen buoyancy ratio decides how much lift, and therefore how much drag due to lift, must be produced by the hull.</p>
 <div class="wp-table"><table>
 <caption><b>Table 2.</b> Buoyancy ratios stated in [N2]. They are working ranges from different chapters, not limits.</caption>
 <thead><tr><th scope="col">Case</th><th scope="col">Buoyancy ratio</th><th scope="col">Where</th></tr></thead>
@@ -206,7 +206,7 @@ $$BR=\frac{L_{buoy}}{L_{buoy}+L_{aero}}$$
 </tbody></table></div>
 <p>When aerodynamic lift has to exceed about 10 percent of the total, a hybrid design is usually preferred [N2 §11.4].</p>
 <h3>4.3 Reference Area</h3>
-<p>Aircraft coefficients use planform area. Airships use \(Vol^{2/3}\), a convention debated through the first half of the twentieth century [N2 §3.3.1]. Surface area would suit a drag that is mostly friction, but it needs the whole configuration; volume is known as soon as the weight is. The convention is a convenience, and it fails exactly when airship data are set beside airplane data. The planform area is approximated as</p>
+<p>Aircraft coefficients use planform area. Airships use \(Vol^{2/3}\), a convention debated through the first half of the twentieth century [N2 §3.3.1]. Surface area would be a suitable reference for a drag which consists mainly of friction, but it requires knowledge of the whole configuration, whereas the volume is known as soon as the weight is known. The convention is adopted for convenience, and the convenience is lost precisely when airship data are compared with airplane data. The planform area is approximated as</p>
 $$S_{plan}=N_L\,Vol^{2/3}$$
 <p>with an empirical \(N_L\) by number of lobes [N2 Eq. 3.1].</p>
 <div class="wp-table"><table>
@@ -214,31 +214,31 @@ $$S_{plan}=N_L\,Vol^{2/3}$$
 <thead><tr><th scope="col">Lobes</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead>
 <tbody><tr><th scope="row">\(N_L\)</th><td>2</td><td>2.25</td><td>2.4</td><td>2.5</td><td>2.54</td></tr></tbody></table></div>
 <h3>4.4 Re-referencing Coefficients</h3>
-<p>Let subscript \(v\) mean referred to \(Vol^{2/3}\) and \(p\) to planform.</p>
+<p>Let the subscript \(v\) denote a quantity referred to \(Vol^{2/3}\), and \(p\) one referred to planform area.</p>
 <div class="wp-derive">
-<p>The lift is one force, written two ways.</p>
+<p>The lift is a single force which can be written in two ways.</p>
 $$C_{Lp}\,q\,S_{plan}=C_{Lv}\,q\,Vol^{2/3}$$
-<p>Divide by \(q\,Vol^{2/3}\) and use \(S_{plan}=N_LVol^{2/3}\). The same holds for \(C_{L\alpha}\), \(C_D\) and \(C_M\) (area part).</p>
+<p>Dividing by \(q\,Vol^{2/3}\) and using \(S_{plan}=N_LVol^{2/3}\) gives the following result. The same holds for \(C_{L\alpha}\), \(C_D\) and \(C_M\) (area part).</p>
 $$C_{Lv}=C_{Lp}\,N_L$$
-<p>The drag due to lift is also one force.</p>
+<p>The drag due to lift is likewise a single force.</p>
 $$\begin{aligned}&K_pC_{Lp}^2\,q\,S_{plan}\\ &\quad=K_vC_{Lv}^2\,q\,Vol^{2/3}\end{aligned}$$
-<p>Insert \(C_{Lp}=C_{Lv}/N_L\) and \(S_{plan}\).</p>
+<p>Inserting \(C_{Lp}=C_{Lv}/N_L\) and \(S_{plan}\)</p>
 $$K_p\,\frac{C_{Lv}^2}{N_L^2}\,N_L=K_v\,C_{Lv}^2$$
-<p>Cancel \(C_{Lv}^2\).</p>
+<p>Cancelling \(C_{Lv}^2\)</p>
 $$K_v=\frac{K_p}{N_L}$$
 </div>
 <p>A check on \(N_L=2\) for a single lobe, using the spheroid formulas of chapter 5:</p>
 <div class="wp-derive">
 <p>Planform of a spheroid and its volume [N2 Eqs. D.2, D.7], with \(\ell_B=FR\,d\).</p>
 $$\begin{gathered}S_{plan}=\frac{\pi}{4}\ell_Bd\\ Vol=\frac{\pi}{6}\ell_Bd^2\end{gathered}$$
-<p>Substitute \(\ell_B\).</p>
+<p>Substituting for \(\ell_B\)</p>
 $$\begin{gathered}S_{plan}=\frac{\pi}{4}FR\,d^2\\ Vol^{2/3}=\left(\frac{\pi}{6}FR\right)^{2/3}d^2\end{gathered}$$
-<p>Divide; \(d\) cancels.</p>
+<p>On division \(d\) cancels.</p>
 $$\begin{aligned}\frac{S_{plan}}{Vol^{2/3}}&=\frac{\pi/4}{(\pi/6)^{2/3}}\,FR^{1/3}\\ &=1.209\,FR^{1/3}\end{aligned}$$
 </div>
 <p>This gives 2 at a fineness ratio of about 4.5, so the empirical value is the spheroid value for an ordinary hull. At \(FR=3\) it is 1.74 and at \(FR=7\) it is 2.31.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reading a lift-curve slope from a planform-based chart and using it with \(Vol^{2/3}\). The lift-slope and \(K\) charts of [N2 Figs. 3.8, 3.26] are on planform area; they must be re-referenced first, and the two quantities convert in opposite directions.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Volume now stands as the reference. The next question is what shape to wrap around it.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to read a lift-curve slope from a planform-based chart and to use it with \(Vol^{2/3}\). The lift-slope and \(K\) charts of [N2 Figs. 3.8, 3.26] are on planform area; they must be re-referenced first, and the two quantities convert in opposite directions.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The volume has now been adopted as the reference. The next question concerns the shape by which this volume is to be enclosed.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -255,15 +255,15 @@ $$\begin{aligned}\frac{S_{plan}}{Vol^{2/3}}&=\frac{\pi/4}{(\pi/6)^{2/3}}\,FR^{1/
 <tr><th scope="row">Oblate spheroid, \(a\lt b=c\)</th><td>High area for its volume</td><td>"Pumpkin" balloons</td></tr>
 </tbody></table></div>
 <h3>5.2 Significance</h3>
-<p>Buoyancy wants a sphere, which carries the most gas for the least fabric. Aerodynamics wants a slender body [N2 §11.4]. The hull is the compromise. How sharp the tail can be is a structural question: a pointed aft end needs hard structure, and only generously rounded ends are held in shape by pressure alone [N2 §11.4].</p>
+<p>From the point of view of buoyancy the preferred shape is a sphere, which contains the most gas for the least fabric, whereas aerodynamic considerations favour a slender body [N2 §11.4]. The hull represents a compromise between the two. The degree of sharpness which can be given to the tail is a structural question: a pointed aft end needs hard structure, and only generously rounded ends are held in shape by pressure alone [N2 §11.4].</p>
 <h3>5.3 Volume and Area</h3>
 <p>For a body of revolution with \(a=\ell_B/2\) and \(b=d/2\) [N2 Eqs. D.1 to D.4]:</p>
 <div class="wp-derive">
 <p>Spheroid volume, exact.</p>
 $$\begin{aligned}Vol&=\frac43\pi ab^2\\ &=\frac43\pi\,\frac{\ell_B}{2}\,\frac{d^2}{4}\\ &=\frac{\pi}{6}\ell_Bd^2\end{aligned}$$
-<p>Replace \(\ell_B\) by \(FR\,d\).</p>
+<p>Replacing \(\ell_B\) by \(FR\,d\)</p>
 $$Vol=\frac{\pi}{6}FR\,d^3$$
-<p>Solve for diameter, then length.</p>
+<p>Solving for the diameter and then the length</p>
 $$\begin{gathered}d=\left(\frac{6\,Vol}{\pi FR}\right)^{1/3}\\ \ell_B=FR\,d\end{gathered}$$
 </div>
 <p>Wetted area has no exact closed form for a general ellipsoid. Two approximations are given:</p>
@@ -272,17 +272,17 @@ $$S_{wet}\approx3.88\,Vol^{2/3}FR^{1/3}$$
 $$\begin{aligned}S&\approx4\pi\left[\frac{a^pb^p+a^pc^p+b^pc^p}{3}\right]^{1/p}\\ p&=1.6075\end{aligned}$$
 <p>for any ellipsoid [N2 Eq. D.3].</p>
 <div class="wp-derive">
-<p>Specialise the ellipsoid formula to \(a=FR\,b\), \(c=b\).</p>
+<p>The ellipsoid formula is specialised to \(a=FR\,b\), \(c=b\).</p>
 $$S=4\pi b^2\left[\frac{2FR^p+1}{3}\right]^{1/p}$$
-<p>Use \(4\pi b^2=\pi d^2\) and insert \(d\) from above.</p>
+<p>Using \(4\pi b^2=\pi d^2\) and inserting \(d\) from above</p>
 $$\begin{aligned}\frac{S}{Vol^{2/3}}&=\pi\left(\frac{6}{\pi FR}\right)^{2/3}\\ &\quad\times\left[\frac{2FR^p+1}{3}\right]^{1/p}\end{aligned}$$
-<p>Check the sphere, \(FR=1\): the bracket is 1.</p>
+<p>As a check, for the sphere, \(FR=1\), the bracket is 1.</p>
 $$\frac{S}{Vol^{2/3}}=\pi\left(\frac{6}{\pi}\right)^{2/3}=4.84$$
 </div>
-<p>The slender formula gives 3.88 for a sphere, 20 percent low. From \(FR\) 3 to 10 the two agree within about 2.5 percent. Use the short formula for slender hulls only.</p>
+<p>The slender formula gives 3.88 for a sphere, 20 percent low. From \(FR\) 3 to 10 the two agree within about 2.5 percent. The short formula should be used for slender hulls only.</p>
 <p>A <strong>hybrid</strong> hull of several lobes is treated as an equivalent ellipsoid of the same volume, with an equivalent diameter \(d_e\) whose circle has the same frontal area. With lobes of radius \(R\) spaced one radius apart, width is \((1+\text{lobes})R\), fineness ratio is \(\ell_B/d_e\) and aspect ratio is width squared over planform area [N2 Fig. D.1].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Quoting a hybrid's "fineness ratio" or "aspect ratio" as though the hull were round. Both are defined through the equivalent diameter and the actual width, and neither is the ratio you would measure from a side view.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> A shape holds gas whatever its details. Whether it lifts depends almost entirely on what happens at its tail.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to quote the "fineness ratio" or "aspect ratio" of a hybrid as though the hull were round. Both ratios are defined through the equivalent diameter and the actual width, and neither is the ratio which would be measured from a side view.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A hull will contain gas whatever the details of its shape. Its ability to produce lift, however, depends almost entirely on the behaviour of the flow at its tail.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -292,15 +292,15 @@ $$\frac{S}{Vol^{2/3}}=\pi\left(\frac{6}{\pi}\right)^{2/3}=4.84$$
 <p>Aerodynamic (or "dynamic") lift is the part of the total made by the flow: \(L=C_{L\alpha}\,\alpha\,q\,S_{ref}\) while the curve is straight. A body makes net lift only if the flow leaves it in a way that supports a pressure difference, the <em>Kutta condition</em>, which in practice needs a sharp trailing edge [N2 §3.3.3].</p>
 <figure class="wp-figure" id="fig-kutta">
   <div class="wp-canvas"></div>
-  <figcaption><b>Figure 3.</b> Why a blunt hull lifts so little, for a body of fineness ratio 5 at angle of attack. Streamlines are drawn by hand to show the idea in [N2 Fig. 3.7c to e]; they are not computed.</figcaption>
+  <figcaption><b>Figure 3.</b> Illustration of the reason why a blunt hull produces so little lift, for a body of fineness ratio 5 at angle of attack. Streamlines are drawn by hand to show the idea in [N2 Fig. 3.7c to e]; they are not computed.</figcaption>
 </figure>
-<p>On a blunt aft end the flow from the higher-pressure lower side rolls around and meets the upper flow ahead of the tip. Net lift is nearly zero and what remains is a nose-up moment. A pointed cone produces a weak Kutta condition and a little lift. Horizontal tails interrupt the flow round the aft end, strengthen the effect, add their own lift and reduce the nose-up moment [N2 §3.3.3].</p>
+<p>On a blunt aft end the flow from the lower side, where the pressure is higher, passes around the body and meets the upper flow ahead of the tip. The net lift is then nearly zero, and a nose-up moment remains. A pointed cone produces a weak Kutta condition and a little lift. Horizontal tails interrupt the flow round the aft end, strengthen the effect, add their own lift and reduce the nose-up moment [N2 §3.3.3].</p>
 <h3>6.2 Significance</h3>
 <p>Bodies of revolution are poor lifting bodies. In the book's slender fuselage data the aerodynamic lift-to-drag ratio does not get much above 2 at any angle of attack [N2 §3.3]. Tails raise the lift-curve slope by a factor of about 1.5 to 2 in the three tested pairs below, and a multi-lobe layout raises it by a factor of two to four over a single lobe, through higher aspect ratio, a sharp unpressurised fabric edge joining the outer lobes aft, and possible vortex lift on highly swept leading edges [N2 §3.3.3].</p>
 <h3>6.3 Method</h3>
 <p>The book starts from the general finite-wing form [N2 Eq. 3.3] with \(\beta^2=1-M^2\) and leading-edge sweep \(\Lambda\), and reduces it.</p>
 <div class="wp-derive">
-<p>General form.</p>
+<p>The general form is</p>
 $$\begin{gathered}C_{L\alpha}=\frac{2\pi A}{2+\sqrt{4+X}}\\ X=A^2\beta^2\left(1+\frac{\tan^2\Lambda}{\beta^2}\right)\end{gathered}$$
 <p>Below about 100 knots equivalent airspeed, \(\beta^2\approx1\).</p>
 $$C_{L\alpha}=\frac{2\pi A}{2+\sqrt{4+A^2(1+\tan^2\Lambda)}}$$
@@ -311,7 +311,7 @@ $$C_{L\alpha}\approx\frac{2\pi A}{2+2}=\frac{\pi A}{2}$$
 <p>For a body of revolution the table note gives \(A=4/(\pi FR)\), so</p>
 $$C_{L\alpha}\approx\frac{\pi}{2}\,\frac{4}{\pi FR}=\frac{2}{FR}\ \text{per rad}$$
 </div>
-<p>(The printed sweep step says \(\tan^2\Lambda\approx1\); Helmbold's equation needs \(\approx0\).) The slender-body figure is referred to planform area. At \(FR=5.9\) it gives 0.34 per radian, or 0.0059 per degree; re-referenced with \(N_L=2\) that is 0.012 per degree on \(Vol^{2/3}\), about twice the measured 0.0063 of the bare Akron hull. Treat slender-body theory as an upper guide and use test data.</p>
+<p>(The printed sweep step says \(\tan^2\Lambda\approx1\); Helmbold's equation needs \(\approx0\).) The slender-body figure is referred to planform area. At \(FR=5.9\) it gives 0.34 per radian, or 0.0059 per degree; re-referenced with \(N_L=2\) that is 0.012 per degree on \(Vol^{2/3}\), about twice the measured 0.0063 of the bare Akron hull. Slender-body theory should therefore be treated as an upper guide, and test data should be used.</p>
 <div class="wp-table"><table>
 <caption><b>Table 5.</b> Measured data for single-lobe hulls and hybrids [N2 Table 3.1]: Reynolds number about \(10^7\), Mach below 0.2, coefficients on \(Vol^{2/3}\), \(C_{L\alpha}\) per degree (the unit is inferred from the aircraft rows). An asterisk marks wind-tunnel \(C_{D0}\) without lines, cooling or landing gear.</caption>
 <thead><tr><th scope="col">Vehicle</th><th scope="col">\(A\)</th><th scope="col">\(C_{L\alpha}\)</th><th scope="col">\(K\)</th><th scope="col">\(C_{D0}\)</th></tr></thead>
@@ -332,7 +332,7 @@ $$C_{L\alpha}\approx\frac{\pi}{2}\,\frac{4}{\pi FR}=\frac{2}{FR}\ \text{per rad}
 </tbody></table></div>
 <p>The P-791 drag is high because it was a demonstrator with most of its wiring and fittings outside the hull [N2 §3.3.2].</p>
 <h3>6.4 Reference Points</h3>
-<p>An airship has three points to keep track of, not two. The <strong>center of buoyancy</strong> (c.b.) is the centroid of the <em>displaced</em> air. It does not move when ballonets fill or the internal gases rearrange [N2 Fig. 3.10]; it is typically 45 percent of the length from the nose [N2 Table 7.1]. The <strong>center of gravity</strong> (c.g.) does move. The <strong>aerodynamic center</strong> (a.c.) is where pitching moment does not change with angle of attack.</p>
+<p>For an airship there are three reference points to be considered, and not two. The <strong>center of buoyancy</strong> (c.b.) is the centroid of the <em>displaced</em> air. It does not move when ballonets fill or the internal gases rearrange [N2 Fig. 3.10]; it is typically 45 percent of the length from the nose [N2 Table 7.1]. The <strong>center of gravity</strong> (c.g.) does move. The <strong>aerodynamic center</strong> (a.c.) is where pitching moment does not change with angle of attack.</p>
 <figure class="wp-figure" id="fig-points">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 4.</b> Reference points, nose to the left. The c.b. station is the typical value of [N2 Table 7.1]; the a.c. station is the bare Akron hull value of [N2 §3.5]; the c.g. is drawn just ahead of and below the c.b. as the text recommends, with the offset exaggerated.</figcaption>
@@ -340,21 +340,21 @@ $$C_{L\alpha}\approx\frac{\pi}{2}\,\frac{4}{\pi FR}=\frac{2}{FR}\ \text{per rad}
 <p>The c.b. should be slightly aft of the c.g., so the gas gives a slight nose-down moment, and the two should be close, or a constant pitching moment has to be trimmed with deflected surfaces (trim drag) or, at very low speed, with vectored thrust [N2 §3.3.4].</p>
 <p>The a.c. follows from moment data taken about a reference point at \(x_{mrp}\) [N2 Eq. 3.7]:</p>
 $$x_{ac}=x_{mrp}+\ell_B\,\frac{dC_M}{dC_L}$$
-<p>with \(C_M\) referred to body length. The sign deserves a derivation, because the printed worked numbers subtract.</p>
+<p>with \(C_M\) referred to body length. A derivation of the sign is warranted, because the terms are subtracted in the printed worked numbers.</p>
 <div class="wp-derive">
-<p>Measure \(x\) <em>aft</em> from the nose, nose-up moment positive. Lift \(L\) at the a.c. plus a constant couple \(M_0\) gives the moment about the reference point.</p>
+<p>Let \(x\) be measured <em>aft</em> from the nose, with the nose-up moment positive. The lift \(L\) acting at the a.c., together with a constant couple \(M_0\), gives the moment about the reference point.</p>
 $$M=M_0+L\,(x_{mrp}-x_{ac})$$
-<p>Nondimensionalise with \(q\), a reference area and the length \(\ell_B\), then differentiate with respect to \(C_L\).</p>
+<p>The moment is made nondimensional with \(q\), a reference area and the length \(\ell_B\), and then differentiated with respect to \(C_L\).</p>
 $$\frac{dC_M}{dC_L}=\frac{x_{mrp}-x_{ac}}{\ell_B}$$
-<p>Solve for the a.c.</p>
+<p>Solving for the a.c.</p>
 $$\frac{x_{ac}}{\ell_B}=\frac{x_{mrp}}{\ell_B}-\frac{dC_M}{dC_L}$$
 </div>
 <p>So the printed plus sign belongs to a forward-positive \(x\), and subtraction is correct for stations measured from the nose. The Akron data are made nondimensional with volume rather than volume to the two-thirds times length, which brings in the factor \(Vol^{1/3}/\ell_B\) (0.247 for a spheroid of \(FR=5.9\); the text uses 0.248). The bare hull then has \(0.464-(0.10/0.25)(0.248)=0.365\): the a.c. is 37 percent of the length from the nose, well ahead of the center of volume [N2 §3.5]. With tails it is quoted as 44 percent; the printed arithmetic, \(0.464-(0.05/0.05)(0.248)\), gives 0.216, so a ratio of 0.05/0.50 was probably meant, which does give 0.439.</p>
 <p>Max Munk's 1924 analysis explains the unstable moment without any viscosity. In ideal flow a hull of volume \(Vol\) at angle \(\alpha\) feels a pure couple [Munk TR-184]:</p>
 $$M=Vol\,(k_2-k_1)\,\tfrac12\rho V^2\sin2\alpha$$
 <p>where \(k_1\) and \(k_2\) are the added-mass factors of chapter 9. Munk noted that vortices shed near the stern reduce the measured value, and that fins sized to counter most of it must supply a side force of about this moment divided by their distance from the c.g.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "It has a cambered, pointed shape, so it lifts like a thick wing." A closed body with a rounded tail gives mostly moment, not lift. Lift comes from the aft-end treatment, the tails and the planform width.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Lift on a hull is expensive. Before pricing it, price the drag the hull has with no lift at all.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "It has a cambered, pointed shape, so it lifts like a thick wing." This reasoning is incorrect. A closed body with a rounded tail produces mainly moment and not lift. The lift is obtained from the treatment of the aft end, from the tails and from the planform width.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Lift produced by a hull is costly in drag. Before this cost is estimated, the drag of the hull at zero lift must be considered.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -383,7 +383,7 @@ $$C_{DF}=\sum\frac{C_f\,FF\,S_{wet}}{Vol^{2/3}}$$
 <tr><th scope="row">Nacelles, smooth stores</th><td>\(1+0.35/FR\)</td></tr>
 </tbody></table></div>
 <h3>7.4 Component Build-Up</h3>
-<p>When the design is too immature for Reynolds numbers and wetted areas, drag areas measured on existing airships are used, fitted as follows [N2 Eqs. 3.23 to 3.37]. \(Vol\) is in ft³ and results are in ft².</p>
+<p>When the design is not sufficiently advanced for Reynolds numbers and wetted areas to be determined, drag areas measured on existing airships are used, fitted as follows [N2 Eqs. 3.23 to 3.37]. \(Vol\) is in ft³ and results are in ft².</p>
 <div class="wp-table"><table>
 <caption><b>Table 7.</b> Zero-lift drag areas \(C_DS\), ft² [N2 Eqs. 3.23 to 3.37]. \(n_e\) is the number of engines.</caption>
 <thead><tr><th scope="col">Component</th><th scope="col">Drag area</th><th scope="col">Eq.</th></tr></thead>
@@ -404,17 +404,17 @@ $$C_{DF}=\sum\frac{C_f\,FF\,S_{wet}}{Vol^{2/3}}$$
 <tr><th scope="row">Retractable landing gear</th><td>\(1.76\times10^{-6}\,Vol+0.92\)</td><td>3.36</td></tr>
 <tr><th scope="row">Air-cushion landing system</th><td>2.0</td><td>3.37</td></tr>
 </tbody></table></div>
-<p>With fly-by-wire servos the external control lines of Eq. 3.27 vanish, and a cantilevered rigid tail removes the guy wires of Eq. 3.26. Any external cable, control line or handling line costs a great deal of drag [N2 §3.5.3].</p>
+<p>With fly-by-wire servos the external control lines of Eq. 3.27 vanish, and a cantilevered rigid tail removes the guy wires of Eq. 3.26. Any external cable, control line or handling line incurs a large drag penalty [N2 §3.5.3].</p>
 <h3>7.5 Worked Example</h3>
 <p>The Goodyear ZP4K [N2 Sample Prob. 3.1]: \(Vol=527{,}000\) ft³, length 263.34 ft, diameter 62.1 ft, \(FR=4.24\), wetted area 40,905 ft², 68 knots at 4,000 ft (\(\rho=0.00211\) slug/ft³, \(\mu=3.657\times10^{-7}\) slug/ft·s).</p>
 <div class="wp-derive">
-<p>Reynolds number on body length.</p>
+<p>The Reynolds number based on body length is</p>
 $$Re=\frac{\rho V\ell}{\mu}\approx1.73\times10^8$$
-<p>Turbulent friction coefficient.</p>
+<p>The turbulent friction coefficient is</p>
 $$C_f=\frac{0.455}{(\log_{10}1.73\times10^8)^{2.58}}=0.00197$$
-<p>Hull form factor.</p>
+<p>The hull form factor is</p>
 $$FF=1+\frac{1.5}{4.24^{1.5}}+\frac{7}{4.24^3}=1.26$$
-<p>Envelope drag area.</p>
+<p>The envelope drag area is</p>
 $$0.00197\times1.26\times40{,}905=101.5\ \text{ft}^2$$
 <p>Tails: total planform 1,996 ft², wetted \(2\times1996\times1.2=4{,}790\) ft², \(Re=1.8\times10^7\), \(C_f=0.0027\), and at \(t/c=0.20\):</p>
 $$FF=1+1.2(0.2)+100(0.2)^4=1.40$$
@@ -433,9 +433,9 @@ $$0.0027\times1.40\times4790=18.1\ \text{ft}^2$$
 <tr><th scope="row">Car or gondola</th><td>18.7</td><th scope="row">Pressure drag, 5 percent of envelope</th><td>5.08</td></tr>
 <tr><th scope="row">Total</th><td>204.5</td><th scope="row">\(C_{D0}=204.5/6518.7\)</th><td>0.031</td></tr>
 </tbody></table></div>
-<p>Envelope and accessories are 52 percent of the total. Two details are worth noticing. The tail entry comes from the friction calculation, not from Eq. 3.25, which would give 19.96 ft². And \(527{,}000^{2/3}\) is 6,524 ft² rather than the printed 6,518.7, a difference of 0.1 percent.</p>
+<p>Envelope and accessories are 52 percent of the total. Two details should be noted. The tail entry comes from the friction calculation, not from Eq. 3.25, which would give 19.96 ft². And \(527{,}000^{2/3}\) is 6,524 ft² rather than the printed 6,518.7, a difference of 0.1 percent.</p>
 <h3>7.6 Fineness Ratio</h3>
-<p>A slender hull has more area for its volume; a fat one separates over the aft body. The statements in the source are these.</p>
+<p>A slender hull has more surface area for its volume, whereas on a full hull the flow separates over the aft body. The statements made in the source are listed below.</p>
 <div class="wp-table"><table>
 <caption><b>Table 9.</b> What [N2] states about hull fineness ratio.</caption>
 <thead><tr><th scope="col">Finding</th><th scope="col">Where</th></tr></thead>
@@ -449,18 +449,18 @@ $$0.0027\times1.40\times4790=18.1\ \text{ft}^2$$
 </tbody></table></div>
 <p>The two formulas above give one piece of this trade without any chart. At fixed volume and fixed \(C_f\), the turbulent friction drag area with form factor varies as \(FR^{1/3}\times FF\). Its minimum can be found exactly.</p>
 <div class="wp-derive">
-<p>The function to minimise (Eqs. 3.19 and the body form factor).</p>
+<p>The function to be minimised is (Eqs. 3.19 and the body form factor)</p>
 $$g=FR^{1/3}+1.5\,FR^{-7/6}+7\,FR^{-8/3}$$
-<p>Differentiate and set to zero.</p>
+<p>On differentiating and setting the result to zero</p>
 $$\begin{aligned}\tfrac13FR^{-2/3}&-1.75\,FR^{-13/6}\\ &-\tfrac{56}{3}FR^{-11/3}=0\end{aligned}$$
-<p>Multiply by \(3\,FR^{11/3}\).</p>
+<p>Multiplying by \(3\,FR^{11/3}\)</p>
 $$FR^3-5.25\,FR^{3/2}-56=0$$
-<p>This is a quadratic in \(u=FR^{3/2}\); take the positive root.</p>
+<p>This is a quadratic in \(u=FR^{3/2}\), of which the positive root is taken.</p>
 $$u=\frac{5.25+\sqrt{5.25^2+224}}{2}=10.56$$
-<p>Return to \(FR\).</p>
+<p>In terms of \(FR\) this gives</p>
 $$FR=u^{2/3}=4.81$$
 </div>
-<p>This optimum is of friction drag area with form factor at one volume. It is not an optimum of lift-to-drag ratio, of total drag with separation, or of weight. The curve is very flat, so the other considerations are free to move the choice. Figure 5 lets Reynolds number vary with length as well, which moves the minimum out to about 5.7 at its default volume and speed.</p>
+<p>This optimum is of friction drag area with form factor at one volume. It is not an optimum of lift-to-drag ratio, of total drag with separation, or of weight. The curve is very flat, and the choice may therefore be moved by other considerations. Figure 5 lets Reynolds number vary with length as well, which moves the minimum out to about 5.7 at its default volume and speed.</p>
 <figure class="wp-figure wp-tool" id="fig-hull">
   <div class="wp-controls">
     <label>Envelope volume, thousand ft³ <output></output><input type="range" data-k="vol" min="100" max="2000" step="1" value="527"></label>
@@ -471,8 +471,8 @@ $$FR=u^{2/3}=4.81$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 5.</b> Equal-volume spheroids and the envelope friction drag area \(C_f\,FF\,S_{wet}\), from the volume relation, Eq. 3.19, Eq. 3.20 and the body form factor [N2]. Air properties are those of the sample problem (4,000 ft). Fully turbulent; pressure drag, laminar run, accessories and tails are not included. The default is the ZP4K.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Using the 101 ft² envelope as "the drag". Half the ZP4K's drag area is not the envelope: car, tails, cables, lines, cooling and nacelles. Every item on that list is a candidate for removal or fairing.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Add angle of attack and a second drag term appears, large for a hull and modest for a hybrid.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to regard the 101 ft² of the envelope as "the drag". Half of the drag area of the ZP4K is not due to the envelope but to the car, tails, cables, lines, cooling and nacelles. Every item in that list is a candidate for removal or fairing.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> At an angle of attack a second drag term appears, which is large for a hull and modest for a hybrid.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -498,31 +498,31 @@ $$\begin{aligned}K={}&-0.0145\,A^{-4}+0.182\,A^{-3}\\ &-0.514\,A^{-2}+0.838\,A^{
 <p>If airship \(C_{D0}\) is referred to planform area by dividing by \(N_L\), operational values are similar to aircraft values [N2 §3.5].</p>
 <h3>8.3 Aerodynamic Maximum</h3>
 <div class="wp-derive">
-<p>Aerodynamic lift over drag.</p>
+<p>The ratio of aerodynamic lift to drag is</p>
 $$\frac{L}{D}=\frac{C_L}{C_{D0}+KC_L^2}$$
-<p>Set the derivative to zero (quotient rule).</p>
+<p>Setting the derivative to zero (quotient rule)</p>
 $$(C_{D0}+KC_L^2)-C_L(2KC_L)=0$$
-<p>Solve.</p>
+<p>The solution is</p>
 $$C_L^*=\sqrt{C_{D0}/K}$$
-<p>At that point the drag is \(2C_{D0}\); divide.</p>
+<p>At that point the drag is \(2C_{D0}\), and division gives</p>
 $$\left(\frac{L}{D}\right)_{max}=\frac{C_L^*}{2C_{D0}}=\frac{1}{2\sqrt{K\,C_{D0}}}$$
 </div>
 <p>With \(C_{D0}=0.030\) and \(K=0.90\), the values on the book's total lift-to-drag figure, the result is 3.04.</p>
 <h3>8.4 Total Lift-to-Drag Ratio</h3>
-<p>What an airship carries is buoyant plus aerodynamic lift. The ratio of that total to drag is the fair basis for comparison with an airplane [N2 §3.5], and it has its own optimum.</p>
+<p>The load carried by an airship is the sum of the buoyant and aerodynamic lift. The ratio of that total to drag is the fair basis for comparison with an airplane [N2 §3.5], and it has its own optimum.</p>
 <div class="wp-derive">
-<p>Total lift over drag, with \(b=L_{buoy}/(q\,Vol^{2/3})\).</p>
+<p>The ratio of total lift to drag is written, with \(b=L_{buoy}/(q\,Vol^{2/3})\).</p>
 $$\frac{L_{tot}}{D}=\frac{b+C_L}{C_{D0}+KC_L^2}$$
-<p>Differentiate with respect to \(C_L\) and set the numerator to zero.</p>
+<p>The expression is differentiated with respect to \(C_L\) and the numerator is set to zero.</p>
 $$C_{D0}+KC_L^2-2KC_L(b+C_L)=0$$
-<p>Collect terms.</p>
+<p>Collecting terms</p>
 $$KC_L^2+2Kb\,C_L-C_{D0}=0$$
-<p>Positive root.</p>
+<p>The positive root is</p>
 $$C_L^*=-b+\sqrt{b^2+\frac{C_{D0}}{K}}$$
 <p>At the root the stationary condition says \(C_D=2KC_L^*(b+C_L^*)\), so</p>
 $$\left(\frac{L_{tot}}{D}\right)_{max}=\frac{1}{2KC_L^*}$$
 </div>
-<p>As speed falls, \(b\) grows without limit, \(C_L^*\) tends to zero and the total lift-to-drag ratio becomes very large, which is why the airship wins at low speed and the transport at high speed [N2 Fig. 3.32]. As \(b\to0\) the airplane result returns.</p>
+<p>As speed falls, \(b\) grows without limit, \(C_L^*\) tends to zero and the total lift-to-drag ratio becomes very large, which is why the airship is superior at low speed and the transport airplane at high speed [N2 Fig. 3.32]. As \(b\to0\) the airplane result returns.</p>
 <figure class="wp-figure wp-tool" id="fig-ld">
   <div class="wp-controls">
     <label>Buoyant lift, thousand lb <output></output><input type="range" data-k="lb" min="10" max="150" step="5" value="80"></label>
@@ -535,16 +535,16 @@ $$\left(\frac{L_{tot}}{D}\right)_{max}=\frac{1}{2KC_L^*}$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 6.</b> Best total lift-to-drag ratio against equivalent airspeed from the relation just derived. The default inputs are the airship values legible on [N2 Fig. 3.32]; the book's transport curve is not redrawn because its weight is not given. At each speed the aircraft is assumed free to carry whatever aerodynamic lift is optimal, so total weight varies along the curve.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Judging a hull on its aerodynamic lift-to-drag ratio of 3 and concluding it is hopeless. The comparison that matters is total lift over drag at the mission speed. The opposite error is as common: quoting the total ratio at 30 knots as if it applied at 100.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Everything so far assumed steady flight. A body whose mass is close to that of the air it displaces behaves quite differently when it accelerates.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to judge a hull by its aerodynamic lift-to-drag ratio of 3 and to conclude that it is unsatisfactory. The significant comparison is that of total lift over drag at the mission speed. The opposite error is equally common, namely to quote the total ratio at 30 knots as if it applied at 100.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Steady flight has been assumed in all of the preceding chapters. A body whose mass is close to that of the air which it displaces behaves quite differently when it is accelerated.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="addedmass">
 <h2>9. Added Mass</h2>
 <h3>9.1 Definition</h3>
-<p>A body that accelerates must push the surrounding fluid aside and let it close behind. It does work on the fluid, and the equations of motion behave as if the body had extra mass and extra moment of inertia [N2 App. C]. The effect depends on acceleration, not speed: none at rest, none in steady motion, present in any acceleration or deceleration, including from rest.</p>
-<p>It exists for every object, but matters only when the object's mass is comparable with the mass it displaces. In a real fluid a body without symmetry needs 36 force and moment terms; in ideal flow these reduce to 21; a body of revolution with symmetric fins reduces much further [N2 App. C].</p>
+<p>A body which is accelerating must force the surrounding fluid aside, and the fluid must close in behind it. Work is done on the fluid, and the equations of motion behave as if the body had extra mass and extra moment of inertia [N2 App. C]. The effect depends on acceleration, not speed: none at rest, none in steady motion, present in any acceleration or deceleration, including from rest.</p>
+<p>Added mass exists for every object, but it is significant only when the object's mass is comparable with the mass it displaces. In a real fluid a body without symmetry needs 36 force and moment terms; in ideal flow these reduce to 21; a body of revolution with symmetric fins reduces much further [N2 App. C].</p>
 <div class="wp-table"><table>
 <caption><b>Table 11.</b> Displaced mass ratio (DMR) and the table's own buoyancy ratio [N2 Table C.1].</caption>
 <thead><tr><th scope="col">Object</th><th scope="col">DMR</th><th scope="col">Buoyancy ratio</th></tr></thead>
@@ -569,17 +569,17 @@ $$\begin{aligned}k'&=\frac{\varepsilon^4(\beta_0-\alpha_0)}{(2-\varepsilon^2)\,\
 $$X_{\dot u}=-k_1\,\tfrac43\pi\rho ab^2$$
 $$Y_{\dot v}=Z_{\dot w}=-k_2\,\tfrac43\pi\rho ab^2$$
 $$N_{\dot r}=M_{\dot q}=-k'\,\tfrac{4}{15}\pi\rho ab^2(a^2+b^2)$$
-<p>(The logarithm in the printed Eq. C.10 reads as \(1+3\) where \(1+\varepsilon\) is meant.) The sphere is a useful check on the algebra.</p>
+<p>(The logarithm in the printed Eq. C.10 reads as \(1+3\) where \(1+\varepsilon\) is meant.) The case of the sphere provides a useful check on the algebra.</p>
 <div class="wp-derive">
-<p>For a sphere \(\varepsilon\to0\). Series of the logarithm.</p>
+<p>For a sphere \(\varepsilon\to0\). The series expansion of the logarithm is</p>
 $$\begin{aligned}&\ln\frac{1+\varepsilon}{1-\varepsilon}\\ &\quad=2\left(\varepsilon+\frac{\varepsilon^3}{3}+\frac{\varepsilon^5}{5}+\dots\right)\end{aligned}$$
-<p>So the bracket in \(\alpha_0\) starts at \(\varepsilon^3/3\).</p>
+<p>The leading term of the bracket in \(\alpha_0\) is therefore \(\varepsilon^3/3\).</p>
 $$\alpha_0=\frac{2(1-\varepsilon^2)}{\varepsilon^3}\left(\frac{\varepsilon^3}{3}+\dots\right)\to\frac23$$
-<p>Substitute the series into \(\beta_0\).</p>
+<p>Substituting the series into \(\beta_0\)</p>
 $$\begin{aligned}\beta_0&=\frac{1}{\varepsilon^2}-(1-\varepsilon^2)\\ &\quad\times\left(\frac{1}{\varepsilon^2}+\frac13+\dots\right)\end{aligned}$$
-<p>Expand; the \(1/\varepsilon^2\) terms cancel.</p>
+<p>On expansion the \(1/\varepsilon^2\) terms cancel.</p>
 $$\beta_0\to1-\frac13=\frac23$$
-<p>Both factors are then</p>
+<p>Both factors then have the value</p>
 $$k_1=k_2=\frac{2/3}{2-2/3}=\frac12$$
 </div>
 <p>These formulas were checked against Lamb's values as tabulated by Munk in 1924.</p>
@@ -598,16 +598,16 @@ $$k_1=k_2=\frac{2/3}{2-2/3}=\frac12$$
 </tbody></table></div>
 <p><strong>Worked example</strong> [N2 Sample Prob. C.1]: \(a=100\) ft, \(b=c=25\) ft, so \(FR=4\) and \(Vol=261{,}800\) ft³. Envelope 2,800 lb; helium 2,765 lb; displaced air at sea level 20,020 lb; \(k_1=0.082\), \(k_2=0.860\), \(k'=0.61\).</p>
 <div class="wp-derive">
-<p>Mass that resists acceleration along the axis.</p>
+<p>The mass which resists acceleration along the axis is</p>
 $$5{,}565+0.082\times20{,}020=7{,}207\ \text{lb}$$
-<p>Mass that resists sideways or vertical acceleration.</p>
+<p>The mass which resists sideways or vertical acceleration is</p>
 $$5{,}565+0.86\times20{,}020=22{,}782\ \text{lb}$$
-<p>Inertia of the displaced air.</p>
+<p>The inertia of the displaced air is</p>
 $$\begin{aligned}&20{,}020\times\frac{100^2+25^2}{5} \\[4pt] &=42{,}542{,}500\ \text{lb·ft}^2\end{aligned}$$
-<p>Envelope plus gas inertia is 14,625,625 lb·ft²; add the apparent part.</p>
+<p>The inertia of the envelope plus gas is 14,625,625 lb·ft², to which the apparent part is added.</p>
 $$\begin{aligned}&14{,}625{,}625+0.61\times42{,}542{,}500\\ &\quad=40{,}576{,}550\ \text{lb·ft}^2\end{aligned}$$
 </div>
-<p>Sideways, the vehicle behaves as if it were four times as heavy as the material in it. Buoyancy cancelled its weight but did nothing for its inertia.</p>
+<p>Sideways, the vehicle behaves as if it were four times as heavy as the material in it. Its weight is cancelled by buoyancy, but its inertia is not reduced.</p>
 <figure class="wp-figure wp-tool" id="fig-added">
   <div class="wp-controls">
     <label>Fineness ratio <output></output><input type="range" data-k="fr" min="1.05" max="10" step="0.05" value="4"></label>
@@ -618,8 +618,8 @@ $$\begin{aligned}&14{,}625{,}625+0.61\times42{,}542{,}500\\ &\quad=40{,}576{,}55
   <figcaption><b>Figure 7.</b> Lamb factors from Eqs. C.9 to C.11 (curves) with Munk's tabulated values (dots). Added weights use sea-level air at 0.07647 lb/ft³ times the volume. Bare spheroid only: fins, gondola and lobes are not represented.</figcaption>
 </figure>
 <p>Added mass can also lag the acceleration by a second or more, which matters for control laws [N2 App. C]. For lobed hybrids there is no closed form; potential-flow computation or water-tunnel measurement is needed.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "Neutrally buoyant, so it handles like a weightless body." It handles like a very massive one, differently massive in each direction. And the factors multiply the displaced air, not the structure.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> A hull that is unstable by nature and ponderous to turn needs tails, and the first estimate of their size comes from history.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Neutrally buoyant, so it handles like a weightless body." This is incorrect. Such a vehicle handles as a very massive body, whose effective mass is different in each direction. It should also be noted that the factors multiply the mass of the displaced air and not that of the structure.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A hull which is inherently unstable and slow to turn requires tails, and the first estimate of their size is obtained from historical data.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -659,33 +659,33 @@ $$\begin{aligned}C_{HT}&=0.0717-0.0051\,x\\ C_{VT}&=0.0641-0.0049\,x\end{aligned
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 8.</b> Table 13 and the two fitted lines of [N2 Fig. 7.1] against envelope volume on a logarithmic scale.</figcaption>
 </figure>
-<p>The horizontal coefficient hardly changes with size because pitch has two helpers that yaw does not: the pendulum stability of a c.g. hung below the c.b., and ballonet air moved fore and aft [N2 §7.3]. The vertical area is usually equal to or less than the horizontal. The design criteria are loose: good weathercock and pitch stability with no stated damping, and for directional control a legacy US Navy requirement of a 360 degree turn in one minute [N2 §7.2].</p>
+<p>The horizontal coefficient hardly changes with size because pitch has two helpers that yaw does not: the pendulum stability of a c.g. hung below the c.b., and ballonet air moved fore and aft [N2 §7.3]. The vertical area is usually equal to or less than the horizontal. The design criteria are not closely defined: good weathercock and pitch stability with no stated damping, and for directional control a legacy US Navy requirement of a 360 degree turn in one minute [N2 §7.2].</p>
 <h3>10.4 Tail Area and Cant</h3>
 <div class="wp-derive">
-<p>Multiply the definition by \(\ell_B\,Vol^{2/3}\).</p>
+<p>The definition is multiplied by \(\ell_B\,Vol^{2/3}\).</p>
 $$C_{HT}\,\ell_B\,Vol^{2/3}=\ell_{HT}\,S_{HT}$$
-<p>Divide by the arm; the same for the vertical.</p>
+<p>Division by the arm gives the area, and the same procedure applies to the vertical tail.</p>
 $$S_{HT}=\frac{C_{HT}\,\ell_B\,Vol^{2/3}}{\ell_{HT}}$$
 </div>
 <p><strong>Worked example</strong>, a solar high-altitude airship [N2 Sample Prob. 7.1]: \(Vol=1.04\times10^6\) ft³, \(Vol^{2/3}=10{,}264\) ft², \(\ell_B=286\) ft, arm \(0.35\,\ell_B=100.1\) ft, and chosen \(C_{HT}=0.071\), \(C_{VT}=0.063\).</p>
 <div class="wp-derive">
-<p>Projected areas.</p>
+<p>The projected areas are</p>
 $$S_{HT}=\frac{0.071\times286\times10{,}264}{100.1}=2{,}082\ \text{ft}^2$$
 $$S_{VT}=\frac{0.063\times286\times10{,}264}{100.1}=1{,}848\ \text{ft}^2$$
 <p>The book gives a total exposed area of 2,784 ft², 696 ft² per surface, for four canted tails. That total is reproduced by treating the two projections as components of one canted area (a reading made here; the text does not show the step).</p>
 $$\sqrt{2082^2+1848^2}=2{,}784\ \text{ft}^2$$
-<p>The corresponding cant from the horizontal.</p>
+<p>The corresponding cant from the horizontal is</p>
 $$\arctan(1848/2082)=41.6^\circ$$
 </div>
-<p>Check this before using it. Adding the two areas would give 3,930 ft². The book's own stability chapter squares the sine and cosine of the cant angle for the effect of angle of attack on a canted tail (once for the direction of the force and once for the flow it sees) and uses the first power only for control deflection [N2 §10.4]. With squared terms, stability areas add directly, not as a root sum of squares. The later chapter also lists a 50.4 degree dihedral for this airship, which is not reconciled with the figure above. And from the fitted lines at this volume (\(x=0.962\)) one gets \(C_{HT}=0.0668\) and \(C_{VT}=0.0594\), a little below the values chosen.</p>
+<p>This result should be checked before it is used. Adding the two areas would give 3,930 ft². The book's own stability chapter squares the sine and cosine of the cant angle for the effect of angle of attack on a canted tail (once for the direction of the force and once for the flow it sees) and uses the first power only for control deflection [N2 §10.4]. With squared terms, stability areas add directly, not as a root sum of squares. The later chapter also lists a 50.4 degree dihedral for this airship, which is not reconciled with the figure above. And from the fitted lines at this volume (\(x=0.962\)) the values obtained are \(C_{HT}=0.0668\) and \(C_{VT}=0.0594\), a little below the values chosen.</p>
 <h3>10.5 Arrangement</h3>
 <figure class="wp-figure" id="fig-tails">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 9.</b> Rear views of three tail arrangements on a hull above the ground. The "+" and "Y" arrangements put a fin straight down where it limits rotation; hybrids use modified X tails [N2 Ch. 12].</figcaption>
 </figure>
-<p>A "+" or "Y" arrangement reduces the tail-strike angle, so hybrids use modified X tails, with vertical-sense area a little smaller than horizontal [N2 Ch. 12]. In an X tail each surface contributes to both axes, but the apparent gain is lost when the control deflection has to be shared between pitch and yaw [N2 §10.4]. Construction matters too: pressurised fabric tails or light space frames are braced by guy wires with a large drag area, while a cantilevered rigid tail needs none [N2 §3.5.3].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Carrying an airplane's tail volume coefficient across. The reference lengths are body length and \(Vol^{2/3}\), not mean chord and wing area. The numbers look similar to nothing in the airplane tables because they measure different ratios.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> History gives a starting size. Whether it is right depends on what the airship is asked to do in a turn and in a climb.</p></div>
+<p>A "+" or "Y" arrangement reduces the tail-strike angle, so hybrids use modified X tails, with vertical-sense area a little smaller than horizontal [N2 Ch. 12]. In an X tail each surface contributes to both axes, but the apparent gain is lost when the control deflection has to be shared between pitch and yaw [N2 §10.4]. The method of construction is also of importance: pressurised fabric tails or light space frames are braced by guy wires with a large drag area, while a cantilevered rigid tail needs none [N2 §3.5.3].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to carry across the tail volume coefficient of an airplane. The references used here are body length and \(Vol^{2/3}\), and not mean chord and wing area. The numbers do not resemble those in the airplane tables, because they are measures of different ratios.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Historical data provide a starting size. The suitability of this size depends on the performance which is required of the airship in a turn and in a climb.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -710,55 +710,55 @@ $$\arctan(1848/2082)=41.6^\circ$$
 <h3>11.2 Significance</h3>
 <p>The a.c. lies ahead of the c.g., so a small sideslip grows. Sideways translation is stable, since the side force opposes it, but the yawing moment is not [N2 §10.2]. For the ZP4K linearised at 30 knots the lateral-directional roots include \(+0.0217\) per second and \(-0.664\) per second; the roll pendulum is \(-0.304\pm0.403i\); longitudinally there is a pendulum pair \(-0.0549\pm0.0832i\) and a stable heave root \(-0.452\) [N2 Table 10.16].</p>
 <div class="wp-derive">
-<p>An unstable first-order mode grows as \(e^{\lambda t}\). Set the growth factor to 2.</p>
+<p>An unstable first-order mode grows as \(e^{\lambda t}\). The growth factor is set equal to 2.</p>
 $$e^{\lambda t_2}=2$$
-<p>Solve with \(\lambda=0.0217\ \text{s}^{-1}\).</p>
+<p>Solving with \(\lambda=0.0217\ \text{s}^{-1}\)</p>
 $$t_2=\frac{\ln2}{\lambda}=\frac{0.693}{0.0217}=32\ \text{s}$$
 </div>
 <p>As a rule of thumb, a piloted aircraft should not have an unstable mode doubling in less than 12 s [N2 §10.7]. The ZP4K's instability is therefore slow enough to be flown by hand. Rate derivatives matter much more for airships than for airplanes, and many aerodynamic quantities are strongly nonlinear, so linear estimates are often not enough [N2 §10.1].</p>
 <h3>11.3 Steady Turn</h3>
 <p>In a steady turn yaw acceleration and sideslip rate are zero [N2 Eqs. 10.1, 10.2]. With \(\hat r=r\,Vol^{1/3}/V\):</p>
 <div class="wp-derive">
-<p>Yaw moment balance [Eq. 10.3].</p>
+<p>The yaw moment balance is [Eq. 10.3]</p>
 $$C_n+C_{nr}\,\hat r=0\;\Rightarrow\;C_n=-C_{nr}\,\hat r$$
-<p>Side force balance, including the turn acceleration [Eq. 10.4].</p>
+<p>The side force balance, including the turn acceleration, is [Eq. 10.4]</p>
 $$C_Y=\frac{m\,V\,r}{q\,Vol^{2/3}}-C_{Yr}\,\hat r$$
-<p>Insert \(r=\hat rV/Vol^{1/3}\) and \(q=\rho V^2/2\).</p>
+<p>Inserting \(r=\hat rV/Vol^{1/3}\) and \(q=\rho V^2/2\)</p>
 $$C_Y=\left(\frac{2m}{\rho\,Vol}-C_{Yr}\right)\hat r$$
-<p>Divide; the yaw rate cancels [Eq. 10.5].</p>
+<p>On division the yaw rate cancels [Eq. 10.5].</p>
 $$\frac{C_n}{C_Y}=\frac{-C_{nr}}{2m/(\rho\,Vol)-C_{Yr}}$$
-<p>Neutral buoyancy, \(m=\rho\,Vol\) [Eq. 10.6].</p>
+<p>For neutral buoyancy, \(m=\rho\,Vol\) [Eq. 10.6]</p>
 $$\frac{C_n}{C_Y}=\frac{-C_{nr}}{2-C_{Yr}}$$
 </div>
-<p>Plot this "critical line" over the static \(C_n\) against \(C_Y\) curve measured at a series of sideslip angles. Where the static curve is above the line, turn rate and sideslip grow; below it they decay; the intersection is a steady turn [N2 §10.2].</p>
+<p>This "critical line" is plotted over the static \(C_n\) against \(C_Y\) curve measured at a series of sideslip angles. Where the static curve is above the line, turn rate and sideslip grow; below it they decay; the intersection is a steady turn [N2 §10.2].</p>
 <figure class="wp-figure" id="fig-turn">
   <div class="wp-canvas"></div>
-  <figcaption><b>Figure 10.</b> The shape of the lateral-directional stability graph. The curves are invented to show how the intersections are read, after the description of [N2 Fig. 10.2]; they carry no scale and are not ZP4K data.</figcaption>
+  <figcaption><b>Figure 10.</b> The shape of the lateral-directional stability graph. The curves are invented for the purpose of showing how the intersections are read, after the description of [N2 Fig. 10.2]; they carry no scale and are not ZP4K data.</figcaption>
 </figure>
-<p>For the ZP4K, with no rudder the static curve is above the line from 0 to 5 degrees of sideslip, so the airship settles into a turn at about 5 degrees. With 30 degrees of rudder into the turn the equilibrium moves beyond 10 degrees and sets the maximum turn rate. With 30 degrees of opposite rudder the curve is below the line everywhere, so straight flight can always be recovered [N2 §10.2]. The fin and rudder are sized by these two points, turn rate achieved and turn stopped, not by removing the instability. A bigger tail flattens the static slope and steepens the line.</p>
+<p>For the ZP4K, with no rudder the static curve is above the line from 0 to 5 degrees of sideslip, so the airship settles into a turn at about 5 degrees. With 30 degrees of rudder into the turn the equilibrium moves beyond 10 degrees and sets the maximum turn rate. With 30 degrees of opposite rudder the curve is below the line everywhere, so straight flight can always be recovered [N2 §10.2]. The fin and rudder are sized by these two points, turn rate achieved and turn stopped, and not by removing the instability. A larger tail reduces the slope of the static curve and increases that of the line.</p>
 <h3>11.4 Pitch Trim</h3>
 <p>Pitch has two extra terms: the net weight not carried by buoyancy, and the pendulum moment of a c.g. a distance \(\Delta z\) below the c.b. [N2 Eqs. 10.7 to 10.10]. With pitch attitude \(\theta\) and \(\hat q\) the nondimensional pitch rate:</p>
 $$C_m=\frac{\Delta z\,\rho g\,Vol^{1/3}\sin\theta}{q_{dyn}\,\ell_B}-C_{mq}\,\hat q$$
 <div class="wp-derive">
-<p>Vertical balance at constant angle of attack [Eq. 10.8], rearranged so the lift terms are on one side.</p>
+<p>The vertical balance at constant angle of attack [Eq. 10.8] is rearranged so that the lift terms are on one side.</p>
 $$\begin{aligned}&(C_L+C_{Lq}\hat q)\,q_{dyn}Vol^{2/3}\\ &\quad=q_r\,m\,V+(m-\rho\,Vol)\,g\end{aligned}$$
-<p>Here \(q_r\) is the pitch rate. Divide and isolate \(C_L\) [Eq. 10.10].</p>
+<p>Here \(q_r\) is the pitch rate. Dividing and isolating \(C_L\) [Eq. 10.10]</p>
 $$C_L=\frac{q_r\,mV+(m-\rho\,Vol)\,g}{q_{dyn}\,Vol^{2/3}}-C_{Lq}\hat q$$
-<p>Climb geometry closes the problem [Eqs. 10.12, 10.13].</p>
+<p>The system is completed by the geometry of the climb [Eqs. 10.12, 10.13].</p>
 $$\begin{gathered}\gamma=\sin^{-1}\frac{\dot h}{V}\\ \theta=\alpha+\gamma\end{gathered}$$
 </div>
 <p><strong>Worked check</strong> on the ZP4K case the book plots: 30 knots (\(q_{dyn}=3.05\) lb/ft²), \(\theta=15^\circ\), \(\Delta z=10\) ft, buoyancy ratio 95 percent, \(\ell_B=266.5\) ft.</p>
 <div class="wp-derive">
-<p>Zero pitch rate, pendulum moment, with \(\rho g=0.0765\) lb/ft³ and \(Vol^{1/3}=80.8\) ft.</p>
+<p>For zero pitch rate the pendulum moment is evaluated, with \(\rho g=0.0765\) lb/ft³ and \(Vol^{1/3}=80.8\) ft.</p>
 $$C_m=\frac{10\times0.0765\times80.8\times\sin15^\circ}{3.05\times266.5}=0.020$$
 <p>Buoyancy is 40,300 lb and is 95 percent of total lift, so the heaviness is \(40{,}300\times5/95=2{,}120\) lb.</p>
 $$C_L=\frac{2120}{3.05\times6524}=0.107$$
 </div>
-<p>Both match the book's "about 0.02" and "about 0.1". The critical line crosses the static curve there near 7 degrees angle of attack with no elevator, and the airship is statically stable at that point [N2 §10.3]. Heavy-and-climbing mirrors light-and-descending, so only one set needs plotting. (The same chapter lists a ZP4K mass of 2,317 slug, nearly twice \(\rho\,Vol\); it is not used here and its meaning is left open.)</p>
+<p>Both match the book's "about 0.02" and "about 0.1". The critical line crosses the static curve there near 7 degrees angle of attack with no elevator, and the airship is statically stable at that point [N2 §10.3]. The case of a heavy airship climbing is the mirror image of that of a light airship descending, so that only one set needs to be plotted. (The same chapter lists a ZP4K mass of 2,317 slug, nearly twice \(\rho\,Vol\); it is not used here and its meaning is left open.)</p>
 <h3>11.5 Sizing Requirements</h3>
 <p>Tail effectiveness is first estimated from finite-wing theory, with the tail's own lift slope [N2 Eq. 10.11]</p>
 $$C_{L\alpha,tail}=\frac{2\pi A_T}{2+\sqrt{4+A_T^2(1+\tan^2\Lambda)}}$$
-<p>and experimental correction factors [N2 Table 10.6]: tail moment interference 0.4, tail force interference 0.5, control moment interference 0.9, control force interference 1.0, control effectiveness 0.5 (for surfaces about a quarter of tail area). The book's solar airship example states its requirements, and they make a good template [N2 Table 10.7]:</p>
+<p>and experimental correction factors [N2 Table 10.6]: tail moment interference 0.4, tail force interference 0.5, control moment interference 0.9, control force interference 1.0, control effectiveness 0.5 (for surfaces about a quarter of tail area). The book's solar airship example states its requirements, and these provide a good template [N2 Table 10.7]:</p>
 <ul>
 <li>turn 360 degrees in one minute at 65,000 ft and 20 knots true using no more than half the control deflection;</li>
 <li>return to zero sideslip and yaw rate from the stable stick-free point, again with half deflection, at all speeds;</li>
@@ -775,10 +775,10 @@ $$C_{L\alpha,tail}=\frac{2\pi A_T}{2+\sqrt{4+A_T^2(1+\tan^2\Lambda)}}$$
 <tr><th scope="row">Ballonet air</th><td>Shift air between fore and aft ballonets to move the c.g. against the c.b.</td><td>Pitch trim, for example against the nose-up moment of aerodynamic lift</td></tr>
 <tr><th scope="row">Vectored thrust</th><td>Tilting propulsors and tail thrusters, usually with a fly-by-wire mixer</td><td>Zeppelin NT: pitch-vectoring main thrusters near the a.c. plus tail thrusters. P-791: four thrusters vectoring ±90 degrees in pitch and yaw, no movable tail surfaces</td></tr>
 </tbody></table></div>
-<p><strong>Roll</strong> is dominated by the pendulum effect. Rolling an airship does not turn it, because buoyant lift stays vertical and no side force appears. Turning needs yaw, and the resulting side force then banks the airship through the pendulum, with \(V\dot\psi/g=\tan\phi\) [N2 §10.6, Eq. 10.14]. Usually no surface is sized for roll.</p>
-<p>Ground handling is a design case of its own. An airship is moored by the nose so it can weathercock, a heavy one needs a short ground roll, and a light one has to be forced down and ballasted [N2 §10.8].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Checking trim only at neutral buoyancy. The cases that size the elevator are heavy or light, in a climb or descent, where the net weight and the pendulum moment both act.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Ballonets have appeared twice as a control. Their first job is altitude, and their size is one of the largest numbers in the design.</p></div>
+<p><strong>Roll</strong> is dominated by the pendulum effect. Rolling an airship does not turn it, because buoyant lift stays vertical and no side force appears. A turn requires yaw, and the resulting side force then banks the airship through the pendulum, with \(V\dot\psi/g=\tan\phi\) [N2 §10.6, Eq. 10.14]. Usually no surface is sized for roll.</p>
+<p>Ground handling constitutes a separate design case. An airship is moored by the nose so that it can weathercock; a heavy airship needs a short ground roll, and a light one has to be forced down and ballasted [N2 §10.8].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is not sufficient to check trim only at neutral buoyancy. The cases which determine the size of the elevator are those in which the airship is heavy or light, in a climb or descent, where both the net weight and the pendulum moment act.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Ballonets have now been mentioned twice as a means of control. Their primary function, however, is to accommodate changes of altitude, and their size is one of the largest numbers in the design.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -788,16 +788,16 @@ $$C_{L\alpha,tail}=\frac{2\pi A_T}{2+\sqrt{4+A_T^2(1+\tan^2\Lambda)}}$$
 <p>A ballonet is an air bag inside the envelope, kept at the pressure that holds the hull's shape. As the lifting gas expands with altitude, air is released; on descent blowers force it back. Non-rigid airships usually have two to four, spherical or hemispherical to save weight, so that fore and aft ones can also trim the c.g. [N2 §11.4]. Internal pressure is set about 20 percent above the maximum dynamic pressure.</p>
 <h3>12.2 Sizing</h3>
 <div class="wp-derive">
-<p>Assume gas density follows ambient density (constant pressure difference, equal temperature) and gas mass is fixed. At the ceiling the gas fills the envelope.</p>
+<p>It is assumed that the gas density follows the ambient density (constant pressure difference, equal temperature) and that the gas mass is fixed. At the ceiling the gas fills the envelope.</p>
 $$\rho_{SL}\,Vol_{g,SL}=\rho_{max}\,Vol_{env}$$
-<p>Solve for the sea-level gas volume.</p>
+<p>Solving for the sea-level gas volume</p>
 $$Vol_{g,SL}=Vol_{env}\,\frac{\rho_{max}}{\rho_{SL}}$$
-<p>The ballonets fill the remainder: the minimum [Eq. 11.2a].</p>
+<p>The ballonets fill the remainder, which gives the minimum volume [Eq. 11.2a].</p>
 $$Vol_{ball}=Vol_{env}\left(1-\frac{\rho_{max}}{\rho_{SL}}\right)$$
 </div>
 <p>Real operations add margins: 5 percent that cannot be emptied, 5.8 percent for a 30 °F superheat (\(548.7/518.7-1\)), and 2 to 3 percent for a high-pressure day, about 13 percent in total [N2 §11.4]:</p>
 $$\begin{aligned}\frac{Vol_{ball}}{Vol_{env}}&=1-\sigma+0.13\quad\text{(nominal)}\\ \frac{Vol_{ball}}{Vol_{env}}&=\frac1\sigma-1\quad\text{(conservative)}\end{aligned}$$
-<p>[N2 Eqs. 11.2b, 11.2c]. The recommendation is to choose between the nominal and conservative lines. The names need care: setting \(1-\sigma+0.13=1/\sigma-1\) gives \(\sigma^2-2.13\,\sigma+1=0\), so the two cross at \(\sigma=0.70\). For lower ceilings (\(\sigma\) above 0.70) the "conservative" line is the <em>smaller</em> of the two; at \(\sigma=0.7385\) it gives 0.354 against a nominal 0.391. Read the pair as a band. Above 20,000 ft ballonets become 60 to 70 percent of the volume. Note that \(1/\sigma-1\) is exactly the ratio of ballonet volume to <em>sea-level gas</em> volume; read as a fraction of the envelope it exceeds 100 percent below \(\sigma=0.5\), which cannot be built.</p>
+<p>[N2 Eqs. 11.2b, 11.2c]. The recommendation is to choose between the nominal and conservative lines. The names of these lines require care. Setting \(1-\sigma+0.13=1/\sigma-1\) gives \(\sigma^2-2.13\,\sigma+1=0\), so the two cross at \(\sigma=0.70\). For lower ceilings (\(\sigma\) above 0.70) the "conservative" line is the <em>smaller</em> of the two; at \(\sigma=0.7385\) it gives 0.354 against a nominal 0.391. The pair should be interpreted as defining a band. Above 20,000 ft ballonets become 60 to 70 percent of the volume. Note that \(1/\sigma-1\) is exactly the ratio of ballonet volume to <em>sea-level gas</em> volume; read as a fraction of the envelope it exceeds 100 percent below \(\sigma=0.5\), which cannot be built.</p>
 <figure class="wp-figure wp-tool" id="fig-ballonet">
   <div class="wp-controls">
     <label>Buoyant lift required, lb <output></output><input type="range" data-k="W" min="5000" max="150000" step="1000" value="50000"></label>
@@ -815,22 +815,22 @@ $$\begin{aligned}\frac{Vol_{ball}}{Vol_{env}}&=1-\sigma+0.13\quad\text{(nominal)
 <li><strong>Takeoff.</strong> The buoyancy ratio cannot be too low, or the tail-strike angle limits rotation; only aerodynamic lift and vectored thrust are available to overcome heaviness.</li>
 <li><strong>Landing.</strong> Vectored thrust and an air-cushion landing system can change the acceptable landing buoyancy ratio by 10 to 15 percent.</li>
 <li><strong>Stability.</strong> Hybrids are unstable in pitch like a body of revolution, less unstable in yaw because of their side profile, and have less pendulum stability because they are shallower.</li>
-<li><strong>Ground.</strong> With heaviness of 40 percent or more of unbuoyed weight, landing gear is substantial.</li>
+<li><strong>Ground.</strong> With heaviness of 40 percent or more of unbuoyed weight, a substantial landing gear is required.</li>
 </ul>
 <p>The drag-due-to-lift data of Table 5 are all that is available at the conceptual stage. No good hybrid pitching-moment data appear in the sources read, so a wind-tunnel or CFD programme is needed before preliminary design.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "A hybrid combines the best of both." Below about 40 percent buoyancy it pays an airplane's drag due to lift without enough buoyant lift to repay it [N2 Ch. 12].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The hybrid is already half airplane. Before leaving buoyancy behind, it is worth collecting what the first half established.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "A hybrid combines the best of both." This is not true in all cases. Below about 40 percent buoyancy a hybrid incurs the drag due to lift of an airplane without sufficient buoyant lift to compensate for it [N2 Ch. 12].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The hybrid is already partly an airplane. Before the subject of buoyancy is left, it is useful to collect the results established in the first half of the note.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="stepback">
 <h2>13. Midpoint Review</h2>
-<p>An airship is sized by volume, and volume is sized by weight and ceiling. Its coefficients are referred to \(Vol^{2/3}\), so nothing from an airplane chart can be used until it is re-referenced. Its drag at zero lift is mostly friction on the envelope plus a long list of items hung on it. Its drag due to lift is large unless it is wide. Its inertia includes the air, strongly sideways and weakly along the axis. It is directionally unstable, slowly, and is controlled by rudder, elevator, ballonet air and thrust.</p>
-<p>The second half keeps the same habit of asking what limits each vehicle. The answers change: stall order and propeller effects for light propeller aircraft; vortices and artificial stability for fighters; trim and control for tailless layouts; Reynolds number for models; span for sailplanes; energy for endurance aircraft; and disk loading for anything that hovers.</p>
+<p>An airship is sized by its volume, and the volume is determined by weight and ceiling. Its coefficients are referred to \(Vol^{2/3}\), and consequently nothing taken from an airplane chart can be used until it has been re-referenced. Its drag at zero lift consists mainly of friction on the envelope, together with a long list of items attached to it. Its drag due to lift is large unless the hull is wide. Its inertia includes that of the air, to a large extent for sideways motion and to a small extent along the axis. It is directionally unstable, although the divergence is slow, and it is controlled by rudder, elevator, ballonet air and thrust.</p>
+<p>In the second half the same question is asked, namely what limits each vehicle. The answers are different: stall order and propeller effects for light propeller aircraft; vortices and artificial stability for fighters; trim and control for tailless layouts; Reynolds number for models; span for sailplanes; energy for endurance aircraft; and disk loading for any vehicle which hovers.</p>
 <ul class="wp-steps">
-<li>If a result depends on a reference area, state the area.</li>
-<li>If a result is an optimum, state what was held fixed.</li>
-<li>If a layout saves one penalty, find the one it adds.</li>
+<li>If a result depends on a reference area, the area should be stated.</li>
+<li>If a result is an optimum, the quantities which were held fixed should be stated.</li>
+<li>If a layout removes one penalty, the penalty which it adds should be identified.</li>
 </ul>
 </section>
 
@@ -850,7 +850,7 @@ $$\begin{aligned}\frac{Vol_{ball}}{Vol_{env}}&=1-\sigma+0.13\quad\text{(nominal)
 <tr><th scope="row">Wing-mounted pushers</th><td>Used on the Starship and B-36.</td><td>Very long gear; blade passes through two wakes, losing efficiency and shaking.</td></tr>
 <tr><th scope="row">Pod above fuselage or on tail</th><td>Mostly seaplanes and amphibians.</td><td>At least 18 in. water clearance, preferably a diameter; high thrust line gives nose-down moment with power.</td></tr>
 </tbody></table></div>
-<p>Keep the crew and passengers outside plus or minus 5 degrees of the propeller disk plane in case a blade separates [R §10.4]. Installation effects such as slipstream and cooling are treated in <a href="{{base}}articles/propulsion-integration/">Propulsion Integration</a>.</p>
+<p>The crew and passengers should be kept outside plus or minus 5 degrees of the propeller disk plane in case a blade separates [R §10.4]. Installation effects such as slipstream and cooling are treated in <a href="{{base}}articles/propulsion-integration/">Propulsion Integration</a>.</p>
 <h3>14.2 Asymmetric Power Effects</h3>
 <p><strong>p-effect.</strong> When the disk is at an angle to the flow, as in a climb, the downward-moving blade meets a higher angle of attack and slightly higher speed, so thrust is higher on that side and the aircraft yaws away from it. The rotating propwash also pushes sideways on the fin, adding to the effect. Single-engine aircraft often offset the fin by several degrees [R §4.5].</p>
 <p><strong>Engine out.</strong> It is worst when the running engine has its downward-going blade away from the fuselage; counter-rotating propellers reduce it [R §4.5]. The other remedy is to bring the thrust lines together. Rutan's asymmetric Boomerang separates its propeller tips by only 1 ft laterally [R §23.7].</p>
@@ -867,8 +867,8 @@ $$\begin{aligned}\frac{Vol_{ball}}{Vol_{env}}&=1-\sigma+0.13\quad\text{(nominal)
 <tr><th scope="row">Dihedral and anhedral</th><td>Typical dihedral 2 to 3 degrees, rarely above 5; on a low wing it adds tip clearance.</td><td>Anhedral is typical with high wings.</td></tr>
 </tbody></table></div>
 <p>Strut bracing suits smaller, low-speed, high-wing aircraft, at some drag cost [K §6.3.1].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "A pusher is more efficient because the airplane flies in clean air." The airframe does; the propeller now works in the airframe's wake and loses efficiency, cooling often costs more power, and the aft c.g. usually grows the tails [R §§10.4, 23.5].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The light aircraft avoids the stall. The fighter is designed to work well beyond the angle where an ordinary wing would have given up.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "A pusher is more efficient because the airplane flies in clean air." This is true of the airframe, but the propeller now operates in the wake of the airframe and loses efficiency, cooling often costs more power, and the aft c.g. usually grows the tails [R §§10.4, 23.5].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The light aircraft is designed to avoid the stall. The fighter, by contrast, is designed to operate effectively well beyond the angle of attack at which an ordinary wing would have stalled.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -886,7 +886,7 @@ $$\begin{aligned}\frac{Vol_{ball}}{Vol_{env}}&=1-\sigma+0.13\quad\text{(nominal)
 </tbody></table></div>
 <p>Canard and tailless aircraft must rotate to high angle of attack for takeoff, which rules out swept wings of large or medium aspect ratio because the landing gear would be very long; low-aspect-ratio delta, ogival and sickle wings result, with low subsonic lift-to-drag ratio. The conclusion in the source is that canard and tailless layouts belong on aircraft whose primary mode is supersonic [P Config. §2.6].</p>
 <h3>15.2 Relaxed Stability</h3>
-<p>Here \(dC_m/dC_L\) negative means stable. A typical long-range airliner on a wing-tail layout has about −0.15, which costs 7 to 10 percent of aerodynamic efficiency in trim, 30 percent or more at forward c.g. with a 15 to 20 percent range. Automatic control allows reduced stability (printed as −0.02 to 0.05, the sign appearing once), neutral stability, or instability of 0.07 [P Layout §2.2]. For fighters:</p>
+<p>In this section a negative value of \(dC_m/dC_L\) denotes stability. A typical long-range airliner on a wing-tail layout has about −0.15, which costs 7 to 10 percent of aerodynamic efficiency in trim, 30 percent or more at forward c.g. with a 15 to 20 percent range. Automatic control allows reduced stability (printed as −0.02 to 0.05, the sign appearing once), neutral stability, or instability of 0.07 [P Layout §2.2]. For fighters:</p>
 <div class="wp-table"><table>
 <caption><b>Table 19.</b> Instability values quoted for maneuvering aircraft [P Config. §§2.2 to 2.4]. Positive \(dC_m/dC_L\) is unstable.</caption>
 <thead><tr><th scope="col">Layout and statement</th><th scope="col">\(dC_m/dC_L\)</th></tr></thead>
@@ -898,17 +898,17 @@ $$\begin{aligned}\frac{Vol_{ball}}{Vol_{env}}&=1-\sigma+0.13\quad\text{(nominal)
 </tbody></table></div>
 <p>A c.g. within plus or minus 5 to 10 percent of chord of the optimum costs little trim drag [P Config. §2.2]. Fighters are usually required to keep a nose-down pitching moment of about −0.05 to −0.10 to angles of attack of 90 degrees.</p>
 <h3>15.3 Sustained Load Factor</h3>
-<p>The steady (sustained) load factor is the one at which thrust equals drag, so speed is held [P Combat §2]. It follows from the polar.</p>
+<p>The steady (sustained) load factor is the one at which thrust equals drag, so speed is held [P Combat §2]. It is derived from the polar.</p>
 <div class="wp-derive">
-<p>Level turn: lift is \(n_z\) times the current weight; solve for \(C_L\).</p>
+<p>In a level turn the lift is \(n_z\) times the current weight; this is solved for \(C_L\).</p>
 $$C_L=\frac{n_z\,W}{q\,S}$$
-<p>Thrust equals drag.</p>
+<p>The thrust is equal to the drag.</p>
 $$T=q\,S\left(C_{D0}+\frac{C_L^2}{\pi eA}\right)$$
-<p>Insert \(C_L\) and solve for \(n_z^2\).</p>
+<p>Inserting \(C_L\) and solving for \(n_z^2\)</p>
 $$n_z^2=\frac{\pi eA\,q\,S}{W^2}\left(T-qSC_{D0}\right)$$
-<p>Write \(T=\bar T_0\,\xi\,m_0g\) (sea-level thrust-to-weight times lapse) and \(W=m_0g(1-\kappa\bar m_f)\) after burning fuel.</p>
+<p>The thrust is written \(T=\bar T_0\,\xi\,m_0g\) (sea-level thrust-to-weight times lapse) and the weight after fuel has been burned \(W=m_0g(1-\kappa\bar m_f)\).</p>
 $$\begin{aligned}n_z^2&=\frac{\pi eA\,q}{(1-\kappa\bar m_f)^2\,(m_0g/S)}\\ &\quad\times\left(\bar T_0\,\xi-\frac{q\,C_{D0}}{m_0g/S}\right)\end{aligned}$$
-<p>For high thrust-to-weight, drop the \(C_{D0}\) term, as the source does.</p>
+<p>For high thrust-to-weight the \(C_{D0}\) term is omitted, as in the source.</p>
 $$n_z^2\cong\frac{\bar T_0\,\xi\,\pi eA\,q}{(1-\kappa\bar m_f)^2\,(m_0g/S)}$$
 </div>
 <p>The printed form has no \(q\). Without it the right side has units of area over force, so \(q\) is required. \(\kappa\) is the fraction of fuel consumed, usually taken as 0.5. The group \(\bar T_0A/(m_0g/S)\) is the source's generalised maneuverability indicator, and \(m_0g/(SA)\) its inverse without thrust.</p>
@@ -924,7 +924,7 @@ $$n_z^2\cong\frac{\bar T_0\,\xi\,\pi eA\,q}{(1-\kappa\bar m_f)^2\,(m_0g/S)}$$
 <tr><th scope="row">MiG-29</th><td>wing-tail</td><td>79</td><td>3.4</td><td>23</td></tr>
 <tr><th scope="row">Su-27</th><td>wing-tail</td><td>75</td><td>3.4</td><td>22</td></tr>
 </tbody></table></div>
-<p>The MiG-25 is the interceptor that had no need to keep the ratio small. For preliminary design the source suggests aspect ratio 3.4 to 4.0 with wing loading 300 to 400 daN/m² (63 to 84 lb/ft²), and leading-edge sweep 40 to 45 degrees; the carrier-based F-18 uses 27 degrees for field performance [P Combat §2].</p>
+<p>The MiG-25 is the interceptor for which there was no need to keep the ratio small. For preliminary design the source suggests aspect ratio 3.4 to 4.0 with wing loading 300 to 400 daN/m² (63 to 84 lb/ft²), and leading-edge sweep 40 to 45 degrees; the carrier-based F-18 uses 27 degrees for field performance [P Combat §2].</p>
 <figure class="wp-figure wp-tool" id="fig-gload">
   <div class="wp-controls">
     <label>Takeoff thrust-to-weight <output></output><input type="range" data-k="T" min="0.4" max="1.3" step="0.01" value="1"></label>
@@ -952,10 +952,10 @@ $$C_L=\left(\frac{dC_L}{d\alpha}\right)_{0}\alpha+C_1\,\alpha^2$$
 <tr><th scope="row">LEX sweep, deg</th><td>70 to 80</td><td>70 to 80</td></tr>
 <tr><th scope="row">Horizontal tail area ratio</th><td>0.25 to 0.3</td><td>0.2 to 0.25 (sometimes 0.3)</td></tr>
 </tbody></table></div>
-<p>Lower the horizontal tail below the wing chord plane by 0.1 to 0.25 of the mean aerodynamic chord so the wing wake does not blanket it at high angle of attack [P Combat p. 342]. The parameters were used on the MiG-29, Su-27 and F-16; about 30 LEX variants were studied for the F-16.</p>
+<p>The horizontal tail should be lowered below the wing chord plane by 0.1 to 0.25 of the mean aerodynamic chord so that the wing wake does not blanket it at high angle of attack [P Combat p. 342]. The parameters were used on the MiG-29, Su-27 and F-16; about 30 LEX variants were studied for the F-16.</p>
 <h3>15.5 Vertical Tails at High Angle of Attack</h3>
 <p>At high angle of attack a twin-fin fighter flies in a system of five vortices: two from the wing tips, one from the canopy and two from the LEX [P Combat §3, Fig. 11]. The LEX vortices act most strongly on the fins. Their height depends on the leading-edge deflection: with leading edges drooped, they are pressed toward the upper surface and load the outer face of a fin so as to reduce sideslip.</p>
-<p>A single fin works better at high angle of attack because it is taller, but carries more load and hurts signature, ejection clearance and stowage. Twin-engine fighters mostly use twin fins, and the hard part is placing them in the wakes. Fin aspect ratio raises \(C_{n\beta}\) but hardly raises the angle of attack at which \(C_{n\beta}\) reaches zero; moving the fin aft changes only the arm. A starting point is aspect ratio 1.4, placed as far from the c.g. as possible, with a tail volume coefficient of 0.07 to 0.09 [P Combat pp. 342 to 344].</p>
+<p>A single fin works better at high angle of attack because it is taller, but it carries more load and is detrimental to signature, ejection clearance and stowage. Twin-engine fighters mostly use twin fins, and the principal difficulty lies in placing them in the wakes. Fin aspect ratio raises \(C_{n\beta}\) but hardly raises the angle of attack at which \(C_{n\beta}\) reaches zero; moving the fin aft changes only the arm. A starting point is aspect ratio 1.4, placed as far from the c.g. as possible, with a tail volume coefficient of 0.07 to 0.09 [P Combat pp. 342 to 344].</p>
 <h3>15.6 Maneuver High Lift</h3>
 <div class="wp-table"><table>
 <caption><b>Table 22.</b> High-lift devices used in maneuver [P Combat pp. 338 to 340].</caption>
@@ -971,18 +971,18 @@ $$C_L=\left(\frac{dC_L}{d\alpha}\right)_{0}\alpha+C_1\,\alpha^2$$
 </tbody></table></div>
 <h3>15.7 Area Rule</h3>
 <p>For minimum drag at transonic and subsonic speeds the total cross-sectional area distribution of everything should match that of an equivalent streamlined body. Applied to a wing-body combination, by waisting the fuselage, it cuts the transonic growth in wave drag coefficient by 25 to 30 percent; the benefit fades with Mach number and is practically gone at 1.8 to 2.0. This is for \(C_L\) from 0.05 to 0.5; at higher lift, induced drag dilutes it [P Layout §2.3]. For supersonic design the areas are cut by planes inclined at the Mach cone angle, and the best body moves its maximum section aft.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Sizing the horizontal tail, the LEX or the fins one at a time. The LEX vortex runs through all of them, and its strength changes with edge sharpness and leading-edge droop.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> If a fighter can fly unstable, it can consider removing surfaces altogether. Aircraft without tails show what that buys and what it costs.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> The horizontal tail, the LEX and the fins should not be sized one at a time. The LEX vortex affects all of them, and its strength changes with edge sharpness and leading-edge droop.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> If a fighter can be flown in an unstable condition, the removal of whole surfaces can also be considered. The benefits and penalties of doing so are illustrated by aircraft without tails.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="tailless">
 <h2>16. Tailless Layouts</h2>
-<p>Raymer opens his survey of unusual concepts with a warning worth carrying through the next three chapters: most great ideas fail to deliver, usually for one of three reasons. They add wetted area; they place a lifting surface aft where large flaps cannot be trimmed, so surfaces must grow; or their weight was underestimated [R Ch. 23].</p>
+<p>Raymer opens his survey of unusual concepts with a warning which should be borne in mind throughout the next three chapters: most great ideas fail to deliver, usually for one of three reasons. They add wetted area; they place a lifting surface aft where large flaps cannot be trimmed, so surfaces must grow; or their weight was underestimated [R Ch. 23].</p>
 <h3>16.1 Delta and Double Delta</h3>
 <p>A delta's spars can run straight out from the fuselage, so the load path is direct; the statistical weight equations credit factors of 0.768 on wing weight and 0.774 on fuselage weight. The long, deep root gives volume for fuel and gear and lowers bending stresses, and sweep reduces transonic and supersonic drag [R §23.3]. The long root may leave no room for a conventional tail, forcing a cantilevered tail, a canard or no tail; the low aspect ratio and high sweep often demand a low wing loading. Lippisch retained vertical surfaces, finding directional stability otherwise unattainable. The double delta, with a more highly swept inner panel, handles the shift of the center of lift at high speed; it first appeared on the Draken (1955), and the SR-71's chines make it technically one [R §23.3].</p>
 <h3>16.2 Flying Wing</h3>
-<p>Pitch stability must come from sweep with twist or from a reflexed section; reflexed sections are less efficient and suit slower aircraft. Relaxed stability with active control is a great help, and lets the aircraft take off with trailing-edge surfaces down like flaps. Yaw control usually comes from split surfaces at the tips that make drag, whose response is very nonlinear: nothing at first, then a sudden catch, so the B-2 can hold them slightly open. Combine pitch and roll as elevons; early Horten designs with outboard ailerons and inboard elevators were almost unflyable [R §23.2]. See also <a href="{{base}}articles/empennage-and-controls/">Empennage and Controls</a>.</p>
+<p>Pitch stability must come from sweep with twist or from a reflexed section; reflexed sections are less efficient and suit slower aircraft. Relaxed stability with active control is a great help, and lets the aircraft take off with trailing-edge surfaces down like flaps. Yaw control usually comes from split surfaces at the tips that make drag, whose response is very nonlinear, there being no effect at first and then an abrupt one, so that the B-2 can hold them slightly open. Pitch and roll control should be combined in elevons; early Horten designs with outboard ailerons and inboard elevators were almost unflyable [R §23.2]. See also <a href="{{base}}articles/empennage-and-controls/">Empennage and Controls</a>.</p>
 <p>Torenbeek works an example of a large all-wing airliner of 1,582 m² (17,030 ft²) gross area, almost twice the conventional wing: with the aerodynamic center at about 30 percent of mean chord and the loaded c.g. near 45 percent, the margin is −15 percent, which is unacceptable even with artificial stability [T §5.5.2].</p>
 <h3>16.3 Blended Wing Body</h3>
 <p>The blended wing body (BWB) is essentially a flying wing with a deep center section holding the cabin.</p>
@@ -999,14 +999,14 @@ $$C_L=\left(\frac{dC_L}{d\alpha}\right)_{0}\alpha+C_1\,\alpha^2$$
 <tr><th scope="row">Open problems</th><td>Non-circular pressure cabin and its fatigue; evacuation; airport fit; suited to the largest airliners (about 800 passengers in Raymer)</td><td>[R §23.2; T §5.6]</td></tr>
 </tbody></table></div>
 <p>The same case study gives 25.7 for the all-wing airplane, 24.5 for a hybrid flying wing and 24.0 for a span loader, all at their quoted conditions [T Table 5.2].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Selling a blended wing body on structural weight. In Torenbeek's comparison the empty-weight fraction is slightly worse; fuel and thrust are where it wins [T §5.6.2].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The opposite instinct from removing surfaces is adding them, or adding a second body.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is a mistake to advocate a blended wing body on the ground of structural weight. In Torenbeek's comparison the empty-weight fraction is slightly worse, and the advantages are found in fuel and thrust [T §5.6.2].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The alternative to the removal of surfaces is the addition of surfaces, or of a second body.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="nonplanar">
 <h2>17. Multiple Surfaces and Bodies</h2>
-<p>The vortex-drag theory of nonplanar systems is developed in <a href="{{base}}articles/tips-and-laminar-flow/">Tips and Laminar Flow</a>; here the question is the whole-aircraft trade.</p>
+<p>The vortex-drag theory of nonplanar systems is developed in <a href="{{base}}articles/tips-and-laminar-flow/">Tips and Laminar Flow</a>; the question considered here is the trade for the aircraft as a whole.</p>
 <h3>17.1 Joined Wing</h3>
 <p>A swept-back front wing and a forward-swept rear wing, often rooted on top of the fin, meet to form a truss. Raymer puts the structural weight saving on the order of 30 percent [R §23.8]; studies cited by Torenbeek give 20 to 35 percent of primary structure for some geometries, with the best joint near 70 percent semispan if span is free. The structural box can use 5 to 75 percent of chord instead of 15 to 65 percent, thin sections become possible, and torsional stiffness is high [T §6.6.1]. The span efficiency factor is only 1.05 to 1.10 with tip joints, so minimum vortex drag is 5 to 10 percent below a monoplane of equal span, and 2 to 3 percent with inboard joints. Trim drag can be below 1 percent in cruise, and zero-lift wave drag is lower than a conventional layout of the same sweep. The front wing stalls first; the rear wing is in compression and buckling was critical in a DC-9 class study [T §§6.6.1, 6.6.2]. Raymer stresses that large flaps on the back wing cannot be trimmed [R §23.8].</p>
 <h3>17.2 Box Wing and C-Wing</h3>
@@ -1020,30 +1020,30 @@ $$C_L=\left(\frac{dC_L}{d\alpha}\right)_{0}\alpha+C_1\,\alpha^2$$
 <tr><th scope="row">C-wing [R §23.9; T §6.5.2]</th><td>Nearly boxplane span efficiency at equal span and height; fits an 80 m (262 ft) airport box; the aft tip surfaces may trim for free</td><td>Twisting loads and flutter; in the designers' own comparison weight and performance were inferior up to about 600 passengers</td></tr>
 </tbody></table></div>
 <h3>17.3 Tandem Wing</h3>
-<p>Two wings share the lift. The theoretical induced-drag saving is real only under a condition that is easy to lose.</p>
+<p>Two wings share the lift. The theoretical saving in induced drag is obtained only under a condition which is easily violated.</p>
 <div class="wp-derive">
 <p>Single wing of span \(b\): \(C_{Di}=C_L^2/(\pi eA)\) with \(A=b^2/S\), so area cancels [R Eqs. 12.4, 12.47].</p>
 $$D_{i,1}=\frac{L^2}{\pi e\,q\,b^2}$$
-<p>Each tandem wing carries \(L/2\) on span \(b_t\).</p>
+<p>Each of the tandem wings carries \(L/2\) on a span \(b_t\).</p>
 $$D_{i,each}=\frac{(L/2)^2}{\pi e\,q\,b_t^2}=\frac{L^2}{4\pi e\,q\,b_t^2}$$
-<p>Add the two, equal efficiency and no mutual interference.</p>
+<p>The two are added, assuming equal efficiency and no mutual interference.</p>
 $$D_{i,2}=\frac{L^2}{2\pi e\,q\,b_t^2}$$
-<p>Divide.</p>
+<p>Division gives</p>
 $$\frac{D_{i,2}}{D_{i,1}}=\frac12\left(\frac{b}{b_t}\right)^2$$
 </div>
-<p>The ratio is one half at equal span and one at \(b_t=b/\sqrt2\). At equal span, with the same total area, each wing has twice the aspect ratio of the original, which is heavy and leaves little room inside; a half-scale wing holds about 35 percent of the volume, so two hold about 70 percent [R §§4.5, 23.9]. Then interference turns against it: the rear wing flies in the front wing's downwash, tilting its lift aft; the downwash also destabilises in pitch, so the c.g. must move forward and the rear wing is under-used; and the rear wing cannot use flaps. Separate the wings widely, front low and rear high, and keep the front wing's stalled wake off the rear [R §§4.5, 23.9]. A lifting canard is a tandem wing with a small front surface and inherits the same penalties.</p>
+<p>The ratio is one half at equal span and one at \(b_t=b/\sqrt2\). At equal span, with the same total area, each wing has twice the aspect ratio of the original, which is heavy and leaves little room inside; a half-scale wing holds about 35 percent of the volume, so two hold about 70 percent [R §§4.5, 23.9]. In addition, the effects of interference are unfavourable: the rear wing flies in the front wing's downwash, tilting its lift aft; the downwash also destabilises in pitch, so the c.g. must move forward and the rear wing is under-used; and the rear wing cannot use flaps. The wings should be widely separated, with the front wing low and the rear wing high, and the stalled wake of the front wing should be kept off the rear wing [R §§4.5, 23.9]. A lifting canard is a tandem wing with a small front surface and inherits the same penalties.</p>
 <h3>17.4 Three Surfaces</h3>
 <p>With both a foreplane and an aft tail, trim loads can act in opposite directions and cancel their effect on the total span load, giving in theory the least trim drag [R §4.5]. Torenbeek describes the P.180, where foreplane flaps move with the wing flaps to trim them while the aft tail handles pitch control [T §6.4].</p>
 <h3>17.5 Twin Fuselage</h3>
-<p>Hanging two bodies out along the span puts payload where the lift is. Maximum wing bending moments can be at least 50 percent lower than usual, which raises the optimum span, although torsion then drives much of the center wing [T §6.7]. The cabin skin offers a second saving.</p>
+<p>The placing of two bodies outboard along the span locates the payload where the lift is generated. Maximum wing bending moments can be at least 50 percent lower than usual, which raises the optimum span, although torsion then drives much of the center wing [T §6.7]. The cabin skin offers a second saving.</p>
 <div class="wp-derive">
 <p>Cylinder of diameter \(d\), length \(\ell\), overpressure \(\Delta p\), allowable hoop stress \(\sigma_h\). Hoop balance gives the skin thickness.</p>
 $$t=\frac{d\,\Delta p}{2\sigma_h}$$
-<p>Skin weight is area times thickness times specific weight; with cabin volume \(Q=\pi d^2\ell/4\) [T Eq. 6.6].</p>
+<p>The skin weight is the product of area, thickness and specific weight; with cabin volume \(Q=\pi d^2\ell/4\) [T Eq. 6.6].</p>
 $$W_{skin}=\pi d\ell\,t\,\rho g=2\,Q\,\rho g\,\frac{\Delta p}{\sigma_h}$$
 <p>Two geometrically similar cabins with the same total floor area \(\ell d\): each has length \(\ell/\sqrt2\) and diameter \(d/\sqrt2\).</p>
 $$Q'=\frac{Q}{2\sqrt2}$$
-<p>Two such skins compared with one.</p>
+<p>Comparing two such skins with one</p>
 $$\frac{W_{twin}}{W_{single}}=\frac{2Q'}{Q}=\frac{1}{\sqrt2}=0.71$$
 </div>
 <p>That is a saving of about 29 percent in pressure skin, and similarly for the end bulkheads, for equal floor area. For equal total volume there is no saving, and the twin loses cargo volume. Two narrow bodies also have 15 to 20 percent less wetted area than one wide body with the same seats, for 200 to 400 seats, though the smaller bodies' higher friction coefficient takes some of it back. For a 250 to 300 seat design the comparison was [T Table 6.1, converted from kg and kN]: takeoff weight 341,700 to 295,400 lb (−13.5 percent), operating empty 185,200 to 154,300 lb (−16.7 percent), mission fuel 89,800 to 75,500 lb (−15.9 percent), thrust 2 × 50,000 to 2 × 40,000 lbf (−20 percent).</p>
@@ -1057,8 +1057,8 @@ $$\frac{W_{twin}}{W_{single}}=\frac{2Q'}{Q}=\frac{1}{\sqrt2}=0.71$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 13.</b> Top: tandem induced drag over single-wing induced drag from the derivation above (equal lift, area and efficiency, no interference). Bottom: Raymer's ground-effect factor on \(K\) [R Eq. 12.60], treated in chapter 18.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "A tandem wing halves the induced drag." Only with both wings at the full span of the wing they replace, and before downwash and trim are counted.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The remaining unusual layouts change the direction of sweep, the order of the surfaces, the symmetry, or the stiffness of the wing itself.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "A tandem wing halves the induced drag." This is true only if both wings have the full span of the wing which they replace, and only before downwash and trim are taken into account.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> In the remaining unusual layouts the change is made to the direction of sweep, the order of the surfaces, the symmetry, or the stiffness of the wing itself.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1067,27 +1067,27 @@ $$\frac{W_{twin}}{W_{single}}=\frac{2Q'}{Q}=\frac{1}{\sqrt2}=0.71$$
 <h3>18.1 Forward Sweep</h3>
 <p>Forward sweep gives the same transonic and supersonic benefit as aft sweep, and moves the early separation to the root, keeping ailerons effective [R §23.4]. A conventional structure bends about an axis normal to the wing box, which raises the tip incidence under load: divergence. Composite plies arranged for bend-twist coupling can suppress it with little weight penalty. Other costs remain: the higher maximum lift appears only at high angle of attack, flaps are far aft and more swept at their hinge lines, radar reflections are a problem, and in Raymer's studies a wing of the same size usually has more supersonic drag. A good use is moving the wing box behind the cabin of a small jet [R §23.4]. The mechanics are worked in <a href="{{base}}articles/aeroelasticity/">Aeroelasticity</a>.</p>
 <h3>18.2 Canard Pusher</h3>
-<p>The VariEze combined a canard, a pusher propeller and winglets, and Raymer's point is that the three work only together [R §23.5]. A canard shaped to stall first gives an airplane that resists stall and spin; its upload helps efficiency, but high lift is hard, so wings grow. The pusher moves the c.g. aft, which asks for a swept wing; sweep carries the tips far enough aft to put the vertical surfaces there as winglets. The aircraft's efficiency also owes much to small frontal area and smooth composite skins, features a conventional layout can share. Only a trade study with and without the canard settles it.</p>
+<p>The VariEze combined a canard, a pusher propeller and winglets, and Raymer's point is that the three work only together [R §23.5]. A canard shaped to stall first gives an airplane that resists stall and spin; its upload helps efficiency, but high lift is hard, so wings grow. The pusher moves the c.g. aft, which asks for a swept wing; sweep carries the tips far enough aft to put the vertical surfaces there as winglets. The aircraft's efficiency also owes much to small frontal area and smooth composite skins, features a conventional layout can share. The question can be settled only by a trade study with and without the canard.</p>
 <h3>18.3 Oblique Wing</h3>
 <p>A single straight wing is skewed on a center pivot, one side swept forward and one aft. The box stays straight and so light; the two panels sit at different fuselage stations, so their volumes do not add at one cross section, which matters because wave drag grows with the square of maximum cross-section area [R §23.9, Eq. 12.45]. The aft-swept panel tends to stall first, so a stall limiter is wanted. It seems best for a supersonic transport and is awkward for stealth. For a subsonic transport Raymer reports a higher critical Mach number, a lighter and smaller wing, and the costs of the pivot and gear packaging, without numbers.</p>
 <h3>18.4 Active Aeroelastic Wing</h3>
-<p>The wing box is built deliberately soft in torsion, and fast actuators on leading and trailing edges use air loads to twist it. At low speed the trailing-edge surfaces act as ailerons; at high speed they twist the wing so much that the net force reverses, and the control system uses that. Raymer quotes about 10 percent wing weight saving, which through a higher aspect ratio could cut sized takeoff weight by nearly 20 percent for a supersonic fighter and 10 percent for a transonic transport. A modified F-18, the X-53, made over 50 flights; transport application has not been flight tested [R §23.9]. The B-47, restricted below about 455 knots by aileron reversal, is the problem it turns into a feature.</p>
+<p>The wing box is built deliberately soft in torsion, and fast actuators on leading and trailing edges use air loads to twist it. At low speed the trailing-edge surfaces act as ailerons; at high speed they twist the wing so much that the net force reverses, and the control system uses that. Raymer quotes about 10 percent wing weight saving, which through a higher aspect ratio could cut sized takeoff weight by nearly 20 percent for a supersonic fighter and 10 percent for a transonic transport. A modified F-18, the X-53, made over 50 flights; transport application has not been flight tested [R §23.9]. The B-47, restricted below about 455 knots by aileron reversal, illustrates the problem which this concept converts into a useful property.</p>
 <h3>18.5 Ground Effect</h3>
 <p>Near the surface the drag-due-to-lift factor falls [R Eq. 12.60], with \(h\) the wing height:</p>
 $$\frac{K_{eff}}{K}=\frac{33\,(h/b)^{1.5}}{1+33\,(h/b)^{1.5}}$$
 <div class="wp-derive">
-<p>At one twentieth of the span.</p>
+<p>Consider a height of one twentieth of the span.</p>
 $$(0.05)^{1.5}=0.05\sqrt{0.05}=0.01118$$
-<p>Multiply by 33.</p>
+<p>Multiplying by 33</p>
 $$33\times0.01118=0.369$$
-<p>Divide by one plus itself.</p>
+<p>This quantity is divided by one plus itself.</p>
 $$\frac{K_{eff}}{K}=\frac{0.369}{1.369}=0.27$$
 </div>
 <p>Wing-in-ground-effect craft suit very large sizes, because the height needed to clear waves is a smaller fraction of span. They need a seaplane hull, and often power-augmented ram (jet exhaust blown under the wing) to leave the water. The Soviet KM, 1.1 million lb, first flew in 1966, cruised at about 230 knots and was lost in 1980; Boeing's Pelican study envisaged flight below 50 ft over water. Docking, loading, maintenance and infrastructure must be settled before the design is final [R §23.10].</p>
 <h3>18.6 Asymmetric Layouts</h3>
 <p>A propeller aircraft already flies in an asymmetric flow, so a few designers have used asymmetric geometry to cancel it: the Bv 141 offset its crew pod so that p-effect moved the thrust line toward the centerline, and the Boomerang puts a second engine in a nacelle close beside the fuselage so that either engine can fail with little rudder [R §23.7].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Comparing an unconventional layout, optimised on its best condition, with a conventional one at all conditions. Compare at equal span, equal payload and with trim and landing flaps included.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Layout is only one axis. Size and speed move the whole design into a different Reynolds number, where the section itself behaves differently.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is misleading to compare an unconventional layout, optimised for its most favourable condition, with a conventional one at all conditions. The comparison should be made at equal span and equal payload, with trim and landing flaps included.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Layout is only one of the variables. A change of size and speed places the whole design at a different Reynolds number, at which the behaviour of the section itself is different.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1109,11 +1109,11 @@ $$Re=V_{mph}\,c_{in}\,K$$
 <tr><th scope="row">Slope glider</th><td>12 to 14</td><td>0.75 to 0.88</td><td>8 to 10</td></tr>
 <tr><th scope="row">Soaring glider</th><td>8 to 12</td><td>0.5 to 0.75</td><td>10 to 15</td></tr>
 </tbody></table></div>
-<p>Choose the wing loading from the landing speed that can be flown, then size the area. Stall speed follows from \(L=W\):</p>
+<p>The wing loading should be chosen from the landing speed which can be flown, and the wing area then sized accordingly. The stall speed follows from \(L=W\):</p>
 <div class="wp-derive">
-<p>Lift equals weight at maximum lift.</p>
+<p>At maximum lift the lift is equal to the weight.</p>
 $$W=\tfrac12\rho V_s^2\,S\,C_{Lmax}$$
-<p>Solve for speed.</p>
+<p>Solving for the speed</p>
 $$V_s=\sqrt{\frac{2\,(W/S)}{\rho\,C_{Lmax}}}$$
 <p>At 16 oz/ft² (1 lb/ft²), \(C_{Lmax}=1.0\), sea level.</p>
 $$V_s=\sqrt{\frac{2}{0.002377}}=29\ \text{ft/s}\approx20\ \text{mph}$$
@@ -1140,34 +1140,34 @@ $$C_D=C_{Dmin}+(K'+K'')\,(C_L-C_{Lmin})^2$$
 <tr><th scope="row">Total</th><td></td><td>0.0248</td></tr>
 </tbody></table></div>
 <p>With \(e=0.95\), \(K'=0.0335\); the section gives \(K''=0.0137\), 40 percent of \(K'\) although it is often left out. The polar is \(C_D=0.02484+0.0472\,(C_L-0.7)^2\). At 45 lb gross weight and liftoff at 0.8 of maximum lift, the takeoff speed is 55.6 ft/s (38 mph); with 20 lb static thrust the ground roll is about 159 ft [N-RC].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Using a section polar measured at a few million Reynolds number for a 10 in. chord at 30 mph. Check the test Reynolds number before anything else [N-RC; L].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> A model soaring glider already shows the sailplane's bargain: long span, narrow chord, and the Reynolds number that narrow chord brings.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to use a section polar measured at a few million Reynolds number for a 10 in. chord at 30 mph. The test Reynolds number should be checked before any other matter [N-RC; L].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A model soaring glider already exhibits the characteristic compromise of the sailplane, namely a long span, a narrow chord and the Reynolds number which results from that narrow chord.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="sailplanes">
 <h2>20. Sailplanes</h2>
 <h3>20.1 Significance</h3>
-<p>A glider is the clearest case of a single driver. Its long, narrow wings serve endurance and glide at low speed, although structural and cost engineers would prefer shorter ones [S Ch. 1]. Competition sailplanes have takeoff wing loadings of 7 to 12 lb/ft² (ASW 17) [N Table 6.1], and high-performance types reach wetted aspect ratios as high as 12 and maximum lift-to-drag ratios of 50 or more [R §3.4].</p>
+<p>The glider provides the clearest example of a design governed by a single requirement. Its long, narrow wings serve endurance and glide at low speed, although structural and cost engineers would prefer shorter ones [S Ch. 1]. Competition sailplanes have takeoff wing loadings of 7 to 12 lb/ft² (ASW 17) [N Table 6.1], and high-performance types reach wetted aspect ratios as high as 12 and maximum lift-to-drag ratios of 50 or more [R §3.4].</p>
 <h3>20.2 Wetted Span</h3>
 <div class="wp-derive">
-<p>Parabolic polar maximum, as in chapter 8 [N Eq. 3.10a].</p>
+<p>The maximum for a parabolic polar, as in chapter 8, is [N Eq. 3.10a].</p>
 $$\left(\frac LD\right)_{max}=\frac{1}{\sqrt{4\,C_{D0}K}}$$
-<p>Subsonic estimate of zero-lift drag [N Eq. 2.24] and the induced factor.</p>
+<p>The subsonic estimate of zero-lift drag [N Eq. 2.24] and the induced factor are</p>
 $$\begin{gathered}C_{D0}\approx1.25\,C_F\frac{S_{wet}}{S}\\ K=\frac{S}{\pi e\,b^2}\end{gathered}$$
-<p>Multiply; the reference area cancels.</p>
+<p>On multiplication the reference area cancels.</p>
 $$4\,C_{D0}K=\frac{5\,C_F\,S_{wet}}{\pi e\,b^2}$$
-<p>Invert and take the root [N Eq. 2.33].</p>
+<p>Inverting and taking the root [N Eq. 2.33]</p>
 $$\left(\frac LD\right)_{max}=\sqrt{\frac{\pi e}{5\,C_F}}\;\frac{b}{\sqrt{S_{wet}}}$$
 </div>
 <p>So maximum lift-to-drag ratio rises with span over the square root of wetted area, scaled by the ratio of efficiency to friction coefficient. Sailplanes lie on the upper line of that correlation: high span efficiency, low friction, and essentially no interference or excrescence drag [N Ch. 2]. Raymer's version is \((L/D)_{max}=K_{LD}\sqrt{A_{wet}}\), with \(A_{wet}=b^2/S_{wet}\) and \(K_{LD}\) = 15 for sailplanes [R Eq. 3.12]; at \(A_{wet}=12\) this gives 52. The other coefficients in his list are 15.5 for civil jets, 14 for military jets, 11 for retractable propeller aircraft, 9 for fixed-gear, and 13 for high-aspect-ratio aircraft.</p>
 <h3>20.3 Penalties</h3>
-<p>Long span places lift far outboard, raising root bending moments, and the wing must also be stiff in torsion [L Ch. 5]. A narrow chord means a low Reynolds number and a section designed for it. Adverse yaw grows with span [S §8.1.4]. And in a turn the inner tip flies noticeably slower than the aircraft [S Eqs. 8.6, 8.7]:</p>
+<p>Long span places lift far outboard, raising root bending moments, and the wing must also be stiff in torsion [L Ch. 5]. A narrow chord means a low Reynolds number and a section designed for it. Adverse yaw grows with span [S §8.1.4]. In a turn, moreover, the inner tip flies noticeably slower than the aircraft [S Eqs. 8.6, 8.7]:</p>
 $$V_{in}=V\left(1-\frac{b}{2R}\cos\phi\right)$$
 $$V_{out}=V\left(1+\frac{b}{2R}\cos\phi\right)$$
 <p>Sobester's example, converted: a glider of 65.6 ft (20 m) span in a 45 degree turn of 246 ft (75 m) radius, indicating 50 knots, sees about 45 knots at the inner tip and 55 at the outer. High aspect ratio with low wing loading therefore invites tip stall on the slow side, often followed by a spin. Since stall-limited load factor goes with dynamic pressure at that tip, it is reduced by the square of the speed ratio [S Eq. 8.9].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "More aspect ratio always means more lift-to-drag ratio." The predictor is span squared over <em>wetted</em> area, at the Reynolds number and surface finish that can actually be held, and span costs structure.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Take the crew off and the endurance wing can be carried much farther than a sailplane pilot would sit for.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "More aspect ratio always means more lift-to-drag ratio." This statement is not correct. The appropriate predictor is the square of the span divided by the <em>wetted</em> area, at the Reynolds number and surface finish which can actually be maintained, and it should be noted that an increase of span incurs a structural penalty.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> If the crew is removed, the endurance wing can be exploited for flights of much longer duration than a sailplane pilot would be willing to sit through.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1186,7 +1186,7 @@ $$V_{out}=V\left(1+\frac{b}{2R}\cos\phi\right)$$
 <tr><th scope="row">Cruise missile</th><td>above 1,000 lb</td><td>Harpoon, Tomahawk</td></tr>
 </tbody></table></div>
 <h3>21.2 Design Drivers</h3>
-<p>The physics is unchanged; the drivers move. Removing the crew saves less than might be hoped, because cooling is often set by avionics, which may increase. A careful sizing study may show 10 to 30 percent lower takeoff weight, and the layout benefits from having no cockpit; Raymer suggests entering 0.5 to 0.7 crew members in his weight equations to cover the systems that remain. Safety of people on the ground limits how far redundancy and strength margins can be removed. Launch and recovery open many options. An air-combat vehicle could have a load factor limit double what a pilot tolerates [R §23.11]. Predator is about 1,900 lb at about 110 knots with over 40 hours; Global Hawk 25,600 lb at takeoff, 16,566 nmi total range, cruising at 65,000 ft [R §23.11].</p>
+<p>The physics is unchanged, but the factors which drive the design are different. Removing the crew saves less than might be hoped, because cooling is often set by avionics, which may increase. A careful sizing study may show 10 to 30 percent lower takeoff weight, and the layout benefits from having no cockpit; Raymer suggests entering 0.5 to 0.7 crew members in his weight equations to cover the systems that remain. Safety of people on the ground limits how far redundancy and strength margins can be removed. Launch and recovery open many options. An air-combat vehicle could have a load factor limit double what a pilot tolerates [R §23.11]. Predator is about 1,900 lb at about 110 knots with over 40 hours; Global Hawk 25,600 lb at takeoff, 16,566 nmi total range, cruising at 65,000 ft [R §23.11].</p>
 <h3>21.3 High Altitude, Long Endurance</h3>
 <p>Both a low wing loading (a large wing) and a large fuel fraction are required [N §6.7]. Table 6.1 gives takeoff wing loading of 25 to 50 lb/ft² for hydrocarbon types and 0.5 to 3.0 lb/ft² for solar ones.</p>
 <div class="wp-table"><table>
@@ -1203,19 +1203,19 @@ $$V_{out}=V\left(1+\frac{b}{2R}\cos\phi\right)$$
 <tr><th scope="row">Tail areas, ft²</th><td>aft tail</td><td>558 horizontal, 225 vertical</td></tr>
 </tbody></table></div>
 <div class="wp-derive">
-<p>Global Hawk at the start of loiter: dynamic pressure 48 lb/ft² and the book's optimum \(C_L\) of 0.91.</p>
+<p>For Global Hawk at the start of loiter the data are a dynamic pressure of 48 lb/ft² and the book's optimum \(C_L\) of 0.91.</p>
 $$W/S=q\,C_L=48\times0.91=43.7\ \text{lb/ft}^2$$
-<p>The solar design flies at 115 ft/s where \(q=1.29\) lb/ft².</p>
+<p>The solar design flies at 115 ft/s, at which \(q=1.29\) lb/ft².</p>
 $$W/S=1.29\times1.33=1.72\ \text{lb/ft}^2$$
-<p>Its drag and the power to overcome it (propeller 0.85, motor 0.97).</p>
+<p>Its drag, and the power required to overcome it (propeller 0.85, motor 0.97), are</p>
 $$D=\frac{4800}{42}=114\ \text{lb}$$
 $$P=\frac{114\times115}{550}\times\frac{0.745}{0.85\times0.97}=21.6\ \text{kW}$$
 </div>
 <p>The solar polar is reproduced exactly by the cambered form with \(C_{Dmin}=0.0085\), \(K'=0.0127\), \(K''=0.002\) and \(C_{Lmin}=1.0\): maximum lift-to-drag 48 at \(C_L=0.845\), and 42 at \(C_L=1.33\), the best-loiter point. For Global Hawk the listed values did not reproduce the quoted maximum of about 36 at \(C_L\) 0.91 here, so only the wing-loading arithmetic is relied on.</p>
 <h3>21.4 Section and Trim</h3>
 <p>The Global Hawk's aft-loaded LRN 1015 section (about 15 percent thick) was designed for laminar flow to about 55 percent chord at a section lift near 0.9; its nose-down moment is trimmed by the aft tail without giving up wing lift. The tailless Polecat used the JW 1416 (about 16 percent), designed for a low <em>positive</em> moment at the same lift [N §7.3]. Nicolai also records the Helios solar flying wing (247 ft span, aspect ratio 31, 1.04 lb/ft²), which flew at \(C_L\) 0.5 for lack of a tail to trim a higher value, and broke up in turbulence in 2003 after taking an unexpected high-dihedral shape [N §6.7].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "No pilot, so no margins." The margins that protect the crew may go; those that protect people underneath, and the aircraft's own flexible structure, may not.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Every vehicle so far uses forward speed to make most of its lift, or gas to avoid needing it. The last class must hold itself up by throwing air downward from a standstill.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "No pilot, so no margins." This inference is unsound. The margins which protect the crew may be removed, but those which protect people on the ground, and those which protect the flexible structure of the aircraft itself, may not.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> All of the vehicles considered so far either use forward speed to produce most of their lift or use a lifting gas to avoid the need for it. The last class must support itself by accelerating air downward while stationary.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1225,19 +1225,19 @@ $$P=\frac{114\times115}{550}\times\frac{0.745}{0.85\times0.97}=21.6\ \text{kW}$$
 <p>Two loadings dominate rotorcraft and propeller VTOL design: power loading \(W/P\) (a big number means a small engine) and disk loading \(W/S\) with \(S\) the rotor disk area [R §21.4]. In regulatory terms a rotorcraft depends principally on rotor lift, while <em>powered-lift</em> is heavier-than-air aircraft capable of vertical takeoff and landing and low-speed flight on engine-driven lift or thrust, and on nonrotating airfoils in horizontal flight (paraphrased from [14 CFR 1.1], read 2026-11-29). The FAA's 2024 rule, effective January 21, 2025, created SFAR No. 120 in 14 CFR part 194 for powered-lift pilot certification and operations, with a ten-year life; type certification is by special class under §21.17(b) [FR 2024-24886, read 2026-11-29].</p>
 <h3>22.2 Momentum Theory</h3>
 <div class="wp-derive">
-<p>Hovering disk: induced speed \(v_i\) at the disk, \(v_2\) far below. Thrust is mass flow times speed change [R Eq. 21.1].</p>
+<p>Consider a hovering disk, with induced speed \(v_i\) at the disk and \(v_2\) far below. The thrust is the mass flow multiplied by the change of speed [R Eq. 21.1].</p>
 $$T=(\rho\,v_i S)\,v_2$$
-<p>Power at the disk is thrust times speed there.</p>
+<p>The power at the disk is the product of the thrust and the speed at that station.</p>
 $$P=T\,v_i=\rho\,S\,v_i^2\,v_2$$
-<p>It must equal the kinetic energy given to the stream each second.</p>
+<p>This power must be equal to the kinetic energy imparted to the stream each second.</p>
 $$P=\tfrac12(\rho\,v_iS)\,v_2^2$$
-<p>Equate: the disk sees half the final downwash.</p>
+<p>Equating the two shows that the speed at the disk is half the final downwash.</p>
 $$v_i=\frac{v_2}{2}$$
-<p>Substitute into the thrust and solve [Eqs. 21.6, 21.7].</p>
+<p>Substituting into the expression for thrust and solving [Eqs. 21.6, 21.7].</p>
 $$\begin{gathered}T=2\rho Sv_i^2\\ v_i=\sqrt{\frac{T/S}{2\rho}}\end{gathered}$$
-<p>Ideal thrust per horsepower [Eqs. 21.8, 21.9].</p>
+<p>The ideal thrust per horsepower is [Eqs. 21.8, 21.9]</p>
 $$\frac{T}{hp_{ideal}}=550\sqrt{\frac{2\rho}{T/S}}$$
-<p>Measure of merit \(M\) is ideal over actual power, typically 0.6 to 0.8 [Eq. 21.10].</p>
+<p>The measure of merit \(M\) is the ratio of ideal to actual power, typically 0.6 to 0.8 [Eq. 21.10].</p>
 $$\frac{T}{hp}=550\,M\sqrt{\frac{2\rho}{T/S}}$$
 </div>
 <p>Add about 3 percent to the disk loading for downwash on the fuselage. Real losses are about 6 percent for nonuniform inflow, up to 30 percent for blade profile drag, 3 percent at the tips and under 1 percent in the slipstream, so thrust is typically 83 percent or less of ideal. A tail rotor adds 14 to 22 percent of main rotor power, and mechanical efficiency is about 0.97 [R §21.5]. In ground effect a helicopter gains about 5 percent thrust at half a rotor diameter up and 18 percent at one fifth.</p>
@@ -1292,16 +1292,16 @@ $$\frac{T}{hp}=550\,M\sqrt{\frac{2\rho}{T/S}}$$
 </ul>
 <p>Cruise energy follows directly from the effective lift-to-drag ratio.</p>
 <div class="wp-derive">
-<p>With \(P=WV/(L/D_e)\), propulsive efficiency \(\eta\) and range \(R\) [NASA UAM Eq. 2].</p>
+<p>The relation is written with \(P=WV/(L/D_e)\), propulsive efficiency \(\eta\) and range \(R\) [NASA UAM Eq. 2].</p>
 $$E_{cruise}=\frac{P\,R}{\eta\,V}=\frac{W\,R}{\eta\,(L/D_e)}$$
-<p>Electric quadrotor, 7,221 lb, 75 nmi (455,700 ft), \(L/D_e=5.8\).</p>
+<p>For the electric quadrotor the data are 7,221 lb, 75 nmi (455,700 ft), \(L/D_e=5.8\).</p>
 $$\frac{7221\times455{,}700}{5.8}=5.67\times10^8\ \text{ft·lbf}$$
-<p>Divide by \(2.655\times10^6\) ft·lbf per kWh, then by a chosen \(\eta=0.85\).</p>
+<p>This is divided by \(2.655\times10^6\) ft·lbf per kWh, and then by a chosen \(\eta=0.85\).</p>
 $$\frac{214\ \text{kWh}}{0.85}=251\ \text{kWh}$$
 </div>
 <p>The listed 1,742 lb (790 kg) battery at 400 Wh/kg holds about 316 kWh, which must also cover hover and reserve. The estimate is of the right size; it is not a reconstruction of NASA's sizing.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "Disk loading should be as low as possible." It minimises hover power and nothing else. Rotor weight, forward drag, speed limits and, for electric aircraft, the structure holding many rotors all push the other way.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> That completes the tour. The summary gathers the starting numbers and the things the sources did not settle.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Disk loading should be as low as possible." This statement considers only one aspect of the design, since a low disk loading minimises hover power and nothing else. Rotor weight, forward drag, speed limits and, for electric aircraft, the structure supporting many rotors all act in the opposite direction.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> This completes the survey of vehicle classes. The summary collects the starting values and the questions which were not settled by the sources.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1354,7 +1354,7 @@ $$\frac{214\ \text{kWh}}{0.85}=251\ \text{kWh}$$
 <caption><b>Table 32.</b> Disagreements, misprints and conventions that need care.</caption>
 <thead><tr><th scope="col">Topic</th><th scope="col">One says</th><th scope="col">Check or other view</th></tr></thead>
 <tbody>
-<tr><th scope="row">Hydrogen and helium</th><td>N2 Ch. 2 text: hydrogen 0.01114, helium 0.00562 lb/ft³</td><td>Table 2.2 has them the other way round; the table is right</td></tr>
+<tr><th scope="row">Hydrogen and helium</th><td>N2 Ch. 2 text: hydrogen 0.01114, helium 0.00562 lb/ft³</td><td>Table 2.2 gives the values interchanged; the table is correct</td></tr>
 <tr><th scope="row">Air constant</th><td>N2 sample problems print 0.1875</td><td>0.01875 gives the printed results</td></tr>
 <tr><th scope="row">Superheat and humidity</th><td>1.3 and 0.3 percent</td><td>Printed lifts give 1.5 and 0.4 percent</td></tr>
 <tr><th scope="row">Helmbold step</th><td>\(\tan^2\Lambda\approx1\)</td><td>The result needs \(\approx0\)</td></tr>

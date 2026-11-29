@@ -9,7 +9,7 @@
 <main class="wp">
   <header class="wp-hero">
     <!-- @byline -->
-    <p class="wp-lede">Every number in an aircraft design starts as a prediction. Some of them are later measured on a scale model, a few are measured on the aircraft itself, and a short list of them must be shown to a certifying authority before anyone may sell a seat. This note follows a number along that road: how a tunnel can stand in for flight and where it cannot, how far computed drag can be trusted, what the rules require of speeds, distances and handling, and how a design process is arranged so that the answers arrive before they are too expensive to act on.</p>
+    <p class="wp-lede">Every number in an aircraft design begins as a prediction. Some of these numbers are later measured on a scale model, a few are measured on the aircraft itself, and a short list of them must be shown to a certifying authority before anyone may sell a seat. This note treats the successive stages through which such a number passes. It considers the conditions under which a wind tunnel can represent flight and those under which it cannot, the extent to which computed drag can be trusted, the requirements which the rules place on speeds, distances and handling, and the arrangement of a design process so that the answers are obtained before they become too expensive to act upon.</p>
   </header>
 
   <div class="wp-shell">
@@ -47,9 +47,9 @@
 <!-- ============================================================ -->
 <section id="hook">
 <h2>1. Overview</h2>
-<p>A prediction made at the conceptual stage is typically good to about 5 percent [T §1.3.1]. A transport aircraft is sold with binding performance guarantees long before it has flown [T §1.3.2]. Between those two facts lies the subject of this note. Somebody has to turn an estimate into a measured quantity, somebody has to decide how much of the remaining doubt to carry as margin, and somebody has to show an authority that the finished aircraft meets rules written in terms of speeds, gradients, forces and distances.</p>
-<p>The three activities are usually taught apart, as wind tunnel testing, regulations and design management. They belong together. A rule defines the stall speed in a particular way, so the flight test measures it that way, so the sizing calculation had better use it that way, so the tunnel database had better report maximum lift in a form that can be converted to it. A single inconsistent definition anywhere in that line can cost several percent of wing area.</p>
-<p>The aim is practical. Each topic is stated, its importance explained, its method worked through, its usual mistake named and its link to the next topic drawn. Where a rule is quoted it was read from the current text of Title 14 of the Code of Federal Regulations on 2026-11-29, as reproduced by the Cornell Legal Information Institute, and paraphrased. Rules change; read the current section before designing to it.</p>
+<p>A prediction made at the conceptual stage is typically good to about 5 percent [T §1.3.1]. A transport aircraft is sold with binding performance guarantees long before it has flown [T §1.3.2]. The subject of this note lies between these two facts. An estimate has to be turned into a measured quantity, a decision has to be made on how much of the remaining uncertainty is to be carried as margin, and it has to be shown to an authority that the finished aircraft meets rules which are written in terms of speeds, gradients, forces and distances.</p>
+<p>These three activities are usually taught separately, as wind tunnel testing, regulations and design management, although they belong together. A rule defines the stall speed in a particular way, and the flight test therefore measures it in that way. The sizing calculation should consequently use the same definition, and the tunnel database should report maximum lift in a form which can be converted to it. A single inconsistent definition at any point in this sequence can cost several percent of wing area.</p>
+<p>The aim of the note is practical. For each topic a statement is given, its importance is explained, its method is worked through, the usual mistake is identified and the connection with the following topic is indicated. Where a rule is quoted it was read from the current text of Title 14 of the Code of Federal Regulations on 2026-11-29, as reproduced by the Cornell Legal Information Institute, and paraphrased. It should be noted that rules change, and the current section should be read before any design is made to it.</p>
 <aside class="wp-notation">
 <h3>Nomenclature</h3>
 <dl>
@@ -90,23 +90,23 @@
 <!-- ============================================================ -->
 <section id="map">
 <h2>2. Evidence Map</h2>
-<p>This note sits at the end of the series. The earlier notes set targets and shape the aircraft: <a href="{{base}}articles/requirements/">requirements</a>, <a href="{{base}}articles/analysis-theory/">analysis theory</a>, <a href="{{base}}articles/airfoils/">airfoils</a>, <a href="{{base}}articles/wing-planform-twist-thickness/">wing planform</a>, <a href="{{base}}articles/high-lift/">high lift</a>, <a href="{{base}}articles/stall/">stall</a> and the rest. What remains is to prove the result.</p>
+<p>This note is placed at the end of the series. The earlier notes are concerned with setting targets and shaping the aircraft: <a href="{{base}}articles/requirements/">requirements</a>, <a href="{{base}}articles/analysis-theory/">analysis theory</a>, <a href="{{base}}articles/airfoils/">airfoils</a>, <a href="{{base}}articles/wing-planform-twist-thickness/">wing planform</a>, <a href="{{base}}articles/high-lift/">high lift</a>, <a href="{{base}}articles/stall/">stall</a> and the rest. The remaining task is to prove the result.</p>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/evidence -->
   <ol class="wp-flow" aria-label="Chain of evidence"><li>Requirement</li><li>Prediction</li><li>Tunnel test</li><li>Flight test</li><li>Certificate</li></ol>
-  <p class="wp-flow-loop">A flight result that disagrees sends the work back to prediction.</p>
-  <figcaption><b>Figure 1.</b> The chain of evidence followed by this note. The dashed return is expected: aircraft are often modified in flight test [R §12.4].</figcaption>
+  <p class="wp-flow-loop">A flight result which disagrees with the prediction requires the work to be returned to the prediction stage.</p>
+  <figcaption><b>Figure 1.</b> The chain of evidence which is followed in this note. The dashed return path is to be expected, since aircraft are often modified in flight test [R §12.4].</figcaption>
 </figure>
-<p>Chapters 3 to 9 deal with testing and prediction: similarity, models, corrections, computational fluid dynamics (CFD), flight test and margin. After a pause, chapters 11 to 16 deal with certification. Chapters 17 to 19 describe the process that schedules all of this, and the last chapter ties it back to the earlier notes.</p>
+<p>Chapters 3 to 9 deal with testing and prediction: similarity, models, corrections, computational fluid dynamics (CFD), flight test and margin. Following a midpoint review, chapters 11 to 16 deal with certification. Chapters 17 to 19 describe the process by which all of this work is scheduled, and the last chapter relates it to the earlier notes.</p>
 </section>
 
 <!-- ============================================================ -->
 <section id="data">
 <h2>3. Data Sources</h2>
 <h3>3.1 Definition</h3>
-<p>Aerodynamic information about a new aircraft comes from three places. <strong>Prediction</strong> covers handbook build-ups, linear panel codes and, today, solutions of the Reynolds-averaged Navier-Stokes (RANS) equations. The <strong>wind tunnel</strong> gives forces, moments and surface pressures on a scale model. <strong>Flight test</strong> gives the behaviour of the real structure at the real Reynolds number, but through a narrow window.</p>
+<p>Aerodynamic information about a new aircraft is obtained from three sources. <strong>Prediction</strong> covers handbook build-ups, linear panel codes and, today, solutions of the Reynolds-averaged Navier-Stokes (RANS) equations. The <strong>wind tunnel</strong> gives forces, moments and surface pressures on a scale model. <strong>Flight test</strong> gives the behaviour of the real structure at the real Reynolds number, but only over a restricted range of observation.</p>
 <h3>3.2 Significance</h3>
-<p>The three do not answer the same question, so none replaces another. Torenbeek's view is that computer simulation cannot always be relied on for operational properties, and that design validation therefore needs extensive wind tunnel testing and structural model testing, so that achieved performance is no more than a few percent off the requirements [T §1.3.2]. Nicolai places parametric tunnel testing in preliminary design [N §1.6].</p>
+<p>The three sources do not answer the same question, and consequently none of them replaces another. Torenbeek's view is that computer simulation cannot always be relied on for operational properties, and that design validation therefore needs extensive wind tunnel testing and structural model testing, so that achieved performance is no more than a few percent off the requirements [T §1.3.2]. Nicolai places parametric tunnel testing in preliminary design [N §1.6].</p>
 <div class="wp-table"><table>
 <caption><b>Table 1.</b> Stated limits of each data source.</caption>
 <thead><tr><th scope="col">Source</th><th scope="col">Supplies</th><th scope="col">Limit as stated</th></tr></thead>
@@ -120,9 +120,9 @@
 </tbody>
 </table></div>
 <h3>3.3 Method</h3>
-<p>Raymer's description of what CFD is for is a good working rule. It does not make the tunnel unnecessary, but it lets the designer see the whole flowfield at full-scale Reynolds number and so understand why a shape behaves as it does. His example is the installation of a large high-bypass engine close under the Boeing 737 wing, where computation showed that what had been called interference drag was an induced-drag effect of the disturbed spanwise lift [R §12.7]. The practical division of labour is to use computation for shapes and increments, the tunnel for the database, and flight test for what neither can reach.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> A database in which numbers have lost their origin. A lift curve that is part tunnel, part computation and part guess, with no tag saying which is which, will be used for loads and performance with equal confidence in every part.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Tag every aerodynamic number with its source and condition. The tunnel comes first, and the first question about a tunnel is what it can imitate.</p></div>
+<p>Raymer's description of the purpose of CFD provides a good working rule. CFD does not make the tunnel unnecessary, but it enables the designer to see the whole flowfield at full-scale Reynolds number and so understand why a shape behaves as it does. His example is the installation of a large high-bypass engine close under the Boeing 737 wing, where computation showed that what had been called interference drag was an induced-drag effect of the disturbed spanwise lift [R §12.7]. In the practical division of labour, computation is used for shapes and increments, the tunnel for the database, and flight test for those quantities which neither of the other two can provide.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> The error is a database in which the origin of the numbers has been lost. A lift curve which is derived partly from the tunnel, partly from computation and partly from guesswork, with no tag to indicate which is which, will be used for loads and performance with equal confidence in every part.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Every aerodynamic number should be tagged with its source and condition. The wind tunnel is considered first, and the first question concerning a tunnel is what conditions of flight it is able to reproduce.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -131,12 +131,12 @@
 <h3>4.1 Definition</h3>
 <p>Two flows are similar when the equations that govern them, written in dimensionless form, are identical and the shapes are geometrically alike. For incompressible viscous flow only one parameter survives, the Reynolds number [S §§2.1.1, 2.1.2].</p>
 <h3>4.2 Reynolds Number</h3>
-<p>Start from the equation for the transport of vorticity \(\boldsymbol\Omega=\nabla\times\mathbf v\) [S Eq. 2.1]:</p>
+<p>The starting point is the equation for the transport of vorticity \(\boldsymbol\Omega=\nabla\times\mathbf v\) [S Eq. 2.1]:</p>
 $$\begin{aligned}\frac{\partial\boldsymbol\Omega}{\partial t}&+\nabla\times(\boldsymbol\Omega\times\mathbf v)\\&=\frac{\mu}{\rho}\nabla^2\boldsymbol\Omega\end{aligned}$$
 <div class="wp-derive">
-<p>Measure lengths in units of \(L\), velocities in units of \(V\) and time in units of \(L/V\); primes mark the dimensionless quantities [S Eqs. 2.3 to 2.8]</p>
+<p>Lengths are measured in units of \(L\), velocities in units of \(V\) and time in units of \(L/V\); primes denote the dimensionless quantities [S Eqs. 2.3 to 2.8]</p>
 $$\begin{aligned}x&=x'L,\quad \mathbf v=\mathbf v'V,\\ t&=t'\frac{L}{V},\quad \nabla=\frac{\nabla'}{L}\end{aligned}$$
-<p>Vorticity is a derivative of velocity, so it carries \(V/L\)</p>
+<p>Since vorticity is a derivative of velocity, it carries the factor \(V/L\)</p>
 $$\boldsymbol\Omega=\frac{V}{L}\,\nabla'\times\mathbf v'=\frac{V}{L}\,\boldsymbol\Omega'$$
 <p>Time term: one \(V/L\) from the derivative and one from the vorticity</p>
 $$\frac{\partial\boldsymbol\Omega}{\partial t}=\frac{V^2}{L^2}\frac{\partial\boldsymbol\Omega'}{\partial t'}$$
@@ -144,14 +144,14 @@ $$\frac{\partial\boldsymbol\Omega}{\partial t}=\frac{V^2}{L^2}\frac{\partial\bol
 $$\begin{aligned}&\nabla\times(\boldsymbol\Omega\times\mathbf v)\\&\quad=\frac{V^2}{L^2}\nabla'\times(\boldsymbol\Omega'\times\mathbf v')\end{aligned}$$
 <p>Viscous term: \(1/L^2\) from two derivatives and \(V/L\) from the vorticity</p>
 $$\frac{\mu}{\rho}\nabla^2\boldsymbol\Omega=\frac{\mu V}{\rho L^3}\nabla'^2\boldsymbol\Omega'$$
-<p>Insert all three and divide every term by \(V^2/L^2\)</p>
+<p>All three terms are inserted, and every term is divided by \(V^2/L^2\)</p>
 $$\begin{aligned}\frac{\partial\boldsymbol\Omega'}{\partial t'}&+\nabla'\times(\boldsymbol\Omega'\times\mathbf v')\\&=\frac{\mu V}{\rho L^3}\cdot\frac{L^2}{V^2}\,\nabla'^2\boldsymbol\Omega'\end{aligned}$$
-<p>Simplify the coefficient and name its inverse [S Eqs. 2.9, 2.10]</p>
+<p>The coefficient is simplified and its inverse is given a name [S Eqs. 2.9, 2.10]</p>
 $$\frac{\mu}{\rho VL}=\frac{1}{Re},\qquad Re=\frac{\rho VL}{\mu}$$
 </div>
-<p>The size of the body appears nowhere except in that one coefficient. A small model therefore reproduces the full-scale flow if the speed is raised, the density raised or the viscosity lowered until \(Re\) matches. The argument holds only at low speed; Sobester limits it to below about Mach 0.6, because compressibility was left out of the starting equation [S §2.1.2]. Above that, Mach number must be matched as well.</p>
+<p>The size of the body appears nowhere except in that one coefficient. A small model therefore reproduces the full-scale flow if the speed is raised, the density is raised or the viscosity is lowered until \(Re\) matches. The argument holds only at low speed; Sobester limits it to below about Mach 0.6, because compressibility was left out of the starting equation [S §2.1.2]. Above this value the Mach number must be matched as well.</p>
 <h3>4.3 Pressure and Temperature</h3>
-<p>A tunnel does not set Reynolds number directly. It sets pressure, temperature and Mach number, and the model carries a load proportional to dynamic pressure. How are the two related?</p>
+<p>A tunnel does not set Reynolds number directly. It sets pressure, temperature and Mach number, and the model carries a load proportional to dynamic pressure. The relation between Reynolds number and this load is derived below.</p>
 <div class="wp-derive">
 <p>Gas law and speed of sound [K Eqs. 3.12, 3.15]</p>
 $$\rho=\frac{p}{RT_{abs}},\qquad V=M\sqrt{\gamma RT_{abs}}$$
@@ -168,7 +168,7 @@ $$\frac{Re}{q}=\frac{2L}{\sqrt{\gamma}\,M\,\mu\sqrt{RT_{abs}}}$$
 </div>
 <p>At fixed Mach number and model size, the ratio of Reynolds number to load depends only on temperature. Cooling the gas lowers both \(\mu\) and \(\sqrt{T_{abs}}\), so Reynolds number rises without raising the load on the model. This is the reason for a cryogenic tunnel, in which liquid nitrogen is sprayed into the circuit.</p>
 <h3>4.4 Separating Reynolds and Load</h3>
-<p>The NASA Common Research Model (CRM), a transport wing-body with aspect ratio 9 and 35 degrees of quarter-chord sweep, was planned for the National Transonic Facility (NTF) in a way that shows the method well [Vassberg §4]. A wing under load bends and twists, so a change of dynamic pressure changes the shape being tested. The deflection scales with \(q/E\), where \(E\) is the modulus of the model material and itself varies with temperature. Change Reynolds number with \(q/E\) held, and you have a pure Reynolds effect. Change \(q/E\) with Reynolds number held, and you have a pure aeroelastic effect.</p>
+<p>The NASA Common Research Model (CRM), a transport wing-body with aspect ratio 9 and 35 degrees of quarter-chord sweep, was planned for the National Transonic Facility (NTF) in a way that shows the method well [Vassberg §4]. A wing under load bends and twists, so a change of dynamic pressure changes the shape being tested. The deflection scales with \(q/E\), where \(E\) is the modulus of the model material and itself varies with temperature. If the Reynolds number is changed while \(q/E\) is held constant, a pure Reynolds effect is obtained. If \(q/E\) is changed while the Reynolds number is held constant, a pure aeroelastic effect is obtained.</p>
 <div class="wp-table"><table>
 <caption><b>Table 2.</b> Planned NTF operating states for the CRM at Mach 0.85 [Vassberg Table 3 and §4]. Reynolds numbers are on the mean aerodynamic chord.</caption>
 <thead><tr><th scope="col">State</th><th scope="col">Re, million</th><th scope="col">Total temp., °F</th><th scope="col">Total pressure, psia</th><th scope="col">\(q\), lb/ft²</th><th scope="col">\(q/E\), ×10⁻⁶</th><th scope="col">Step from the state above</th></tr></thead>
@@ -179,9 +179,9 @@ $$\frac{Re}{q}=\frac{2L}{\sqrt{\gamma}\,M\,\mu\sqrt{RT_{abs}}}$$
 <tr><th scope="row">4</th><td>30.0</td><td>−250</td><td>43.9</td><td>1,986</td><td>0.503</td><td>Reynolds only</td></tr>
 </tbody>
 </table></div>
-<p>Compare states 1 and 2: the pressure and the dynamic pressure are almost unchanged, yet the Reynolds number is nearly four times as large. That is the derivation above made visible. The CRM design Reynolds number is 40 million, so even the coldest state stops short of flight [Vassberg §2].</p>
+<p>In a comparison of states 1 and 2, the pressure and the dynamic pressure are almost unchanged, whereas the Reynolds number is nearly four times as large. This illustrates the result of the derivation given above. The CRM design Reynolds number is 40 million, so even the coldest state stops short of flight [Vassberg §2].</p>
 <h3>4.5 Skin Friction</h3>
-<p>What does a shortfall in Reynolds number cost? The clearest case is skin friction. For a flat plate the textbooks give [T Eq. 4.6; R Eq. 12.26]</p>
+<p>The consequence of a shortfall in Reynolds number is seen most clearly in the skin friction. For a flat plate the textbooks give [T Eq. 4.6; R Eq. 12.26]</p>
 $$C_{f,turb}=\frac{0.455}{(\log_{10}Re)^{2.58}}$$
 $$C_{f,lam}=\frac{1.328}{\sqrt{Re}}$$
 <figure class="wp-figure wp-tool" id="fig-cf">
@@ -193,37 +193,37 @@ $$C_{f,lam}=\frac{1.328}{\sqrt{Re}}$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 2.</b> Flat-plate skin friction from the two relations above, incompressible. The starting values 5 and 40 million are the CRM tunnel and design Reynolds numbers. This scales flat-plate friction only; separation and shock drag do not scale this way.</figcaption>
 </figure>
-<p>At 5 million the turbulent value is about 0.00336 and at 40 million about 0.00243, a ratio near 1.4. A model has a relatively thicker boundary layer than the aircraft. Note what is missing: none of the sources read gives a complete method for correcting the drag of a whole transport from tunnel to flight Reynolds number. Torenbeek says only that a drag breakdown can be built from model data corrected for Reynolds number, trim drag and configuration differences [T §4.1]. Treat the correction for a whole aircraft as an open item to be settled with your tunnel and your own records.</p>
+<p>At 5 million the turbulent value is about 0.00336 and at 40 million about 0.00243, a ratio near 1.4. A model has a relatively thicker boundary layer than the aircraft. It should be noted that none of the sources read gives a complete method for correcting the drag of a whole transport from tunnel to flight Reynolds number. Torenbeek says only that a drag breakdown can be built from model data corrected for Reynolds number, trim drag and configuration differences [T §4.1]. The correction for a whole aircraft should therefore be treated as an open item, to be settled by reference to the particular tunnel and to the records of the design organisation.</p>
 <h3>4.6 Flight Polar</h3>
-<p>There is a second, quieter mismatch. A tunnel polar is usually measured at constant Reynolds number. An aircraft in level flight does not fly at constant Reynolds number, because to change its lift coefficient it must change its speed [T §4.4.3, quoting McMasters].</p>
+<p>A second mismatch exists, which is less obvious. A tunnel polar is usually measured at constant Reynolds number. An aircraft in level flight does not fly at constant Reynolds number, because to change its lift coefficient it must change its speed [T §4.4.3, quoting McMasters].</p>
 <div class="wp-derive">
 <p>Level flight, lift equals weight</p>
 $$W=\tfrac12\rho V^2SC_L$$
-<p>Solve for speed</p>
+<p>Solving for speed</p>
 $$V=\sqrt{\frac{2W}{\rho SC_L}}$$
-<p>Insert into the Reynolds number on chord \(c\)</p>
+<p>Insertion into the Reynolds number based on chord \(c\) gives</p>
 $$Re=\frac{\rho c}{\mu}\sqrt{\frac{2W}{\rho SC_L}}$$
 <p>Since \(\rho\sqrt{1/\rho}=\sqrt\rho\), the dependence on lift is isolated</p>
 $$Re=\frac{c}{\mu}\sqrt{\frac{2\rho W}{S}}\cdot\frac{1}{\sqrt{C_L}}$$
 <p>At fixed weight, area, altitude and chord</p>
 $$\frac{Re_a}{Re_b}=\sqrt{\frac{C_{L,b}}{C_{L,a}}}$$
 </div>
-<p>Here \(a\) and \(b\) are any two level-flight points. The effect is not small: going from a lift coefficient of 0.25 to 1.0 halves the Reynolds number. If the tunnel drag varies noticeably with Reynolds number, build an equivalent flight polar by taking each point from the tunnel curve that belongs to its own Reynolds number [T §4.4.3, Fig. 4.10]. Torenbeek adds that the Oswald factor is only one of two constants in a curve fit, and that the two-term polar, being symmetrical about zero lift, can fit a cambered, point-optimised wing badly. The <a href="{{base}}articles/drag-polar-and-max-ld/">drag polar note</a> takes that further.</p>
+<p>Here \(a\) and \(b\) are any two level-flight points. The effect is not small, since an increase in lift coefficient from 0.25 to 1.0 halves the Reynolds number. If the tunnel drag varies noticeably with Reynolds number, an equivalent flight polar should be constructed by taking each point from the tunnel curve which corresponds to its own Reynolds number [T §4.4.3, Fig. 4.10]. Torenbeek adds that the Oswald factor is only one of two constants in a curve fit, and that the two-term polar, being symmetrical about zero lift, can fit a cambered, point-optimised wing badly. The <a href="{{base}}articles/drag-polar-and-max-ld/">drag polar note</a> treats this subject further.</p>
 <h3>4.7 Model Aircraft Scale</h3>
-<p>Radio-controlled models fly below the Reynolds number of most tunnel models. Lennon gives the handy form \(Re = V\,c\,K\) with \(V\) in miles per hour, \(c\) in inches and \(K\) equal to 780 at sea level, 690 at 5,000 ft and 610 at 10,000 ft [L Formula 1]. A 10 in. chord at 60 mph then gives 468,000, and at a 25 mph landing 195,000. His warning is that lift and drag both suffer as Reynolds number falls, and that narrow wingtips and small tail chords are the most exposed. Read section data at the Reynolds number of each surface, not only of the wing root.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "The Reynolds numbers are close enough." Close in what sense? A factor of eight separates 5 million from 40 million, and a ratio of mean chord Reynolds numbers says nothing about the outboard wing or the tail.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Quote every tunnel drag number with its Reynolds number and Mach number. Next, the model itself must be made to behave like the aircraft.</p></div>
+<p>Radio-controlled models fly below the Reynolds number of most tunnel models. Lennon gives the convenient form \(Re = V\,c\,K\) with \(V\) in miles per hour, \(c\) in inches and \(K\) equal to 780 at sea level, 690 at 5,000 ft and 610 at 10,000 ft [L Formula 1]. A 10 in. chord at 60 mph then gives 468,000, and at a 25 mph landing 195,000. His warning is that lift and drag both suffer as Reynolds number falls, and that narrow wingtips and small tail chords are the most exposed. Section data should therefore be read at the Reynolds number of each surface, and not only at that of the wing root.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "The Reynolds numbers are close enough." The sense in which they are close has to be stated. A factor of eight separates 5 million from 40 million, and a ratio of mean chord Reynolds numbers gives no information about the outboard wing or the tail.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Every tunnel drag number should be quoted together with its Reynolds number and Mach number. The next requirement is that the model itself be made to behave like the aircraft.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="model">
 <h2>5. Model and Facility</h2>
 <h3>5.1 Transition Fixing</h3>
-<p><strong>Definition.</strong> A transition strip is a row of roughness placed on the model to turn the boundary layer turbulent at a chosen line. <strong>Significance.</strong> Left to itself, transition on a model happens where scale, surface flaws and tunnel turbulence put it, and Torenbeek warns that the results are then erroneous; strips go where transition is expected in flight [T 1982 App. F-3.2]. The <a href="{{base}}articles/tips-and-laminar-flow/">tips and laminar flow note</a> covers transition itself.</p>
+<p><strong>Definition.</strong> A transition strip is a row of roughness placed on the model to turn the boundary layer turbulent at a chosen line. <strong>Significance.</strong> If no measure is taken, the position of transition on a model is determined by scale, surface flaws and tunnel turbulence, and Torenbeek warns that the results are then erroneous; strips go where transition is expected in flight [T 1982 App. F-3.2]. The <a href="{{base}}articles/tips-and-laminar-flow/">tips and laminar flow note</a> covers transition itself.</p>
 <p><strong>Method.</strong> The CRM tests used adhesive dots 0.05 in. in diameter, 0.1 in. apart, at 10 percent chord on the wing, with heights chosen for a chord Reynolds number of 5 million: 0.0035 in. from the side of body to the planform break (the "yehudi" break), and 0.003 in. outboard to the tip. Tails carried 0.003 in. dots at 10 percent chord, nacelles a strip 0.43 in. behind the leading edge, and the fuselage nose a strip for the whole test [Rivers §II.C].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Dot height chosen for one Reynolds number and left on for another. The height that just trips the layer at 5 million is not automatically right at 20 or 30 million.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> A further error is to select the dot height for one Reynolds number and to retain it for another. The height which just trips the boundary layer at 5 million is not automatically correct at 20 or 30 million.</p></div>
 <h3>5.2 Facilities</h3>
-<p>Facilities differ in size, wall type and reachable Reynolds number, and the choice should follow the question being asked.</p>
+<p>Facilities differ in size, wall type and reachable Reynolds number, and the choice should be governed by the question which is being investigated.</p>
 <div class="wp-table"><table>
 <caption><b>Table 3.</b> Three facilities used for the CRM and for an F/A-18 model [Rivers §II.A; Vassberg §4; Ghaffari].</caption>
 <thead><tr><th scope="col">Facility</th><th scope="col">Test section</th><th scope="col">Walls</th><th scope="col">Range stated</th></tr></thead>
@@ -236,29 +236,29 @@ $$\frac{Re_a}{Re_b}=\sqrt{\frac{C_{L,b}}{C_{L,a}}}$$
 <h3>5.3 Instrumentation</h3>
 <p>The CRM model, with a span of 62.47 in. and a mean aerodynamic chord of 7.45 in., carried 291 pressure orifices at nine span stations from 13.1 to 95 percent semispan, read by electronically scanned modules with a quoted error of no more than 0.015 psi, or 0.0026 in pressure coefficient [Rivers §II.B]. Forces and moments came from an internal balance. In the NTF a video system measured the bending and twist of the wing under load [Rivers §II.C]. Torenbeek describes a further tool: a survey of static and total pressure in the wake gives profile drag, and induced drag follows as total minus wake drag [T 1982 §11.2.3].</p>
 <h3>5.4 Stress Limit</h3>
-<p>High Reynolds number in the NTF means high pressure, high load and a slender steel model. The CRM was run from −3° to +12° angle of attack at 5 million but only from −3° to +6° at 19.8 and 30 million, so that safe model stresses were not exceeded [Rivers §II.C]. Set the stress limit before writing the run schedule; it fixes the data you can have.</p>
-<p>The deflection matters to computation too. The sixth Drag Prediction Workshop gave participants the measured, deformed CRM shape at each angle of attack, so that the computed wing matched the loaded model [Tinoco]. The <a href="{{base}}articles/aeroelasticity/">aeroelasticity note</a> explains why the twist change is the part that matters most.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Comparing a computation on the design (cruise) shape with a model that was bent differently. The difference looks like a flow-physics error and is a geometry error.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Pair every balance polar with pressure rows and a deformation record. Even then the tunnel is not free air, and the data must be corrected.</p></div>
+<p>High Reynolds number in the NTF means high pressure, high load and a slender steel model. The CRM was run from −3° to +12° angle of attack at 5 million but only from −3° to +6° at 19.8 and 30 million, so that safe model stresses were not exceeded [Rivers §II.C]. The stress limit should be established before the run schedule is written, because it determines the data which can be obtained.</p>
+<p>The deflection matters to computation too. The sixth Drag Prediction Workshop gave participants the measured, deformed CRM shape at each angle of attack, so that the computed wing matched the loaded model [Tinoco]. The <a href="{{base}}articles/aeroelasticity/">aeroelasticity note</a> explains why the change of twist is the most important part of this deflection.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to compare a computation made on the design (cruise) shape with a model which was bent differently. The resulting difference has the appearance of an error in the flow physics, whereas it is in fact an error of geometry.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Every balance polar should be accompanied by pressure rows and a deformation record. Even then the flow in the tunnel is not that of free air, and the data must be corrected.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="corrections">
 <h2>6. Tunnel Corrections</h2>
 <h3>6.1 Definition</h3>
-<p>A correction converts what was measured in a bounded, imperfect stream into what would have been measured in free air. The usual families are: <strong>flow angularity</strong>, because the empty tunnel flow is not exactly axial; <strong>buoyancy</strong>, from a streamwise pressure gradient; <strong>solid blockage</strong> and <strong>wake blockage</strong>, which speed up the flow past the model and its wake; <strong>lift interference</strong>, an upwash induced by the walls; and <strong>support interference</strong> from the sting or struts [Barlow Chs. 9, 10].</p>
+<p>A correction converts the quantities measured in a bounded, imperfect stream into those which would have been measured in free air. The usual families are: <strong>flow angularity</strong>, because the empty tunnel flow is not exactly axial; <strong>buoyancy</strong>, from a streamwise pressure gradient; <strong>solid blockage</strong> and <strong>wake blockage</strong>, which speed up the flow past the model and its wake; <strong>lift interference</strong>, an upwash induced by the walls; and <strong>support interference</strong> from the sting or struts [Barlow Chs. 9, 10].</p>
 <h3>6.2 Lift Interference</h3>
-<p>The wall must be a streamline, and the classical way of arranging that is to add image vortices outside the tunnel. The simplest case, a small, uniformly loaded wing on the axis of a round closed section of radius \(r\), can be worked in a few lines [Barlow §10.5].</p>
+<p>The wall must be a streamline, and the classical method of satisfying this condition is to add image vortices outside the tunnel. The simplest case, a small, uniformly loaded wing on the axis of a round closed section of radius \(r\), can be treated in a few lines [Barlow §10.5].</p>
 <div class="wp-derive">
-<p>Replace the wing by a bound vortex of strength \(\Gamma\) and span \(b\), and write its lift two ways</p>
+<p>The wing is replaced by a bound vortex of strength \(\Gamma\) and span \(b\), and its lift is written in two ways</p>
 $$\begin{aligned}\rho V\Gamma b&=\tfrac12\rho V^2SC_L\\ \Gamma&=\frac{SVC_L}{2b}\end{aligned}$$
 <p>The trailing vortices sit at \(\pm b/2\). Their images, which make the circle a streamline, sit at</p>
 $$x=\pm\frac{r^2}{b/2}=\pm\frac{2r^2}{b}$$
 <p>A semi-infinite vortex induces \(\Gamma/(4\pi x)\) at the point abreast of its end; two images act together</p>
 $$w=2\cdot\frac{\Gamma}{4\pi}\cdot\frac{b}{2r^2}=\frac{\Gamma b}{4\pi r^2}$$
-<p>Substitute \(\Gamma\)</p>
+<p>Substitution for \(\Gamma\) gives</p>
 $$w=\frac{SVC_L}{8\pi r^2}$$
-<p>Divide by \(V\) and write \(C=\pi r^2\) for the section area</p>
+<p>Dividing by \(V\) and writing \(C=\pi r^2\) for the section area gives</p>
 $$\Delta\alpha=\frac{w}{V}=\frac18\,\frac{S}{C}\,C_L$$
 <p>The walls tilt the lift vector forward, so the measured induced drag is too small by</p>
 $$\Delta C_D=C_L\,\Delta\alpha=\frac18\,\frac{S}{C}\,C_L^2$$
@@ -284,16 +284,16 @@ $$q_c=q_{u}\,(1+\epsilon)^2$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 3.</b> Lift-interference drag correction against lift coefficient, with the angle and blockage corrections in the readout. The starting <i>S/C</i> (7.2 ft² wing in a 91.5 ft² section) and <i>δ</i> = 0.108 are Barlow's worked example [Barlow Example 10.2]; the frontal ratio is a chosen input and uses the rough fallback rule.</figcaption>
 </figure>
-<p>The size of the numbers is instructive. At a lift coefficient of 1 in the example geometry the drag correction is about 85 counts and the angle correction about half a degree. A drag programme that argues over three counts depends on getting corrections of that size right.</p>
+<p>The magnitude of these corrections should be noted. At a lift coefficient of 1 in the example geometry the drag correction is about 85 counts and the angle correction about half a degree. A drag programme which is concerned with differences of three counts therefore depends on the correct determination of corrections of this size.</p>
 <h3>6.4 Wall Signature Method</h3>
-<p>Transonic tunnels with slotted walls are handled today by measuring the pressure on the walls. Both CRM tunnels used the Transonic Wall Interference Correction System, which extends the Hackett wall signature method with linearised potential flow and a Prandtl-Glauert compressibility model [Rivers §II.D].</p>
+<p>Transonic tunnels with slotted walls are at present treated by measuring the pressure on the walls. Both CRM tunnels used the Transonic Wall Interference Correction System, which extends the Hackett wall signature method with linearised potential flow and a Prandtl-Glauert compressibility model [Rivers §II.D].</p>
 <ol class="wp-steps">
-<li>Take the wall pressures with the model in, and subtract the empty-tunnel values. This removes the first-order effect of wall boundary layer and buoyancy.</li>
-<li>Represent the lift by line doublets whose strength comes from the balance, and subtract their wall signature.</li>
-<li>What remains is the blockage signature; it fixes the strengths of the singularities that stand for the solid and the wake.</li>
-<li>Evaluate the velocity those walls induce at the model, and correct Mach number, dynamic pressure and angle.</li>
+<li>The wall pressures are measured with the model installed, and the empty-tunnel values are subtracted from them. This removes the first-order effect of wall boundary layer and buoyancy.</li>
+<li>The lift is represented by line doublets whose strength is obtained from the balance, and their wall signature is subtracted.</li>
+<li>The remainder is the blockage signature, which determines the strengths of the singularities representing the solid and the wake.</li>
+<li>The velocity which those walls induce at the model is evaluated, and the Mach number, dynamic pressure and angle are corrected.</li>
 </ol>
-<p>The method assumes that the model does not appreciably change the wall boundary-layer thickness, an assumption that fails near Mach 1. Plan the wall instrumentation into the test; the correction cannot be rebuilt afterwards.</p>
+<p>The method assumes that the model does not appreciably change the wall boundary-layer thickness, an assumption that fails near Mach 1. The wall instrumentation should be included in the planning of the test, since the correction cannot be reconstructed afterwards.</p>
 <h3>6.5 Corrections Compared</h3>
 <div class="wp-table"><table>
 <caption><b>Table 4.</b> Corrections applied to the CRM data in the two tunnels [Rivers §§II.B to II.D].</caption>
@@ -316,17 +316,17 @@ $$q_c=q_{u}\,(1+\epsilon)^2$$
 </tbody>
 </table></div>
 <p>Lift and pitching moment differed negligibly. With the horizontal tail fitted the drag differences were about 5 to 7 counts. The authors suggest the sting arrangements as a possible cause but did not quantify it. To judge repeatability, three repeat runs were made at Mach 0.7 and 0.85, each separated by a run at another condition, and essentially all residuals fell inside the two-sigma limits [Rivers §III.C].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Quoting a drag difference against zero. A difference is meaningful only against the repeatability band and against the list of corrections each side applied.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Two good tunnels agree to within about ten counts. Hold that figure in mind while looking at what computation can do.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to quote a drag difference simply by comparison with zero. A difference is meaningful only when it is compared with the repeatability band and considered together with the list of corrections applied by each side.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Two good tunnels agree to within about ten counts. This figure should be borne in mind when the capability of computation is examined.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="cfd">
 <h2>7. CFD Validation</h2>
 <h3>7.1 Definition</h3>
-<p>Two words are often run together. <strong>Verification</strong> asks whether the equations are being solved correctly; <strong>validation</strong> asks whether the correct equations are being solved [K §14.3, after Roache]. Comparing one code with another is benchmarking, which is neither.</p>
+<p>Two terms are often confused. <strong>Verification</strong> asks whether the equations are being solved correctly; <strong>validation</strong> asks whether the correct equations are being solved [K §14.3, after Roache]. The comparison of one code with another is termed benchmarking, and it is neither verification nor validation.</p>
 <h3>7.2 Significance</h3>
-<p>The most affordable high-level method for complete aircraft is RANS, in which turbulence is represented by a statistically calibrated model rather than computed [R §12.7]. How much two competent users of such codes disagree is therefore a design number. The AIAA Drag Prediction Workshops (DPW) measure it by giving many participants the same geometry and conditions.</p>
+<p>The most affordable high-level method for complete aircraft is RANS, in which turbulence is represented by a statistically calibrated model rather than computed [R §12.7]. The amount by which the results of two competent users of such codes differ is therefore a quantity of significance in design. The AIAA Drag Prediction Workshops (DPW) measure it by giving many participants the same geometry and conditions.</p>
 <div class="wp-table"><table>
 <caption><b>Table 6.</b> Code-to-code drag scatter in the workshop series [Morrison §I, §V; Tinoco §I].</caption>
 <thead><tr><th scope="col">Workshop</th><th scope="col">Geometry</th><th scope="col">Participation</th><th scope="col">Result as stated</th></tr></thead>
@@ -339,19 +339,19 @@ $$q_c=q_{u}\,(1+\epsilon)^2$$
 <tr><th scope="row">VI, 2016</th><td>CRM with and without nacelle-pylon</td><td>54 data sets, 25 teams</td><td>Wing-body drag spread under 10 counts</td></tr>
 </tbody>
 </table></div>
-<p>A band (range) and a standard deviation are different statistics, so do not form ratios between rows that use different ones.</p>
+<p>It should be noted that a band (range) and a standard deviation are different statistics, and ratios should therefore not be formed between rows which use different ones.</p>
 <h3>7.3 Grid Convergence</h3>
-<p>A solution on one grid contains an error that depends on how fine the grid is. For a second-order scheme refined uniformly in all directions the error is proportional to the square of a typical spacing \(h\) [Morrison §IV.A]. In three dimensions \(h\) varies as \(N^{-1/3}\), so \(h^2\) varies as the grid factor \(g=N^{-2/3}\). Plotted against \(g\), converging results lie on a straight line whose intercept at \(g=0\) estimates the value on an infinitely fine grid. This is Richardson extrapolation.</p>
+<p>A solution obtained on a given grid contains an error which depends on the fineness of the grid. For a second-order scheme refined uniformly in all directions the error is proportional to the square of a typical spacing \(h\) [Morrison §IV.A]. In three dimensions \(h\) varies as \(N^{-1/3}\), so \(h^2\) varies as the grid factor \(g=N^{-2/3}\). Plotted against \(g\), converging results lie on a straight line whose intercept at \(g=0\) estimates the value on an infinitely fine grid. This is Richardson extrapolation.</p>
 <div class="wp-derive">
 <p>Error model on grid \(i\)</p>
 $$C_i=C_\infty+A\,g_i,\qquad g_i=N_i^{-2/3}$$
-<p>Write it for a coarse grid 1 and a fine grid 2</p>
+<p>The model is written for a coarse grid 1 and a fine grid 2</p>
 $$C_1=C_\infty+Ag_1,\qquad C_2=C_\infty+Ag_2$$
-<p>Subtract to remove the unknown limit</p>
+<p>Subtraction removes the unknown limit</p>
 $$C_1-C_2=A\,(g_1-g_2)$$
-<p>Solve for the slope</p>
+<p>Solving for the slope</p>
 $$A=\frac{C_1-C_2}{g_1-g_2}$$
-<p>Substitute back into the fine-grid equation, \(C_\infty=C_2-Ag_2\)</p>
+<p>The slope is substituted into the fine-grid equation, \(C_\infty=C_2-Ag_2\)</p>
 $$C_\infty=C_2-(C_1-C_2)\,\frac{g_2}{g_1-g_2}$$
 </div>
 <div class="wp-table"><table>
@@ -373,9 +373,9 @@ $$C_\infty=C_2-(C_1-C_2)\,\frac{g_2}{g_1-g_2}$$
   </div>
   <div class="wp-canvas"></div>
   <dl class="wp-readout"></dl>
-  <figcaption><b>Figure 4.</b> Median drag of Table 7 against grid factor. The dashed line passes through your chosen pair; the solid line is a least-squares fit made for this figure to levels L3 to L6. The medians are printed to whole counts, so a pair of neighbouring fine levels extrapolates noisily.</figcaption>
+  <figcaption><b>Figure 4.</b> Median drag of Table 7 against grid factor. The dashed line passes through the pair of levels selected by the reader; the solid line is a least-squares fit made for this figure to levels L3 to L6. The medians are printed to whole counts, so a pair of neighbouring fine levels extrapolates noisily.</figcaption>
 </figure>
-<p>Report at least three grid levels and the extrapolated value, not the finest-grid number alone. In DPW-V the pitching moment did not show a converging trend with grid refinement, so a drag that converges does not certify the rest of the solution [Morrison §V].</p>
+<p>At least three grid levels and the extrapolated value should be reported, and not the finest-grid number alone. In DPW-V the pitching moment did not show a converging trend with grid refinement, and a converged drag therefore does not establish the correctness of the rest of the solution [Morrison §V].</p>
 <h3>7.4 What Remains</h3>
 <div class="wp-table"><table>
 <caption><b>Table 8.</b> Findings on the remaining scatter at cruise [Morrison §V; Tinoco §IV].</caption>
@@ -388,36 +388,36 @@ $$C_\infty=C_2-(C_1-C_2)\,\frac{g_2}{g_1-g_2}$$
 <tr><th scope="row">Nacelle-pylon increment</th><td>Predicted well; the half-width of its scatter is about 1.2 counts</td></tr>
 </tbody>
 </table></div>
-<p>The last row is the most useful one for a designer. Increments between two configurations are predicted far more closely than absolute levels.</p>
+<p>For the designer the last row is the most useful. Increments between two configurations are predicted far more closely than absolute levels.</p>
 <h3>7.5 Near Buffet</h3>
-<p>The third case of DPW-VI took the CRM up toward buffet at Mach 0.85. Using the measured deformed shape improved agreement of wing pressures, but many solutions still separated too early, and the rest spread widely in lift and pitching moment because of excessive aft pressure loading and differences in shock position [Tinoco, abstract and §IV.C]. Compared with the tunnel, most solutions gave more lift at a given angle and more nose-down moment at a given lift. A quadratic constitutive relation added to the Spalart-Allmaras model removed the early side-of-body separation seen in many solutions. At the highest angle the model was buffeting and the tunnel values are filtered averages.</p>
-<p>Aft loading drives wing torsion. Computed loads near buffet therefore need checking against measured pressures before the structures group uses them. The <a href="{{base}}articles/drag-compressibility-and-reduction/">compressibility note</a> and the <a href="{{base}}articles/stall/">stall note</a> describe the physics.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> One grid, one turbulence model, one number, quoted to the count. State the grid family, the model, the grid levels and the extrapolation, or the number cannot be compared with anything.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Computation and tunnel both stop short of the real aircraft at full scale. Flight closes the gap, with its own limits.</p></div>
+<p>The third case of DPW-VI took the CRM up toward buffet at Mach 0.85. Using the measured deformed shape improved agreement of wing pressures, but many solutions still separated too early, and the rest spread widely in lift and pitching moment because of excessive aft pressure loading and differences in shock position [Tinoco, abstract and §IV.C]. Compared with the tunnel, most solutions gave more lift at a given angle and more nose-down moment at a given lift. A quadratic constitutive relation added to the Spalart-Allmaras model removed the early side-of-body separation seen in many solutions. At the highest angle the model was buffeting, and the tunnel values for this condition are filtered averages.</p>
+<p>Aft loading drives wing torsion. Computed loads near buffet therefore need to be checked against measured pressures before they are used by the structures group. The <a href="{{base}}articles/drag-compressibility-and-reduction/">compressibility note</a> and the <a href="{{base}}articles/stall/">stall note</a> describe the physics.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> The error is to quote to the nearest count a single number obtained on one grid with one turbulence model. The grid family, the model, the grid levels and the extrapolation should be stated, since otherwise the number cannot be compared with anything.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Neither computation nor the tunnel fully represents the real aircraft at full scale. This gap is closed by flight test, which has limitations of its own.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="flight">
 <h2>8. Flight Test</h2>
 <h3>8.1 Stall Test</h3>
-<p><strong>Definition.</strong> The 1-g stalling speed comes from level flight in which the aircraft is slowed at about 1 kt per second until the load factor breaks away from one, the "g-break" [T §9.3.1]. The stall develops into a descent and is then recovered. <strong>Significance.</strong> Every takeoff, approach and landing speed is a multiple of a stall speed, and maximum lift is the least reliable conceptual estimate [R §12.4].</p>
+<p><strong>Definition.</strong> The 1-g stalling speed comes from level flight in which the aircraft is slowed at about 1 kt per second until the load factor breaks away from one, the "g-break" [T §9.3.1]. The stall develops into a descent, from which a recovery is then made. <strong>Significance.</strong> Every takeoff, approach and landing speed is a multiple of a stall speed, and maximum lift is the least reliable conceptual estimate [R §12.4].</p>
 <figure class="wp-figure" id="fig-trace">
   <div class="wp-canvas"></div>
-  <figcaption><b>Figure 5.</b> Schematic of a stall test: speed falls at a steady rate; the 1-g speed is read at the break in load factor and the minimum speed comes a little later and lower. Not data.</figcaption>
+  <figcaption><b>Figure 5.</b> Schematic of a stall test. The speed falls at a steady rate, the 1-g speed is read at the break in load factor, and the minimum speed occurs a little later and has a lower value. The sketch does not represent data.</figcaption>
 </figure>
 <p><strong>Method.</strong> Torenbeek bases the certified speed on the minimum speed in the manoeuvre or on 0.94 of the 1-g speed, and for design assumes the latter [T §9.3.1, Eq. 9.4].</p>
 <div class="wp-derive">
 <p>At the 1-g stall, lift equals weight</p>
 $$W=\tfrac12\rho V_{S1g}^2\,S\,C_{L\,max}$$
-<p>Solve for the speed</p>
+<p>Solving for the speed</p>
 $$V_{S1g}=\sqrt{\frac{2W}{\rho S C_{L\,max}}}$$
-<p>Apply the factor at takeoff weight and density [T Eq. 9.4]</p>
+<p>The factor is applied at takeoff weight and density [T Eq. 9.4]</p>
 $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 </div>
 <p>Chapter 12 shows that the current transport rule is now written on a 1-g basis, which changes how the factor is used.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Comparing a tunnel maximum lift coefficient with a flight value worked out from the minimum speed. The minimum speed is lower than the 1-g speed, so it flatters the coefficient.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to compare a tunnel maximum lift coefficient with a flight value which has been calculated from the minimum speed. The minimum speed is lower than the 1-g speed, and its use therefore gives an optimistic value of the coefficient.</p></div>
 <h3>8.2 One Aircraft, Four Sources</h3>
-<p>NASA's High Alpha Technology Program studied the F/A-18 at several scales, which makes a rare side-by-side comparison [HATP; Ghaffari; Fisher].</p>
+<p>NASA's High Alpha Technology Program studied the F/A-18 at several scales, which permits a direct comparison of a kind that is rarely available [HATP; Ghaffari; Fisher].</p>
 <div class="wp-table"><table>
 <caption><b>Table 9.</b> Baseline F/A-18 data from four sources [HATP; Fisher].</caption>
 <thead><tr><th scope="col">Source</th><th scope="col">Facility or condition</th><th scope="col">Result</th></tr></thead>
@@ -428,8 +428,8 @@ $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 <tr><th scope="row">Flight research airplane</th><td>Flight, Mach 0.25, a station on the wing leading-edge extension</td><td>Weakest suction of the set; tunnel suction rises as Mach number falls</td></tr>
 </tbody>
 </table></div>
-<p>The 0.06-scale tunnel pressures on the extension did not follow that Mach trend, and the report suggests checking the model geometry or the uncertainty. Computations showed that although the tunnel Reynolds number was about one tenth of flight, pressures on the forebody and the extension changed little. Extension pressures agreed very well with flight; forebody pressures at high angle were somewhat low [Ghaffari]. The lesson is general: separation fixed by a sharp edge is nearly insensitive to Reynolds number, while separation from a smooth body is sensitive to it. The 0.06-scale forebody carried grit strips for that reason. Differences in lateral stability near maximum lift between small models, the 16 percent model and flight were left unresolved [Fisher].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Blaming the model, or the flight data, before listing scale, Mach number and Reynolds number for each.</p></div>
+<p>The 0.06-scale tunnel pressures on the extension did not follow that Mach trend, and the report suggests checking the model geometry or the uncertainty. Computations showed that although the tunnel Reynolds number was about one tenth of flight, pressures on the forebody and the extension changed little. Extension pressures agreed very well with flight; forebody pressures at high angle were somewhat low [Ghaffari]. The conclusion is of general validity: separation which is fixed by a sharp edge is nearly insensitive to Reynolds number, while separation from a smooth body is sensitive to it. The 0.06-scale forebody carried grit strips for that reason. Differences in lateral stability near maximum lift between small models, the 16 percent model and flight were left unresolved [Fisher].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is premature to attribute a discrepancy to the model, or to the flight data, before the scale, Mach number and Reynolds number of each have been listed.</p></div>
 <h3>8.3 Pressure Survey</h3>
 <div class="wp-table"><table>
 <caption><b>Table 10.</b> Accuracy budget of a flight pressure survey on the F/A-18 research airplane [Fisher].</caption>
@@ -444,7 +444,7 @@ $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 <tr><th scope="row">Protrusions</th><td>Antenna covers and production air-data probes had the largest effect on the pressures</td></tr>
 </tbody>
 </table></div>
-<p>Write the instrumentation accuracy beside every flight pressure coefficient before comparing it with anything.</p>
+<p>The instrumentation accuracy should be written beside every flight pressure coefficient before the coefficient is compared with any other value.</p>
 <h3>8.4 Derivative Estimation</h3>
 <p>Stability and control derivatives are not measured directly. They are fitted to the recorded response, here by stepwise regression, least squares, principal components and mixed estimation [Klein].</p>
 <div class="wp-table"><table>
@@ -458,16 +458,16 @@ $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 <tr><th scope="row">Dynamic parameters</th><td>Large scatter from low sensitivity; no roll-damping rise between 25° and 42°; the roll moment due to yaw rate changes sign above 40°</td></tr>
 </tbody>
 </table></div>
-<p>Mixed estimation, which adds prior information, did better where the inputs were strongly correlated. <strong>Method point:</strong> plan the flight inputs so that control deflections are not collinear, or no estimator can separate their effects.</p>
-<p>A flight drag polar needs the thrust to be determined, which is a subject of its own. The sources read here cite methods for it but do not set one out, so this note leaves it open.</p>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Three sources now give three numbers. What should the design carry?</p></div>
+<p>Mixed estimation, which adds prior information, did better where the inputs were strongly correlated. <strong>Method point:</strong> the flight inputs should be planned so that the control deflections are not collinear, since otherwise no estimator can separate their effects.</p>
+<p>The determination of a drag polar in flight requires that the thrust be determined, which is a separate subject. The sources read here cite methods for this purpose but do not set out any of them, and the question is accordingly left open in this note.</p>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The three sources now give three numbers. The question of what value should be carried in the design is considered next.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="margin">
 <h2>9. Accuracy and Margin</h2>
 <h3>9.1 Definition</h3>
-<p>Accuracy is the expected size of the error in a predicted quantity. Margin is what the design carries so that the requirement is still met when the error goes the wrong way. They are not the same number.</p>
+<p>Accuracy is the expected size of the error in a predicted quantity. Margin is the allowance carried in the design so that the requirement is still met when the error acts in the unfavourable direction. The two are not the same number.</p>
 <div class="wp-table"><table>
 <caption><b>Table 12.</b> Error magnitudes as printed. Each describes something different.</caption>
 <thead><tr><th scope="col">Statement</th><th scope="col">Percent</th><th scope="col">Source</th></tr></thead>
@@ -480,9 +480,9 @@ $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 <tr><th scope="row">Past full-scale drag errors, unacceptably large</th><td>10 to 20</td><td>[T §4.1]</td></tr>
 </tbody>
 </table></div>
-<p>Raymer adds that the estimates are best in cruise, where most fuel is burned. None of the sources says how a drag or lift margin should be allocated by design phase. A reasonable practice is to carry the larger error band of the current phase and shrink it only when test data replace the estimate, but that is advice, not a sourced rule.</p>
+<p>Raymer adds that the estimates are best in cruise, where most fuel is burned. None of the sources says how a drag or lift margin should be allocated by design phase. A reasonable practice is to carry the larger error band of the current phase and shrink it only when test data replace the estimate, but it should be noted that this is advice and not a rule taken from a source.</p>
 <h3>9.2 Drag Nobody Can Compute</h3>
-<p>Antennas, door edges, rivets and mismatched panels are not on a layout drawing, so they are added as a percentage of parasite drag [R §12.5, Table 12.8].</p>
+<p>Antennas, door edges, rivets and mismatched panels do not appear on a layout drawing, and their drag is therefore added as a percentage of parasite drag [R §12.5, Table 12.8].</p>
 <div class="wp-table"><table>
 <caption><b>Table 13.</b> Leakage and protuberance drag [R Table 12.8].</caption>
 <thead><tr><th scope="col">Aircraft type</th><th scope="col">Percent of parasite drag</th></tr></thead>
@@ -493,27 +493,27 @@ $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 <tr><th scope="row">Stealth fighters</th><td>3 to 5</td></tr>
 </tbody>
 </table></div>
-<p>Variable-sweep wings add about 3 percent more for gaps and steps at the pivot. With great care in design and manufacture these increments can be cut to nearly zero, at considerable expense. Book the allowance openly and remove it only on flight evidence. The <a href="{{base}}articles/drag-bookkeeping-and-zero-lift/">zero-lift drag note</a> shows the whole build-up.</p>
+<p>Variable-sweep wings add about 3 percent more for gaps and steps at the pivot. With great care in design and manufacture these increments can be cut to nearly zero, at considerable expense. The allowance should be entered openly in the drag account and removed only on the evidence of flight test. The <a href="{{base}}articles/drag-bookkeeping-and-zero-lift/">zero-lift drag note</a> presents the complete build-up.</p>
 <h3>9.3 Contamination</h3>
-<p>Clean surfaces are an assumption. Kundu calls contamination an operational fact and takes the flow as turbulent from the leading edge of a high-subsonic aircraft, remarking that certifying agencies would be right to look conservatively at any claimed benefit of partial laminar flow [K §§3.5, 13.2]. Torenbeek notes that insects and dust make a cleaning system a prerequisite for a laminar surface, and that a Krueger flap used as a shield costs maximum lift [T §4.19]. In Nicolai's account of the Daedalus human-powered aircraft, frost or dew on the wing raised the pilot's power demand by an amount never measured [N Vol. 2, Case Study 6]. Any lift lost to contamination raises the stall speed, and with it every speed in chapter 12. The textbooks used here do not quantify airframe icing; the current rule does require icing compliance where icing certification is sought [14 CFR 25.21(g)], and its effects are left open here.</p>
+<p>The condition of a clean surface is an assumption. Kundu calls contamination an operational fact and takes the flow as turbulent from the leading edge of a high-subsonic aircraft, remarking that certifying agencies would be right to look conservatively at any claimed benefit of partial laminar flow [K §§3.5, 13.2]. Torenbeek notes that insects and dust make a cleaning system a prerequisite for a laminar surface, and that a Krueger flap used as a shield costs maximum lift [T §4.19]. In Nicolai's account of the Daedalus human-powered aircraft, frost or dew on the wing raised the pilot's power demand by an amount never measured [N Vol. 2, Case Study 6]. Any lift lost to contamination raises the stall speed, and with it every speed in chapter 12. The textbooks used here do not quantify airframe icing; the current rule does require icing compliance where icing certification is sought [14 CFR 25.21(g)], and its effects are left open here.</p>
 <h3>9.4 Reconciliation</h3>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/reconcile -->
   <ol class="wp-flow" aria-label="Order of reconciliation"><li>Tunnel runs</li><li>Correct data</li><li>Compare CFD</li><li>Flight data</li><li>Set margin</li></ol>
   <figcaption><b>Figure 6.</b> Reconciliation of the three sources, generalised from the CRM programme [Rivers; Tinoco; K §9.2; T §4.1].</figcaption>
 </figure>
-<p>Compare at one Mach number, lift coefficient, Reynolds number and deformed shape. What difference remains after that is carried as margin. Kundu describes industrial drag methods as semi-empirical, supported by CFD and validated against tunnel and flight [K §9.2].</p>
+<p>The comparison should be made at the same Mach number, lift coefficient, Reynolds number and deformed shape. The difference which remains after this is carried as margin. Kundu describes industrial drag methods as semi-empirical, supported by CFD and validated against tunnel and flight [K §9.2].</p>
 <h3>9.5 Loads</h3>
 <p>The same data feed the structure. Nicolai says tunnel testing is commonly used to define and verify key design points in the flight envelope, with CFD and vortex-lattice analysis filling in the intermediate and off-design points; the set of external loads then drives the internal loads [N §19.2, Fig. 19.3]. Raymer warns that errors in loads either make the aircraft too heavy or let it fail in flight, and that the tip loading raised by vortex flow on highly swept wings must be found from computation and tunnel work [R §§14.1, 14.3].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Treating a prediction accuracy as a margin. "Good to 5 percent" says the truth may be 5 percent worse; a design that closes with nothing spare has no room for that.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Ask the aerodynamics group for measured pressure rows at each load case that sizes primary structure. Then ask what the authority will require.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to treat a prediction accuracy as if it were a margin. The statement "Good to 5 percent" means that the true value may be 5 percent worse, and a design which closes with nothing in reserve has no provision for this.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Measured pressure rows should be requested from the aerodynamics group for each load case which sizes primary structure. The next question concerns the requirements of the certifying authority.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="stepback">
 <h2>10. Midpoint Review</h2>
-<p>Step back before the rules. Similarity says that a small model can stand for a large aircraft only where the dimensionless parameters match, and a cryogenic tunnel gets closer than an atmospheric one but not all the way. Corrections of tens of counts must be applied before differences of a few counts mean anything. Good tunnels agree within about ten counts. Good computations on common grids agree within a few counts at cruise and much worse near buffet. Flight gives totals, speeds and fitted derivatives, each with an accuracy budget.</p>
-<p>The practical summary is that every number has a pedigree: where it came from, at what condition, with what corrections and how far it can be trusted. Certification, which comes next, is largely a demand to show that pedigree for a short list of numbers.</p>
+<p>Before the rules are considered, the preceding results are reviewed. The principle of similarity states that a small model can represent a large aircraft only where the dimensionless parameters match, and a cryogenic tunnel gets closer than an atmospheric one but not all the way. Corrections amounting to tens of counts must be applied before differences of a few counts have any meaning. Good tunnels agree within about ten counts. Good computations on common grids agree within a few counts at cruise and much worse near buffet. Flight test provides total forces, speeds and fitted derivatives, each of which has an accuracy budget.</p>
+<p>In practical terms, every number has a pedigree, which comprises its origin, the condition to which it applies, the corrections which have been made and the extent to which it can be trusted. Certification, which is treated next, consists largely of a requirement that this pedigree be shown for a short list of numbers.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -522,8 +522,8 @@ $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 <h3>11.1 Definition</h3>
 <p>The certification basis is the set of airworthiness requirements an aircraft must be shown to meet. In the United States an applicant for a type certificate must meet the requirements in effect on the date of application, with later amendments, alternatives and special conditions as the regulation provides; a transport category application stays effective for five years and others for three [14 CFR 21.17].</p>
 <h3>11.2 Significance</h3>
-<p>The basis decides the speed definitions, the climb gradients, the field-length rules and the handling criteria, and therefore the wing area and thrust. Fix it in the requirements document before sizing.</p>
-<p>Roskam's table, written for the rules of his time, is still a useful picture of how type, seats and weight steer the choice [RK7 Tables 1.2, 1.3]. Do not use it as current law.</p>
+<p>The basis decides the speed definitions, the climb gradients, the field-length rules and the handling criteria, and therefore the wing area and thrust. It should therefore be fixed in the requirements document before sizing is carried out.</p>
+<p>Roskam's table, written for the rules of his time, still gives a useful indication of the manner in which type, number of seats and weight influence the choice [RK7 Tables 1.2, 1.3]. It should not be used as a statement of current law.</p>
 <div class="wp-table"><table>
 <caption><b>Table 14.</b> Historical selection guide [RK7 Table 1.3]. Superseded in part: see Table 15.</caption>
 <thead><tr><th scope="col">Airplane</th><th scope="col">Passengers and weight</th><th scope="col">Basis named</th></tr></thead>
@@ -548,9 +548,9 @@ $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 <tr><th scope="row">High speed</th><td>Either speed above 250 kt, or Mach above 0.6</td></tr>
 </tbody>
 </table></div>
-<p>Raymer notes that the European Certification Specifications resemble the FARs and share their numbering [R §2.1]. Check the European text itself; it was not read for this note.</p>
+<p>Raymer notes that the European Certification Specifications resemble the FARs and share their numbering [R §2.1]. The European text itself should be consulted, since it was not read for this note.</p>
 <h3>11.3 Means of Compliance</h3>
-<p>A requirement says what must be true. A means of compliance says how it will be shown. The transport rule allows flight characteristics and performance to be shown by tests on an airplane of the type, or by calculations based on those tests and equal to them in accuracy, across each weight and centre-of-gravity combination requested [14 CFR 25.21(a)]. For normal category airplanes, the applicant must use a means of compliance accepted by the Administrator, which may include consensus standards [14 CFR 23.2010].</p>
+<p>A requirement states what must be true, and a means of compliance states how this will be shown. The transport rule allows flight characteristics and performance to be shown by tests on an airplane of the type, or by calculations based on those tests and equal to them in accuracy, across each weight and centre-of-gravity combination requested [14 CFR 25.21(a)]. For normal category airplanes, the applicant must use a means of compliance accepted by the Administrator, which may include consensus standards [14 CFR 23.2010].</p>
 <div class="wp-table"><table>
 <caption><b>Table 16.</b> What each method is credited with.</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Used for</th><th scope="col">Source</th></tr></thead>
@@ -577,8 +577,8 @@ $$V_S=0.94\sqrt{\frac{2W_{TO}}{\rho_{TO}S_wC_{L\,max}}}$$
 <tr><th scope="row">Vibration, buffeting and high speed</th><td>25.251, 25.253, 25.255</td></tr>
 </tbody>
 </table></div>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Designing to a rule quoted in a textbook. Books age; several values in this note have changed since the books used here were written.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Keep a register keyed to section numbers, with the date each was read. The most important entry is the definition of the stall speed.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Designing to a rule as quoted in a textbook is a source of error. Books become out of date, and several values in this note have changed since the books used here were written.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A register should be maintained which is keyed to section numbers and records the date on which each section was read. The most important entry in it is the definition of the stall speed.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -597,7 +597,7 @@ $$\begin{aligned}V_s^2&=\frac{2\times100}{0.002377\times2.2}\\&=38{,}245\ \text{
 $$V_s=195.6\ \text{ft/s}=115.9\ \text{kt}$$
 </div>
 <h3>12.2 Significance</h3>
-<p>The redefinition is the single most useful thing to understand about the textbook speed factors. When the FAA moved to the 1-g basis it also reduced the multiplying factors by about 6 percent, explaining that the 1-g stall speed of conventionally stalling airplanes is about 6 percent higher than the minimum speed in the manoeuvre, so operating speeds stay about where they were [67 FR 70812, November 26, 2002]. Roskam's remark that the 1-g speed is conservative by about 6 percent against the older definition is the same fact seen from the other side [RK7 §5.1.3].</p>
+<p>For an understanding of the textbook speed factors, this redefinition is the most useful single fact. When the FAA moved to the 1-g basis it also reduced the multiplying factors by about 6 percent, explaining that the 1-g stall speed of conventionally stalling airplanes is about 6 percent higher than the minimum speed in the manoeuvre, so operating speeds stay about where they were [67 FR 70812, November 26, 2002]. Roskam's remark that the 1-g speed is conservative by about 6 percent against the older definition expresses the same fact from the opposite point of view [RK7 §5.1.3].</p>
 <div class="wp-derive">
 <p>Torenbeek's factor, squared</p>
 $$V_S^2=0.94^2V_{S1g}^2=0.8836\,V_{S1g}^2$$
@@ -612,7 +612,7 @@ $$C_{L2}=\frac{C_{L\,max}}{1.2724}=0.786\,C_{L\,max}$$
 <p>Current rule, \(V_2\ge1.13\,V_{SR}\) with \(V_{SR}\) at the 1-g value</p>
 $$C_{L2}\le\frac{C_{L\,max}}{1.13^2}=0.783\,C_{L\,max}$$
 </div>
-<p>The two results nearly coincide. The error to avoid is mixing the bases: \(C_{L\,max}/1.2^2=0.694\,C_{L\,max}\) applies the old factor to a 1-g coefficient, which Torenbeek warns gives a significant error in stall speed and takeoff distance [T §9.3.1, note].</p>
+<p>The two results nearly coincide. The error to be avoided is that of mixing the two bases: \(C_{L\,max}/1.2^2=0.694\,C_{L\,max}\) applies the old factor to a 1-g coefficient, which Torenbeek warns gives a significant error in stall speed and takeoff distance [T §9.3.1, note].</p>
 <h3>12.3 Speed Ladder</h3>
 <div class="wp-table"><table>
 <caption><b>Table 18.</b> Speed factors in the books and in the current rule. Current values from 14 CFR 25.103 to 25.201.</caption>
@@ -636,10 +636,10 @@ $$C_{L2}\le\frac{C_{L\,max}}{1.13^2}=0.783\,C_{L\,max}$$
   </div>
   <div class="wp-canvas"></div>
   <dl class="wp-readout"></dl>
-  <figcaption><b>Figure 7.</b> Speeds in knots at sea level from the older factors on the minimum speed and the current factors on the 1-g speed (taking \(V_{SR}\) at its lowest permitted value). Move the third slider to 0.94 to see them nearly agree, and away from it to see why the basis was changed. Wing loading and lift coefficient are chosen inputs; one value of each is used for every configuration, which a real airplane would not do.</figcaption>
+  <figcaption><b>Figure 7.</b> Speeds in knots at sea level from the older factors on the minimum speed and the current factors on the 1-g speed (taking \(V_{SR}\) at its lowest permitted value). With the third slider set to 0.94 the two are seen to agree nearly, and at other settings the reason for the change of basis becomes apparent. Wing loading and lift coefficient are chosen inputs; one value of each is used for every configuration, which a real airplane would not do.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Applying 1.13 to a stall speed taken as a minimum speed, or 1.2 to a 1-g speed. Each factor belongs to one definition.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Write every speed as a multiple of one stated stall speed. The takeoff rules use several of them.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to apply 1.13 to a stall speed taken as a minimum speed, or 1.2 to a 1-g speed, because each factor belongs to one definition.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Every speed should be written as a multiple of one stated stall speed. Several such multiples are used in the takeoff rules.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -657,19 +657,19 @@ $$C_{L2}\le\frac{C_{L\,max}}{1.13^2}=0.783\,C_{L\,max}$$
 </tbody>
 </table></div>
 <h3>13.2 Significance</h3>
-<p>Wing loading, thrust-to-weight and takeoff maximum lift dominate the distance [RK7 §5.2.4]. The maximum lift used must include ground effect [RK7 §5.2.3], and comparisons between aircraft are meaningless until obstacle height, factor and engine state match.</p>
+<p>Wing loading, thrust-to-weight and takeoff maximum lift dominate the distance [RK7 §5.2.4]. The maximum lift used must include ground effect [RK7 §5.2.3], and comparisons between aircraft are meaningless unless the obstacle height, factor and engine state correspond.</p>
 <h3>13.3 Ground Run</h3>
-<p>When a specification gives only a ground run, a short energy argument is enough [RK7 Eqs. 5.9, 5.14].</p>
+<p>When a specification gives only a ground run, a short energy argument is sufficient [RK7 Eqs. 5.9, 5.14].</p>
 <div class="wp-derive">
 <p>Mean acceleration along the run, with friction and drag lumped into \(\mu'\)</p>
 $$\begin{aligned}\frac{a}{g}&=\frac{T}{W}-\mu'\\ \mu'&=\mu_g+\frac{0.72\,C_{D0}}{C_{L\,max}}\end{aligned}$$
 <p>From rest at constant acceleration, \(V_{LOF}^2=2aS_{TOG}\)</p>
 $$S_{TOG}=\frac{V_{LOF}^2}{2g\,(T/W-\mu')}$$
-<p>Take \(V_{LOF}=1.2\,V_S\) (commercial; 1.1 military)</p>
+<p>The lift-off speed is taken as \(V_{LOF}=1.2\,V_S\) (commercial; 1.1 military)</p>
 $$V_{LOF}^2=1.44\,V_S^2$$
-<p>Insert the stall speed</p>
+<p>The stall speed is inserted</p>
 $$V_S^2=\frac{2\,(W/S)}{\rho\,C_{L\,max}}$$
-<p>Substitute and cancel the 2</p>
+<p>Substituting and cancelling the 2</p>
 $$S_{TOG}=\frac{1.44\,(W/S)}{\rho g\,C_{L\,max}(T/W-\mu')}$$
 <p>With \(W/S=100\), \(C_{L\,max}=2.2\), \(T/W=0.30\), \(\mu'=0.05\) (chosen inputs)</p>
 $$\begin{aligned}S_{TOG}&=\frac{144}{0.002377\times32.174\times0.55}\\&=3{,}423\ \text{ft}\end{aligned}$$
@@ -686,9 +686,9 @@ $$\gamma_{LOF}=0.9\,\frac{T}{W}-\frac{0.3}{\sqrt{A}}$$
 $$BFL=\frac{655}{\sqrt{\sigma}}+K\,a\,b$$
 $$K=\frac{0.863}{1+2.3\,(\gamma_2-\gamma_{2min})}$$
 $$\begin{aligned}a&=\frac{W/S}{0.694\,\rho g\,C_{L\,max}}+h_{TO}\\ b&=\frac{1}{T/W-\mu'}+2.7\end{aligned}$$
-<p>with \(\sigma\) the density ratio, \(\gamma_2\) the second-segment gradient and \(\gamma_{2min}\) 0.024, 0.027 or 0.030 for two, three or four engines. Two cautions: the printed equation has an unclosed bracket, and the units of the constant 655 are not stated in the material checked. Confirm both before calculating with it.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Sizing thrust on the engine-out case alone. A four-engine design can be sized by the 15 percent all-engine reserve.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> After lift-off with an engine failed, the airplane must still climb. That requirement often sets the thrust.</p></div>
+<p>with \(\sigma\) the density ratio, \(\gamma_2\) the second-segment gradient and \(\gamma_{2min}\) 0.024, 0.027 or 0.030 for two, three or four engines. Two cautions: the printed equation has an unclosed bracket, and the units of the constant 655 are not stated in the material checked. Both points should be confirmed before the equation is used in calculation.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to size the thrust on the engine-out case alone, since a four-engine design can be sized by the 15 percent all-engine reserve.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The airplane must still be able to climb after lift-off with an engine failed. This requirement often determines the thrust.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -714,7 +714,7 @@ $$\begin{aligned}a&=\frac{W/S}{0.694\,\rho g\,C_{L\,max}}+h_{TO}\\ b&=\frac{1}{T
 </table></div>
 <p>For normal category airplanes the current rule asks, out of ground effect [14 CFR 23.2120]: with all engines, 8.3 percent for level 1 and 2 low-speed landplanes (6.7 for seaplanes) and 4 percent for level 1 and 2 high-speed, level 3 and single-engine level 4 airplanes; after a critical loss of thrust on multiengine airplanes, 1.5 percent at 5,000 ft cruise for level 1 and 2 low-speed types without single-engine crashworthiness, 1 percent at 400 ft for level 1 and 2 high-speed and level 3 low-speed, and 2 percent at 400 ft for level 3 high-speed and level 4; and 3 percent in a balked landing.</p>
 <h3>14.2 Significance</h3>
-<p>These are gradients with the thrust already reduced by a failure and with drag raised by flaps, a windmilling engine and rudder. A twin loses half its thrust, so it must carry the most installed thrust.</p>
+<p>These are gradients with the thrust already reduced by a failure and with drag raised by flaps, a windmilling engine and rudder. A twin-engined airplane loses half its thrust on the failure of one engine, and consequently it must carry the most installed thrust.</p>
 <h3>14.3 Second Segment Thrust</h3>
 <p>Torenbeek writes the drag-to-lift ratio at \(V_2\), for lift coefficients from 1.2 to 1.8, as a straight line in \(C_{L2}\) [T Eq. 4.36], with \(C_0=0.025\) for flap parasite drag and modified Oswald factor \(E=0.85\) [T §4.5]:</p>
 $$\left(\frac{C_D}{C_L}\right)_{V_2}=C_0+\frac{C_{L2}}{\pi AE}$$
@@ -723,9 +723,9 @@ $$\left(\frac{C_D}{C_L}\right)_{V_2}=C_0+\frac{C_{L2}}{\pi AE}$$
 $$\begin{aligned}\gamma_2&=\left(1-\frac{1}{N_{eng}}\right)\frac{T_{V2}}{W_{TO}}\\&\quad-\left(\frac{C_D}{C_L}\right)_{V_2}\end{aligned}$$
 <p>Rewrite the bracket and insert the drag ratio</p>
 $$\begin{aligned}\gamma_2&=\frac{N_{eng}-1}{N_{eng}}\frac{T_{V2}}{W_{TO}}\\&\quad-C_0-\frac{C_{L2}}{\pi AE}\end{aligned}$$
-<p>Move the drag terms across</p>
+<p>The drag terms are transferred to the other side</p>
 $$\begin{aligned}&\frac{N_{eng}-1}{N_{eng}}\frac{T_{V2}}{W_{TO}}\\&\quad=\gamma_2+C_0+\frac{C_{L2}}{\pi AE}\end{aligned}$$
-<p>Multiply by \(N_{eng}/(N_{eng}-1)\) [T Eq. 9.7]</p>
+<p>Multiplication by \(N_{eng}/(N_{eng}-1)\) gives [T Eq. 9.7]</p>
 $$\begin{aligned}\frac{T_{V2}}{W_{TO}}&=\frac{N_{eng}}{N_{eng}-1}\\&\quad\times\left(\gamma_2+C_0+\frac{C_{L2}}{\pi AE}\right)\end{aligned}$$
 <p>Twin, \(\gamma_2=0.024\), \(C_{L2}=1.5\), \(A=8\) (chosen)</p>
 $$\begin{aligned}\frac{T}{W}&=2\,(0.024+0.025+0.0702)\\&=0.238\end{aligned}$$
@@ -739,9 +739,9 @@ $$\begin{aligned}\frac{T}{W}&=2\,(0.024+0.025+0.0702)\\&=0.238\end{aligned}$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 9.</b> Thrust-to-weight ratio at \(V_2\) needed for the second-segment gradient, from [T Eq. 9.7] with \(C_0=0.025\), \(E=0.85\) and the gradients of Table 20. Valid only for \(C_{L2}\) between 1.2 and 1.8. This is thrust at \(V_2\), not static thrust.</figcaption>
 </figure>
-<p>A low \(C_{L2}\) reduces the thrust needed to climb but raises lift-off speed and ground run, so \(C_{L2}\) is chosen as a trade between the two [T §§9.3.4, 9.4.4]. The best value for takeoff distance is higher for high aspect ratio, more engines and more thrust, and the distance is not very sensitive to missing it.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Credit for ground effect in an engine-out climb check. The first and second segment gradients are for flight out of ground effect.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Takeoff sets thrust. Landing, to a large degree, sets wing area.</p></div>
+<p>A low \(C_{L2}\) reduces the thrust needed to climb but raises lift-off speed and ground run, so \(C_{L2}\) is chosen as a trade between the two [T §§9.3.4, 9.4.4]. The best value for takeoff distance is higher for high aspect ratio, more engines and more thrust, and the distance is not very sensitive to a departure from this value.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Credit should not be taken for ground effect in an engine-out climb check. The first and second segment gradients are for flight out of ground effect.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The takeoff requirements determine the thrust, whereas the wing area is determined to a large degree by the landing requirements.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -750,7 +750,7 @@ $$\begin{aligned}\frac{T}{W}&=2\,(0.024+0.025+0.0702)\\&=0.238\end{aligned}$$
 <h3>15.1 Definition</h3>
 <p>The transport certification distance runs from 50 ft above the runway to a complete stop on a dry, level, hard surface, with a stabilised approach at no less than \(V_{REF}\) held to 50 ft [14 CFR 25.125]. That section contains no field-length factor. The familiar factor comes from the <em>operating</em> rule: a turbine transport must be able to land within 60 percent of the effective runway length, and for turbojets a runway expected to be wet or slippery must be at least 115 percent of that [14 CFR 121.195(b), (d)]. Dividing by 0.6, multiplying by 5/3 [T §9.5] and "adding two thirds" [R §5.3] are the same arithmetic.</p>
 <h3>15.2 Significance</h3>
-<p>The airline's runway requirement is 1.67 times what the test pilot demonstrated. Certification landings are flown in still air with a steep approach, firm touchdown and maximum braking, and the factor covers the difference from daily operation [T §9.5].</p>
+<p>The runway length required by the airline is 1.67 times the distance demonstrated by the test pilot. Certification landings are flown in still air with a steep approach, firm touchdown and maximum braking, and the factor covers the difference from daily operation [T §9.5].</p>
 <h3>15.3 Distance</h3>
 <p>Roskam divides the distance into an air part and a ground part, with a flare of incremental load factor \(\Delta n\) from a descent angle \(\gamma\) [RK7 Eqs. 5.81 to 5.88]; Torenbeek's Eqs. 9.21 to 9.23 are the same idea.</p>
 $$S_L=S_{AIR}+S_{LG}$$
@@ -758,21 +758,21 @@ $$S_{AIR}=\frac{1}{\gamma}\left(\frac{V_A^2-V_{TD}^2}{2g}+h_L\right)$$
 $$V_{TD}=V_A\sqrt{1-\frac{\gamma^2}{\Delta n}},\qquad S_{LG}=\frac{V_{TD}^2}{2a}$$
 <p>Average deceleration \(a/g\) is given as 0.30 to 0.35 for light airplanes, 0.35 to 0.45 for turboprops, 0.40 to 0.50 for jets with spoilers and anti-skid but no reverse thrust, and 0.50 to 0.60 with nosewheel braking [RK7 §5.9.3]. Roskam's example values are \(\gamma=0.10\) and \(\Delta n=0.10\).</p>
 <h3>15.4 Factored Length</h3>
-<p>Torenbeek's version carries the airborne energy loss as a ratio of weight to average net retarding force [T Eqs. 9.21, 9.24].</p>
+<p>In Torenbeek's version the airborne energy loss is expressed through a ratio of weight to average net retarding force [T Eqs. 9.21, 9.24].</p>
 <div class="wp-derive">
 <p>Air distance from the energy equation, with \(h_S\) the screen height</p>
 $$L_{AB}=\frac{W_L}{(D-T)_{av}}\left[\frac{V_{APP}^2-V_{TD}^2}{2g}+h_S\right]$$
 <p>Touchdown speed after the flare</p>
 $$V_{TD}^2=V_{APP}^2\left(1-\frac{\gamma^2}{\Delta n}\right)$$
-<p>So the difference of squares is</p>
+<p>The difference of squares is therefore</p>
 $$V_{APP}^2-V_{TD}^2=V_{APP}^2\,\frac{\gamma^2}{\Delta n}$$
 <p>Ground run</p>
 $$L_{GR}=\frac{V_{TD}^2}{2a_{av}}$$
-<p>Add, writing \(w\) for \(W_L/(D-T)_{av}\)</p>
+<p>Adding the two parts, and writing \(w\) for \(W_L/(D-T)_{av}\)</p>
 $$\begin{aligned}L&=w\,h_S+\frac{V_{APP}^2}{2g}\\&\quad\times\left[\frac{1-\gamma^2/\Delta n}{a_{av}/g}+w\frac{\gamma^2}{\Delta n}\right]\end{aligned}$$
 <p>Torenbeek's jet values: \(\Delta n=0.10\), \(\gamma=0.08\), \(w=10\), \(h_S=15\) m (50 ft)</p>
 $$\frac{\gamma^2}{\Delta n}=0.064,\qquad 1-0.064=0.936$$
-<p>Multiply everything by the 5/3 field factor</p>
+<p>All terms are multiplied by the 5/3 field factor</p>
 $$\begin{aligned}10\times15\times\tfrac53&=250\ \text{m}\\0.936\times\tfrac53&=1.56\\10\times0.064\times\tfrac53&=1.07\end{aligned}$$
 <p>Result [T Eq. 9.25]; 250 m converted is 820 ft</p>
 $$L_{LF}=820\ \text{ft}+\frac{V_{APP}^2}{2g}\left[\frac{1.56}{a_{av}/g}+1.07\right]$$
@@ -782,13 +782,13 @@ $$L_{LF}=820\ \text{ft}+\frac{V_{APP}^2}{2g}\left[\frac{1.56}{a_{av}/g}+1.07\rig
 <div class="wp-derive">
 <p>Approach at 1.3 times the older certified stall speed, which is 0.94 of the 1-g speed</p>
 $$V_{APP}=1.3\times0.94\,V_{S1g}=1.222\,V_{S1g}$$
-<p>Invert</p>
+<p>Inverting</p>
 $$V_{S1g}=\frac{V_{APP}}{1.222}$$
 <p>Lift equals weight at the 1-g stall</p>
 $$\frac{W_L}{S}=\tfrac12\rho\,V_{S1g}^2\,C_{L\,max}$$
 <p>Substitute; \(1.222^2=1.4933\)</p>
 $$\frac{W_L}{S}=\frac{\rho V_{APP}^2C_{L\,max}}{2\times1.4933}$$
-<p>Evaluate \(1/2.9866\) with sea-level density [T Eq. 9.26]</p>
+<p>Evaluation of \(1/2.9866\) with sea-level density gives [T Eq. 9.26]</p>
 $$\frac{W_L}{S_w}\le0.335\,\rho_{sl}V_{APP}^2C_{L\,max}$$
 <p>On the current basis, \(V_{REF}=1.23\,V_{SR0}\), the constant would be</p>
 $$\frac{1}{2\times1.23^2}=0.331$$
@@ -801,16 +801,16 @@ $$\frac{1}{2\times1.23^2}=0.331$$
   </div>
   <div class="wp-canvas"></div>
   <dl class="wp-readout"></dl>
-  <figcaption><b>Figure 10.</b> Factored landing field length from [T Eq. 9.25], dry runway, and the wing loading limit of [T Eq. 9.26] at the chosen approach speed. All three inputs are yours; the equation assumes Torenbeek's jet transport values.</figcaption>
+  <figcaption><b>Figure 10.</b> Factored landing field length from [T Eq. 9.25], dry runway, and the wing loading limit of [T Eq. 9.26] at the chosen approach speed. All three inputs are chosen by the reader, and the equation assumes Torenbeek's jet transport values.</figcaption>
 </figure>
-<p>The design order follows: set the approach speed from the field length, then the wing area from the approach speed and landing maximum lift [T §9.5.2]. Long-range aircraft, whose landing weight is a small fraction of takeoff weight, feel this less than takeoff; regional aircraft feel it more. The <a href="{{base}}articles/high-lift/">high-lift note</a> shows what maximum lift is on offer and what it costs.</p>
+<p>The order of design follows from this. The approach speed is first established from the field length, and the wing area is then obtained from the approach speed and the landing maximum lift [T §9.5.2]. Long-range aircraft, whose landing weight is a small fraction of takeoff weight, are affected by this less than by takeoff, whereas regional aircraft are affected more. The <a href="{{base}}articles/high-lift/">high-lift note</a> discusses the values of maximum lift which are obtainable and the penalties which accompany them.</p>
 <h3>15.6 Ground Effect</h3>
 <p>Near the ground an image vortex system reduces the downwash. Lift-curve slope rises, induced drag falls and the zero-lift angle becomes less negative, while the lift at zero angle changes little. Nicolai gives [N §10.2]</p>
 $$\Delta C_{Di}=-\sigma_g\frac{C_L^2}{\pi A}$$
 $$\sigma_g=\frac{1-1.32\,h/b}{1.05+7.4\,h/b}$$
-<p>for wing height over span, \(h/b\), from 0.033 to 0.25 (here \(\sigma_g\) is a ground-influence coefficient, not the density ratio). At \(h/b=0.1\) it is 0.49: about half the induced drag is gone. That relief is real in the takeoff roll and flare and must not be claimed against the out-of-ground-effect climb requirements.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "FAR 25 divides landing distance by 0.6." The certification rule does not; the operating rule does. The difference matters for any operation under other operating rules.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Speeds and distances are numbers. The remaining rules are about how the airplane behaves in a pilot's hands.</p></div>
+<p>for wing height over span, \(h/b\), from 0.033 to 0.25 (here \(\sigma_g\) is a ground-influence coefficient, not the density ratio). At \(h/b=0.1\) it is 0.49: about half the induced drag is removed. That relief is real in the takeoff roll and flare and must not be claimed against the out-of-ground-effect climb requirements.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "FAR 25 divides landing distance by 0.6." This statement is incorrect for the certification rule, which does not do so, although the operating rule does. The difference is of consequence for any operation under other operating rules.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Speeds and distances are expressed as numbers. The remaining rules are concerned with the behaviour of the airplane as handled by the pilot.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -828,13 +828,13 @@ $$\sigma_g=\frac{1-1.32\,h/b}{1.05+7.4\,h/b}$$
 <tr><th scope="row">Long term</th><td>10</td><td>5</td><td>20</td></tr>
 </tbody>
 </table></div>
-<p><strong>Method.</strong> Check trim and forces for every change of configuration, not only in cruise. Roskam's list includes changes of centre of gravity and power, voluntary or by failure; a hard-over control or trim surface; gear, flaps and speed brakes; and for military types, store release, weapon firing and combat damage [RK7 §2.1.3]. His preliminary limits on deflection are ailerons under 25 degrees or 75 percent of lateral control power, and rudder under 25 degrees (single hinge) or 35 degrees (double) [RK7 §2.3].</p>
+<p><strong>Method.</strong> Trim and control forces should be checked for every change of configuration, and not only in cruise. Roskam's list includes changes of centre of gravity and power, voluntary or by failure; a hard-over control or trim surface; gear, flaps and speed brakes; and for military types, store release, weapon firing and combat damage [RK7 §2.1.3]. His preliminary limits on deflection are ailerons under 25 degrees or 75 percent of lateral control power, and rudder under 25 degrees (single hinge) or 35 degrees (double) [RK7 §2.3].</p>
 <h3>16.2 Minimum Control Speed</h3>
 <p>\(V_{MC}\) is the speed at which, after sudden failure of the critical engine, the airplane can be controlled and held in straight flight with no more than 5 degrees of bank. It may not exceed 1.13 \(V_{SR}\); rudder pedal force may not exceed 150 lb; and the heading change in recovery is limited to 20 degrees. On the ground, \(V_{MCG}\) is found using the rudder without nosewheel steering, with the path straying no more than 30 ft from the centreline [14 CFR 25.149(b) to (e)]. Roskam gives 180 lb as the military pedal force and 1.1 \(V_S\) as a military preliminary target [RK7 §2.3].</p>
-<p>The yawing moment must be balanced by the vertical tail and rudder, so this speed often sizes them. See <a href="{{base}}articles/empennage-and-controls/">empennage and controls</a> and <a href="{{base}}articles/propulsion-integration/">propulsion integration</a>.</p>
+<p>The yawing moment must be balanced by the vertical tail and rudder, and for this reason the minimum control speed often determines their size. See <a href="{{base}}articles/empennage-and-controls/">empennage and controls</a> and <a href="{{base}}articles/propulsion-integration/">propulsion integration</a>.</p>
 <h3>16.3 Stability</h3>
 <p>Static longitudinal stability is demonstrated through the control force. A pull must be needed to hold speeds below trim and a push above it; the average gradient may not be less than 1 lb per 6 kt; and on slow release the speed must return within 10 percent of trim, or 7.5 percent in cruise [14 CFR 25.173]. Short-period oscillations between 1.13 \(V_{SR}\) and the maximum allowable speed must be heavily damped, controls free and fixed; the Dutch roll must be positively damped with controls free and controllable without exceptional skill [14 CFR 25.181].</p>
-<p>The consequence for design: the aft centre-of-gravity limit comes from the measured force gradient, with its friction and artificial feel, and not only from the neutral point.</p>
+<p>The consequence for design is that the aft centre-of-gravity limit is determined from the measured force gradient, with its friction and artificial feel, and not only from the neutral point.</p>
 <h3>16.4 Stall Behaviour</h3>
 <div class="wp-table"><table>
 <caption><b>Table 22.</b> Transport stall rules in outline [14 CFR 25.201, 25.203, 25.207].</caption>
@@ -848,12 +848,12 @@ $$\sigma_g=\frac{1-1.32\,h/b}{1.05+7.4\,h/b}$$
 </tbody>
 </table></div>
 <p>Roskam adds two matters under the same heading: behaviour with the critical engine out, and the design aims of no sudden pitch-up, adequate roll and yaw control, adequate warning and resistance to spin departure [RK7 §3.6.3].</p>
-<p><strong>Method.</strong> Plot the spanwise distribution of local lift coefficient against the section maximum at the local Reynolds number; the first point of tangency is where the wing begins to stall. If that is near the tip, use washout, sections of higher maximum lift there, or outboard leading-edge droop. If the design lives with outboard stall, a stick shaker or pusher sets an effective maximum lift [RK7 §3.6.4; RK Part VI §8.1]. The <a href="{{base}}articles/stall/">stall note</a> works this in detail.</p>
+<p><strong>Method.</strong> The spanwise distribution of local lift coefficient is plotted against the section maximum at the local Reynolds number, and the first point of tangency indicates where the wing begins to stall. If this point is near the tip, the remedy is to use washout, sections of higher maximum lift there, or outboard leading-edge droop. If outboard stall is accepted in the design, a stick shaker or pusher establishes an effective maximum lift [RK7 §3.6.4; RK Part VI §8.1]. The <a href="{{base}}articles/stall/">stall note</a> treats this subject in detail.</p>
 <h3>16.5 Spin</h3>
 <p>For normal category airplanes the current rule requires controllable stall behaviour and clear warning in straight, turning and accelerated flight; single-engine non-aerobatic airplanes must not tend to depart inadvertently from controlled flight; multiengine non-aerobatic levels 1 and 2 must not tend to do so from thrust asymmetry; aerobatic airplanes approved for spins must recover within one and a half additional turns after the first control action [14 CFR 23.2150]. The older rule that Roskam reproduces asked normal category singles to recover from a one-turn or three-second spin within one more turn.</p>
 <p>There is no good preliminary model of the spin itself. Roskam offers one indicator of departure resistance, in body axes [RK7 Eq. 3.38]:</p>
 $$\begin{aligned}C_{n\beta,dyn}={}&C_{n\beta}\cos\alpha\\&-\frac{I_{zz}}{I_{xx}}\,C_{l\beta}\sin\alpha\end{aligned}$$
-<p>A positive value indicates resistance. If it fails, change fin size or position, dihedral or mass distribution. Evaluate it through the stall before freezing tail volume.</p>
+<p>A positive value indicates resistance. If the indicator is not satisfactory, the fin size or position, the dihedral or the mass distribution should be changed. The parameter should be evaluated through the stall before the tail volume is frozen.</p>
 <h3>16.6 High Speed and Buffet</h3>
 <p>Vibration and buffeting freedom must be shown <em>in flight</em>, with every part free of excessive vibration up to the demonstrated dive speed or Mach number. In straight cruise up to the maximum operating speed there may be no perceptible buffet other than stall warning, and for airplanes with design dive Mach above 0.6 or ceilings above 25,000 ft the buffet-onset load factor envelope must be determined [14 CFR 25.251]. After an inadvertent overspeed, the pilot must be able to recover to a normal attitude and to the operating speed without exceptional strength or skill and without exceeding the dive speed or structural limits [14 CFR 25.253(a)]. Roskam adds that derivatives must be evaluated at the high Mach numbers and corrected for flexibility, his Part VI values being for a rigid airplane [RK7 §§2.8, 2.9]. Flutter and gust loads are in the <a href="{{base}}articles/aeroelasticity/">aeroelasticity note</a>.</p>
 <h3>16.7 Failure States</h3>
@@ -870,20 +870,20 @@ $$\begin{aligned}C_{n\beta,dyn}={}&C_{n\beta}\cos\alpha\\&-\frac{I_{zz}}{I_{xx}}
 <tr><th scope="row">Electric vertical takeoff, uncrewed</th><td>Not covered by the sources read; open</td></tr>
 </tbody>
 </table></div>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Leaving stall, spin and ground-handling rules until flight test. They size fins, rudders and wing twist, which are expensive to change then.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Testing and rules are now defined. A process is needed to make the evidence arrive in time.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> The stall, spin and ground-handling rules should not be left until flight test. These rules determine the size of fins and rudders and the amount of wing twist, all of which are expensive to change at that stage.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The methods of testing and the rules have now been defined. A process is required which ensures that the evidence becomes available in time.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="process">
 <h2>17. Design Process</h2>
 <h3>17.1 Definition</h3>
-<p>A design process is an ordered set of phases separated by decisions. Ullman's generic mechanical design process has six: product discovery, project planning, product definition, conceptual design, product development and product support [U §4.2]. Aircraft practice is usually told as conceptual, preliminary and detail design, followed by test, certification and support [R §2.2; K §2.3; T §1.3].</p>
+<p>A design process is an ordered set of phases separated by decisions. Ullman's generic mechanical design process has six: product discovery, project planning, product definition, conceptual design, product development and product support [U §4.2]. Aircraft practice is usually described as conceptual, preliminary and detail design, followed by test, certification and support [R §2.2; K §2.3; T §1.3].</p>
 <p>Conceptual design takes 4 to 6 months for a business jet and 9 to 12 for a mid-size airliner, and preliminary design 12 to 16 months [T §1.3]. The preliminary phase ends, after validation of the configuration, with an authority to offer and then a go-ahead that freezes the configuration; completion of certification and first delivery of an all-new civil airplane come some five to eight years after the first design work [T §§1.3.2, 1.3.3].</p>
 <h3>17.2 Significance</h3>
-<p>Knowledge about a design rises as work proceeds while freedom to change it falls [U §1.7, Fig. 1.11]. Ullman's illustration from a car programme is that a change costing 1,000 US dollars early may cost 10,000 during refinement and 1,000,000 or more once production has begun [U §1.2]. No aircraft source read gives comparable figures, but the direction is not in doubt. Aerodynamic questions should be asked while the answer still costs only engineering time.</p>
+<p>Knowledge about a design rises as work proceeds while freedom to change it falls [U §1.7, Fig. 1.11]. Ullman's illustration from a car programme is that a change costing 1,000 US dollars early may cost 10,000 during refinement and 1,000,000 or more once production has begun [U §1.2]. No aircraft source read gives comparable figures, but the direction of the trend is not in doubt. Aerodynamic questions should be asked at a stage when the cost of the answer is still limited to engineering time.</p>
 <h3>17.3 Gates</h3>
-<p>At each gate the choices are to continue, to go back and repeat work, or to stop [U §5.2]. The books place their gates differently, so compare the evidence asked for rather than the name.</p>
+<p>At each gate the choices are to continue, to go back and repeat work, or to stop [U §5.2]. Since the books place their gates differently, the comparison should be made on the evidence required rather than on the name of the gate.</p>
 <div class="wp-table"><table>
 <caption><b>Table 24.</b> Decision gates as each source states them.</caption>
 <thead><tr><th scope="col">Source</th><th scope="col">Gate</th><th scope="col">Evidence asked</th><th scope="col">Outcome</th></tr></thead>
@@ -918,11 +918,11 @@ $$\begin{aligned}C_{n\beta,dyn}={}&C_{n\beta}\cos\alpha\\&-\frac{I_{zz}}{I_{xx}}
 <tr><th scope="row">8 to 9</th><td>System completed and qualified; proven in successful operations</td></tr>
 </tbody>
 </table></div>
-<p>Give every aerodynamic technology a level before it enters the baseline. Suction laminar flow control is Raymer's example of a large payoff with too much risk for a near-term transport. Torenbeek likewise asks that radical layouts, whether blended wing, canard, strut-braced or nonplanar, be compared in detail with the conventional one, with risk and cost of failure examined at every stage [T §1.3.1].</p>
+<p>Every aerodynamic technology should be assigned a level before it is admitted to the baseline. Suction laminar flow control is Raymer's example of a large payoff with too much risk for a near-term transport. Torenbeek likewise asks that radical layouts, whether blended wing, canard, strut-braced or nonplanar, be compared in detail with the conventional one, with risk and cost of failure examined at every stage [T §1.3.1].</p>
 <h3>17.6 Records</h3>
-<p>Ullman asks that ideas, decisions and calculations be kept in dated, numbered, signed notebooks, that informal discussions be written down, and that bulky test records be indexed with their location [U §5.6]. A change notice states what changes, why, before and after, what documents and departments are affected, who approves and when it takes effect [U §12.4]. For aerodynamics the equivalent habit is to record the source and assumptions of every number when it enters the design.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Detailed shaping before targets and configuration are fixed. It produces polished answers to a question that is about to change.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Gates need something to decide between. That means concepts, evaluated on one footing.</p></div>
+<p>Ullman asks that ideas, decisions and calculations be kept in dated, numbered, signed notebooks, that informal discussions be written down, and that bulky test records be indexed with their location [U §5.6]. A change notice states what changes, why, before and after, what documents and departments are affected, who approves and when it takes effect [U §12.4]. The equivalent practice in aerodynamics is to record the source and assumptions of every number at the time when it enters the design.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Detailed shaping should not be undertaken before the targets and the configuration are fixed, because it produces refined answers to a question which is about to change.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A decision at a gate requires alternatives between which to choose. These are concepts which have been evaluated on a common basis.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -931,9 +931,9 @@ $$\begin{aligned}C_{n\beta,dyn}={}&C_{n\beta}\cos\alpha\\&-\frac{I_{zz}}{I_{xx}}
 <h3>18.1 Definition</h3>
 <p>Conceptual design generates several concepts, evaluates them, refines the promising ones, decides and records; if none is satisfactory it goes round again [U §4.2, Fig. 4.8]. Raymer's anti-submarine airplane example compares four: a conventional layout, whose low tail is lightest but may meet the exhaust; over-wing nacelles, with extra lift from the exhaust against poor engine access and interference drag; a canard with a low wing, with lower trim drag and wider centre-of-gravity range but a wing oversized for its flaps; and a canard with a high wing, better for engine access and the one chosen [R §3.6].</p>
 <h3>18.2 Decision Matrix</h3>
-<p><strong>Method.</strong> Choose criteria and weights; pick one concept as datum; score each other concept better (+1), the same (0) or worse (−1) on each criterion; and total [U §8.5]. With weights \(w_i\) and scores \(s_{ij}\),</p>
+<p><strong>Method.</strong> Criteria and weights are chosen, and one concept is selected as datum. Each other concept is then scored on each criterion as better (+1), the same (0) or worse (−1), and the scores are totalled [U §8.5]. With weights \(w_i\) and scores \(s_{ij}\),</p>
 $$T_j=\sum_i w_i\,s_{ij}$$
-<p>The totals guide discussion; they are not absolute values. A criterion on which every concept scores alike deserves a second look, and the matrix can be redone with the winner as datum.</p>
+<p>The totals serve as a guide to discussion and are not absolute values. A criterion on which every concept scores alike deserves a second look, and the matrix can be redone with the winner as datum.</p>
 <div class="wp-table"><table>
 <caption><b>Table 27.</b> Ullman's matrix for a Mars rover wheel [U Fig. 8.7]. Weights in percent; a cantilevered beam, hub switchbacks and spiral flexures are scored against a datum.</caption>
 <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">Beam</th><th scope="col">Hub</th><th scope="col">Spiral</th></tr></thead>
@@ -946,17 +946,17 @@ $$T_j=\sum_i w_i\,s_{ij}$$
 </tbody>
 </table></div>
 <h3>18.3 Weight Sensitivity</h3>
-<p>How firm is the ranking? Vary one weight and keep the others in proportion. This scaling rule is a choice made here, not Ullman's.</p>
+<p>The firmness of the ranking may be examined by varying one weight while the others are kept in proportion. This scaling rule is a choice made here, not Ullman's.</p>
 <div class="wp-derive">
-<p>Let \(w\) be the weight on mass efficiency and scale the other three by</p>
+<p>Let \(w\) be the weight on mass efficiency, and let the other three weights be scaled by</p>
 $$k=\frac{100-w}{10+20+35}=\frac{100-w}{65}$$
 <p>Totals from the scores</p>
 $$\begin{aligned}T_{spiral}&=w-10k+20k+35k=w+45k\\T_{beam}&=20k+35k=55k\\T_{hub}&=-10k+20k+35k=45k\end{aligned}$$
 <p>Spiral and beam cross where</p>
 $$w+45k=55k\;\Rightarrow\;w=10k$$
-<p>Substitute \(k\) and multiply by 65</p>
+<p>Substituting for \(k\) and multiplying by 65</p>
 $$65w=1000-10w$$
-<p>Solve</p>
+<p>The solution is</p>
 $$w=\frac{1000}{75}=13.3$$
 </div>
 <figure class="wp-figure wp-tool" id="fig-matrix">
@@ -967,9 +967,9 @@ $$w=\frac{1000}{75}=13.3$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 11.</b> Weighted totals from the scores of Table 27 as the first weight is varied. Spiral flexures lead above 13.3 percent, the beam below; hub switchbacks trail the spiral by exactly the mass-efficiency weight.</figcaption>
 </figure>
-<p>Here the winner survives any plausible weight. Often it does not, and that is the discovery to make before the decision rather than after. No source read gives typical weights for choosing between aircraft concepts.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Scoring concepts that have not been sized. Four sketches with four different unstated weights cannot be compared; size all four.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Fair comparison needs a sizing loop that every concept passes through.</p></div>
+<p>In this example the preferred concept retains its position for any plausible weight. This is often not the case, and the fact should be discovered before the decision is taken rather than after it. No source read gives typical weights for choosing between aircraft concepts.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Concepts which have not been sized should not be scored. Four sketches with four different unstated weights cannot be compared, and all four should therefore be sized.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A fair comparison requires a sizing loop through which every concept is passed.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -980,29 +980,29 @@ $$w=\frac{1000}{75}=13.3$$
 <div class="wp-derive">
 <p>Takeoff weight is the sum of its parts [R Eqs. 3.1, 3.2]</p>
 $$W_0=W_{crew}+W_{pay}+\frac{W_f}{W_0}W_0+\frac{W_e}{W_0}W_0$$
-<p>Move the two fraction terms to the left and factor \(W_0\)</p>
+<p>The two fraction terms are transferred to the left and \(W_0\) is factored out</p>
 $$W_0\left(1-\frac{W_f}{W_0}-\frac{W_e}{W_0}\right)=W_{crew}+W_{pay}$$
-<p>Divide [R Eq. 3.4]</p>
+<p>Division gives [R Eq. 3.4]</p>
 $$W_0=\frac{W_{crew}+W_{pay}}{1-W_f/W_0-W_e/W_0}$$
 </div>
 <p>The fuel fraction depends on lift-to-drag ratio. For a jet the range and endurance relations give the segment weight ratios [R Eqs. 3.5 to 3.8].</p>
 <div class="wp-derive">
 <p>Range, with \(V\) speed and \(c\) specific fuel consumption</p>
 $$R=\frac{V}{c}\,\frac{L}{D}\ln\frac{W_{i-1}}{W_i}$$
-<p>Isolate the logarithm, exponentiate and invert</p>
+<p>The logarithm is isolated, and the expression is exponentiated and inverted</p>
 $$\frac{W_i}{W_{i-1}}=\exp\frac{-Rc}{V\,(L/D)}$$
 <p>Endurance \(E_t\)</p>
 $$E_t=\frac{L/D}{c}\ln\frac{W_{i-1}}{W_i}$$
-<p>The same three steps give</p>
+<p>The same three operations give</p>
 $$\frac{W_i}{W_{i-1}}=\exp\frac{-E_t\,c}{L/D}$$
-<p>Multiply the segments; intermediate weights cancel. Add 6 percent for reserve and trapped fuel</p>
+<p>The segment ratios are multiplied together, whereupon the intermediate weights cancel. An addition of 6 percent is made for reserve and trapped fuel</p>
 $$\frac{W_f}{W_0}=1.06\left(1-\prod_i\frac{W_i}{W_{i-1}}\right)$$
 </div>
-<p>Raymer's example has 10,800 lb of crew and payload, an empty-weight fraction \(0.93\,W_0^{-0.07}\), a final-to-initial weight ratio of 0.6441, a fuel fraction of 0.3773, and a solution of 56,702 lb [R Box 3.1]. Calculated weight falls as the guess rises, so a value between guess and result is the next guess. How fast does it converge?</p>
+<p>Raymer's example has 10,800 lb of crew and payload, an empty-weight fraction \(0.93\,W_0^{-0.07}\), a final-to-initial weight ratio of 0.6441, a fuel fraction of 0.3773, and a solution of 56,702 lb [R Box 3.1]. Since the calculated weight falls as the guess rises, a value between the guess and the result is taken as the next guess. The rate of convergence is examined below.</p>
 <div class="wp-derive">
-<p>Name the iteration \(g(W_0)=W_p/D\), with \(W_p\) crew plus payload and</p>
+<p>Let the iteration be written \(g(W_0)=W_p/D\), with \(W_p\) crew plus payload and</p>
 $$D=1-F-A_eW_0^{\,C_e}$$
-<p>(\(F\) the fuel fraction, \(A_eW_0^{C_e}\) the empty fraction). Differentiate with the chain rule</p>
+<p>(\(F\) the fuel fraction, \(A_eW_0^{C_e}\) the empty fraction). Differentiation by the chain rule gives</p>
 $$g'=-\frac{W_p}{D^2}\frac{dD}{dW_0}=\frac{W_p\,A_eC_eW_0^{\,C_e-1}}{D^2}$$
 <p>At the solution \(D=W_p/W_0\)</p>
 $$g'=\frac{A_eC_eW_0^{\,C_e+1}}{W_p}=C_e\frac{W_e}{W_p}$$
@@ -1011,8 +1011,8 @@ $$g'=-0.07\times\frac{24{,}508}{10{,}800}=-0.159$$
 </div>
 <p>Each pass shrinks the error to about a sixth and changes its sign.</p>
 <h3>19.2 Sensitivity</h3>
-<p>Re-solving that example with every cruise and loiter lift-to-drag ratio raised 10 percent lowers takeoff weight by about 10 percent; raising the empty-weight coefficient 10 percent raises it by about 23 percent. These figures were recomputed here from Raymer's relations and inputs, and belong to this one mission. They show why an aerodynamic gain must be priced against the weight it costs.</p>
-<p>The objective itself sits in a hierarchy. Sobester places life-cycle cost or profit at the top, fuel burn or range beneath, then lift-to-drag ratio from a simple model, then the shape variables [S §2.7.1]. With propulsive efficiency \(\lambda\) and specific fuel consumption \(c\) his range equation is [S Eq. 2.22]</p>
+<p>Re-solving that example with every cruise and loiter lift-to-drag ratio raised 10 percent lowers takeoff weight by about 10 percent; raising the empty-weight coefficient 10 percent raises it by about 23 percent. These figures were recomputed here from Raymer's relations and inputs, and belong to this one mission. They show why an aerodynamic gain must be assessed against the weight penalty which it entails.</p>
+<p>The objective itself forms part of a hierarchy. Sobester places life-cycle cost or profit at the top, fuel burn or range beneath, then lift-to-drag ratio from a simple model, then the shape variables [S §2.7.1]. With propulsive efficiency \(\lambda\) and specific fuel consumption \(c\) his range equation is [S Eq. 2.22]</p>
 $$R=\frac{\lambda}{c}\,\frac{C_L}{C_D}\ln\frac{W_i}{W_f}$$
 <h3>19.3 Trade Studies</h3>
 <div class="wp-table"><table>
@@ -1028,7 +1028,7 @@ $$R=\frac{\lambda}{c}\,\frac{C_L}{C_D}\ln\frac{W_i}{W_f}$$
 <tr><td>Tail type, variable sweep, engine number</td><td>Signature, design to cost</td><td>Fuel price</td></tr>
 </tbody>
 </table></div>
-<p>Design trades reduce weight and cost for fixed requirements; requirements trades show which requirement to relax; growth sensitivities show the price of a later increase. Raymer insists that each point of a trade be given its own full thrust-to-weight and wing-loading study, or the answers are not believable, and that the redrawn layouts keep a realistic internal density [R §19.5].</p>
+<p>Design trades are used to reduce weight and cost for fixed requirements. Requirements trades indicate which requirement should be relaxed, and growth sensitivities indicate the penalty of a later increase. Raymer insists that each point of a trade be given its own full thrust-to-weight and wing-loading study, or the answers are not believable, and that the redrawn layouts keep a realistic internal density [R §19.5].</p>
 <h3>19.4 Counting the Work</h3>
 <div class="wp-derive">
 <p>A full factorial of \(n\) variables at \(k\) levels needs</p>
@@ -1040,11 +1040,11 @@ $$3^6=729,\qquad 5^6=15{,}625$$
 <p>Sobester's case of ten variables at three levels [S §2.6]</p>
 $$3^{10}=729\times81=59{,}049$$
 </div>
-<p>Each added variable multiplies the work by \(k\). Raymer's judgement is that optimising everything is neither feasible nor desirable, and that optimisation works best on a realistic layout with experienced people kept in the loop [R §19]. Kundu pictures the disciplines each pursuing its own goal, with direct operating cost or life-cycle cost arbitrating between them [K §2.3, Chart 2.3].</p>
+<p>Each additional variable multiplies the amount of work by \(k\). Raymer's judgement is that optimising everything is neither feasible nor desirable, and that optimisation works best on a realistic layout with experienced people kept in the loop [R §19]. Kundu pictures the disciplines each pursuing its own goal, with direct operating cost or life-cycle cost arbitrating between them [K §2.3, Chart 2.3].</p>
 <h3>19.5 Vehicle Classes</h3>
 <p>The loop and gates apply at every size, with different weight. For models Lennon gives an eight-step order that begins with power and control equipment, because they are half the model's weight or more [L Ch. 22]. Raymer supplies empty-weight fits for uncrewed aircraft [R Table 3.1], but no source read gives phase durations or gate evidence for uncrewed or electric vertical-takeoff programmes.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Sizing once. When the drag polar changes, close the loop again; an error left in place carries into every dependent weight.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> That closes the process. What should be carried away?</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is not sufficient to carry out the sizing only once. When the drag polar changes, the loop should be closed again, since an error which is left uncorrected is carried into every dependent weight.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> This completes the description of the process. The principal results are summarised in the following chapter.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1054,14 +1054,14 @@ $$3^{10}=729\times81=59{,}049$$
 <li>A low-speed viscous flow has one similarity parameter, the Reynolds number; at transonic speed Mach number must match too. Cooling raises Reynolds number without raising model load.</li>
 <li>Tunnel data need upflow, buoyancy, blockage and lift-interference corrections. For a round closed section with a small wing, the lift correction is \(\Delta\alpha=\tfrac18(S/C)C_L\).</li>
 <li>The CRM's two tunnels agreed to under ten drag counts; DPW-V computations on common grids had a one-sigma of about 2.5 counts at cruise and spread widely near buffet.</li>
-<li>Flight test gives totals and fitted derivatives; each needs an accuracy statement.</li>
+<li>Flight test provides total forces and fitted derivatives, each of which requires a statement of accuracy.</li>
 <li>Current transport speeds are factors on a 1-g-based reference stall speed: 1.13 for \(V_2\) in most cases, 1.23 for \(V_{REF}\).</li>
 <li>Second-segment gradients of 2.4, 2.7 and 3.0 percent often set thrust; landing field length sets approach speed and so wing area.</li>
 <li>The 60 percent landing factor is an operating rule, not part of the certification section.</li>
-<li>Gates decide on evidence. Schedule analysis and tests to produce it, and record where every number came from.</li>
+<li>Decisions at gates are made on evidence. Analysis and tests should be scheduled so as to produce it, and the origin of every number should be recorded.</li>
 </ul>
 <h3>20.1 Open Items</h3>
-<p>The following were not settled by the material read and should not be filled by guesswork: a Reynolds correction for whole-aircraft drag; a quantified sting correction for the CRM tunnels; a method for flight drag polars including thrust determination; an allocation of margin by design phase; icing effects on lift and drag; certification of electric vertical-takeoff and uncrewed aircraft; the units and full form of the balanced-field relation; and the failure-probability table in Roskam, whose figures were not legible in the copy used. Roskam Part VII, Torenbeek 1982 and Lennon are scanned copies, so values attributed to them were not rechecked against searchable text; the same applies to several values from the F/A-18 and sixth workshop reports.</p>
+<p>The following were not settled by the material read, and they should not be filled by guesswork: a Reynolds correction for whole-aircraft drag; a quantified sting correction for the CRM tunnels; a method for flight drag polars including thrust determination; an allocation of margin by design phase; icing effects on lift and drag; certification of electric vertical-takeoff and uncrewed aircraft; the units and full form of the balanced-field relation; and the failure-probability table in Roskam, whose figures were not legible in the copy used. Roskam Part VII, Torenbeek 1982 and Lennon are scanned copies, so values attributed to them were not rechecked against searchable text; the same applies to several values from the F/A-18 and sixth workshop reports.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -1094,12 +1094,12 @@ $$3^{10}=729\times81=59{,}049$$
 <!-- ============================================================ -->
 <section id="closure">
 <h2>22. Series Closure</h2>
-<p>The series began with a requirement and ends with a certificate. Seen from this end, each earlier note supplied something that has to be proved.</p>
+<p>The series began with a requirement and ends with a certificate. Considered from this final point, each of the earlier notes has supplied something which has to be proved.</p>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/closure -->
   <ol class="wp-flow" aria-label="The design chain of the series"><li>Targets</li><li>Shape</li><li>Integration</li><li>Proof</li><li>Records</li></ol>
-  <p class="wp-flow-loop">A failed proof loops back to the targets.</p>
-  <figcaption><b>Figure 12.</b> The whole chain in five words. A loop from proof to targets is allowed, but it is the dearest one.</figcaption>
+  <p class="wp-flow-loop">A failure of proof requires a return to the targets.</p>
+  <figcaption><b>Figure 12.</b> The whole chain expressed in five terms. A return from proof to targets is permissible, but it is the most expensive of the loops.</figcaption>
 </figure>
 <div class="wp-table"><table>
 <caption><b>Table 30.</b> The questions to close before each gate.</caption>
@@ -1114,8 +1114,8 @@ $$3^{10}=729\times81=59{,}049$$
 <tr><th scope="row">Records</th><td>Is every number sourced, dated and under change control?</td><td>This note, chapter 17</td></tr>
 </tbody>
 </table></div>
-<p>Do not pass a gate with a link left open. An open link is cheapest to close today.</p>
-<p>The discipline underneath all of it is modest. State the condition with the number. Say which definition of stall speed you mean. Write down what was corrected and what was not. Carry the difference you cannot explain as margin, and go back to explain it. A design that does these things can be wrong in places and still arrive at a safe aircraft, because the places can be found.</p>
+<p>A gate should not be passed while any link remains open. The cost of closing an open link is lowest at the present time.</p>
+<p>The discipline which underlies the whole of this work is modest. The condition should be stated together with the number. The definition of stall speed which is intended should be identified. A record should be made of what was corrected and what was not. Any difference which cannot be explained should be carried as margin, and the work of explaining it should be resumed. A design in which these practices are followed can be wrong in places and still result in a safe aircraft, because those places can be found.</p>
 </section>
 
 <!-- ============================================================ -->

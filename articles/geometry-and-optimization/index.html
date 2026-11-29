@@ -9,7 +9,7 @@
 <main class="wp">
   <header class="wp-hero">
     <!-- @byline -->
-    <p class="wp-lede">An optimizer cannot see an aircraft. It sees a short list of numbers, asks what each list is worth, and proposes a new one. Everything it can ever discover was decided when those numbers were chosen. This note builds the shapes first, curve by curve and surface by surface, and then the machinery that searches them: gradients, adjoints, inverse design, surrogate models, expected improvement, fronts of competing designs and the organization of several disciplines at once. The algebra is worked line by line, and the inputs can be moved.</p>
+    <p class="wp-lede">An optimizer does not operate on an aircraft itself. It operates on a short list of numbers, evaluates the merit of each such list, and proposes a new one. All that it is able to discover is therefore determined when those numbers are chosen. This note treats first the construction of shapes, by means of curves and surfaces, and then the methods by which the shapes are searched: gradients, adjoints, inverse design, surrogate models, expected improvement, fronts of competing designs and the organization of several disciplines at once. The algebra is worked line by line, and the inputs may be varied by the reader.</p>
   </header>
 
   <div class="wp-shell">
@@ -46,9 +46,9 @@
 <!-- ============================================================ -->
 <section id="hook">
 <h2>1. Overview</h2>
-<p>In one study of a human-powered aircraft wing, the design space was enlarged from three variables to five, then to nine, then to twenty-seven. Drag fell at the first step and then got worse: neither of the richer searches came back to the five-variable result [S §§12.4, 12.5]. Nothing was wrong with the flow solver. The larger geometries could draw more shapes, but they were less well suited to the problem and much harder to search.</p>
-<p>That result is the thread of this note. A <strong>parameterization</strong> turns a shape into a vector of numbers. An <strong>optimizer</strong> turns that vector until some measure of merit stops improving. The two cannot be chosen separately. A geometry that cannot express the right answer wastes the search; a geometry that can express almost anything wastes it too.</p>
-<p>The note therefore runs in two halves. The first asks how shapes are written down: scale, cross-sections, curves, surfaces, airfoils and wings. The second asks how the numbers are searched: problem statement, search methods, derivatives, inverse design, surrogate models, competing objectives and multidisciplinary design.</p>
+<p>In one study of a human-powered aircraft wing, the design space was enlarged from three variables to five, then to nine, then to twenty-seven. Drag was reduced at the first step and then increased: neither of the richer searches recovered the five-variable result [S §§12.4, 12.5]. The flow solver was not at fault. The larger geometries were able to represent more shapes, but they were less well suited to the problem and much harder to search.</p>
+<p>That result is the central theme of this note. A <strong>parameterization</strong> represents a shape by a vector of numbers. An <strong>optimizer</strong> adjusts that vector until some measure of merit ceases to improve. The two cannot be chosen separately. If the geometry cannot express the right answer, the effort of the search is wasted; the effort is also wasted if the geometry can express almost any shape.</p>
+<p>The note is therefore divided into two halves. The first is concerned with the mathematical description of shapes: scale, cross-sections, curves, surfaces, airfoils and wings. The second is concerned with the methods by which the numbers are searched: problem statement, search methods, derivatives, inverse design, surrogate models, competing objectives and multidisciplinary design.</p>
 <aside class="wp-notation">
 <h3>Nomenclature</h3>
 <dl>
@@ -96,7 +96,7 @@
   <p class="wp-flow-loop">The optimizer returns new design variables.</p>
   <figcaption><b>Figure 1.</b> The loop that links a parametric geometry to a search. Original diagram after the description in [S Ch. 1].</figcaption>
 </figure>
-<p>The same three parts appear whether the job is a fuselage frame, an airfoil, a wing or a whole airplane. What changes is the cost of one trip round the loop. A geometric area calculation takes microseconds; a two-dimensional viscous solution takes seconds; a three-dimensional field solution takes far longer. That single number, together with the count of variables, decides most of what follows.</p>
+<p>The same three parts are present whether the subject is a fuselage frame, an airfoil, a wing or a complete airplane. The difference lies in the cost of one pass round the loop. A geometric area calculation takes microseconds; a two-dimensional viscous solution takes seconds; a three-dimensional field solution takes far longer. This single quantity, together with the number of variables, decides most of what follows.</p>
 <h3>2.1 Related Notes</h3>
 <p>Analysis Theory already derives the DISC pressure-matching update, the constrained inverse design loop, finite-difference and complex-step truncation errors, forward and reverse differentiation and the discrete adjoint. Those results are used here and extended, not repeated. The aerodynamic reasons for choosing aspect ratio, sweep and thickness are in <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a>, and the meaning of airfoil geometry and families in <a href="{{base}}articles/airfoils/">Airfoils</a>.</p>
 </section>
@@ -105,13 +105,13 @@
 <section id="variables">
 <h2>3. Design Variables</h2>
 <h3>3.1 Definition</h3>
-<p>The curve \((x,y)=(\cos u,\ \sin u)\), with \(u\) from 0 to \(2\pi\), is parametric to a mathematician. To a designer it is not a parametric geometry, because nothing in it can be turned. Add a radius with a stated range and it becomes one [S Eqs. 2.11, 2.12]:</p>
+<p>The curve \((x,y)=(\cos u,\ \sin u)\), with \(u\) from 0 to \(2\pi\), is parametric in the mathematical sense. To a designer it is not a parametric geometry, because it contains no quantity that can be varied. It becomes one when a radius with a stated range is added [S Eqs. 2.11, 2.12]:</p>
 $$\begin{aligned}\gamma(r)&=(r\cos u,\ r\sin u)\\ &\quad r\in[r_{min},\,r_{max}]\end{aligned}$$
 <p>The range is part of the definition. Choosing one value of \(r\) produces an <strong>instance</strong>, a shape fixed in form and size. An optimization problem then reads [S Eq. 2.14]</p>
 $$f(r_{opt})=\min_{r\in[r_{min},r_{max}]}f(r)$$
-<p>A point of language follows. A design variable is never "optimized"; an objective is optimized with respect to the variables [S §2.2].</p>
+<p>A point of terminology follows from this. A design variable is never "optimized"; an objective is optimized with respect to the variables [S §2.2].</p>
 <h3>3.2 Significance</h3>
-<p>Specific fuel consumption changes during a design study, and so does bypass ratio, but neither is a geometric design variable. They are measures or higher-level quantities. A test for telling them apart: hand the list of parameters, with their definitions, to several engineers working separately. If they must all draw the same blueprint, the list contains genuine design variables [S §2.2.1].</p>
+<p>Specific fuel consumption changes during a design study, and so does bypass ratio, but neither is a geometric design variable. They are measures or higher-level quantities. The two may be distinguished by the following test, in which the list of parameters, with their definitions, is given to several engineers working separately. If they must all draw the same blueprint, the list contains genuine design variables [S §2.2.1].</p>
 <h3>3.3 Method</h3>
 <div class="wp-table"><table>
 <caption><b>Table 1.</b> Five checks on a set of design variables before any optimizer runs [S §2.2.1].</caption>
@@ -119,12 +119,12 @@ $$f(r_{opt})=\min_{r\in[r_{min},r_{max}]}f(r)$$
 <tbody>
 <tr><th scope="row">Genuine variables</th><td>Would independent engineers draw identical blueprints?</td><td>Performance metrics listed as geometry</td></tr>
 <tr><th scope="row">Mathematical sense</th><td>Too few numbers, or too many?</td><td>A triangle from three angles has no size; from two sides and two angles the fourth number may contradict the others</td></tr>
-<tr><th scope="row">Benign landscape</th><td>Would another choice give a simpler objective surface?</td><td>Three cabin class lengths give many combinations with the same total, which breeds spurious local optima</td></tr>
+<tr><th scope="row">Benign landscape</th><td>Would another choice give a simpler objective surface?</td><td>Three cabin class lengths give many combinations with the same total, which produces spurious local optima</td></tr>
 <tr><th scope="row">Continuity</th><td>Does a small change of variable make a small change of shape?</td><td>Abrupt response that confuses optimizers and robust-design studies; adjoint methods also need differentiability</td></tr>
 <tr><th scope="row">Variable scope</th><td>Is each variable as local or global as intended?</td><td>Moving a Bezier control point moves the whole curve; a NURBS edit is local</td></tr>
 </tbody>
 </table></div>
-<p>For the cabin the cure is to make the total length \(L\) a variable and add two length fractions, \(f_1=l_{first}/L\) and \(f_b=l_{business}/L\) [S §2.2.1]. The same three degrees of freedom remain, but the quantity that drives the objective now has its own axis.</p>
+<p>In the case of the cabin the remedy is to take the total length \(L\) as a variable and to add two length fractions, \(f_1=l_{first}/L\) and \(f_b=l_{business}/L\) [S §2.2.1]. The same three degrees of freedom remain, but the quantity that drives the objective is now represented by a variable of its own.</p>
 <h3>3.4 Quality Criteria</h3>
 <div class="wp-table"><table>
 <caption><b>Table 2.</b> What a good parametric geometry should have [S §§2.3.1 to 2.3.3].</caption>
@@ -135,9 +135,9 @@ $$f(r_{opt})=\min_{r\in[r_{min},r_{max}]}f(r)$$
 <tr><th scope="row">Flexibility</th><td>The breadth of shapes that can be produced</td><td>Hard to measure; a layered scheme lets variables be added later</td></tr>
 </tbody>
 </table></div>
-<p>A bad shape is expensive. A flow code may not complain at once about a self-intersecting section, and the fault can surface only at the end of a long meshing run [S §2.3.2]. There is also a difference between schemes that perturb a baseline, whose flexibility accumulates as functions are added, and schemes that define the shape outright [S §2.3.3].</p>
+<p>The cost of an unacceptable shape is high. A flow code may not report a self-intersecting section at once, and the fault can surface only at the end of a long meshing run [S §2.3.2]. There is also a difference between schemes that perturb a baseline, whose flexibility accumulates as functions are added, and schemes that define the shape outright [S §2.3.3].</p>
 <h3>3.5 Cost of Dimensions</h3>
-<p>Sample every variable at \(m\) levels. One variable needs \(m\) analyses. Each further variable repeats the whole previous set at each of its own \(m\) levels:</p>
+<p>Suppose that every variable is sampled at \(m\) levels. One variable then requires \(m\) analyses, and each further variable requires the whole previous set to be repeated at each of its own \(m\) levels:</p>
 <div class="wp-derive">
 <p>Count the points of a full factorial plan in \(k\) variables</p>
 $$N_1=m,\qquad N_k=m\,N_{k-1}$$
@@ -147,15 +147,15 @@ $$N_k=m^k$$
 $$3^{10}=59\,049,\qquad 3^{11}=177\,147$$
 </div>
 <p>Space-filling plans, including optimal Latin hypercubes, need fewer points than the full grid, but their cost still rises exponentially with the number of variables [S §2.6].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Adding a variable "because it costs nothing to code". It multiplies the space the optimizer must cover, and it may add a direction in which the solver can be fooled.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Before spending variables on shape, remove the one that need not be there at all: size.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Adding a variable "because it costs nothing to code". An additional variable multiplies the space that the optimizer must cover, and it may introduce a direction in which the solver can be misled.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Before variables are allotted to shape, the one quantity that need not be among them, namely size, should be removed.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="scale">
 <h2>4. Shape and Scale</h2>
 <h3>4.1 Definition</h3>
-<p><strong>Shape</strong> is what a drawing shows without dimensions; <strong>scale</strong> is the single length that gives it size. The separation is not a drafting convenience. The incompressible flow equations themselves keep scale in one place [S §2.1.1].</p>
+<p><strong>Shape</strong> is that which a drawing shows without dimensions; <strong>scale</strong> is the single length that gives the shape its size. The separation is not merely a drafting convenience. In the incompressible flow equations themselves, scale appears in only one place [S §2.1.1].</p>
 <h3>4.2 Method</h3>
 <p>Start with the vorticity transport equation, where \(\boldsymbol\Omega=\nabla\times\mathbf v\), \(\rho\) is density and \(\mu\) viscosity [S Eq. 2.1]. Measure lengths in a reference length \(L\), speeds in \(V\) and time in \(L/V\) [S Eqs. 2.3 to 2.5].</p>
 <div class="wp-derive">
@@ -179,10 +179,10 @@ $$\begin{aligned}&\frac{V^2}{L^2}\left[\frac{\partial\boldsymbol\Omega'}{\partia
 $$\begin{aligned}&\frac{\partial\boldsymbol\Omega'}{\partial t'}+\nabla'\times(\boldsymbol\Omega'\times\mathbf v')=\frac{1}{Re}\nabla'^2\boldsymbol\Omega'\\ &\quad Re=\frac{\rho VL}{\mu}\end{aligned}$$
 </div>
 <h3>4.3 Significance</h3>
-<p>The length \(L\) survives only inside \(Re\). Two geometrically similar bodies at the same Reynolds number satisfy the same normalized equation. A model can therefore stand for the full-scale article if its Reynolds number is matched, by raising speed, raising density or lowering viscosity, with this incompressible argument applying below a Mach number of about 0.6 [S §2.1.2]. Force and moment coefficients remove scale from the loads, but they still depend on Reynolds and Mach numbers. Where design points differ in Mach number, \(ML/D\) is a useful quantity to maximize [S §2.1.2].</p>
-<p>For geometry the lesson is direct: build the shape on a unit length and apply size once, at the end.</p>
+<p>The length \(L\) appears only within \(Re\). Two geometrically similar bodies at the same Reynolds number satisfy the same normalized equation. A model can therefore represent the full-scale article if its Reynolds number is matched, by raising speed, raising density or lowering viscosity, with this incompressible argument applying below a Mach number of about 0.6 [S §2.1.2]. Force and moment coefficients remove scale from the loads, but they still depend on Reynolds and Mach numbers. Where design points differ in Mach number, \(ML/D\) is a useful quantity to maximize [S §2.1.2].</p>
+<p>The conclusion for geometry is that the shape should be constructed on a unit length and the size applied once, at the end.</p>
 <h3>4.4 Scaling a Planform</h3>
-<p>A practical heuristic runs: define a nondimensional planform from the design brief, obtain a target area from constraint analysis, then scale the shape to that area [S §8.5.2]. For a straight-tapered wing the algebra is short.</p>
+<p>A practical heuristic is as follows: a nondimensional planform is defined from the design brief, a target area is obtained from constraint analysis, and the shape is then scaled to that area [S §8.5.2]. For a straight-tapered wing the algebra is short.</p>
 <div class="wp-derive">
 <p>Two trapezoidal halves of semispan \(b/2\)</p>
 $$S=2\cdot\frac{c_r+c_t}{2}\cdot\frac b2$$
@@ -199,7 +199,7 @@ $$c_r=\frac{2\sqrt{S_{target}}}{(1+\lambda)\sqrt A}$$
 </div>
 <p>Sobester writes this step as the minimization of \(|S(c_r)-S_{target}|\) [S Eq. 8.17]. For a trapezoid it has the closed answer above; for a curved or heavily parameterized planform a numerical solution may be needed [S §8.5.3].</p>
 <h3>4.5 Two Scale Factors</h3>
-<p>One factor, applied to all three coordinates, preserves shape. A second is useful: a <strong>chord factor</strong> that stretches each section in its own \(x\) and \(z\) together, so the airfoil is never distorted while chord changes. A spanwise chord law \(c(\varepsilon)\) multiplies it, so the local section scale is the product of the two [S §§8.5.3, 8.5.4]. Free-form deformation, which can change planform, section and scale at once, needs particular care for this reason [S §8.5.3].</p>
+<p>A single factor applied to all three coordinates preserves the shape. A second factor is also useful, namely a <strong>chord factor</strong> that stretches each section in its own \(x\) and \(z\) together, so that the airfoil is never distorted when the chord is changed. A spanwise chord law \(c(\varepsilon)\) multiplies it, so the local section scale is the product of the two [S §§8.5.3, 8.5.4]. Free-form deformation, which can change planform, section and scale at once, needs particular care for this reason [S §8.5.3].</p>
 <h3>4.6 Sweep Between Chord Lines</h3>
 <p>A planform stored as sweep of one chord line is often needed as sweep of another. On a straight-tapered wing, a line at chord fraction \(x\) sits \(x\,c(y)\) behind the leading edge.</p>
 <div class="wp-derive">
@@ -217,15 +217,15 @@ $$\begin{aligned}\tan\Lambda_{LE}&=\frac{4(0.3)}{10}\cdot\frac{0.667}{1.333}=0.0
 $$\begin{aligned}\tan\Lambda_{LE}&=0.7002+\frac{4(0.25)}{9}\cdot\frac{0.725}{1.275} \\ &=0.7634 \\ \Lambda_{LE}&=37.4^\circ\end{aligned}$$
 </div>
 <p>The first result agrees with the 3° leading-edge sweep listed beside the commuter wing [S Table 9.1].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Making dimensional area and span both free variables of a "shape" search. They carry size, and size then leaks into every other variable's range.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> With size set aside, the simplest shapes to parameterize are closed cross-sections, and they already show every trade the later chapters meet.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Making dimensional area and span both free variables of a "shape" search. These quantities carry size, and size then enters the range of every other variable.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> With size set aside, the simplest shapes to parameterize are closed cross-sections, and these already exhibit every trade that is met in the later chapters.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="fuselage">
 <h2>5. Fuselage Sections</h2>
 <h3>5.1 Definition</h3>
-<p>Take a half cross-section of unit height, symmetric about the vertical plane, with \(Z\) running from 0 at the keel to 1 at the crown and \(Y\) the half-width. Any family worth having must contain the circle, because a circular shell is the natural pressure vessel [S §2.4.1]. Written as a product of powers it is [S Eq. 2.15]</p>
+<p>Consider a half cross-section of unit height, symmetric about the vertical plane, with \(Z\) running from 0 at the keel to 1 at the crown and \(Y\) the half-width. Any useful family of sections must contain the circle, because a circular shell is the natural pressure vessel [S §2.4.1]. Written as a product of powers it is [S Eq. 2.15]</p>
 $$Y(Z)=Z^{0.5}(1-Z)^{0.5}$$
 <div class="wp-derive">
 <p>Square both sides</p>
@@ -238,16 +238,16 @@ $$Y^2+\left(Z-\tfrac12\right)^2=\left(\tfrac12\right)^2$$
 <p>This is a circle of radius one half centred at mid-height. Freeing the exponents and a width factor gives the <strong>generalized circle</strong> [S Eqs. 2.16, 2.17]:</p>
 $$Y(Z)=C\,Z^{N_1}(1-Z)^{N_2}$$
 <div class="wp-derive">
-<p>Where is it widest? Differentiate with the product rule</p>
+<p>The position of maximum width is found by differentiation with the product rule</p>
 $$\begin{aligned}Y'&=CZ^{N_1-1}(1-Z)^{N_2-1}\\ &\quad\times\left[N_1(1-Z)-N_2Z\right]\end{aligned}$$
 <p>Inside the interval only the bracket can vanish</p>
 $$N_1-N_1Z-N_2Z=0$$
 <p>So the maximum width sits at</p>
 $$Z^*=\frac{N_1}{N_1+N_2}$$
 </div>
-<p>This small result gives each exponent a feel: raising \(N_1\) relative to \(N_2\) moves the widest point up.</p>
+<p>This simple result indicates the effect of each exponent: an increase of \(N_1\) relative to \(N_2\) moves the widest point upward.</p>
 <h3>5.2 Two Lobes</h3>
-<p>One lobe cannot make a double-bubble section or a wing-to-body fairing. The remedy is two lobes, a passenger lobe anchored at the crown and a cargo lobe anchored at the keel, with the outline taken as whichever is wider [S Eqs. 2.18 to 2.20]:</p>
+<p>A single lobe cannot represent a double-bubble section or a wing-to-body fairing. The remedy is to use two lobes, a passenger lobe anchored at the crown and a cargo lobe anchored at the keel, with the outline taken as whichever is wider [S Eqs. 2.18 to 2.20]:</p>
 $$Y(Z)=\max\left[Y_{car}(Z),\,Y_{pax}(Z)\right]$$
 $$\begin{aligned}Y_{car}&=C_cZ^{N_{1c}}(2R_c-Z)^{N_{2c}}\\ &\quad 0\le Z\le 2R_c\\[4pt] Y_{pax}&=C_p\,[Z-(1-2R_p)]^{N_{1p}}(1-Z)^{N_{2p}}\\ &\quad 1-2R_p\le Z\le1\end{aligned}$$
 <p>Each is zero outside its interval.</p>
@@ -257,7 +257,7 @@ $$Y^2=Z(2R-Z)=2RZ-Z^2$$
 <p>Add \(R^2\) to complete the square</p>
 $$Y^2+(Z-R)^2=R^2$$
 </div>
-<p>So \(R\) really is a radius when the exponents are one half: a circle of radius \(R\) resting on the keel. Eight variables result, each with a plain geometric meaning, and a study can free only those it needs [S §2.4.1].</p>
+<p>So \(R\) really is a radius when the exponents are one half: a circle of radius \(R\) resting on the keel. Eight variables result, each with a simple geometric meaning, and in a given study it is possible to free only those that are needed [S §2.4.1].</p>
 <figure class="wp-figure wp-tool" id="fig-lobes">
   <div class="wp-controls">
     <label>Passenger lobe R <output></output><input type="range" data-k="Rp" min="0.25" max="0.5" step="0.001" value="0.411"></label>
@@ -275,7 +275,7 @@ $$Y^2+(Z-R)^2=R^2$$
   <figcaption><b>Figure 2.</b> The two-lobe section computed from [S Eqs. 2.18 to 2.20] on a unit height, mirrored. The fairing preset uses the values printed with [S Fig. 2.6]; the eccentric-lobe preset uses those with [S Fig. 2.5]. The passenger-lobe exponents are held at 0.5 and its width factor at 1, as in both figures.</figcaption>
 </figure>
 <h3>5.3 Cost of Flexibility</h3>
-<p>The family was tested by wrapping the smallest section around the clearance points of a six-abreast cabin with room for an LD3-45W container and 17.5 in seats, using cross-section area as a stand-in for fuselage pressure drag [S §2.4.2].</p>
+<p>The family was tested by fitting the smallest section around the clearance points of a six-abreast cabin with room for an LD3-45W container and 17.5 in seats, using cross-section area as a stand-in for fuselage pressure drag [S §2.4.2].</p>
 <div class="wp-table"><table>
 <caption><b>Table 3.</b> Staged cross-section study [S §2.4.2, Fig. 2.10].</caption>
 <thead><tr><th scope="col">Stage</th><th scope="col">Shape variables beyond scale</th><th scope="col">Search and cost</th></tr></thead>
@@ -286,12 +286,12 @@ $$Y^2+(Z-R)^2=R^2$$
 <tr><th scope="row">3 with floor cusp</th><td>Same, with the cusp forced to the floor beam</td><td>Tidier and structurally sensible; slightly more area</td></tr>
 </tbody>
 </table></div>
-<p>A double-deck section needs one more option, a straight common tangent closing the two lobes. Adding it as an on-off variable doubles the design space, and the switch can put a jump in the objective. A rule built into the geometry, adding the tangent when the cusp is too deep, avoids the variable at some loss of flexibility [S §2.4.1].</p>
+<p>A double-deck section needs one more option, a straight common tangent closing the two lobes. If it is added as an on-off variable the design space is doubled, and the switch can introduce a jump in the objective. A rule built into the geometry, by which the tangent is added when the cusp is too deep, avoids the need for the variable at some loss of flexibility [S §2.4.1].</p>
 <h3>5.4 Lofting Along the Body</h3>
-<p>A three-dimensional fuselage comes from making every section variable a function of the station \(x\) and lofting a surface over the sections. The section scale is the difference between the upper and lower side-profile curves and its vertical position is the lower curve [S §2.4.3]. In an example resembling a regional jet, the cargo lobe is defined only in the fairing region, its width factor 0.65 there and zero elsewhere, while the passenger lobe exponent \(N_1\) eases from 0.5 to 0.43 near the nose. Area ruling, conformal tanks or low observability would each ask for more freedom in these functions [S §2.4.3].</p>
+<p>A three-dimensional fuselage is obtained by making every section variable a function of the station \(x\) and lofting a surface over the sections. The section scale is the difference between the upper and lower side-profile curves and its vertical position is the lower curve [S §2.4.3]. In an example resembling a regional jet, the cargo lobe is defined only in the fairing region, its width factor 0.65 there and zero elsewhere, while the passenger lobe exponent \(N_1\) eases from 0.5 to 0.43 near the nose. Area ruling, conformal tanks or low observability would each require more freedom in these functions [S §2.4.3].</p>
 <p>The same product of powers is one of Kulfan's class functions. Multiplying it by a shape function, \(Y=S(Z)\,Z^{N_1}(1-Z)^{N_2}\), turns it into a nearly universal approximator of sections for bodies, nacelles or tanks [S §2.6, Eq. 2.21].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Running the most flexible section first. Under a tight budget the stiff model is ahead for as long as the flexible one is still finding its feet.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Products of powers suit closed sections. Free-form outlines need curves steered by points.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Running the most flexible section first. Under a tight budget the stiff model remains ahead for as long as the search with the flexible model is still in its early stages.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Products of powers are suitable for closed sections. Free-form outlines require curves that are controlled by points.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -306,7 +306,7 @@ $$(p+q)^n=\sum_{i=0}^n\binom ni p^iq^{n-i}$$
 <p>Set \(p=u\) and \(q=1-u\)</p>
 $$\sum_{i=0}^nb_{i,n}(u)=\left(u+1-u\right)^n=1$$
 </div>
-<p>Every weight is also non-negative on the interval, so each point of the curve is a weighted average of the control points. It therefore stays inside their convex hull. It passes through the two end points, is unchanged in form by reversing the point order, and is invariant under affine transformations such as translation, rotation and reflection, though not under projection [S §3.1.4].</p>
+<p>Every weight is also non-negative on the interval, so each point of the curve is a weighted average of the control points. The curve therefore remains inside their convex hull. It passes through the two end points, is unchanged in form by reversing the point order, and is invariant under affine transformations such as translation, rotation and reflection, though not under projection [S §3.1.4].</p>
 <h3>6.2 End Tangents</h3>
 <div class="wp-derive">
 <p>Differentiate one weight with the product rule</p>
@@ -320,7 +320,7 @@ $$\mathbf a'(u)=n\sum_{i=0}^{n-1}\left(\mathbf a_{i+1}-\mathbf a_i\right)b_{i,n-
 <p>At \(u=0\) only \(b_{0,n-1}\) is nonzero; at \(u=1\) only \(b_{n-1,n-1}\) [S Eq. 3.19]</p>
 $$\begin{aligned}\mathbf a'(0)&=n(\mathbf a_1-\mathbf a_0)\\ \mathbf a'(1)&=n(\mathbf a_n-\mathbf a_{n-1})\end{aligned}$$
 </div>
-<p>The second and next-to-last points are therefore slope handles. The weight \(b_{i,n}\) peaks at \(u=i/n\), so each point acts most strongly near its own place in the sequence, but every weight is nonzero throughout the open interval: control is <strong>global</strong> [S §3.1.4].</p>
+<p>The second and next-to-last points therefore act as handles on the end slopes. The weight \(b_{i,n}\) peaks at \(u=i/n\), so each point acts most strongly near its own place in the sequence, but every weight is nonzero throughout the open interval: control is <strong>global</strong> [S §3.1.4].</p>
 <h3>6.3 Joined Curves</h3>
 <p>Two Bezier curves, of degrees \(n\) with points \(\mathbf p_i\) and \(m\) with points \(\mathbf q_i\), form a spline if they meet with the same derivative [S §3.2].</p>
 <div class="wp-derive">
@@ -364,7 +364,7 @@ $$\mathbf c_2=3(\mathbf B-\mathbf A)-2\mathbf T_A-\mathbf T_B$$
 <p>Collect the terms belonging to each input [S Eq. 3.24]</p>
 $$\begin{aligned}\mathbf r(u)&=\mathbf A(1-3u^2+2u^3)\\ &\quad+\mathbf B(3u^2-2u^3)\\ &\quad+\mathbf T_A(u-2u^2+u^3)\\ &\quad+\mathbf T_B(u^3-u^2)\end{aligned}$$
 </div>
-<p>The source prints the quadratic coefficient with \(\mathbf T_A\) twice [S Eq. 3.23]; the derivation shows the second must be \(\mathbf T_B\), and the expanded form that follows it in the source is correct. A Ferguson curve is a Bezier cubic in other coordinates: from the end tangents of section 6.2, \(\mathbf a_1=\mathbf A+\mathbf T_A/3\) and \(\mathbf a_2=\mathbf B-\mathbf T_B/3\). Its attraction is that the tangents are set directly. Longer tangent vectors make the curve stiffer near that end, which makes variable bounds easy to choose [S §3.3].</p>
+<p>The source prints the quadratic coefficient with \(\mathbf T_A\) twice [S Eq. 3.23]; the derivation shows the second must be \(\mathbf T_B\), and the expanded form that follows it in the source is correct. A Ferguson curve is a Bezier cubic in other coordinates: from the end tangents of section 6.2, \(\mathbf a_1=\mathbf A+\mathbf T_A/3\) and \(\mathbf a_2=\mathbf B-\mathbf T_B/3\). Its advantage is that the tangents are set directly. Longer tangent vectors make the curve stiffer near that end, which makes variable bounds easy to choose [S §3.3].</p>
 <h3>6.6 B-Splines</h3>
 <p>A <strong>B-spline</strong> separates degree from point count, allows local control and lets continuity between segments be chosen. With \(n+1\) points and degree \(d\) it has \((n+1)-d\) segments, and a control point influences only its neighbourhood [S §3.4]. The uniform cubic segment is [S Eqs. 3.26, 3.27]</p>
 $$\mathbf p_i(t)=\left[t^3\ t^2\ t\ 1\right]\mathbf M\begin{bmatrix}\mathbf a_{i-1}\\ \mathbf a_i\\ \mathbf a_{i+1}\\ \mathbf a_{i+2}\end{bmatrix}$$
@@ -379,7 +379,7 @@ $$\begin{aligned}\mathbf p_i(1)&=\tfrac16(\mathbf a_i+4\mathbf a_{i+1}+\mathbf a
 <p>Evaluate segment \(i+1\) at \(t=0\), using points \(\mathbf a_i\) to \(\mathbf a_{i+3}\)</p>
 $$\begin{aligned}\mathbf p_{i+1}(0)&=\tfrac16(\mathbf a_i+4\mathbf a_{i+1}+\mathbf a_{i+2})\\ \mathbf p_{i+1}'(0)&=\tfrac12(\mathbf a_{i+2}-\mathbf a_i)\\ \mathbf p_{i+1}''(0)&=\mathbf a_i-2\mathbf a_{i+1}+\mathbf a_{i+2}\end{aligned}$$
 </div>
-<p>Position, slope and curvature data agree at every joint without any condition on the points. The price is that the curve does not pass through its control points: at a joint it weighs the three nearest as one sixth, two thirds and one sixth [S §3.5, Fig. 3.15].</p>
+<p>Position, slope and curvature data agree at every joint without any condition on the points. The disadvantage is that the curve does not pass through its control points: at a joint it weights the three nearest as one sixth, two thirds and one sixth [S §3.5, Fig. 3.15].</p>
 <h3>6.7 Knots and NURBS</h3>
 <p>A <strong>knot vector</strong> is a non-decreasing list marking where segments begin and end. It has \((n+1)+(d+1)\) entries. Making the spacing uneven or repeating values gives a non-uniform B-spline, and adding rational weights gives a <strong>NURBS</strong> [S §§3.5, 3.6]. The basis is built by recursion. Written with the order \(p=d+1\), so that \(p=1\) is a step function equal to one on \([k_i,k_{i+1})\) [S Eqs. 3.32, 3.33]:</p>
 $$\begin{aligned}B_{i,p}(u)&=\frac{u-k_i}{k_{i+p-1}-k_i}B_{i,p-1}(u)\\ &\quad+\frac{k_{i+p}-u}{k_{i+p}-k_{i+1}}B_{i+1,p-1}(u)\end{aligned}$$
@@ -404,11 +404,11 @@ $$\begin{aligned}B_{i,p}(u)&=\frac{u-k_i}{k_{i+p-1}-k_i}B_{i,p-1}(u)\\ &\quad+\f
   </div>
   <div class="wp-canvas"></div>
   <dl class="wp-readout"></dl>
-  <figcaption><b>Figure 3.</b> Global against local control. The same ten chosen control points define a degree-9 Bezier curve [S Eqs. 3.12, 3.13] and a uniform cubic B-spline [S Eqs. 3.26, 3.27]. One point is moved; grey shows each curve before the move. Idea of [S Figs. 3.14, 3.17].</figcaption>
+  <figcaption><b>Figure 3.</b> Comparison of global and local control. The same ten chosen control points define a degree-9 Bezier curve [S Eqs. 3.12, 3.13] and a uniform cubic B-spline [S Eqs. 3.26, 3.27]. One point is moved; grey shows each curve before the move. Idea of [S Figs. 3.14, 3.17].</figcaption>
 </figure>
 <h3>6.8 Selection</h3>
 <div class="wp-table"><table>
-<caption><b>Table 5.</b> What each scheme hands to an optimizer [S Ch. 3, §4.4].</caption>
+<caption><b>Table 5.</b> Quantities made available to an optimizer by each scheme [S Ch. 3, §4.4].</caption>
 <thead><tr><th scope="col">Scheme</th><th scope="col">Handles</th><th scope="col">Control</th><th scope="col">Remarks</th></tr></thead>
 <tbody>
 <tr><th scope="row">Bezier</th><td>Control points, optional weights</td><td>Global</td><td>End slopes set by the neighbouring points</td></tr>
@@ -418,8 +418,8 @@ $$\begin{aligned}B_{i,p}(u)&=\frac{u-k_i}{k_{i+p-1}-k_i}B_{i,p-1}(u)\\ &\quad+\f
 <tr><th scope="row">Free-form deformation</th><td>Grid of points around an existing shape</td><td>Global within the grid</td><td>Can carry the mesh with it</td></tr>
 </tbody>
 </table></div>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Raising the degree of a Bezier curve to gain detail. Every added point still moves the whole curve. If one region needs its own handle, use a scheme with local support.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> A surface is a curve of curves, so the same weights carry over to wings and bodies.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Raising the degree of a Bezier curve to gain detail. Every added point still moves the whole curve. If one region requires independent control, a scheme with local support should be used.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A surface may be regarded as a curve of curves, and the same weights are therefore applicable to wings and bodies.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -428,9 +428,9 @@ $$\begin{aligned}B_{i,p}(u)&=\frac{u-k_i}{k_{i+p-1}-k_i}B_{i,p-1}(u)\\ &\quad+\f
 <h3>7.1 Loft, Sweep and Coons</h3>
 <p>The simplest surface is a <strong>loft</strong>, a straight blend between two curves [S Eq. 4.1]:</p>
 $$\mathbf S(u,t)=(1-u)\,\mathbf C_1(t)+u\,\mathbf C_2(t)$$
-<p>A <strong>translated</strong> surface slides one curve along another that crosses it at the point \(\mathbf a_{00}\), which allows a curved leading edge [S Eq. 4.2]:</p>
+<p>A <strong>translated</strong> surface is generated by sliding one curve along another that crosses it at the point \(\mathbf a_{00}\), which allows a curved leading edge [S Eq. 4.2]:</p>
 $$\mathbf S(u,t)=\mathbf C_1(u)+\mathbf C_2(t)-\mathbf a_{00}$$
-<p>A <strong>Coons</strong> patch fills four boundary curves: add the two lofts between opposite pairs and subtract the bilinear surface of the corners, which was counted twice [S Eqs. 4.3, 4.4]:</p>
+<p>A <strong>Coons</strong> patch fills four boundary curves: the two lofts between opposite pairs are added, and the bilinear surface of the corners, which has been counted twice, is subtracted [S Eqs. 4.3, 4.4]:</p>
 $$\mathbf S=\mathbf S_a+\mathbf S_b-\mathbf S_{ab}$$
 <div class="wp-derive">
 <p>Name the boundaries \(\mathbf S(0,t)=\mathbf L(t)\), \(\mathbf S(1,t)=\mathbf Q(t)\), \(\mathbf S(u,0)=\mathbf F(u)\), \(\mathbf S(u,1)=\mathbf G(u)\), with corners \(\mathbf P_{ut}\)</p>
@@ -445,11 +445,11 @@ $$\begin{aligned}\mathbf S&=\mathbf L(t)+\left[(1-t)\mathbf P_{00}+t\,\mathbf P_
 $$\mathbf S(u,t)=\sum_{i=0}^{n}\sum_{j=0}^{m}\mathbf a_{ij}\,b_{i,n}(u)\,b_{j,m}(t)$$
 <p>Its corners are the corner points and each edge is a Bezier curve. B-spline and NURBS surfaces do the same with local support: moving the centre point of a quadratic B-spline surface on a 7 by 7 grid disturbs only a 3 by 3 block of patches, and repeated knots force edges or chosen points to be interpolated [S §§4.2, 4.3].</p>
 <h3>7.3 Free-Form Deformation</h3>
-<p><strong>Free-form deformation</strong> (FFD) does not describe the shape at all. It embeds an existing shape in a grid and bends the space [S §4.4, Eq. 4.10]:</p>
+<p><strong>Free-form deformation</strong> (FFD) does not describe the shape at all. An existing shape is embedded in a grid, and the space containing it is deformed [S §4.4, Eq. 4.10]:</p>
 $$\mathbf X(u,t)=\sum_{i=0}^{n}\sum_{j=0}^{m}\mathbf a_{ij}\,b_{i,n}(u)\,b_{j,m}(t)$$
 <p>Every point keeps its grid address \((u,t)\) and receives new Cartesian coordinates. For three dimensions a third Bernstein set is added [S Eq. 4.11]. A computational mesh around the body can be carried by the same map, which removes the need to remesh during a search or an aeroelastic loop [S §4.4].</p>
 <div class="wp-derive">
-<p>Why a uniform grid leaves the shape alone. Put \(\mathbf a_{ij}=(i/n,\ j/m)\) and take the first coordinate. The sum over \(j\) is one</p>
+<p>It may be shown as follows that a uniform grid leaves the shape unchanged. Put \(\mathbf a_{ij}=(i/n,\ j/m)\) and take the first coordinate. The sum over \(j\) is one</p>
 $$X_1=\sum_{i=0}^n\frac in\,b_{i,n}(u)$$
 <p>Use \(\frac in\binom ni=\binom{n-1}{i-1}\)</p>
 $$X_1=\sum_{i=1}^n\binom{n-1}{i-1}u^i(1-u)^{n-i}$$
@@ -458,7 +458,7 @@ $$X_1=u\sum_{k=0}^{n-1}b_{k,n-1}(u)=u$$
 </div>
 <p>So the undeformed map is the identity, and only the displacements \(\delta\mathbf a_{ij}\) of the points matter.</p>
 <h3>7.4 Continuity With the Rest</h3>
-<p>Geometry outside the grid does not move. For the surface to stay joined, and smooth, the displacement and its slope must vanish at the shared face.</p>
+<p>Geometry outside the grid does not move. For the surface to remain joined, and smooth, the displacement and its slope must vanish at the shared face.</p>
 <div class="wp-derive">
 <p>Displacement field</p>
 $$\delta\mathbf X=\sum_i\sum_j\delta\mathbf a_{ij}\,b_{i,n}(u)\,b_{j,m}(t)$$
@@ -492,9 +492,9 @@ $$\delta\mathbf a_{1j}=0\quad\text{for all }j$$
 <tr><th scope="row">Blended wing bodies</th><td>Strong three-dimensional effects</td><td>More complex surface definitions</td></tr>
 </tbody>
 </table></div>
-<p>The ladder from lofts to NURBS buys flexibility and costs ease of handling, and what a method can draw is no argument that it should be drawn [S §4.6]. The view of a body as a surface lofted over plane cuts remains the industry habit because a good cutting plane makes either the constraints or the physics easy to see; it fails where shape and topology cannot be separated [S §2.5].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Using FFD to stretch a wing and not checking the sections afterwards. The same grid movement that changes planform can quietly change thickness, camber and leading-edge radius.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> General curves know nothing about aerodynamics. Airfoil schemes build some of that knowledge in, and so need fewer numbers.</p></div>
+<p>In the progression from lofts to NURBS, flexibility is gained at the expense of ease of handling, and the fact that a method can represent a shape is no argument that the shape should be used [S §4.6]. The representation of a body as a surface lofted over plane cuts remains the usual practice in industry because with a good cutting plane either the constraints or the physics are easily seen; it fails where shape and topology cannot be separated [S §2.5].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Using FFD to stretch a wing and not checking the sections afterwards. The grid movement that changes the planform can also change thickness, camber and leading-edge radius without this being apparent.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> General curves contain no aerodynamic knowledge. Some of that knowledge is built into airfoil schemes, which therefore require fewer numbers.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -510,7 +510,7 @@ $$\delta\mathbf a_{1j}=0\quad\text{for all }j$$
 <tr><th scope="row">Generic formulation</th><td>Flexible: Ferguson pair, class-shape transformation, bumps</td><td>Aerodynamic good sense must be built into ranges and form</td></tr>
 </tbody>
 </table></div>
-<p>The oldest parametric family still in use is the NACA four-digit series, which separates a one-variable thickness form from a two-parabola camber line [S §6.1]. Its equations are derived and drawn in the <a href="{{base}}articles/airfoils/">Airfoils</a> note. Two points matter for optimization. The three numbers need not be integers: a thickness of 0.1021 is a perfectly good design that simply has no digit code [S §6.1.4]. And because thickness is laid off along the camber normal, the surfaces are not single-valued functions of \(x\) near the nose of a cambered member, which matters when another scheme is fitted to it [S §6.1.5].</p>
+<p>The oldest parametric family still in use is the NACA four-digit series, which separates a one-variable thickness form from a two-parabola camber line [S §6.1]. Its equations are derived and drawn in the <a href="{{base}}articles/airfoils/">Airfoils</a> note. Two points matter for optimization. The three numbers need not be integers: a thickness of 0.1021 is a perfectly acceptable design which merely has no digit code [S §6.1.4]. Furthermore, because thickness is laid off along the camber normal, the surfaces are not single-valued functions of \(x\) near the nose of a cambered member, which matters when another scheme is fitted to it [S §6.1.5].</p>
 <h3>8.2 Ferguson Airfoil</h3>
 <p>Two Ferguson curves from a common leading edge \(\mathbf A\) to the trailing edge \(\mathbf B\) give six variables: the four tangent lengths, a camber angle \(\alpha_c\) and a boat-tail angle \(\alpha_b\). The nose tangents are vertical, so the two surfaces join smoothly there [S §7.2.1].</p>
 <p>The nose radius is not a variable, but it can be derived from those that are. Take the upper surface, chord 1, with \(T_A\) the length of the vertical nose tangent and \(T_{Bx}\) the streamwise component of the trailing-edge tangent.</p>
@@ -541,7 +541,7 @@ $$\begin{aligned}T_{Bx}&=2.1241\cos15.5^\circ=2.047\\ \rho_{LE}&=\frac{0.02509}{
 <tr><th scope="row">\(\varepsilon_u\), upper trailing edge</th><td>not listed</td><td>0.0012</td><td>-0.0080</td></tr>
 </tbody>
 </table></div>
-<p>Note that one upper trailing-edge length in the clones lies outside the "typical" range, which the source says may need to be different for a particular study. A blunt trailing edge costs a seventh variable if its thickness is free [S §7.2.1]. The scheme is robust, apart from combinations in which the surfaces cross, but cannot produce the several inflections or flat runs of a supercritical section [S §7.2.1].</p>
+<p>It should be noted that one upper trailing-edge length in the clones lies outside the "typical" range, which the source says may need to be different for a particular study. A blunt trailing edge costs a seventh variable if its thickness is free [S §7.2.1]. The scheme is robust, apart from combinations in which the surfaces cross, but cannot produce the several inflections or flat runs of a supercritical section [S §7.2.1].</p>
 <figure class="wp-figure wp-tool" id="fig-ferguson">
   <div class="wp-controls">
     <label>Upper nose tangent <output></output><input type="range" data-k="au" min="0.1" max="0.4" step="0.001" value="0.158"></label>
@@ -558,7 +558,7 @@ $$\begin{aligned}T_{Bx}&=2.1241\cos15.5^\circ=2.047\\ \rho_{LE}&=\frac{0.02509}{
 <h3>8.3 Class and Shape Functions</h3>
 <p>Kulfan's <strong>class-shape transformation</strong> (CST) writes each surface as a class function times a Bernstein sum, plus two correction terms [S §7.3.1, Eqs. 7.3 to 7.5]:</p>
 $$\begin{aligned}z(x)&=\sqrt x\,(1-x)\sum_{r=0}^{n}v_r\,b_{r,n}(x)\\ &\quad+z_{TE}\,x\\ &\quad+x\sqrt{1-x}\,(1-x)^n\,v_{LE}\end{aligned}$$
-<p>The square root makes a round nose and puts it on the axis; the factor \(1-x\) closes the tail. The middle term is a wedge that opens a finite trailing edge. The last is a supplementary nose term, the mirror image about mid-chord of the highest Bernstein term, useful for some strongly cambered and some symmetrical sections. Each surface has its own order and coefficients. All terms act over the whole chord, so control is global, although the influence of the low-order terms fades quickly aft [S §7.3.1].</p>
+<p>The square root produces a round nose and places it on the axis; the factor \(1-x\) closes the tail. The middle term is a wedge that opens a finite trailing edge. The last is a supplementary nose term, the mirror image about mid-chord of the highest Bernstein term, useful for some strongly cambered and some symmetrical sections. Each surface has its own order and coefficients. All terms act over the whole chord, so control is global, although the influence of the low-order terms fades quickly aft [S §7.3.1].</p>
 <p>Two coefficients have direct physical meanings, which follow from the formula.</p>
 <div class="wp-derive">
 <p>Near the nose the first term dominates and \(b_{0,n}\to1\)</p>
@@ -570,7 +570,7 @@ $$\rho_{LE}=\frac{v_0^2}{2}$$
 <p>At the tail, differentiate. Of the Bernstein terms only \(v_n\) survives multiplication by the zero of \(1-x\); the nose term has zero slope there for \(n\ge1\)</p>
 $$z'(1)=z_{TE}-v_n$$
 </div>
-<p>So \(v_0\) sets nose radius and \(v_n\) sets the trailing-edge angle. These are useful places to apply structural or manufacturing bounds.</p>
+<p>The coefficient \(v_0\) therefore determines the nose radius and \(v_n\) the trailing-edge angle. These are useful places to apply structural or manufacturing bounds.</p>
 <h3>8.4 Fitting a Known Section</h3>
 <p>Because \(z\) is linear in the coefficients, fitting a target is a linear least-squares problem [S §7.3.2]. Subtract the trailing-edge wedge from the target first [S Eq. 7.9]. Each row of the matrix \(\mathbf B\) holds the \(n+1\) class-times-Bernstein values and the nose term at one chord station [S Eqs. 7.8, 7.10, 7.11].</p>
 <div class="wp-derive">
@@ -596,9 +596,9 @@ $$\mathbf v=(\mathbf B^T\mathbf B)^{-1}\mathbf B^T\mathbf z=\mathbf B^{+}\mathbf
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 6.</b> A least-squares CST fit [S Eqs. 7.8 to 7.13] to the upper surface of a four-digit section generated live [S Eqs. 6.2, 6.5, 6.8]. The lower panel is the vertical error, fit minus target, in units of 0.0001 chord. The 81 cosine-spaced stations and the cut at 0.02 chord for the quoted maximum are chosen here. Idea of [S Fig. 7.9].</figcaption>
 </figure>
-<p>Two experiments with the figure are worth making. With camber set to zero the error falls quickly as the order rises, and the fitted \(v_0^2/2\) approaches the four-digit nose radius \(1.1019\,t_{max}^2\), about 0.032 at 17 percent thickness. Add camber and convergence slows, and \(v_0^2/2\) drifts upward and stops meaning a nose radius. The upper surface of a cambered four-digit section can reach slightly ahead of \(x=0\) [S §6.1.5], which no function of the form \(z(x)\) on 0 to 1 can follow.</p>
+<p>Two experiments may usefully be made with the figure. With camber set to zero the error falls quickly as the order rises, and the fitted \(v_0^2/2\) approaches the four-digit nose radius \(1.1019\,t_{max}^2\), about 0.032 at 17 percent thickness. When camber is added, convergence is slower, and \(v_0^2/2\) drifts upward and no longer represents a nose radius. The upper surface of a cambered four-digit section can reach slightly ahead of \(x=0\) [S §6.1.5], which no function of the form \(z(x)\) on 0 to 1 can follow.</p>
 <h3>8.5 Coefficient Ranges</h3>
-<p>Used as a design space, the coefficient ranges decide whether a study is broad or local [S §7.3.6].</p>
+<p>When the coefficients are used as a design space, their ranges decide whether a study is broad or local [S §7.3.6].</p>
 <div class="wp-table"><table>
 <caption><b>Table 9.</b> Third-order CST coefficient sets for groups of sections [S §7.3.6, Figs. 7.10, 7.11].</caption>
 <thead><tr><th scope="col">Set</th><th scope="col">What varies</th><th scope="col">Search implied</th></tr></thead>
@@ -610,7 +610,7 @@ $$\mathbf v=(\mathbf B^T\mathbf B)^{-1}\mathbf B^T\mathbf z=\mathbf B^{+}\mathbf
 <tr><th scope="row">All four-digit sections</th><td>Camber 0 to 9%, position 0.2 to 0.5, thickness 5 to 30%</td><td>The global end of the spectrum</td></tr>
 </tbody>
 </table></div>
-<p>Two ways to shrink a CST space toward one family are a class function developed for that family, which for supercritical sections gives much lower fit errors at equal order, and an intermediate map from a few higher-level variables to the coefficients, fitted over many sections of the class [S §7.3.7]. CST can serve as a nearly universal approximator, but in a global search over several wing stations the dimensionality still bites; it is, however, kinder than a free polygon of vertices because the class function keeps shapes looking like airfoils [S §7.3.6].</p>
+<p>Two ways to shrink a CST space toward one family are a class function developed for that family, which for supercritical sections gives much lower fit errors at equal order, and an intermediate map from a few higher-level variables to the coefficients, fitted over many sections of the class [S §7.3.7]. CST can serve as a nearly universal approximator, but in a global search over several wing stations the dimensionality is still a serious difficulty; the method is, however, less demanding than a free polygon of vertices because the class function ensures that the shapes retain the appearance of airfoils [S §7.3.6].</p>
 <h3>8.6 Bump Functions</h3>
 <p>A <strong>bump</strong> adds a local change to a baseline section [S §7.4, Eq. 7.14], generalizing the functions of Hicks and Henne:</p>
 $$f_b(x)=H\left[\sin\left(\pi x^{-\ln2/\ln x_p}\right)\right]^{t}$$
@@ -625,16 +625,16 @@ $$f_b(x_p)=H\,[\sin(\pi/2)]^t=H$$
 <p>At the ends the argument is 0 and \(\pi\)</p>
 $$f_b(0)=f_b(1)=0$$
 </div>
-<p>Bumps accumulate: each adds three variables and some flexibility, and makes robustness harder to control. They generally keep a baseline looking like an airfoil if the ranges are chosen with care [S §7.4]. Other published forms include a sixth-order polynomial model with eleven variables due to Sobieczky, proposed among other uses for transonic experiments [S §7.4]. A conformal map such as the Joukowski transform gives a three-number airfoil but little intuitive control beyond camber and thickness, which makes ranges hard to choose [S §7.1].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Judging a scheme by how well it fits existing sections. A good fit shows that the right answers are reachable, not that a search will find them among all the wrong ones.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> A wing is a stack of such sections, placed and turned by a few spanwise laws.</p></div>
+<p>Bumps accumulate: each adds three variables and some flexibility, and makes robustness harder to control. A baseline modified by bumps generally retains the appearance of an airfoil if the ranges are chosen with care [S §7.4]. Other published forms include a sixth-order polynomial model with eleven variables due to Sobieczky, proposed among other uses for transonic experiments [S §7.4]. A conformal map such as the Joukowski transform gives a three-number airfoil but little intuitive control beyond camber and thickness, which makes ranges hard to choose [S §7.1].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Judging a scheme by how well it fits existing sections. A good fit shows that the right answers can be reached; it does not show that a search will find them among all the wrong ones.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A wing may be regarded as a series of such sections, the position and orientation of which are given by a few spanwise laws.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="wing">
 <h2>9. Wing Synthesis</h2>
 <h3>9.1 Planform Variables</h3>
-<p>Aspect ratio \(b^2/S\) is the most used planform variable and a slippery one: span and area change with fuel and load, and winglets, leading-edge extensions and folded or bent wings make several definitions defensible. Any may be used if it is used consistently [S §8.1]. For a fixed layout it serves as a stand-in for the inverse of induced drag, opposed by spar weight, airport span limits and handling [S §§8.1.1 to 8.1.4]. Taper and sweep complete the usual set; the aerodynamic reasoning is in <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a>.</p>
+<p>Aspect ratio \(b^2/S\) is the most used planform variable, but it is difficult to define precisely: span and area change with fuel and load, and winglets, leading-edge extensions and folded or bent wings make several definitions defensible. Any may be used if it is used consistently [S §8.1]. For a fixed layout it serves as a substitute measure for the inverse of induced drag, opposed by spar weight, airport span limits and handling [S §§8.1.1 to 8.1.4]. Taper and sweep complete the usual set; the aerodynamic reasoning is in <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a>.</p>
 <p>The airport limits are bounds on span, not on aspect ratio.</p>
 <div class="wp-table"><table>
 <caption><b>Table 10.</b> Aerodrome code and airplane design groups as tabulated in [S Table 8.1]; spans in ft are converted from m. Check the current ICAO and FAA documents before using a limit.</caption>
@@ -663,7 +663,7 @@ $$\alpha_N=\arctan\frac{\tan\alpha}{\cos\Lambda}$$
 </div>
 <p>These are infinite-wing results; real wings unsweep the isobars near root and tip, so use them as trends [S §8.3.2]. One published set of similar wings shows drag-divergence Mach number rising from 0.82 at 10° leading-edge sweep to 0.97 at 49°, with the peak zero-lift drag coefficient falling from 0.076 to 0.028 [S Table 8.2, after Kulfan]. Aspect ratio and section also differ between its rows, so it does not isolate sweep.</p>
 <h3>9.3 Coordinate Along the Leading Edge</h3>
-<p>The span coordinate \(y\) fails for a vertical winglet tip, where it stops changing, or for a box wing that folds back. Use instead a normalized coordinate \(\varepsilon\) running along the leading edge, 0 at the root and 1 at the tip, and write every spanwise quantity as a law of it [S §§9.2.2, 9.3]: section shape on a unit chord, twist, chord, local dihedral and local sweep.</p>
+<p>The span coordinate \(y\) is unsuitable for a vertical winglet tip, where it ceases to change, or for a box wing that folds back. A normalized coordinate \(\varepsilon\) running along the leading edge, 0 at the root and 1 at the tip, should be used instead, and every spanwise quantity should be written as a law of it [S §§9.2.2, 9.3]: section shape on a unit chord, twist, chord, local dihedral and local sweep.</p>
 <ol class="wp-steps">
 <li>Choose the number of stations, which fixes the step along the leading edge.</li>
 <li>From the root, step each leading-edge point in the direction given by local sweep and local dihedral.</li>
@@ -697,23 +697,23 @@ $$\Gamma=180^\circ\,\frac{\varepsilon-0.45}{0.1}$$
 <tr><th scope="row">Sections</th><td>Supercritical; mean thickness about 10.8%, about 1.5% camber outboard</td><td>NACA 63A418 root, 63A412 tip</td></tr>
 </tbody>
 </table></div>
-<p>The commuter example then closes the loop: its dimensionless wing is scaled to an area taken from a constraint diagram of climb, ceiling, field length and stall requirements [S §9.4]. The diagram method is treated in <a href="{{base}}articles/requirements/">Requirements</a>.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Writing twist and dihedral as functions of \(y\), then asking an optimizer to try a near-vertical tip. Several sections then share one station and the geometry fails exactly where the search was heading.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The shape is now a vector of numbers with bounds. The rest of the note is about what to do with it.</p></div>
+<p>The commuter example then completes the process: its dimensionless wing is scaled to an area taken from a constraint diagram of climb, ceiling, field length and stall requirements [S §9.4]. The diagram method is treated in <a href="{{base}}articles/requirements/">Requirements</a>.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Writing twist and dihedral as functions of \(y\), then asking an optimizer to try a near-vertical tip. Several sections then share one station, and the geometry fails in precisely the region toward which the search was proceeding.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The shape has now been expressed as a vector of numbers with bounds. The remainder of the note is concerned with the use made of this vector.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="stepback">
 <h2>10. Midpoint Review</h2>
-<p>Step back before optimization begins. The geometry chapters reduce to a handful of decisions:</p>
+<p>It is useful to review the position before optimization is begun. The geometry chapters may be reduced to a few decisions:</p>
 <ul>
 <li>Variables must be genuine, neither too few nor contradictory, continuous in effect and of the intended scope.</li>
-<li>Scale is a separate number applied once.</li>
+<li>Scale is treated as a separate number and is applied once.</li>
 <li>Each scheme trades conciseness, robustness and flexibility, and the right trade depends on the cost of one analysis.</li>
 <li>Global schemes give few, strong variables; local schemes give many, targeted ones.</li>
-<li>Knowledge built into the form, such as a class function or a vertical nose tangent, saves variables that an optimizer would otherwise spend rediscovering it.</li>
+<li>Knowledge built into the form, such as a class function or a vertical nose tangent, saves variables that an optimizer would otherwise expend in rediscovering it.</li>
 </ul>
-<p>One question connects the halves: <em>what can this search not find?</em> The answer is every shape the parameterization cannot draw, every effect the analysis does not model and every requirement that was left out of the problem statement.</p>
+<p>The two halves of the note are connected by one question: <em>what can this search not find?</em> The answer is every shape the parameterization cannot draw, every effect the analysis does not model and every requirement that was left out of the problem statement.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -767,10 +767,10 @@ $$dX=-\frac{\eta_p}{c}\,\frac LD\,\frac{dW}{W}$$
 <p>Hold \(\eta_p\), \(c\) and \(L/D\) constant and integrate from \(W_i\) to \(W_f\) [S Eq. 2.22]</p>
 $$R=\frac{\eta_p}{c}\,\frac{C_L}{C_D}\,\ln\frac{W_i}{W_f}$$
 </div>
-<p>Sobester writes \(\lambda\) for propulsive efficiency. The factor \(C_L/C_D\), or drag at a required lift, is therefore a manageable objective that serves the higher one, provided the other factors have owners [S §2.7.1].</p>
-<p>Torenbeek's warnings on the figure of merit are worth keeping [T §§7.1, 7.5]. No single figure is fully adequate. Minimizing fuel alone and minimizing empty weight alone pull span in opposite directions; takeoff gross weight is the traditional compromise, weighting the two equally although their economic values differ [T §7.5.5]. Raymer agrees that weight is a fair proxy for acquisition cost within one design approach but a poor one when technologies, engines or fuel-heavy costs are being traded [R Ch. 19].</p>
+<p>Sobester writes \(\lambda\) for propulsive efficiency. The factor \(C_L/C_D\), or drag at a required lift, is therefore a manageable objective that serves the higher one, provided that responsibility for the other factors has been assigned [S §2.7.1].</p>
+<p>Torenbeek's warnings on the figure of merit should be borne in mind [T §§7.1, 7.5]. No single figure is fully adequate. Minimizing fuel alone and minimizing empty weight alone pull span in opposite directions; takeoff gross weight is the traditional compromise, weighting the two equally although their economic values differ [T §7.5.5]. Raymer agrees that weight is a fair proxy for acquisition cost within one design approach but a poor one when technologies, engines or fuel-heavy costs are being traded [R Ch. 19].</p>
 <h3>11.5 Choosing the Variables</h3>
-<p>For a first cycle on a civil transport or business airplane Torenbeek proposes takeoff thrust or power loading, wing area or loading, span or aspect ratio, sweep, and root and tip thickness [T §7.5.3]. His cautions are instructive:</p>
+<p>For a first cycle on a civil transport or business airplane Torenbeek proposes takeoff thrust or power loading, wing area or loading, span or aspect ratio, sweep, and root and tip thickness [T §7.5.3]. His cautions are as follows:</p>
 <ul>
 <li>Cruise lift coefficient and wing area are tied by \(L=W\), so they cannot both be independent at a fixed speed and altitude; area is the better selection variable.</li>
 <li>Cruise Mach number is usually fixed before optimization, since freeing it adds a loop.</li>
@@ -779,7 +779,7 @@ $$R=\frac{\eta_p}{c}\,\frac{C_L}{C_D}\,\ln\frac{W_i}{W_f}$$
 <li>Statistical weight equations may not respond to the variables being optimized; a weight method used for wing optimization must be sensitive to the design [T §7.5.4].</li>
 </ul>
 <h3>11.6 Scaling</h3>
-<p>A step length means something only if the variables share units. Scale each to the interval from 0 to 1, divide each constraint by its limit and the objective by its starting value [P Ch. 9].</p>
+<p>A step length is meaningful only if the variables share units. Each variable should therefore be scaled to the interval from 0 to 1, each constraint divided by its limit and the objective by its starting value [P Ch. 9].</p>
 <div class="wp-derive">
 <p>Seek a linear map</p>
 $$\bar x=\alpha x+\beta$$
@@ -792,9 +792,9 @@ $$\bar x=\frac{x-x_l}{x_u-x_l},\qquad x=x_l+\bar x\,(x_u-x_l)$$
 <p>A constraint \(E\le C\) with \(C\gt0\) becomes</p>
 $$\frac EC\le1$$
 </div>
-<p>Scaling also makes different problems look alike and shows how much each variable contributes to a change in the objective [P Ch. 9].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Leaving a requirement out because it is hard to model. The optimizer will treat it as free, and will often spend it.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> With the problem written down, the method follows from the cost of one evaluation, the number of variables and the shape of the landscape.</p></div>
+<p>Scaling also gives different problems a similar form and shows how much each variable contributes to a change in the objective [P Ch. 9].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Leaving a requirement out because it is hard to model. The optimizer will treat the omitted requirement as free, and will often sacrifice it in order to improve the objective.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Once the problem has been stated, the choice of method follows from the cost of one evaluation, the number of variables and the shape of the landscape.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -812,9 +812,9 @@ $$\frac EC\le1$$
 <tr><th scope="row">Response surface then search</th><td>Sample first, fit, then search the fit; screens weak variables</td><td>The fit must be tested before it is trusted</td></tr>
 </tbody>
 </table></div>
-<p>A useful point about timing: late changes ripple. A deeper supercritical section on the 747-8 raised wing weight, moved the centre of gravity and forced tail changes; the airplane with the new wing burns 15 percent less fuel than the 747-400, but the work went far beyond the section [S §2.7.3, citing Trimble]. Global searches with wide ranges belong early, when change is cheap.</p>
+<p>A point regarding timing should be noted: the effects of late changes propagate through the design. A deeper supercritical section on the 747-8 raised wing weight, moved the centre of gravity and forced tail changes; the airplane with the new wing burns 15 percent less fuel than the 747-400, but the work went far beyond the section [S §2.7.3, citing Trimble]. Global searches with wide ranges belong early, when change is cheap.</p>
 <h3>12.2 Gradient Methods</h3>
-<p>Every descent method repeats \(\mathbf x_{k+1}=\mathbf x_k+h_k\,\mathbf d_k\): choose a direction, then a step. Methods using only values are zero-order, those using first derivatives first-order, and those using second derivatives second-order [P Ch. 9]. The steepest-descent direction is \(-\nabla F\). Newton's method fits a quadratic and jumps to its minimum.</p>
+<p>Every descent method repeats \(\mathbf x_{k+1}=\mathbf x_k+h_k\,\mathbf d_k\): choose a direction, then a step. Methods using only values are zero-order, those using first derivatives first-order, and those using second derivatives second-order [P Ch. 9]. The steepest-descent direction is \(-\nabla F\). Newton's method fits a quadratic and moves directly to its minimum.</p>
 <div class="wp-derive">
 <p>Expand about \(\mathbf x_k\), with gradient \(\mathbf g_k\) and Hessian \(\mathbf H_k\)</p>
 $$F\approx F_k+\mathbf g_k^T\mathbf d+\tfrac12\mathbf d^T\mathbf H_k\mathbf d$$
@@ -822,7 +822,7 @@ $$F\approx F_k+\mathbf g_k^T\mathbf d+\tfrac12\mathbf d^T\mathbf H_k\mathbf d$$
 $$\mathbf g_k+\mathbf H_k\mathbf d=0$$
 <p>Newton step</p>
 $$\mathbf x_{k+1}=\mathbf x_k-\mathbf H_k^{-1}\mathbf g_k$$
-<p>Why steepest descent zigzags: take \(F=\tfrac12(x_1^2+\kappa x_2^2)\), start at \((\kappa,1)\) and step \(h\) along \(-\mathbf g=-(\kappa,\kappa)\)</p>
+<p>The zigzag behaviour of steepest descent may be shown as follows. Take \(F=\tfrac12(x_1^2+\kappa x_2^2)\), start at \((\kappa,1)\) and step \(h\) along \(-\mathbf g=-(\kappa,\kappa)\)</p>
 $$\begin{aligned}F(h)&=\tfrac12(\kappa-h\kappa)^2 \\ &\quad+\tfrac12\kappa(1-h\kappa)^2\end{aligned}$$
 <p>Minimize along the line</p>
 $$\begin{aligned}&-(1-h)-(1-h\kappa)=0 \\ &\quad h=\frac{2}{1+\kappa}\end{aligned}$$
@@ -832,11 +832,11 @@ $$\mathbf x_1=\frac{\kappa-1}{\kappa+1}\,(\kappa,\,-1)$$
 <p>For a long narrow valley, large \(\kappa\), the factor is close to one and progress is a slow zigzag. For \(\kappa=25\) each step keeps 24/26, or 92 percent, of the distance to the optimum. Gradient methods converge poorly along such ravines; rescaling helps, and second-order information helps more [P Ch. 9]. Newton's method solves an exact quadratic in one step but needs the Hessian and can fail from a poor start; quasi-Newton methods such as BFGS build an approximate Hessian from gradients [P Ch. 9; S §2.7.3]. Conjugate gradients use previous directions and converge much faster than plain steepest descent [T §7.3.3].</p>
 <p>Gradients fail where the response has kinks, where the governing criterion switches between regions, or where computational noise sits on the surface. Direct search then often does better. Starting from a design expected to be feasible, and repeating from several starts, is good practice [T §7.3.3].</p>
 <h3>12.3 Direct and Random Search</h3>
-<p>The simplest direct method changes one variable at a time. Pattern search explores around a point and lengthens a successful move; the Nelder-Mead polyhedron of \(n+1\) points reflects its worst vertex through the others; Rosenbrock's method rotates the axes to follow a valley; Powell's searches along conjugate directions [P Ch. 9]. These are heuristic, so convergence has to be checked by experience on the problem at hand. Random search is useful with discrete or mixed variables. For a single variable, golden-section or Fibonacci interval reduction needs no derivative but assumes one minimum [P Ch. 9]. Integer problems, such as numbers of engines or crew, need their own methods, for example branch and bound [P Ch. 9].</p>
-<p><strong>Genetic algorithms</strong> code designs as strings, keep the fitter ones and recombine and mutate them. They are not trapped as easily as hill climbers but give no guarantee of the global optimum and may need very many evaluations [T §7.3.6; S §2.7.3]. Raymer describes the approach, and also a plain stepping search: vary each of the main sizing variables up and down, keep the best variant that meets all requirements, move there, and shorten the step when nothing improves [R Ch. 19].</p>
+<p>The simplest direct method changes one variable at a time. Pattern search explores around a point and extends a successful move; the Nelder-Mead polyhedron of \(n+1\) points reflects its worst vertex through the others; Rosenbrock's method rotates the axes to follow a valley; Powell's searches along conjugate directions [P Ch. 9]. These are heuristic, so convergence has to be checked by experience on the problem at hand. Random search is useful with discrete or mixed variables. For a single variable, golden-section or Fibonacci interval reduction needs no derivative but assumes one minimum [P Ch. 9]. Integer problems, such as numbers of engines or crew, need their own methods, for example branch and bound [P Ch. 9].</p>
+<p><strong>Genetic algorithms</strong> code designs as strings, keep the fitter ones and recombine and mutate them. They are not trapped as easily as hill climbers but give no guarantee of the global optimum and may need very many evaluations [T §7.3.6; S §2.7.3]. Raymer describes the approach, and also a simple stepping search: each of the main sizing variables is varied up and down, the best variant that meets all requirements is retained and taken as the new point, and the step is shortened when no improvement is obtained [R Ch. 19].</p>
 <h3>12.4 Constraint Handling</h3>
 <p>Methods either respect constraints directly or fold them into the objective. Among direct methods, the method of feasible directions chooses a direction that improves the objective without leaving the feasible set; projected gradients remove the part of the gradient that would cross a boundary [P Ch. 9]. <strong>Sequential quadratic programming</strong> (SQP) builds a quadratic model with linearized constraints, searches, and slides along an active constraint toward the optimum; it shares the sensitivity of all gradient methods to ridges and noise [T §7.3.4].</p>
-<p><strong>Penalty methods</strong> solve a sequence of unconstrained problems [T §7.3.4; P Ch. 9]. A one-variable case shows the behaviour: minimize \(x\) subject to \(x\ge1\).</p>
+<p><strong>Penalty methods</strong> solve a sequence of unconstrained problems [T §7.3.4; P Ch. 9]. The behaviour is illustrated by a one-variable case: minimize \(x\) subject to \(x\ge1\).</p>
 <div class="wp-derive">
 <p>Exterior penalty: charge only for violation</p>
 $$P_e=x+R\,[\max(0,\,1-x)]^2$$
@@ -853,7 +853,7 @@ $$x^*=1+\sqrt R$$
 </div>
 <p>A barrier needs a feasible start and cannot express an equality; an exterior penalty may start anywhere [P Ch. 9].</p>
 <h3>12.5 Envelope Function</h3>
-<p>The Kreisselmeier-Steinhauser (<strong>KS</strong>) function replaces the largest of \(K\) objective and constraint functions with one smooth surface; the parameter \(\rho\) sets how closely it hugs them [T §7.3.4, Eq. 7.6]. The form with the behaviour described is</p>
+<p>The Kreisselmeier-Steinhauser (<strong>KS</strong>) function replaces the largest of \(K\) objective and constraint functions with one smooth surface; the parameter \(\rho\) sets how closely the surface follows them [T §7.3.4, Eq. 7.6]. The form with the behaviour described is</p>
 $$KS=\frac1\rho\ln\sum_{k=1}^{K}e^{\rho f_k}$$
 <div class="wp-derive">
 <p>Let \(f_m\) be the largest value. The sum contains it, and no term exceeds it</p>
@@ -884,17 +884,17 @@ $$f_m\le KS\le f_m+\frac{\ln K}{\rho}$$
 </tbody>
 </table></div>
 <p>Torenbeek also describes <strong>geometric programming</strong> for objectives that are sums of positive power-law terms [T Eq. 7.5], with the caution that statistical weight equations of that form can give a false picture of sensitivity.</p>
-<p>The manual alternative has its own arithmetic. Raymer's practice is a full thrust-to-weight and wing-loading carpet for every variation of another variable: three aspect ratios by three sweeps is nine variations, each with nine carpet points, 81 configurations. Six sizing variables at three values need \(3^6=729\) fully analyzed airplanes, and at five values \(5^6=15{,}625\) [R Ch. 19]. Beyond that the choices are response surfaces, designed experiments such as Latin squares, derivative-based stepping or genetic search. Raymer warns that "everything optimization" is neither feasible nor desirable, and that a response surface below third degree smooths away real inflections [R Ch. 19].</p>
+<p>The cost of the manual alternative may also be calculated. Raymer's practice is a full thrust-to-weight and wing-loading carpet for every variation of another variable: three aspect ratios by three sweeps is nine variations, each with nine carpet points, 81 configurations. Six sizing variables at three values need \(3^6=729\) fully analyzed airplanes, and at five values \(5^6=15{,}625\) [R Ch. 19]. Beyond that the choices are response surfaces, designed experiments such as Latin squares, derivative-based stepping or genetic search. Raymer warns that "everything optimization" is neither feasible nor desirable, and that a response surface below third degree smooths away real inflections [R Ch. 19].</p>
 <p>No single method serves a broad range of aircraft problems. A combination of direct, first-order and second-order methods, switched as the behaviour of the objective changes, worked in practice, and running an optimizer as a black box can end far from the optimum [P Ch. 9].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reporting the converged point of one gradient run as "the optimum". It is the optimum of one basin, from one start, of one model.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Gradient methods are only as good, and as cheap, as the derivatives they are given.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Reporting the converged point of one gradient run as "the optimum". Such a point is the optimum only of the one basin reached from that starting point, for the one model used.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Gradient methods are only as good, and as inexpensive, as the derivatives with which they are supplied.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="sensitivity">
 <h2>13. Sensitivities and Adjoints</h2>
 <h3>13.1 Cost of Methods</h3>
-<p>The truncation analysis, complex step and a worked forward and reverse sweep are in <a href="{{base}}articles/analysis-theory/">Analysis Theory</a>. The summary needed here is the bill.</p>
+<p>The truncation analysis, complex step and a worked forward and reverse sweep are in <a href="{{base}}articles/analysis-theory/">Analysis Theory</a>. The summary required here is that of their cost.</p>
 <div class="wp-table"><table>
 <caption><b>Table 15.</b> Ways of obtaining derivatives with respect to \(n\) variables [S §§10.1, 10.2].</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Cost</th><th scope="col">Accuracy</th></tr></thead>
@@ -938,9 +938,9 @@ $$\frac{\partial z(x)}{\partial v_r}=\sqrt x\,(1-x)\,b_{r,n}(x)$$
 $$\begin{aligned}\frac{\partial z}{\partial v_{LE}}&=x\sqrt{1-x}\,(1-x)^n\\ \frac{\partial z}{\partial z_{TE}}&=x\end{aligned}$$
 </div>
 <p>The columns of the fitting matrix \(\mathbf B\) are therefore the geometric sensitivities. Sobester plots the corresponding derivatives for the Ferguson and four-digit airfoils, and notes that two variables with similar effects on shape need not have similar effects on the flow [S §10.3, Figs. 10.8, 10.9].</p>
-<p>In his example of differentiating a panel code through a spline airfoil, the lift derivatives with respect to the two control points nearest the trailing edge are of order 100, against values of order 1 or less for most others, because those points sit close to the panel code's trailing-edge points [S Eqs. 10.8, 10.9]. An optimizer would find such handles quickly, whether or not the physics behind them is real.</p>
+<p>In his example of differentiating a panel code through a spline airfoil, the lift derivatives with respect to the two control points nearest the trailing edge are of order 100, against values of order 1 or less for most others, because those points sit close to the panel code's trailing-edge points [S Eqs. 10.8, 10.9]. An optimizer would quickly find such sensitive variables, whether or not the physics behind them is real.</p>
 <div class="mn-callout trap"><p><strong>Trap.</strong> Trusting an exact derivative. Algorithmic differentiation reproduces the derivative of the code, including its numerical artefacts.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Drag is the hardest quantity to compute and differentiate. One alternative is to ask for pressures instead.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Drag is the most difficult quantity to compute and differentiate. One alternative is to specify pressures instead.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -971,9 +971,9 @@ $$\mathbf r(\mathbf a+\delta\mathbf a)\approx\mathbf r+\mathbf J\,\delta\mathbf 
 <p>Minimize the squared length of the linearized residual, as in section 8.4 (Gauss-Newton)</p>
 $$\mathbf J^T\mathbf J\,\delta\mathbf a=-\mathbf J^T\mathbf r$$
 </div>
-<p>The Gauss-Newton step is general numerical practice; Sobester's example uses BFGS with derivatives from algorithmic differentiation. Four control-point heights of a spline airfoil were varied. From starting values of 0.01, -0.03, 0.03 and 0.05 the search returned 0.0150, -0.0300, 0.0700 and 0.1000 with a residual near \(10^{-12}\), after 23 iterations and 40 function calls [S §10.4, Listing 10.9]. The author is candid that the target had been computed from an airfoil with exactly those four heights, so a match this good was guaranteed to exist. A <strong>coupled</strong> method, such as the inverse mode of XFOIL, solves for the geometry directly and is more efficient; the decoupled form works with any solver [S §10.4].</p>
+<p>The Gauss-Newton step is general numerical practice; Sobester's example uses BFGS with derivatives from algorithmic differentiation. Four control-point heights of a spline airfoil were varied. From starting values of 0.01, -0.03, 0.03 and 0.05 the search returned 0.0150, -0.0300, 0.0700 and 0.1000 with a residual near \(10^{-12}\), after 23 iterations and 40 function calls [S §10.4, Listing 10.9]. The author states openly that the target had been computed from an airfoil with exactly those four heights, so a match this good was guaranteed to exist. A <strong>coupled</strong> method, such as the inverse mode of XFOIL, solves for the geometry directly and is more efficient; the decoupled form works with any solver [S §10.4].</p>
 <h3>14.3 Constrained Inverse Design</h3>
-<p>Campbell's direct iterative surface curvature method (<strong>DISC</strong>) changes surface curvature in proportion to the local pressure error, and its constrained form (<strong>CDISC</strong>) also edits the target during the run [TP-3260]. The update laws, thickness correction, wave-drag limit, constraint release and demonstration cases are derived and tabulated in <a href="{{base}}articles/analysis-theory/">Analysis Theory</a>. What follows is the part that makes it a parameterization: the target pressure distribution is itself described by a handful of control points, seven on each surface.</p>
+<p>Campbell's direct iterative surface curvature method (<strong>DISC</strong>) changes surface curvature in proportion to the local pressure error, and its constrained form (<strong>CDISC</strong>) also edits the target during the run [TP-3260]. The update laws, thickness correction, wave-drag limit, constraint release and demonstration cases are derived and tabulated in <a href="{{base}}articles/analysis-theory/">Analysis Theory</a>. The feature that makes the method a parameterization is described here: the target pressure distribution is itself described by a handful of control points, seven on each surface.</p>
 <div class="wp-table"><table>
 <caption><b>Table 17.</b> Control points of the target pressure distribution and their starting rules, chord taken as 1 [TP-3260 Fig. 4, Eqs. 3 to 15].</caption>
 <thead><tr><th scope="col">Point</th><th scope="col">Meaning</th><th scope="col">Starting rule</th></tr></thead>
@@ -987,10 +987,10 @@ $$\mathbf J^T\mathbf J\,\delta\mathbf a=-\mathbf J^T\mathbf r$$
 <tr><th scope="row">7</th><td>Trailing edge</td><td>Pressure coefficient twice the thickness ratio</td></tr>
 </tbody>
 </table></div>
-<p>The author calls these curve fits and simplified relations, not derivations [TP-3260]. Their virtue is that each requirement is tied to one point, so a violation says which number to move. Such a pressure distribution is not unique: many shapes of target meet the same lift and moment, with different geometries behind them [TP-3260].</p>
+<p>The author calls these curve fits and simplified relations, not derivations [TP-3260]. Their advantage is that each requirement is tied to one point, so that a violation indicates which number should be changed. Such a pressure distribution is not unique: many shapes of target meet the same lift and moment, with different geometries behind them [TP-3260].</p>
 <p>Direct and inverse ideas can be mixed in one objective. The Common Research Model wing was designed by multipoint optimization whose objective blended weighted drag minimization with target pressures, under constraints on thickness and span loading [AIAA 2008-6919 §3.0].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reading a small residual as success. It says the shape produces the requested pressures, not that the requested pressures were a good idea.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> When no good target is known and each analysis is expensive, build a cheap model of the objective and let it say where to look.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Reading a small residual as success. A small residual indicates that the shape produces the requested pressures; it does not indicate that the requested pressures were well chosen.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> When no good target is known and each analysis is expensive, a cheap model of the objective may be built and used to indicate where further analyses should be made.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -999,7 +999,7 @@ $$\mathbf J^T\mathbf J\,\delta\mathbf a=-\mathbf J^T\mathbf r$$
 <h3>15.1 Definition</h3>
 <p>A <strong>surrogate</strong> is a cheap model fitted to a limited number of expensive analyses and searched in their place [S §2.7.3; T §7.3.5]. The sample points are chosen by an experimental design before fitting. The common polynomial response surface, usually of low degree with coefficients from regression, is tested statistically and then searched with a gradient method; screening can drop variables that hardly matter [T §7.3.5]. For two objectives or a few variables, a dense space-filling sample and its non-dominated set is sometimes simply affordable [S §2.7.2].</p>
 <h3>15.2 Why Correlated Errors</h3>
-<p>Regression assumes independent random errors. A deterministic code has none: run it twice and it returns the same number, so any misfit is left-out terms, and those are alike at nearby points [J §2]. The stochastic-process model, called DACE after the design and analysis of computer experiments and known in geostatistics as <strong>Kriging</strong>, keeps only a constant mean and puts the structure into correlated errors [J §2, Eqs. 1 to 3]:</p>
+<p>Regression assumes independent random errors. A deterministic code has no such errors, since it returns the same number when run twice, so any misfit is left-out terms, and those are alike at nearby points [J §2]. The stochastic-process model, called DACE after the design and analysis of computer experiments and known in geostatistics as <strong>Kriging</strong>, keeps only a constant mean and puts the structure into correlated errors [J §2, Eqs. 1 to 3]:</p>
 $$y(\mathbf x)=\mu+\epsilon(\mathbf x)$$
 $$\begin{aligned}C_{ij}&=\text{Corr}\left[\epsilon(\mathbf x_i),\epsilon(\mathbf x_j)\right] \\ &=\exp\left(-\sum_{h=1}^{k}\theta_h\,|x_{ih}-x_{jh}|^{p_h}\right)\end{aligned}$$
 <p>\(\theta_h\ge0\) measures how active variable \(h\) is: a large value means that even close points are weakly related. \(p_h\) between 1 and 2 measures smoothness, 2 being smooth. With the mean and the variance \(\sigma^2\) there are \(2k+2\) parameters [J §2].</p>
@@ -1054,7 +1054,7 @@ $$\text{MSE}=\sigma^2\left(1-\mathbf r^T\mathbf R^{-1}\mathbf r+\kappa^2\,\mathb
 <p>Insert \(\kappa\) [J Eq. 9]</p>
 $$\begin{aligned}s^2&=\sigma^2\bigg[1-\mathbf r^T\mathbf R^{-1}\mathbf r\\ &\qquad+\frac{(1-\mathbf 1^T\mathbf R^{-1}\mathbf r)^2}{\mathbf 1^T\mathbf R^{-1}\mathbf 1}\bigg]\end{aligned}$$
 </div>
-<p>The first reduction of the error is what the neighbouring samples contribute; the last term is the price of not knowing the mean. Far from all data \(\mathbf r\approx0\), the prediction returns to \(\hat\mu\) and the error to roughly \(\sigma\) [J §2].</p>
+<p>The first reduction of the error is what the neighbouring samples contribute; the last term is the penalty for not knowing the mean. Far from all data \(\mathbf r\approx0\), the prediction returns to \(\hat\mu\) and the error to roughly \(\sigma\) [J §2].</p>
 <h3>15.5 A Likelihood View</h3>
 <p>Jones gives a second route [J §2 and Appendix 1]: guess a value \(y^*\) at the new point, add it to the data, and choose the guess that makes the enlarged sample most likely.</p>
 <div class="wp-derive">
@@ -1090,12 +1090,12 @@ $$\begin{aligned}\mathbf r^T\mathbf R^{-1}\mathbf r&=\frac{2(0.7788)^2}{1.3679}=
 $$\begin{aligned}s^2&=0.3955\,\big[1-0.8868 \\ &\qquad+(0.1387)^2/1.4621\big] \\ &=0.0500 \\ s&=0.2235\end{aligned}$$
 </div>
 <h3>15.8 Validation</h3>
-<p>Leave one sample out, predict it from the rest, and divide the miss by the predicted standard error [J §3]:</p>
+<p>Leave one sample out, predict it from the rest, and divide the error of prediction by the predicted standard error [J §3]:</p>
 $$\frac{y(\mathbf x_i)-\hat y_{-i}(\mathbf x_i)}{s_{-i}(\mathbf x_i)}$$
 <p>For a valid model these standardized residuals lie roughly within \(\pm3\). In one test case a residual near 4 and a drift with predicted value exposed a poor model; refitting the logarithm of the objective repaired it. The inverse \(-1/y\) is the other usual transform [J §3].</p>
-<p>The model's weak point is arithmetic. \(\mathbf R\) becomes nearly singular when the function is very smooth, or when late samples cluster; Jones handles this with a singular value decomposition, zeroing small values. Gradients can be added to the fit, which then matches slopes too and is much more accurate. Constraints need extra machinery, and noisy data needs a different improvement measure [J §6].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Minimizing the predictor and calling it done. An interpolating model knows nothing about what lies between sparse samples, and its minimum often falls in a basin already visited [J §4].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The standard error says where the model is ignorant. A good search uses that, not only the prediction.</p></div>
+<p>The weakness of the model is numerical. \(\mathbf R\) becomes nearly singular when the function is very smooth, or when late samples cluster; Jones handles this with a singular value decomposition, zeroing small values. Gradients can be added to the fit, which then matches slopes too and is much more accurate. Constraints require additional procedures, and noisy data requires a different improvement measure [J §6].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Minimizing the predictor and regarding the search as complete. An interpolating model contains no information about what lies between sparse samples, and its minimum often falls in a basin already visited [J §4].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The standard error indicates where the model lacks information. A good search makes use of this quantity and not only of the prediction.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1173,8 +1173,8 @@ $$\frac{\partial E[I]}{\partial s}=g(u)-u\,\Phi(u)=\phi(u)\gt0$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 11.</b> One-variable Kriging and expected improvement [J Eqs. 5 to 7, 9, 15], computed live. The test function, drawn dashed, is a chosen one that the model never sees except at the dots. \(p=2\); \(\theta\) is refitted by maximum likelihood at every step, on a grid from 0.3 to 316; \(10^{-8}\) is added to the diagonal of \(\mathbf R\) for numerical safety. The band is one standard error. The lower panel is scaled to its own maximum.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Stopping on the first small expected improvement. Early models can be badly overconfident, and a deep narrow basin can hide between four or five points.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> All of this assumed one number to minimize. Aircraft rarely offer only one.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Stopping on the first small expected improvement. Early models can be badly overconfident, and a deep narrow basin can lie undetected between four or five points.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The foregoing has assumed that there is one number to be minimized. In aircraft design there is rarely only one.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1184,23 +1184,23 @@ $$\frac{\partial E[I]}{\partial s}=g(u)-u\,\Phi(u)=\phi(u)\gt0$$
 <p>A design is <strong>Pareto optimal</strong> if no other feasible design is at least as good in every objective and better in one. The set of such designs forms a front or surface of equally defensible compromises [S §2.7.2; P Ch. 9].</p>
 <p>A simple case: an airfoil should have low drag at the required lift and large thickness for fuel. A study sampled just over 130,000 parametric sections, computed drag by a quick viscous method, used thickness as a stand-in for tank volume, and kept the non-dominated boundary [S Fig. 2.13]. Another objective or constraint must then pick one design. A three-objective case with two variables, the position of a nacelle above a wing, traded airframe drag, noise shielding and fan-face pressure distortion, with the conflict between the last two sharpest where drag was low [S Fig. 2.14]. Beyond three or four objectives the front is expensive to build and cannot be pictured [S §2.7.2].</p>
 <h3>17.2 Weighted Sums</h3>
-<p>Multipoint design usually forms one objective as a weighted sum over conditions or goals. Writing the sum is easy; choosing the weights is the hard part, with no general solution [S §2.7.2].</p>
+<p>Multipoint design usually forms one objective as a weighted sum over conditions or goals. The sum is easily written; the difficulty lies in the choice of the weights, for which there is no general solution [S §2.7.2].</p>
 <div class="wp-derive">
 <p>Two objectives to be minimized, with weight \(0\le w\le1\)</p>
 $$G=w\,f_1+(1-w)\,f_2$$
 <p>A line of constant \(G\) in the objective plane is</p>
 $$f_2=\frac{G}{1-w}-\frac{w}{1-w}\,f_1$$
-<p>Minimizing \(G\) slides a line of this slope down until it last touches the attainable set. On a smooth front the touching point has</p>
+<p>In minimizing \(G\), a line of this slope is moved downward until it last touches the attainable set. On a smooth front the touching point has</p>
 $$\frac{df_2}{df_1}=-\frac{w}{1-w}$$
 </div>
-<p>A straight line can only rest on the outward bulges of a set. Points in a hollow of the front are Pareto optimal but no choice of weights will find them. That limitation is a geometric fact, shown below; it is one more reason to look at the front before collapsing it.</p>
+<p>A straight line can rest only on the outwardly convex parts of a set. Points in a hollow of the front are Pareto optimal but no choice of weights will find them. That limitation is a geometric fact, shown below; it is a further reason to examine the front before it is reduced to a single objective.</p>
 <figure class="wp-figure" id="fig-pareto">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 12.</b> A schematic front with a hollow, drawn from a chosen function. Green points are reached by some weighted sum; amber points are non-dominated but are never the minimum of any weighted sum. Not data.</figcaption>
 </figure>
 <h3>17.3 Objectives in Different Units</h3>
 <p>Multi-objective work compares designs in objective space, which is harder when the objectives have different units, and designs optimized for different objectives can differ greatly in geometry and technology [T §7.4.5]. In a transport study the minimum-fuel design had a very large, high-aspect-ratio wing, cruised slowly and had high life-cycle cost per unit productivity; the design with the lowest cost ratio paid about 25 percent more mission fuel and carried a high thrust-to-weight ratio. Designs optimized for takeoff gross weight and for direct operating cost were much alike [T §7.4.5, Fig. 7.11]. The KS function of section 12.5 is one way to combine several goals and constraints into a single surface [T §7.4.5].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Choosing weights first and calling the result "the" optimum. The weights were the design decision; the optimizer only carried it out.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Choosing weights first and calling the result "the" optimum. The design decision was made in the choice of the weights, and the optimizer merely carried it out.</p></div>
 <div class="mn-callout key"><p><strong>Bridge.</strong> When the objectives belong to different departments, the question becomes how to organize the computation.</p></div>
 </section>
 
@@ -1210,7 +1210,7 @@ $$\frac{df_2}{df_1}=-\frac{w}{1-w}$$
 <h3>18.1 Definition</h3>
 <p><strong>Multidisciplinary design optimization</strong> (MDO) is the design of systems in which several specialisms interact, and a decision taken in one can strongly affect another and the whole [T §7.4.2]. Sizing programs and analyses grown separately by specialists, optimized one after another, give sub-optimal designs, wasted computation and delay [T §7.4].</p>
 <h3>18.2 The Span Trade</h3>
-<p>Span is the textbook case. Induced drag at a given dynamic pressure goes as span loading squared, while structural weight is even more sensitive to span than induced drag is [T §4.7.1].</p>
+<p>Span is the classical example. Induced drag at a given dynamic pressure goes as span loading squared, while structural weight is even more sensitive to span than induced drag is [T §4.7.1].</p>
 <div class="wp-derive">
 <p>Induced drag with span efficiency \(e\) and dynamic pressure \(q\)</p>
 $$D_i=qS\,\frac{C_L^2}{\pi Ae}$$
@@ -1243,7 +1243,7 @@ $$c_l(y)=\frac{8L}{\pi\rho V^2\,b\,c(y)}\sqrt{1-\eta^2}$$
 <tr><th scope="row">27</th><td>Ferguson airfoil at each of four stations</td><td>Local search from the 9-variable result</td><td>75.2</td><td>4.67</td></tr>
 </tbody>
 </table></div>
-<p>Four lessons sit in this table. Freeing camber position let the maximum camber move aft, which softened the adverse pressure gradient and delayed transition; span grew and the wing thickened because a better section shifted the structural trade. The position of maximum camber finished at its upper bound of 0.5 chord, an active side constraint worth questioning. The Ferguson sections produced stronger adverse gradients and more drag despite more freedom. And with 27 variables nobody can be sure a better design is not hiding [S §§12.4.1, 12.4.2]. The gradient search used a large finite-difference step of 0.001 to ride over noise from the viscous code [S §12.4.2].</p>
+<p>Four lessons sit in this table. Freeing camber position let the maximum camber move aft, which softened the adverse pressure gradient and delayed transition; span grew and the wing thickened because a better section shifted the structural trade. The position of maximum camber finished at its upper bound of 0.5 chord, an active side constraint worth questioning. The Ferguson sections produced stronger adverse gradients and more drag despite more freedom. Finally, with 27 variables no one can be certain that a better design does not remain undiscovered [S §§12.4.1, 12.4.2]. The gradient search used a large finite-difference step of 0.001 to ride over noise from the viscous code [S §12.4.2].</p>
 <p>A final improvement started from a spline fit to the airfoil of the Musculair 2 speed-record aircraft. The optimizer produced a long, gentle upper-surface gradient for laminar flow, and the author warns that it has exploited the set-up: such a section needs an immaculate surface and is not robust to defects [S §12.5].</p>
 <h3>18.4 Architectures</h3>
 <div class="wp-table"><table>
@@ -1257,9 +1257,9 @@ $$c_l(y)=\frac{8L}{\pi\rho V^2\,b\,c(y)}\sqrt{1-\eta^2}$$
 <tr><th scope="row">Design structure matrix</th><td>Tasks on the diagonal; feed-forward above, feedback below</td><td>Tool for ordering the work</td></tr>
 </tbody>
 </table></div>
-<p>In a design structure matrix, reordering two tasks can turn a feedback into a feed-forward and remove an iteration, though real problems may not tidy up neatly [T §7.4.3, Fig. 7.10]. MDO requires parametric product data models, consistent geometry and discretization across disciplines and software to manage the data; its complexity is not justified in the earliest conceptual phase. The choice of strategy depends on the mix of continuous and discrete variables, the strength of coupling, separability of constraints, noise, computing demand and the organization itself [T §§7.4.2, 7.4.4]. Raymer's description of decomposition is the same idea: an aerodynamics module computes drag and air loads, a structures module weight and deflection, and the two exchange until converged [R Ch. 19]. Kundu observes that full multidisciplinary optimization remains largely a research activity and that industry leans on simpler parametric searches for robust, satisfying designs, particularly across aircraft families [K §11.2].</p>
+<p>In a design structure matrix, reordering two tasks can turn a feedback into a feed-forward and remove an iteration, though real problems may not be so readily simplified [T §7.4.3, Fig. 7.10]. MDO requires parametric product data models, consistent geometry and discretization across disciplines and software to manage the data; its complexity is not justified in the earliest conceptual phase. The choice of strategy depends on the mix of continuous and discrete variables, the strength of coupling, separability of constraints, noise, computing demand and the organization itself [T §§7.4.2, 7.4.4]. Raymer's description of decomposition is the same idea: an aerodynamics module computes drag and air loads, a structures module weight and deflection, and the two exchange until converged [R Ch. 19]. Kundu observes that full multidisciplinary optimization remains largely a research activity and that industry leans on simpler parametric searches for robust, satisfying designs, particularly across aircraft families [K §11.2].</p>
 <h3>18.5 Keeping Insight</h3>
-<p>The designer still needs to see around the optimum. If it is pinned by a field requirement, relaxing that requirement, improving technology or freeing a fixed parameter may be worth more than refinement; a program should let the neighbouring response surface be inspected [T §7.5.1]. Raymer asks how the computer knows that the landing gear, radar, passengers and fuel still fit, and notes the temptation to stop considering layouts the model cannot represent [R Ch. 19]. Trade studies should hold internal density near the baseline so that added content does not "fit" for free [R Ch. 19].</p>
+<p>The designer still needs to examine the neighbourhood of the optimum. If it is fixed by a field requirement, relaxing that requirement, improving technology or freeing a fixed parameter may be worth more than refinement; a program should let the neighbouring response surface be inspected [T §7.5.1]. Raymer asks how the computer knows that the landing gear, radar, passengers and fuel still fit, and notes the temptation to stop considering layouts the model cannot represent [R Ch. 19]. Trade studies should hold internal density near the baseline so that added content does not "fit" without penalty [R Ch. 19].</p>
 <h3>18.6 Couplings and Classes</h3>
 <div class="wp-table"><table>
 <caption><b>Table 22.</b> Couplings reported in the sources. Each is a case, not a general rule.</caption>
@@ -1283,8 +1283,8 @@ $$c_l(y)=\frac{8L}{\pi\rho V^2\,b\,c(y)}\sqrt{1-\eta^2}$$
 </tbody>
 </table></div>
 <p>The Common Research Model illustrates a well-posed transport problem [AIAA 2008-6919 §§2.0, 3.0]. The design point was Mach 0.85, lift coefficient 0.50 and Reynolds number 40 million on the reference chord. A typical run used five points, (Mach, \(C_L\)) of (0.85, 0.50), (0.85, 0.48), (0.85, 0.52), (0.84, 0.50) and (0.86, 0.50), reflecting the small lift changes between step climbs. The wing also had to meet a 1.3 g buffet criterion, and its design-point \(ML/D\) was required to be within 1 percent of the maximum, \(ML/D\) standing in for range. The computed maximum fell near \(C_L=0.47\), with the design point inside the 99 percent contour.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Optimizing a transport wing at one Mach number and one lift coefficient. The result is often excellent exactly there and nowhere nearby.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The methods are all in place. What remains is the list of ways they go wrong.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Optimizing a transport wing at one Mach number and one lift coefficient. The result is often excellent at exactly that condition and poor at neighbouring conditions.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The methods have now all been presented. It remains to list the ways in which they fail.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1306,23 +1306,23 @@ $$c_l(y)=\frac{8L}{\pi\rho V^2\,b\,c(y)}\sqrt{1-\eta^2}$$
 <tr><th scope="row">Insensitive weight method</th><td>Variable changes cost nothing</td><td>Design-sensitive weight estimate [T §7.5.4]</td></tr>
 </tbody>
 </table></div>
-<p>Analysis fidelity bounds all of it. The ladder of aerodynamic methods and what each omits is set out in <a href="{{base}}articles/analysis-theory/">Analysis Theory</a>; structural feedback on shape is the subject of <a href="{{base}}articles/aeroelasticity/">Aeroelasticity</a>.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Testing a new optimizer on the real problem first. Run it on a case with a known answer, with the same solver noise, before trusting it.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The summary collects what to carry into the next design study.</p></div>
+<p>All of these methods are limited by the fidelity of the analysis. The hierarchy of aerodynamic methods and what each omits is set out in <a href="{{base}}articles/analysis-theory/">Analysis Theory</a>; structural feedback on shape is the subject of <a href="{{base}}articles/aeroelasticity/">Aeroelasticity</a>.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Testing a new optimizer on the real problem first. It should first be run on a case with a known answer, with the same solver noise, before it is trusted.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The summary collects the points to be applied in the next design study.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="result">
 <h2>20. Summary</h2>
-<p>Return to the wing that got worse with more variables. The outcome is not a paradox. A parameterization is a hypothesis about where good designs live, and a search is a budget spent testing it. A concise, aerodynamically informed geometry made a strong hypothesis that happened to be right.</p>
+<p>The case of the wing whose drag increased when more variables were introduced may now be reconsidered. The outcome is not a paradox. A parameterization is a hypothesis concerning the region in which good designs are to be found, and a search is a budget expended in testing that hypothesis. A concise, aerodynamically informed geometry made a strong hypothesis that happened to be right.</p>
 <ol class="wp-steps">
 <li>Write the question: objective, constraints, design conditions and pre-assigned values.</li>
 <li>Choose variables that pass the five checks, with ranges, and keep scale separate.</li>
-<li>Pick the stiffest geometry that can express the physics that matters; add freedom only on evidence.</li>
+<li>Select the stiffest geometry that can express the physics of importance; add freedom only where there is evidence for it.</li>
 <li>Scale variables, constraints and objective.</li>
 <li>Choose the search from evaluation cost, dimension, smoothness and noise.</li>
 <li>Check derivatives against differences, and surrogates against held-out points.</li>
-<li>Inspect the active constraints and bounds; ask what each costs.</li>
+<li>Inspect the active constraints and bounds, and determine the cost of each.</li>
 <li>Look at off-design behaviour, then at the neighbouring designs, before accepting the optimum.</li>
 </ol>
 <div class="wp-table"><table>
