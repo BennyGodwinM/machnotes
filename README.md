@@ -51,6 +51,15 @@ Category paths are the names in `categories.json`, slugified and joined with
 `/` (`&` becomes `and`, other punctuation becomes `-`), for example
 `structures-and-materials/materials/laminate-theory`.
 
+## Hover explanations
+
+The build adds `assets/tips.js` to every article. Symbols, citations, glossary
+terms and "Section N" / "Figure N" references explain themselves on hover, focus
+or tap. For a new article, no per-word markup is needed:
+
+- symbols and abbreviations come from a `<aside class="wp-notation"><dl>` list;
+- citations such as `[R §12.4]` come from `.mn-sources` items starting `[R]`.
+
 ## Page markers
 
 | Marker | Replaced with |

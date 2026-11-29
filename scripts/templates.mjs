@@ -26,7 +26,10 @@ ${desc ? `<meta name="description" content="${desc}">\n` : ""}<meta property="og
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="${site.base}assets/base.css">${math}`;
+<link rel="stylesheet" href="${site.base}assets/base.css">${math}${
+    // Article pages (which have a slug) get the hover explanations.
+    ctx.slug ? `\n<link rel="stylesheet" href="${site.base}assets/tips.css">\n<script type="module" src="${site.base}assets/tips.js"></script>` : ""
+  }`;
 }
 
 export const header = (site) => `<header class="mn-header">

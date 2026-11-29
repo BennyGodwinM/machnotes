@@ -1,6 +1,11 @@
-// Hover explanations for terms, symbols and citations in MachNotes articles.
-// Include with tips.css. Works on text inside `.content`; no per-word markup.
+// Hover explanations for terms, symbols, citations and cross-references in
+// MachNotes articles. The build adds this to every article; no per-word markup.
 // Opens on hover, keyboard focus or tap; closes with Escape.
+//
+// Each article supplies its own data: a `.wp-notation` list gives the symbols
+// and abbreviations, and `.mn-sources` items that start with a tag such as
+// [R] give the citations. The tables below cover the drag notes, which cite by
+// author name.
 
 // [pattern, explanation]. The first match of each pattern in a chapter is marked.
 const TERMS = [
@@ -161,15 +166,21 @@ const SYMBOLS = {
   "C_{L_2}": "Lift coefficient at take-off safety speed.",
 };
 
-const SKIP = "a, h1, h2, h3, h4, .katex, .tip, .calc, .toc, .series, .mn-sources, button, input, select, th, code, svg";
+const SKIP = "a, h1, h2, h3, h4, .katex, .tip, .calc, .toc, .wp-toc, .series, .mn-sources, .wp-notation, .wp-controls, .wp-readout, label, button, input, select, th, code, svg";
+
+// Glossary entries that mean something else outside the drag notes.
+const DRAG_ONLY = ["volume ratio", "technical measure"];
 
 let box, current, timer;
+const tips = new WeakMap();
 
 function show(target) {
   clearTimeout(timer);
   if (current && current !== target) current.removeAttribute("aria-describedby");
   current = target;
-  box.textContent = target.dataset.tip;
+  const content = tips.get(target);
+  box.replaceChildren(typeof content === "string" ? content : content());
+  box.scrollTop = 0;
   box.hidden = false;
   target.setAttribute("aria-describedby", box.id);
   const r = target.getBoundingClientRect();
@@ -194,9 +205,10 @@ const later = () => {
   timer = setTimeout(hide, 150);
 };
 
-function bind(el, text, kind) {
+// `content` is plain text, or a function that returns fresh nodes.
+function bind(el, content, kind) {
   el.classList.add("tip", `tip-${kind}`);
-  el.dataset.tip = text;
+  tips.set(el, content);
   el.tabIndex = 0;
   el.addEventListener("pointerenter", () => show(el));
   el.addEventListener("pointerleave", later);
@@ -222,6 +234,104 @@ function wrap(node, start, length, text, kind) {
   span.append(match);
   bind(span, text, kind);
   return rest;
+}
+
+// Copy of an element's contents (rendered math and links included), without ids.
+function copy(el) {
+  const out = document.createDocumentFragment();
+  for (const node of el.childNodes) out.append(node.cloneNode(true));
+  out.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  out.querySelectorAll(".tip").forEach((n) => n.classList.remove("tip"));
+  return out;
+}
+
+function row(...parts) {
+  const div = document.createElement("div");
+  div.append(...parts);
+  return div;
+}
+
+const stack = (nodes) => {
+  const out = document.createDocumentFragment();
+  out.append(...nodes);
+  return out;
+};
+
+// Wraps every match that `lookup` can explain.
+function markAll(root, pattern, kind, lookup) {
+  for (let node of textNodes(root)) {
+    const global = new RegExp(pattern.source, "g");
+    let found;
+    while ((found = global.exec(node.nodeValue))) {
+      const content = lookup(found, node);
+      if (!content) continue;
+      node = wrap(node, found.index, found[0].length, content, kind);
+      global.lastIndex = 0;
+    }
+  }
+}
+
+// "[R §12.4, Eq. 12.15; N §9.2]" and the like. Reference list entries start with
+// their tag: "[R] Raymer, ..." or "[RK1, RK3] Roskam, ...".
+function markTagged(root) {
+  const tagged = new Map();
+  const items = [...document.querySelectorAll(".mn-sources li")];
+  for (const li of items) {
+    const names = /^\s*\[([^\]]+)\]/.exec(li.textContent)?.[1];
+    for (const name of names?.split(",") ?? []) tagged.set(name.trim(), li);
+  }
+  if (!tagged.size) return;
+  const tags = [...tagged.keys()].sort((a, b) => b.length - a.length);
+  const find = (part) => {
+    const tag = tags.find((t) => part === t || (part.startsWith(t) && /[\s,]/.test(part[t.length])));
+    if (tag) return tagged.get(tag);
+    // Other entries are cited by their opening words: "14 CFR 25.629", "Jones".
+    const lead = /^(14 CFR(?: Part)? [\d.]*\d|14 CFR|[A-Z][\p{L}-]{3,})/u.exec(part)?.[1];
+    const opening = lead && items.find((li) => li.textContent.replace(/^\s*(\[[^\]]*\])?\s*/, "").startsWith(lead));
+    if (opening) return opening;
+    // Report numbers may sit inside an entry: "NACA TN 2502", "CR-4746".
+    const report = part.split(",")[0].trim();
+    return /^[A-Z][A-Za-z -]*[ -][A-Z]?\d{3,}/.test(report) && items.find((li) => li.textContent.includes(report));
+  };
+  markAll(root, /\[[^[\]]{1,90}\]/, "cite", (found) => {
+    const cited = [...new Set(found[0].slice(1, -1).split(";").map((p) => find(p.trim())).filter(Boolean))];
+    return cited.length > 0 && (() => stack(cited.map((li) => row(copy(li)))));
+  });
+}
+
+// "Section 5.3" and "Figure 3" show the heading or caption they point to.
+function markCrossRefs(root) {
+  const headings = [...root.querySelectorAll("h2, h3")];
+  const captions = [...root.querySelectorAll("figcaption")];
+  const show = (target, node) => !!target && !target.contains(node) && (() => stack([row(copy(target))]));
+  markAll(root, /\bSection (\d+(?:\.\d+)?)/, "ref", (found, node) => {
+    // "Section 5 of ..." points somewhere else.
+    if (/^\s+of\b/.test(node.nodeValue.slice(found.index + found[0].length))) return false;
+    const number = new RegExp(`^\\s*${found[1].replace(".", "\\.")}\\.?\\s`);
+    return show(headings.find((h) => number.test(h.textContent)), node);
+  });
+  markAll(root, /\bFigure (\d+)\b/, "ref", (found, node) =>
+    show(captions.find((c) => c.querySelector("b")?.textContent.trim() === `Figure ${found[1]}.`), node));
+}
+
+// TeX reduced to a comparable form, so that "C_{L\,max}" and "C_{L max}" agree.
+const norm = (tex) => tex.replace(/\\(?:text|mathrm|mathit)\{([^{}]*)\}/g, "$1").replace(/\\[,;:!]|[\s{}~]/g, "");
+const texOf = (math) => math.querySelector("annotation")?.textContent.trim() ?? "";
+const escapeRe = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// The article's own nomenclature: symbols (by TeX) and plain-text abbreviations.
+function readNotation() {
+  const symbols = new Map();
+  const words = [];
+  for (const dt of document.querySelectorAll(".wp-notation dt")) {
+    const dd = dt.nextElementSibling;
+    if (!dd) continue;
+    const entry = () => row(copy(dt), ": ", copy(dd));
+    const maths = dt.querySelectorAll(".katex");
+    if (!maths.length) words.push([dt.textContent.trim(), entry]);
+    for (const math of maths) symbols.set(norm(texOf(math)), { tex: texOf(math), entry });
+  }
+  return { symbols, words };
 }
 
 function citation(found) {
@@ -252,15 +362,12 @@ function markCitations(root) {
   }
 }
 
-function markTerms(root) {
+function markTerms(root, terms) {
   const used = new Set();
-  let chapter = 0;
+  // Series notes group each chapter in a <section>; the others are a flat list.
   for (const block of root.children) {
-    if (block.tagName === "H2") {
-      chapter++;
-      used.clear();
-    }
-    TERMS.forEach(([pattern, text], i) => {
+    if (block.tagName === "H2" || block.tagName === "SECTION") used.clear();
+    terms.forEach(([pattern, text], i) => {
       if (used.has(i)) return;
       for (const node of textNodes(block)) {
         const found = pattern.exec(node.nodeValue);
@@ -274,40 +381,54 @@ function markTerms(root) {
   }
 }
 
-function markSymbols(root) {
+// `symbols` maps normalised TeX to { tex, entry }.
+function markSymbols(root, symbols) {
   for (const math of root.querySelectorAll(".katex")) {
-    if (math.closest(".katex-display, .calc, h1, h2, h3, h4")) continue;
-    const tex = math.querySelector("annotation")?.textContent.trim();
-    if (tex && SYMBOLS[tex]) bind(math, SYMBOLS[tex], "symbol");
+    if (math.closest(".katex-display, .calc, .wp-notation, .wp-toc, .mn-sources, .wp-controls, .wp-readout, .tip, label, a, button, h1, h2, h3, h4")) continue;
+    const symbol = symbols.get(norm(texOf(math)));
+    if (symbol) bind(math, symbol.entry, "symbol");
   }
-  // Displayed equations get one button listing the symbols they use.
-  const keys = Object.keys(SYMBOLS).filter((key) => key.length > 1 || /[A-Za-z]/.test(key)).sort((a, b) => b.length - a.length);
+  // Each displayed equation, or whole derivation, gets one button listing the
+  // symbols it uses.
+  const clean = (tex) => tex
+    .replace(/\\(?:begin|end)\{[^}]*\}(\{[lcr|]*\})?/g, " ")
+    .replace(/\\(?:text|mathrm)\{(\s[^{}]*|[^{}]*\s)\}/g, " ")
+    .replace(/\\(?:text|mathrm)\{([^{}]*)\}/g, "$1")
+    .replace(/\\[,;:!]/g, " ")
+    .replace(/_\{([A-Za-z0-9])\}/g, "_$1");
+  const keys = [...symbols.values()].map((s) => ({ ...s, key: clean(s.tex).trim() })).sort((a, b) => b.key.length - a.key.length);
+  const groups = new Map();
   for (const display of root.querySelectorAll(".katex-display")) {
-    let tex = display.querySelector("annotation")?.textContent ?? "";
-    tex = tex.replace(/\\(?:text|mathrm)\{[^}]*\}/g, " ");
-    const found = [];
-    const take = (key, pattern) => {
-      if (!pattern.test(tex)) return;
-      found.push(`${plain(key)}: ${SYMBOLS[key]}`);
-      tex = tex.replace(new RegExp(pattern.source, "g"), " ");
+    const host = display.closest(".wp-derive") ?? display;
+    let tex = clean(texOf(display));
+    const found = groups.get(host) ?? new Set();
+    groups.set(host, found);
+    const take = ({ key, entry }) => {
+      // A name ending in a letter must not run on into a longer name.
+      const source = escapeRe(key) + (key.length > 1 ? "(?![A-Za-z_])" : "");
+      if (!new RegExp(source).test(tex)) return;
+      found.add(entry);
+      tex = tex.replace(new RegExp(source, "g"), " ");
     };
-    const escape = (key) => key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     // Longer symbols first, so that C_{D_0} is not read as C and D.
-    for (const key of keys.filter((k) => k.length > 1)) take(key, new RegExp(`${escape(key)}(?![A-Za-z_])`));
-    // Then single letters: drop commands and any other subscripted names, after
+    keys.filter((k) => k.key.length > 1).forEach(take);
+    // Then single letters: drop other subscripted names and commands, after
     // which adjacent letters such as qS are separate symbols.
     tex = tex
-      .replace(/\\[A-Za-z]+/g, " ")
-      .replace(/[A-Za-z]_(\{(?:[^{}]|\{[^{}]*\})*\}|[A-Za-z0-9])/g, " ");
-    for (const key of keys.filter((k) => k.length === 1)) take(key, new RegExp(escape(key)));
-    if (!found.length) continue;
+      .replace(/[A-Za-z]_(\{(?:[^{}]|\{[^{}]*\})*\}|[A-Za-z0-9])/g, " ")
+      .replace(/_(\{(?:[^{}]|\{[^{}]*\})*\}|\\?[A-Za-z0-9]+)/g, " ")
+      .replace(/\\[A-Za-z]+/g, " ");
+    keys.filter((k) => k.key.length === 1).forEach(take);
+  }
+  for (const [host, found] of groups) {
+    if (!found.size) continue;
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = "symbols";
-    button.setAttribute("aria-label", "Symbols in this equation");
-    display.classList.add("has-symbols");
-    display.append(button);
-    bind(button, found.join("\n"), "button");
+    button.setAttribute("aria-label", host.matches(".katex-display") ? "Symbols in this equation" : "Symbols in this derivation");
+    host.classList.add("has-symbols");
+    host.append(button);
+    bind(button, () => stack([...found].map((entry) => entry())), "button");
   }
 }
 
@@ -326,7 +447,7 @@ function plain(key) {
 }
 
 function init() {
-  const root = document.querySelector(".content");
+  const root = document.querySelector(".content, .wp-body, .mn-article");
   if (!root) return;
   box = document.createElement("div");
   box.id = "mn-tip";
@@ -335,9 +456,23 @@ function init() {
   box.addEventListener("pointerenter", () => clearTimeout(timer));
   box.addEventListener("pointerleave", later);
   document.body.append(box);
-  markSymbols(root);
-  markCitations(root);
-  markTerms(root);
+  const series = root.matches(".wp-body");
+  const { symbols, words } = readNotation();
+  // The built-in drag symbols only hold under those notes' conventions.
+  if (!series) {
+    for (const [tex, text] of Object.entries(SYMBOLS)) {
+      symbols.set(norm(tex), { tex, entry: () => row(`${plain(tex)}: ${text}`) });
+    }
+  }
+  const terms = [
+    ...words.map(([word, entry]) => [new RegExp(`(?<![\\w-])${escapeRe(word)}(?![\\w-])`), entry]),
+    ...(series ? TERMS.filter(([p]) => !DRAG_ONLY.some((t) => p.test(t))) : TERMS),
+  ];
+  markSymbols(root, symbols);
+  markTagged(root);
+  if (!series) markCitations(root);
+  markCrossRefs(root);
+  markTerms(root, terms);
   addEventListener("keydown", (e) => e.key === "Escape" && hide());
   addEventListener("pointerdown", (e) => !e.target.closest(".tip, #mn-tip") && hide());
 }
