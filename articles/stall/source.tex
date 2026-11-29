@@ -1,0 +1,1383 @@
+% !TeX program = xelatex
+% Source for the MachNotes article "stall".
+% Generated from index.html: text and equations are carried over verbatim.
+% Brand: light mode. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Wordmark font: fonts/InstrumentSans-Bold.ttf in the repo (in Overleaf, upload it beside this file).
+\documentclass[11pt,fleqn]{article}
+\usepackage[letterpaper,margin=1.2in,bottom=1.1in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage{array,booktabs,longtable,caption,colortbl}
+\usepackage[normalem]{ulem}
+\usepackage{url,titlesec,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0C0E}
+\definecolor{muted}{HTML}{5B6068}
+\definecolor{hair}{HTML}{E3E5E9}
+\definecolor{accent}{HTML}{1F5FD0}
+\definecolor{amber}{HTML}{A85F00}
+
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\seriffont{IBMPlexSerif-Medium.otf}
+\setmonofont{IBMPlexMono-Regular.otf}[Scale=0.92]
+\IfFileExists{InstrumentSans-Bold.ttf}
+  {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[LetterSpace=-2.5]}
+  {\IfFileExists{../../fonts/InstrumentSans-Bold.ttf}
+    {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[Path=../../fonts/,LetterSpace=-2.5]}
+    {\newfontfamily\wordmarkfont{IBMPlexSans-Bold.otf}[LetterSpace=-2.5]}}
+% Math in IBM Plex Sans; Latin Modern Math supplies only the operators Plex lacks.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{IBMPlexSans-Italic.otf}[range={it/{Latin,latin,Greek,greek}}]
+\setmathfont{IBMPlexSans-Regular.otf}[range={up/{Latin,latin,Greek,greek,num}}]
+\setmathfont{latinmodern-math.otf}[range={"03D1,"1D717}] % vartheta, absent from Plex
+\setmathfont{IBMPlexSans-Regular.otf}[range={"002B,"003D,"00D7,"2212,"00B1,"2248,"2264,"2265}]
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}%
+  \setlength{\belowdisplayskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\AtBeginDocument{\renewcommand{\phi}{\varphi}\renewcommand{\epsilon}{\varepsilon}%
+  \renewcommand{\boldsymbol}[1]{\symbf{#1}}}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+\providecommand{\checkmark}{\ensuremath{\surd}}
+
+\color{ink}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+\setlength{\mathindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\newcommand{\labeltag}[1]{{\addfontfeatures{LetterSpace=8}\ttfamily\scriptsize\color{accent}\MakeUppercase{#1}}}
+\titleformat{\section}[display]{\seriffont\fontsize{16}{20}\selectfont\raggedright}
+  {{\ttfamily\scriptsize\color{accent}SECTION \thesection}}{2pt}{}
+  [\vspace{3pt}{\color{hair}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\bfseries\normalsize\raggedright}{\color{accent}\ttfamily\small\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{hair}\hrule height 0.5pt}\vskip 6pt}
+\fancyfoot[L]{{\wordmarkfont\small Benny}\quad{\ttfamily\scriptsize\color{muted}2026-11-28}}
+\fancyfoot[R]{\ttfamily\scriptsize\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+\captionsetup{font={small,color=muted},justification=raggedright,singlelinecheck=false}
+\arrayrulecolor{hair}
+\setlength{\heavyrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% operation caption above an equation step
+\newcommand{\step}[1]{\par\addvspace{4pt}{\small\color{muted}#1\par}\nopagebreak\vspace{-8pt}}
+\newcommand{\figlabel}[1]{{\ttfamily\small\color{accent}#1}}
+\newcommand{\placeholder}[1]{\par\addvspace{8pt}{\color{hair}\hrule height 0.5pt}\vspace{6pt}%
+  {\small\color{muted}#1\par}\vspace{6pt}{\color{hair}\hrule height 0.5pt}\addvspace{8pt}}
+
+\hypersetup{pdftitle={Stall},pdfauthor={Benny Godwin M}}
+\begin{document}
+
+{\ttfamily\scriptsize\color{accent}MACHNOTES\par}
+\vspace{6pt}
+{\raggedright\seriffont\fontsize{24}{29}\selectfont Stall\par}
+\vspace{14pt}
+{\wordmarkfont\fontsize{22}{24}\selectfont Benny\par}
+\vspace{3pt}
+{\color{accent}\rule{54pt}{1.2pt}\par}
+\vspace{6pt}
+{\ttfamily\scriptsize\color{muted}2026-11-28\par}
+\vspace{16pt}
+
+The lift of a wing increases with angle of attack up to a limit, beyond which the wing stalls. For the designer, the value of lift at the top of the curve is less important than the position on the wing where the stall begins, the direction in which the airplane then pitches, and the ability of the pilot to recover. This note treats the stall from the single airfoil section to the spinning airplane. The algebra is worked in full, and the charts may be operated by the reader.
+
+\setcounter{section}{0}
+\section{Overview}
+
+Consider two wings with the same area, the same section and very nearly the same maximum lift coefficient. On the first, the flow separates first near the root. The airframe shakes, the nose drops, the ailerons remain effective, and the pilot can reduce the angle of attack and recover. On the second, the flow separates first near one tip. That wing drops, the aileron which the pilot uses to raise it operates in separated flow, and if the planform is swept the nose may rise instead of falling. On a plot of lift against angle of attack the two wings appear alike. Their behaviour in flight is quite different.
+
+Stall is therefore a subject of design and not only a number. The maximum lift coefficient determines the wing area through the stall speed. The \emph{manner} of the stall influences the control surfaces, the tail position, the leading-edge devices, the flight control laws and sometimes the shape of the nose. Little of it can be predicted with confidence at the start of a project. It is therefore sensible to provide margins and favourable tendencies at an early stage, and to expect that they will be adjusted after tunnel and flight tests.
+
+For this note, stall means the flow condition that follows the first peak of the lift curve, which is the definition McCullough and Gault used in their section tests [NACA TN 2502]. High angle of attack means the range where the flow is no longer attached and the stability derivatives are no longer nearly linear.
+
+\subsection*{Nomenclature}
+
+\begin{description}
+  \item[{$A$}] aspect ratio, $b^2/S$
+  \item[{$b$}] span, ft
+  \item[{$C_L$}] wing lift coefficient
+  \item[{$C_{L\,max}$}] maximum wing lift coefficient
+  \item[{$C_{l\beta}$}] rolling-moment slope with sideslip angle
+  \item[{$C_m$}] pitching-moment coefficient
+  \item[{$C_{n\beta}$}] yawing-moment slope with sideslip angle
+  \item[{$c$}] chord, ft
+  \item[{$c_l$}] section lift coefficient
+  \item[{$c_{l\,max}$}] maximum section lift coefficient
+  \item[{$g$}] gravitational acceleration, ft/s\ensuremath{^{2}}
+  \item[{$I_x,\,I_z$}] roll and yaw inertias
+  \item[{$n$}] load factor
+  \item[{$q$}] dynamic pressure, $\tfrac12\rho V^2$, lb/ft\ensuremath{^{2}}
+  \item[{$S$}] wing area, ft\ensuremath{^{2}}
+  \item[{$W$}] weight, lb
+  \item[{$\alpha$}] angle of attack, deg
+  \item[{$\beta$}] sideslip angle
+  \item[{$\eta$}] semispan fraction, $2y/b$
+  \item[{$\Lambda$}] sweep angle (reference line stated)
+  \item[{$\lambda$}] taper ratio
+  \item[{$\rho$}] density, slug/ft\ensuremath{^{3}}
+\end{description}
+
+Units are US customary, with knots where a rule is written that way.
+
+Bracketed keys point to the sources: R Raymer; N Nicolai and Carichner; T Torenbeek 2013; T 1982 Torenbeek's earlier synthesis text; K Kundu; PG Pogosyan; L Lennon; RK1, RK3, RK7 Roskam Parts I, III and VII. NASA and NACA reports are cited by number.
+
+\setcounter{section}{1}
+\section{Design Sequence}
+
+The subject is more easily understood if the order in which the questions arise is considered first. A section stalls in a particular manner. The planform determines which spanwise station reaches its limit first. Devices may be used to move or contain this first breakdown. The pitching moment must break in a tolerable direction. Beyond the break, an agile airplane may continue to fly with the aid of vortex flow, and departure and spin then become the concerns. Finally, the airplane is protected by its geometry or by its control system.
+
+\placeholder{Diagram (Penrose source: diagrams/sequence.trio.json)}
+
+\begin{enumerate}
+  \item{} Section stall
+  \item{} Span onset
+  \item{} Devices
+  \item{} Pitch break
+  \item{} High alpha
+  \item{} Protection
+\end{enumerate}
+
+An unacceptable pitch break requires a return to the planform.
+
+{\small\color{muted}\figlabel{Figure 1.} The order in which the questions are treated in this note. The dashed return path is costly if the need for it is discovered late.\par}
+
+A companion note, \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform}, shows the stall patterns of straight, aft-swept and forward-swept wings and tabulates the pitch-up boundary of aspect ratio against sweep; this material is not repeated here. The increments of maximum lift due to flaps and slats belong to the subject of high-lift systems and are only mentioned briefly.
+
+\setcounter{subsection}{0}
+\subsection{Vocabulary}
+
+Some of the terms used in high angle-of-attack work appear to be interchangeable, although they are not. The definitions given here follow Chambers and Grafton [NASA TM-74097].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.358\linewidth-2\tabcolsep\relax}L{\dimexpr 0.632\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 1.} Terms for the stall and beyond, after NASA TM-74097.}\\
+\toprule
+Term & Meaning \\
+\midrule
+\endhead
+Stall angle of attack & Angle of attack for maximum usable lift \\
+Departure & Uncommanded event ending in complete loss of control \\
+Pitch-up & Non-periodic rise in angle of attack caused by static instability \\
+Wing rock & Periodic, limit-cycle oscillation in roll \\
+Directional divergence (nose slice) & Non-periodic divergence in yaw from lateral-directional instability \\
+Post-stall gyration & Uncontrolled, non-periodic motion above the stall angle \\
+Spin & Sustained, periodic motion above the stall angle \\
+Deep stall & Out-of-control condition above the stall angle, with no significant motion other than a high rate of descent \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{section}{2}
+\section{Section Stall}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Before the location of stall on a wing can be considered, the stalling behaviour of a single section must be known. Stall is the result of boundary-layer separation which has become extensive enough to turn the lift curve over. McCullough and Gault tested five symmetrical sections of 5 ft chord under matched conditions (Mach 0.17, Reynolds number 5.8 million) and classified the observed behaviour into three types [NACA TN 2502].
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.096\linewidth-2\tabcolsep\relax}L{\dimexpr 0.286\linewidth-2\tabcolsep\relax}L{\dimexpr 0.305\linewidth-2\tabcolsep\relax}L{\dimexpr 0.303\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 2.} Three section stall types and where the report places them [NACA TN 2502].}\\
+\toprule
+Type & What separates & Sections & Behaviour \\
+\midrule
+\endhead
+Trailing-edge & Turbulent separation point moves forward from the trailing edge as $\alpha$ rises & Most thick sections, t/c about 0.15 and greater (example NACA 63\ensuremath{_{3}}-018) & Rounded lift peak, gradual loss of lift and rise of pressure drag, no sudden moment break \\
+Leading-edge & Abrupt separation near the leading edge, generally without reattachment & Most sections of moderate thickness, t/c about 0.09 to 0.15 (examples 63\ensuremath{_{1}}-012, 63-009) & Sharp peak, sudden lift loss, sudden drag rise and nose-down moment shift \\
+Thin-airfoil & Leading-edge separation whose reattachment point moves steadily aft & All sharp-edged sections and some rounded ones of t/c 0.09 and less (examples 64A006 and a 4.23 percent double wedge) & Rounded or flat top to the lift curve, little loss after the peak, rapidly rising drag \\
+\bottomrule
+\end{longtable}
+}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 2.} Characteristic shapes of the lift curve for the three stall types. Original qualitative sketch drawn from the descriptions in NACA TN 2502; there are no scales and the curves are not data.\par}
+
+\setcounter{subsection}{1}
+\subsection{Mechanisms}
+
+The three types correspond to three different ways in which the boundary layer fails to overcome the adverse pressure gradient. In the thick section the suction peak at the nose is mild, the difficulty lies in the long pressure recovery over the rear, and separation of the turbulent layer progresses from the rear toward the front. Separation is visible well before maximum lift is reached, and for this reason the lift curve bends over gradually. On the 18 percent section of the report, the separation point at maximum lift was located between roughly the 50 and 60 percent chord stations.
+
+In the moderately thick section a short laminar separation bubble is formed behind a high suction peak at the nose. The separated laminar layer becomes turbulent and reattaches. As $\alpha$ is increased the bubble moves forward into a region of stronger curvature, and at some angle the flow can no longer reattach. The flow over the whole upper surface then changes at once. In the thin or sharp section the flow separates at the nose almost from the start and reattaches progressively further aft, and the section is stalled when the reattachment point reaches the trailing edge. Raymer describes the same three patterns, with trailing-edge separation beginning near 10 deg [R \S{}4.2].
+
+\setcounter{subsection}{2}
+\subsection{Significance}
+
+The local value of $c_{l\,max}$ at each spanwise station depends on which of these types occurs there, at the local Reynolds number. The tip has the shortest chord and therefore the lowest Reynolds number, and it may fall in a different class from the root even if the same section family is used. Lennon makes this point for model aircraft: narrow tip chords operate at low Reynolds number and stall first [L Ch. 5]. Raymer adds a caution regarding the step to three dimensions: the stall of the wing follows that of the airfoil only for unswept wings of high aspect ratio; for low aspect ratio or large sweep, three-dimensional effects are dominant [R \S{}4.2].
+
+\setcounter{subsection}{3}
+\subsection{Method}
+
+For a first design check, the section thickness and nose shape are determined and the likely stall type is estimated from them. This estimate should then be confirmed with data at the Reynolds number of the tip as well as that of the root. The usual measure of nose shape is Raymer's parameter $\Delta y$, defined as the rise of the upper surface between the 0.15 and 6 percent chord stations, expressed as a percentage of chord. It is about $26\,t/c$ for NACA 4- and 5-digit sections, $21.3\,t/c$ for the 64 series, $19.3\,t/c$ for the 65 series and $11.8\,t/c$ for a biconvex section, with $t/c$ as a fraction [R \S{}12.4, Table 12.1].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "This airfoil is a leading-edge-stall airfoil, full stop." NACA TN 2502 states plainly the opposite: sections cannot all be classified uniquely, no type is confined to a fixed range of thickness, and a change of Reynolds number, turbulence, roughness, pressure gradient, thickness distribution, nose radius or camber can move a section from one class to another.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The section determines the local limit. The wing as a whole also has a limit, for which a short method of first estimation is available.
+\end{quote}
+
+\setcounter{section}{3}
+\section{Maximum Lift}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The clean-wing $C_{L\,max}$ is the maximum lift coefficient attained by the wing with all high-lift devices retracted. For a wing of high aspect ratio, moderate sweep and generous nose radius, Raymer takes it as about 90 percent of the section value at a similar Reynolds number, reduced by the cosine of the quarter-chord sweep angle [R \S{}12.4, Eq. 12.15]:
+
+\[
+C_{L\,max}=0.9\,c_{l\,max}\cos\Lambda_{c/4}
+\]
+
+For $c_{l\,max}=1.6$ and 30 deg of sweep this gives $0.9\times1.6\times\cos30^\circ=1.247$ (the inputs are chosen for illustration). Kundu states a cosine rule that starts from the value for the unswept \emph{wing}, so that the factor 0.9 is already included in his starting value [K Eq. 3.42].
+
+\setcounter{subsection}{1}
+\subsection{Method}
+
+In a more general form for high aspect ratio, the ratio of wing to section maximum lift is read from charts as a function of leading-edge sweep and $\Delta y$, and a Mach number correction is added [R Eq. 12.16; N Eq. 9.5]:
+
+\[
+\begin{aligned}C_{L\,max}={}&\left(\frac{C_{L\,max}}{c_{l\,max}}\right)c_{l\,max}\\&+\Delta C_{L\,max}\end{aligned}
+\]
+
+The corresponding stall angle is obtained by extending the linear lift curve to $C_{L\,max}$ and adding a correction $\Delta\alpha$, read from a chart, which allows for the rounding of the top of the curve [R Eq. 12.17; N Eq. 9.6]:
+
+The linear lift curve from the zero-lift angle
+
+\[
+C_L=C_{L\alpha}\,(\alpha-\alpha_{0L})
+\]
+
+Divide by the slope
+
+\[
+\frac{C_L}{C_{L\alpha}}=\alpha-\alpha_{0L}
+\]
+
+Solve for the angle at which the straight line would reach $C_{L\,max}$
+
+\[
+\alpha_{lin}=\frac{C_{L\,max}}{C_{L\alpha}}+\alpha_{0L}
+\]
+
+Add the increment for the nonlinear top of the curve
+
+\[
+\alpha_{stall}=\frac{C_{L\,max}}{C_{L\alpha}}+\alpha_{0L}+\Delta\alpha
+\]
+
+Wings of low aspect ratio are treated differently, by means of a base value plus a vortex increment [R Eqs. 12.18 to 12.20]. In Raymer's print the boundary of "low" aspect ratio is $A\le 3/[(C_1+1)\cos\Lambda_{LE}]$, where $C_1$ is a chart value which depends on taper and is not reproduced here. Raymer regards $C_{L\,max}$ as the least reliable of the conceptual-design estimates. He also notes that at transonic and supersonic speeds the usable lift is limited by buffet, controllability or structure before $C_{L\,max}$ is reached [R \S{}12.4].
+
+\setcounter{subsection}{2}
+\subsection{Significance}
+
+Maximum lift determines the stall speed, and the required stall speed in turn determines the wing area.
+
+At the stall in level flight, lift equals weight with $C_L=C_{L\,max}$
+
+\[
+W=\tfrac12\rho V_s^2\,S\,C_{L\,max}
+\]
+
+Divide by area
+
+\[
+\frac WS=\tfrac12\rho V_s^2\,C_{L\,max}
+\]
+
+Multiply by 2 and divide by $\rho\, C_{L\,max}$
+
+\[
+V_s^2=\frac{2\,(W/S)}{\rho\,C_{L\,max}}
+\]
+
+Take the root [R Eqs. 5.5, 5.6]
+
+\[
+V_s=\sqrt{\frac{2\,(W/S)}{\rho\,C_{L\,max}}}
+\]
+
+As an illustration with chosen inputs, consider a wing loaded to 20 lb/ft\ensuremath{^{2}} which is required to stall at 61 kt (102.96 ft/s) at sea level, where $\rho=0.002377$ slug/ft\ensuremath{^{3}}. The dynamic pressure is then $q=0.5\times0.002377\times102.96^2=12.60$ lb/ft\ensuremath{^{2}}, and the required value is $C_{L\,max}=20/12.60=1.59$.
+
+A second example is given only to indicate the order of magnitude: an F/A-18 weighing 36,099 lb with a wing area of 400 ft\ensuremath{^{2}} has a wing loading of 90.25 lb/ft\ensuremath{^{2}}. With a wind-tunnel value of $C_{L\,max}$ of about 1.80,
+
+\[
+\begin{aligned}V&=\sqrt{\frac{2(90.25)}{0.002377\,(1.80)}}\\[4pt]&=\sqrt{42{,}186}\\[4pt]&=205\ \text{ft/s}\;(122\ \text{kt})\end{aligned}
+\]
+
+This value corresponds to an angle of attack of 38 to 40 deg. It is not a flight stall speed.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 3.} Clean-wing stall speed at sea level against wing loading, computed from R Eq. 12.15 and the level-flight relation above. The 61 kt line is the older FAR 23 limit (Section 10). All inputs are chosen for display.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Wing $C_{L\,max}$ equals section $c_{l\,max}$." Even without sweep, only part of the span can be at its limit at any one time. R Eq. 12.15 is a first estimate, and it gives no indication of \emph{where} the stall begins.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} To determine the location of the stall, the lift coefficient must be known at each spanwise station.
+\end{quote}
+
+\setcounter{section}{4}
+\section{Spanwise Onset}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A wing stalls first at the spanwise station where the local $c_l$ reaches the local $c_{l\,max}$. These two quantities have different origins. The local $c_l$ follows from the spanwise lift distribution, which is determined by planform, twist and sweep. The local $c_{l\,max}$ follows from the section used at that station [T 1982 \S{}7.4.6; PG \S{}3.1].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The location of the stall affects aileron effectiveness, wing rock, the break in the pitching moment and the warning given to the pilot. Torenbeek's older text gives a target which should be recorded on the drawing: the stall should begin near 40 percent semispan and spread more rapidly inboard than outboard, with a margin of at least 0.1 in $c_l$ at 70 percent semispan [T 1982 \S{}7.4.6].
+
+\setcounter{subsection}{2}
+\subsection{Onset Condition}
+
+For an \emph{untwisted} wing in the linear range, every local lift coefficient increases in proportion to the wing $C_L$, and the onset condition reduces to a simple minimisation. The compact form below is a restatement of the verbal rule, made for this note; it is not a quoted equation.
+
+Define the local lift per unit wing lift, fixed by geometry
+
+\[
+l(\eta)=\frac{c_l(\eta)}{C_L}\;\Rightarrow\;c_l(\eta)=l(\eta)\,C_L
+\]
+
+A station reaches its limit when
+
+\[
+l(\eta)\,C_L=c_{l\,max}(\eta)
+\]
+
+Solve for the wing $C_L$ at which that station touches
+
+\[
+C_L(\eta)=\frac{c_{l\,max}(\eta)}{l(\eta)}
+\]
+
+The wing begins to stall at the smallest of these
+
+\[
+C_{L\,first}=\min_\eta\frac{c_{l\,max}(\eta)}{l(\eta)}
+\]
+
+When the wing is twisted this proportionality no longer holds, because a twisted wing carries local lift even when its total lift is zero. The expression $\min c_{l\,max}/l$ therefore cannot be applied to a wing with washout. The difficulty is removed by superposition: the loading is divided into an additional part $l_a$ per unit $C_L$ and a basic part $c_{lb}$ which integrates to zero lift.
+
+Total local lift of a twisted wing
+
+\[
+c_l(\eta)=l_a(\eta)\,C_L+c_{lb}(\eta)
+\]
+
+Set it equal to the section limit
+
+\[
+l_a(\eta)\,C_L+c_{lb}(\eta)=c_{l\,max}(\eta)
+\]
+
+Subtract the basic part
+
+\[
+l_a(\eta)\,C_L=c_{l\,max}(\eta)-c_{lb}(\eta)
+\]
+
+Divide, then take the smallest value along the span
+
+\[
+C_{L\,first}=\min_\eta\frac{c_{l\,max}(\eta)-c_{lb}(\eta)}{l_a(\eta)}
+\]
+
+$C_{L\,first}$ is the wing lift coefficient at which the first station stalls according to linear theory. It is used below as an estimate of $C_{L\,max}$, and it neglects any lift which the wing may still gain while the stalled region spreads.
+
+\setcounter{subsection}{3}
+\subsection{Lifting Line}
+
+The quantities $l_a$ and $c_{lb}$ may be computed by means of Prandtl's lifting-line theory for an unswept wing [N \S{}2.6; T 1982 App. F]. The spanwise station is written as $y=-(b/2)\cos\theta$ and the circulation as a sine series.
+
+Circulation series, summed over $n$
+
+\[
+\Gamma(\theta)=2bV\sum A_n\sin n\theta
+\]
+
+Kutta-Joukowski lift per unit span equals the section lift
+
+\[
+\rho V\Gamma=\tfrac12\rho V^2 c\,c_l
+\]
+
+Solve for $c_l$ and insert the series
+
+\[
+c_l=\frac{2\Gamma}{Vc}=\frac{4b}{c}\sum A_n\sin n\theta
+\]
+
+The trailing sheet of this series induces the angle
+
+\[
+\alpha_i=\sum nA_n\frac{\sin n\theta}{\sin\theta}
+\]
+
+Section lift also equals slope $m_0$ times effective angle
+
+\[
+c_l=m_0\left(\alpha-\alpha_{0l}-\alpha_i\right)
+\]
+
+Equate the two expressions, divide by $m_0$, and write $\mu=m_0c/(4b)$
+
+\[
+\frac1\mu\sum A_n\sin n\theta=\alpha-\alpha_{0l}-\alpha_i
+\]
+
+Insert $\alpha_i$
+
+\[
+\begin{aligned}\frac1\mu\sum A_n\sin n\theta={}&\alpha-\alpha_{0l}\\&-\sum nA_n\frac{\sin n\theta}{\sin\theta}\end{aligned}
+\]
+
+Multiply through by $\mu\sin\theta$ and collect on the left
+
+\[
+\begin{aligned}\sum A_n&\sin n\theta\,(\sin\theta+n\mu)\\[2pt]&=\mu\,(\alpha-\alpha_{0l})\sin\theta\end{aligned}
+\]
+
+Integrating the loading over the span leaves only the first coefficient
+
+\[
+C_L=\pi A\,A_1
+\]
+
+For Figure 4 this system is solved at 48 stations with 48 odd terms, a section lift slope $m_0=2\pi$ and a straight-tapered planform. The solution for unit angle of attack, divided by its own $C_L$, gives $l_a$. The solution for linear twist alone, less its own lift times $l_a$, gives $c_{lb}$. The method is linear theory: it includes no sweep and no viscous interaction, and the section limit is chosen by the user.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 4.} Local lift coefficient at first stall, computed by lifting-line theory, compared with the section limit (varied linearly from root to tip). The dot marks the first station to reach the limit; the dashed vertical line is at 70 percent semispan. The section limits are assumed values and are not airfoil data.\par}
+
+\setcounter{subsection}{4}
+\subsection{Computed Cases}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.101\linewidth-2\tabcolsep\relax}L{\dimexpr 0.196\linewidth-2\tabcolsep\relax}L{\dimexpr 0.226\linewidth-2\tabcolsep\relax}L{\dimexpr 0.233\linewidth-2\tabcolsep\relax}L{\dimexpr 0.233\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 3.} Computed for this note: $A=8$, unswept, uniform $c_{l\,max}=1.6$ (assumed), lifting line as above, linear twist.}\\
+\toprule
+Taper & Twist, deg & First stall, $\eta$ & $C_L$ at first stall & Margin at $\eta=0.7$ \\
+\midrule
+\endhead
+1.0 & 0 & 0.00 & 1.42 & 0.18 \\
+0.4 & 0 & 0.62 & 1.50 & 0.01 \\
+0.2 & 0 & 0.79 & 1.43 & 0.01 \\
+0.1 & 0 & 0.89 & 1.32 & 0.08 \\
+0.4 & \ensuremath{-}3 & 0.45 & 1.52 & 0.04 \\
+0.4 & \ensuremath{-}5 & 0.33 & 1.51 & 0.09 \\
+\bottomrule
+\end{longtable}
+}
+
+The last column should be compared with Torenbeek's target of 0.1. With a uniform section limit, only the rectangular wing meets this target. Washout of 3 deg brings the first stall of the wing with taper 0.4 close to the 40 percent target, but the margin at 70 percent remains too small. For the wings with taper 0.2 and 0.1 the first stall occurs outboard of 70 percent, so that the margin at that station provides no protection at all. The designer is therefore led toward a section with a higher $c_{l\,max}$ near the tip; the effect may be examined by raising the tip value in Figure 4.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is an error to take the stall station from the peak of the loading curve. The question is which station first reaches its limit as $C_L$ is increased, and the answer depends on both curves.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Planform and twist are the two least expensive means of changing the distribution of local lift demand.
+\end{quote}
+
+\setcounter{section}{5}
+\section{Taper and Washout}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Taper ratio is the ratio of tip chord to root chord. Washout is a nose-down twist of the tip relative to the root. Strong taper increases the local $c_l$ outboard, because the tip chord decreases more rapidly than the load which it carries. Washout has the opposite effect, because it reduces the incidence of the tip.
+
+\setcounter{subsection}{1}
+\subsection{Taper Guidance}
+
+\begin{itemize}
+  \item{} Taper much below 0.2 tends to promote tip stall and is avoided except on delta wings [R \S{}4.3].
+  \item{} A taper ratio near 0.35 gives a nearly elliptical lift distribution [N \S{}7.8].
+  \item{} Low taper is acceptable only with thick root sections and a tip thickness ratio of about 12 percent or more [T 1982 \S{}7.4.6].
+  \item{} The NASA Common Research Model, which represents a transonic transport geometry, has a taper ratio of 0.275 with about 8 deg of washout. Its wing is swept and was designed by computation, and it therefore does not follow guidelines intended for simple wings.
+\end{itemize}
+
+\setcounter{subsection}{2}
+\subsection{Washout Guidance}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.259\linewidth-2\tabcolsep\relax}L{\dimexpr 0.731\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 4.} Washout values and cautions.}\\
+\toprule
+Source & Statement \\
+\midrule
+\endhead
+R \S{}4.3 & Twist of 0 to \ensuremath{-}5 deg; about \ensuremath{-}3 deg gives adequate stall behaviour; more than 5 deg avoided \\
+K \S{}3.19 & 1 to 2 deg typical, rarely over 3 deg \\
+T 1982 \S{}7.4.6 & More than about 5 deg of washout costs 5 to 10 drag counts \\
+\bottomrule
+\end{longtable}
+}
+
+A working choice which is consistent with all three is 2 to 3 deg, with any further improvement obtained from devices rather than from additional twist. The reason for this restraint is that a twisted wing has the intended loading at one lift coefficient only, so that the benefit is obtained at that $C_L$ and the penalty is paid at all others [R \S{}4.3]. The drag penalty is real even when the stall behaviour is improved.
+
+Aerobatic aircraft illustrate the limitation of this method. Washout which is beneficial in upright flight increases the loading demand on the tip in inverted flight, and Raymer therefore notes that twist cannot cure tip stall in inverted flight. A thicker tip section, which raises the tip limit in both attitudes, can cause the root to stall first [R \S{}4.2, \S{}4.3].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Washout fixes tip stall." It does so only near one lift coefficient and in one flight attitude, and at a cost in drag.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Sweep introduces a shift of loading and a spanwise drift of the boundary layer which are not cancelled by twist alone.
+\end{quote}
+
+\setcounter{section}{6}
+\section{Swept Wings}
+
+\setcounter{subsection}{0}
+\subsection{Tip Stall}
+
+On an aft-swept wing two effects act together. The tip sections carry a larger load than the root sections. At the same time the boundary layer drifts from the root toward the tip, so that the layer is thickened outboard and separates earlier [PG \S{}3.1; N \S{}2.13, \S{}7.7; NACA RM L52D16]. Sweep also changes the chordwise pressure distribution along the span [T 1982 \S{}7.5.3], and Chambers and Grafton mention the upwash at the tips in addition to the spanwise flow in the boundary layer [NASA TM-74097]. Tip stall should be expected on an aft-swept wing, and the remedy should be included in the design from the beginning.
+
+The consequences depend on the planform. Straight, moderately tapered wings with washout stall at the root, which improves control and reduces wing rock [R \S{}4.3]. Aft-swept wings of low taper ratio stall at the tip, which leaves the ailerons in separated flow and reduces roll control during the approach to landing [N \S{}7.7; K \S{}3.19]. Forward-swept wings stall at the root and their ailerons remain in attached flow [N \S{}7.7], although Lennon reports a nose-up pitching tendency for them [L Ch. 5]. Sketches of the planforms are given in the \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} note.
+
+\setcounter{subsection}{1}
+\subsection{Pitch-Up}
+
+The effect of tip stall on the pitching moment may be explained as follows. The tips of a swept-back wing lie behind the center of gravity. When the lift at the tips ceases to increase while that at the root continues to increase, the center of lift moves forward and the nose-down moment of the wing is reduced or reversed [PG \S{}3.1; NACA TN 1093]. A plot of $C_m$ against angle of attack then shows a region of positive slope, which indicates static instability. Nicolai names two causes at the level of the complete aircraft: the forward movement of the wing center of pressure as the tip region stalls, and blanketing of an aft tail by the separated wake of the wing [N \S{}21.7].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 5.} Pitching moment through the stall, comparing a nose-down (recovering) break with a nose-up break. Original qualitative sketch after PG \S{}3.1 and NASA TM-74097; no scales.\par}
+
+It is desirable that the pitching moment should break in the nose-down sense, because the recovery is then initiated automatically and the chance of a severe loss of lift and control is reduced. A nose-up break requires very rapid control action to prevent a sharp pitch-up, a complete stall and possible entry into a spin [NASA TM-74097].
+
+\setcounter{subsection}{2}
+\subsection{Boundaries}
+
+Shortal and Maggin collected low-speed data on swept wings with sweep angles from 0 to 80 deg and found that the shape of the moment curve near the stall depends greatly on aspect ratio [NACA TN 1093]. The principal values quoted in their text are given below; the complete chart is summarised in the Wing Planform note.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.220\linewidth-2\tabcolsep\relax}L{\dimexpr 0.770\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 5.} Wing-alone results quoted in NACA TN 1093. Low Reynolds number, no flaps. Sweep is of the quarter-chord line and some values are approximate.}\\
+\toprule
+Sweep, deg & Result near the stall \\
+\midrule
+\endhead
+0 (A = 6) & Pronounced nose-down moment \\
+15 & Similar behaviour at A = 6; unstable at A = 12 \\
+30 & Stable at A = 4.36 and 3.0; unstable at A = 6, and about 30 deg at A = 7 and 11.9 \\
+About 40 & A below 3.5 needed for stability \\
+60 & A below 1.5 needed for stability \\
+\bottomrule
+\end{longtable}
+}
+
+The report further states that a lower taper ratio generally aggravates tip stall and pitching instability, although at low aspect ratio taper appeared to be helpful; that too low an aspect ratio can result in excessive stability at the stall; and that leading-edge slats, washout and changes of planform had some success. In the examples given, a tip slat removed the instability of a wing with 28 deg of sweep, and 8.5 deg of twist greatly reduced the instability of a wing with 30 deg of sweep and aspect ratio 6.
+
+For wings of very small taper ratio, the chart of sweep against aspect ratio is replaced by an area criterion: the wing is stable if the area behind the "0.25c\ensuremath{'}" reference line exceeds 0.69 of the total area [NACA RM L52D16; NACA Report 1339]. For advanced transonic transports Torenbeek takes an aspect ratio of 10 at 30 deg of sweep as the limit for pitch-up [T \S{}10.7.2].
+
+\setcounter{subsection}{3}
+\subsection{Horizontal Tail}
+
+The horizontal tail may be either beneficial or detrimental, and its height has much to do with which is the case. A high tail approaches the wing wake as $\alpha$ is increased. Tip stall shifts the load inboard, which has an effect similar to a reduction of aspect ratio, and moves the tip vortices so that the tail is brought closer to them and to the vortex wake. The downwash gradient $d\epsilon/d\alpha$ increases, the contribution of the tail to stability decreases, and the wake of the stalled wing also reduces the dynamic pressure at the tail. A low tail moves out of the vortex wake into a region of smaller $d\epsilon/d\alpha$, which offsets pitch-up due to other causes [NASA TM-74097]. Shortal and Maggin observed both outcomes: a tail directly behind a wing of aspect ratio 5.8 and 42 deg sweep removed the instability, whereas a tail behind and somewhat above another model, which was stable, made it unstable [NACA TN 1093].
+
+Highly swept arrow wings present a more difficult case. A supersonic-cruise model tested by NASA pitched up at an angle of attack of only about 3 deg, until leading-edge flaps, Krueger flaps and reduced outboard sweep moved the break to about 18 deg [NASA TM-74097].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A horizontal tail always cures wing pitch-up." TN 1093 states that a tail behind a swept-back wing may be destabilizing, and Raymer states that a T-tail requires a wing which avoids pitch-up without assistance from the tail [R \S{}4.5].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} If an unfavourable break cannot be avoided by choice of planform, devices may be used to move or contain it.
+\end{quote}
+
+\setcounter{section}{7}
+\section{Control Devices}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A stall-control device is a local modification which raises the limit at the position where the wing would otherwise fail first, or which prevents a separated region from spreading. The remedy should be selected according to the position where the stall begins, and it should then be flight tested.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.367\linewidth-2\tabcolsep\relax}L{\dimexpr 0.623\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 6.} Stall-control devices and the mechanism the sources state [R \S{}4.3, \S{}8.2; PG \S{}3.2; T 1982 \S{}7.5.3; RK3 \S{}4.1.15; K \S{}3.19].}\\
+\toprule
+Device & Mechanism \\
+\midrule
+\endhead
+Washout & Lowers tip incidence so that the root stalls first \\
+Section change toward the tip & More camber, nose droop or a larger nose radius on the outer wing \\
+Fence & Blocks spanwise boundary-layer drift and stops the stall spreading outboard \\
+Notch or snag (or a step in chord) & Creates a vortex that separates stalled from unstalled flow \\
+Vortilon & A strake under the leading edge that sheds a vortex over the wing at high $\alpha$ \\
+Vortex generators & Mix fresh outer air into the boundary layer, delaying separation \\
+Leading-edge droop or cuff & Cambers the outboard leading edge and reduces spin tendency \\
+\bottomrule
+\end{longtable}
+}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 6.} Location of devices on an aft-swept half wing, after R Fig. 8.8 and PG \S{}3.2. The shaded area is the region of outboard stall against which the devices give protection. Original diagram, not to scale.\par}
+
+Raymer places a fence or notch just outboard of the position where the stall is observed to begin [R \S{}8.2].
+
+\setcounter{subsection}{1}
+\subsection{Leading-Edge Devices}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.342\linewidth-2\tabcolsep\relax}L{\dimexpr 0.648\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 7.} Leading-edge devices as stall control.}\\
+\toprule
+Device & What the source reports \\
+\midrule
+\endhead
+Slat, usage & Most widely used leading-edge device for low-speed and transonic manoeuvre; at Mach 0.9 slats raised the usable lift of the F-4 by over 50 percent [R \S{}12.4] \\
+Slat, extent & Best full span; protects the outboard wing by reducing tip stall; still helps above 45 deg of sweep; costs a higher angle of attack at $C_{L\,max}$ [N \S{}9.3.2] \\
+Leading-edge flap & More effective than slots on highly swept wings; used over the outer half span; optimum deflection 30 to 40 deg [N \S{}9.3.3] \\
+Droop outboard of a notch & Reduces outer-panel stall and spin tendency; recommended for general aviation and trainers [R \S{}8.2] \\
+40 deg droop on a fighter model & Raised the angle of attack for loss of directional stability from 22 to 25 deg [NASA TM-74097] \\
+Krueger flap & Lighter than a slat, more drag at low angle of attack, no crack in the upper surface [R \S{}12.4] \\
+\bottomrule
+\end{longtable}
+}
+
+The result for the droop reported in TM-74097 deserves further attention. In addition to moving the directional break by 3 deg, the droop maintained the effective dihedral at moderate levels up to an angle of attack of 40 deg, and the dynamic directional parameter of Section 15 remained positive over the range tested. NASA work on leading-edge slats showed similar gains, which were confirmed by flight tests, and the airplane concerned was retrofitted with slats.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Vortex generators will recover the full maximum lift." Raymer cautions that well-placed generators delay the stall of the wing but do not enable it to reach its maximum lift [R \S{}8.2].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Before further devices are added, the required quality of the stall should be defined.
+\end{quote}
+
+\setcounter{section}{8}
+\section{Midpoint Review}
+
+It is useful at this point to review the argument, which consists of four connected steps. The section determines a local limit and a local manner of stalling, both of which vary with Reynolds number. The planform and twist determine the local lift demand. The stall begins where the demand first reaches the limit. Sweep moves this position outboard and introduces a problem of pitching moment, and devices are used to move it back.
+
+It has been assumed so far that the airplane is flown gently up to the stall and recovered immediately. This assumption is abandoned in the second half of the note, which considers the requirements of the regulations, the consequences of a tail immersed in the wake, the permissible margin between the cruise condition and buffet, the lift developed by slender wings far beyond the angles at which ordinary wings have stalled, and the manner in which an airplane departs, spins and recovers.
+
+\setcounter{section}{9}
+\section{Stall Requirements}
+
+\setcounter{subsection}{0}
+\subsection{Stall Speed}
+
+The textbooks quote the FAR 23 rule that $V_{S0}$ at maximum weight shall not exceed 61 kt for single-engine airplanes, and for multiengine airplanes up to 6,000 lb unless climb criteria are met [RK1 \S{}3.1; RK7 \S{}3.6.1; FAR 23.49]. It should be noted that this refers to the edition against which those books were written. The current 14 CFR 23.2110, as read for this note, requires the applicant to determine the stall speed or minimum steady flight speed for each normal configuration under the most adverse conditions, with thrust-only propulsion at idle or zero thrust, and states no numerical limit.
+
+\setcounter{subsection}{1}
+\subsection{Characteristics}
+
+Roskam lists the conditions to be demonstrated (wings level, turning including accelerated turns, and engine-out) and the required tendencies: no sudden uncontrollable pitch-up, adequate roll control with limited wing drop, directional control, stall warning and resistance to spin departure. The paragraphs cited are FAR 23.201, 23.203, 23.205 and 23.207, FAR 25.201, 25.203, 25.205 and 25.207, and MIL-F-8785C \S{}3.4.2 [RK7 \S{}3.6.3].
+
+The current Part 23 states the intent in terms of performance. Stall characteristics must be controllable in straight, turning and accelerated turning flight, with a clear warning which provides a margin against inadvertent stall. Single-engine non-aerobatic airplanes must not tend to depart inadvertently from controlled flight, and the lower multiengine levels have a similar protection against loss of control after loss of thrust. Aerobatic airplanes certified for spins have separate recovery rules [14 CFR 23.2150].
+
+Part 25 is more numerical. Stalls are demonstrated in straight flight and in turns at 30 deg of bank, with power off and with the power for level flight at 1.5 times the reference stall speed in the landing configuration, the speed being reduced at no more than 1 kt/s (up to 3 kt/s in turning stalls). The airplane is considered to be stalled when it gives a clear indication: a nose-down pitch which cannot readily be arrested, deterrent buffet, or the pitch control held at the aft stop with no further increase in attitude [14 CFR 25.201].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.324\linewidth-2\tabcolsep\relax}L{\dimexpr 0.666\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 8.} Selected stall characteristics from 14 CFR 25.203.}\\
+\toprule
+Item & Requirement \\
+\midrule
+\endhead
+Control up to the stall & Roll and yaw producible and correctable with unreversed controls; no abnormal nose-up pitching; longitudinal control force stays positive up to and through the stall \\
+Wings-level stall & Roll between stall and completion of recovery not more than about 20 deg \\
+Turning stall, up to 1 kt/s & Not more than about 60 deg further into the turn, or 30 deg the other way \\
+Turning stall, over 1 kt/s & Not more than about 90 deg into the turn, or 60 deg the other way \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Design Rules}
+
+No closed-form method gives assurance of any of these characteristics, and the desired tendencies must therefore be built into the layout: the root should stall first; the roll controls should not cause the tip to stall; the tail should lie outside the wing wake, or else a stick shaker and pusher should be provided; and the rudder should not be blanketed [RK7 \S{}3.6.3].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is an error to treat compliance as a matter for flight test only. By that time the planform, tail position and fin have already been built.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The most severe consequence of failing to keep the tail out of the wake is known as the deep stall.
+\end{quote}
+
+\setcounter{section}{10}
+\section{Deep Stall}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A deep stall is a stall which continues to extremely high angles of attack and from which recovery is difficult or impossible. In the case of a T-tail, the horizontal tail, at an angle of attack above that of the wing stall, becomes immersed in the combined wake of the wing, engines and fuselage [NASA TM-74097].
+
+\placeholder{Diagram (Penrose source: diagrams/deepstall.trio.json)}
+
+\begin{enumerate}
+  \item{} Wing stalls
+  \item{} Tail in wake
+  \item{} Elevator weakens
+  \item{} Second trim
+  \item{} Deep stall
+\end{enumerate}
+
+{\small\color{muted}\figlabel{Figure 7.} The sequence by which an airplane becomes locked in a deep stall, following NASA TM-74097.\par}
+
+\setcounter{subsection}{1}
+\subsection{Mechanism}
+
+The pitching-moment curve acquires a second stable trim point. The first is the ordinary one at low angle of attack, and the second lies far above the stall. Because the elevator operates in the low-energy wake, its effectiveness is markedly reduced, and the available nose-down control may be insufficient to leave the second trim point. In a piloted simulation reported by Chambers and Grafton, the pilot pushed the control forward in the usual manner, saw the nose come down nearly to the horizon and the airspeed increase, and believed that he had recovered, although he had not.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 8.} A pitching-moment curve with two stable trim points, with full nose-down control applied. Original qualitative sketch after NASA TM-74097 and TP-1538; no scales.\par}
+
+\setcounter{subsection}{2}
+\subsection{History and Fixes}
+
+\begin{itemize}
+  \item{} A tail which lies inside the wing wake at the stall loses control power and can cause the airplane to pitch up; several T-tail aircraft have entered deep stalls from which they could not recover, and low tails are best for recovery [R \S{}4.5].
+  \item{} N \S{}21.7 cites the BAC-111 and Trident accidents of 1963 as unrecoverable deep stalls.
+  \item{} The F-16A had a pitch hang-up above 35 deg angle of attack, and its tail area was increased [N \S{}21.7].
+  \item{} Recovery by means of the tail requires a tail of large span, and most swept-wing airplanes with T-tails are equipped with stick shakers and pushers [RK3 \S{}5.1.4].
+  \item{} Wind-tunnel tests have shown that changes to the airframe can alleviate the problem, and automatic limiters such as stick pushers can prevent the airplane from reaching this region at all [NASA TM-74097].
+\end{itemize}
+
+The factors which govern recovery include center-of-gravity position, effectiveness of the elevator and stabilizer in the stall, thrust moment, pitch damping, pitch inertia and lateral-directional stability [NASA TM-74097]. The same authors warn that although the trends are known, they are not sufficient for design without wind-tunnel data and experience.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A T-tail is safe because it is above the wing." It is above the wing at the cruise attitude. At high angle of attack it may lie directly in the wake.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} At high speed the wing encounters a limit long before its low-speed maximum lift is reached.
+\end{quote}
+
+\setcounter{section}{11}
+\section{Buffet Onset}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Buffet is the shaking of the airframe caused by unsteady separated flow, and it occurs before the stall. In the transonic range the usable $C_L$ can be reduced to one half or one third of its low-speed value [N \S{}4.2], and a maximum value below 1 is typical for transonic manoeuvring [N \S{}6.5].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+An airplane in cruise must be able to turn and to withstand a gust. Torenbeek requires freedom from buffet up to a load factor of at least 1.30, or up to a gust of 41.0 ft/s (converted from 12.5 m/s) [T \S{}10.7.2].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+Lift is load factor times weight, and also $qSC_L$
+
+\[
+nW=q\,S\,C_L
+\]
+
+Solve for the load factor
+
+\[
+n=\frac{qSC_L}{W}
+\]
+
+In level cruise $n=1$ at the cruise lift coefficient
+
+\[
+1=\frac{qSC_{L,cr}}{W}
+\]
+
+Divide the buffet-onset case by the cruise case at the same $q$, $S$, $W$ and Mach number
+
+\[
+n_{buf}=\frac{C_{L,buf}}{C_{L,cr}}
+\]
+
+Require $n_{buf}\ge1.30$
+
+\[
+\frac{C_{L,buf}}{C_{L,cr}}\ge1.30
+\]
+
+Solve for the cruise value
+
+\[
+C_{L,cr}\le\frac{C_{L,buf}}{1.30}
+\]
+
+For Torenbeek's study value of 0.80 for the buffet limit of a supercritical wing of 12 percent thickness, the result is $C_{L,cr}\le0.80/1.30=0.615$.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 9.} Load factor at buffet onset against cruise lift coefficient, computed from the ratio above, with the requirement of 1.30 from T \S{}10.7.2. The default value of 0.80 is Torenbeek's study value; an actual buffet-onset value must be obtained from tests.\par}
+
+The relation is very simple, but the input is difficult to obtain. Torenbeek states that the variation of buffet-onset lift coefficient with Mach number is obtained from wind-tunnel and flight tests; none of the sources used here predicts it for a new design. The margin should nevertheless be established early and carried as a risk item until data become available.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is an error to compare the cruise $C_L$ with the low-speed $C_{L\,max}$ and to conclude that the margin is comfortable. At transonic speed the relevant limit is far lower.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Slender wings and wings of low aspect ratio behave differently again, since separation at the leading edge can increase the lift.
+\end{quote}
+
+\setcounter{section}{12}
+\section{Vortex Lift}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+On a sharp, highly swept leading edge the flow separates along the edge even at moderate angles of attack and rolls up into two spiral vortices above the wing. The flow reattaches inboard of these vortices, which induce suction on the upper surface, and the lift curve is bent \emph{upward} [NASA TN D-3767; N \S{}2.9].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Nicolai finds that this nonlinear lift is typical of nearly all planforms of aspect ratio below about 3. At aspect ratio 1 it is of the same order as the linear part, and sharp edges give about twice the nonlinear lift of rounded edges [N \S{}2.9]. His empirical expression, with $\alpha$ in radians, is
+
+\[
+C_L=\left(\frac{\partial C_L}{\partial\alpha}\right)_{\alpha=0}\alpha+C_1\alpha^2
+\]
+
+with the slope from his Eq. 2.13, $C_1$ from his Fig. 2.13 for sharp edges, and half that $C_1$ for round edges [N Eq. 2.14]. The chart values are not reproduced here.
+
+\setcounter{subsection}{2}
+\subsection{Suction Analogy}
+
+Polhamus devised a method of obtaining the vortex lift without computing the vortices themselves [NASA TN D-3767]. The lift is divided into a potential-flow part and a vortex part. For the potential part, a sharp edge at which the flow separates carries no leading-edge suction, so that the remaining potential force is normal to the chord.
+
+The total circulation depends on planform and the velocity normal to the chord (his Eq. 3)
+
+\[
+\Gamma\propto K_p\,V\sin\alpha
+\]
+
+Kutta-Joukowski with the chordwise velocity $V\cos\alpha$, made into a coefficient, gives the normal force (his Eq. 4)
+
+\[
+C_{N,p}=K_p\sin\alpha\cos\alpha
+\]
+
+Lift is the component normal to the flight direction
+
+\[
+C_{L,p}=C_{N,p}\cos\alpha
+\]
+
+Substitute (his Eq. 5)
+
+\[
+C_{L,p}=K_p\sin\alpha\cos^2\alpha
+\]
+
+$K_p$ depends only on the planform and, since $C_{L,p}\to K_p\alpha$ at small angles, it is equal to the lift-curve slope per radian at small angles. The vortex part is considered next. According to the analogy, the force required to maintain the flow over the separated vortex is equal to the leading-edge suction which attached flow would have produced, rotated through a right angle so that it acts normal to the wing.
+
+Chordwise leading-edge thrust in potential flow, with $K_i=\partial C_{Di}/\partial C_L^2$ (his Eq. 10)
+
+\[
+C_T=\left(K_p-K_p^2K_i\right)\sin^2\alpha
+\]
+
+The thrust is the streamwise component of the suction force normal to the swept edge
+
+\[
+C_T=C_S\cos\Lambda
+\]
+
+Solve for the suction coefficient
+
+\[
+C_S=\frac{C_T}{\cos\Lambda}
+\]
+
+Rotate it to act normal to the chord plane
+
+\[
+C_{N,v}=C_S=\frac{C_T}{\cos\Lambda}
+\]
+
+Take the lift component
+
+\[
+C_{L,v}=C_{N,v}\cos\alpha=\frac{C_T}{\cos\Lambda}\cos\alpha
+\]
+
+Insert the thrust
+
+\[
+C_{L,v}=\frac{K_p-K_p^2K_i}{\cos\Lambda}\cos\alpha\sin^2\alpha
+\]
+
+Name the coefficient (his Eqs. 12 and 13)
+
+\[
+\begin{aligned}K_v&=\frac{K_p-K_p^2K_i}{\cos\Lambda}\\[4pt]C_{L,v}&=K_v\cos\alpha\sin^2\alpha\end{aligned}
+\]
+
+Add the two parts (his Eq. 15)
+
+\[
+\begin{aligned}C_L={}&K_p\sin\alpha\cos^2\alpha\\&+K_v\cos\alpha\sin^2\alpha\end{aligned}
+\]
+
+Here $\Lambda$ is the leading-edge sweep angle. For delta wings with sharp edges, Polhamus computed values of $K_v$ which rise slightly from 3.14 at aspect ratio 0 to about 3.45 at aspect ratio 4. He warned that this mild variation is not general, since arrow and diamond wings show a greater variation. He recommends that drag due to lift be estimated as the total lift coefficient multiplied by the tangent of the angle of attack.
+
+To find where the two parts become equal, set them equal
+
+\[
+K_p\sin\alpha\cos^2\alpha=K_v\cos\alpha\sin^2\alpha
+\]
+
+Cancel one $\sin\alpha\cos\alpha$
+
+\[
+K_p\cos\alpha=K_v\sin\alpha
+\]
+
+The crossover therefore occurs at
+
+\[
+\tan\alpha_x=\frac{K_p}{K_v}
+\]
+
+The default value used here is $K_p=1.35$, read by eye from Fig. 6 of the report near aspect ratio 1. No table is printed, and the value should therefore be regarded as approximate. With $K_v=3.14$ the two parts are equal at $\tan\alpha_x=0.43$, or 23.3 deg. At 40 deg the potential part is 0.51, the vortex part 0.99 and the total 1.50.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 10.} Potential, vortex and total lift of a slender wing with sharp edges, computed from NASA TN D-3767 Eqs. 5, 12 and 15. The value of $K_p$ is a chart reading or is chosen by the reader. The model does not include vortex breakdown, and the upper end of the curve is therefore not a prediction of stall.\par}
+
+\setcounter{subsection}{3}
+\subsection{Limits}
+
+The report claims excellent prediction for a wide range of delta wings up to 20 deg or more. Its comparisons with experiment extend to about 25 deg, and the wing of aspect ratio 2 loses some lift above about 18 deg, probably as a result of trailing-edge separation. At supersonic speed the analogy predicts a reduction of vortex lift with increasing Mach number, and no vortex lift once the Mach line coincides with the leading edge. Polhamus also states that a rigorous theoretical proof had not been established, and that a modified treatment would probably be needed for pitching moments.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Vortex lift is there at any speed, on any wing." It requires an edge at which the flow separates and a slender planform, and according to the analogy itself it vanishes when the Mach line reaches the leading edge.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Vortex lift can also be used on a design which does not have a delta wing.
+\end{quote}
+
+\setcounter{section}{13}
+\section{Strakes and Forebodies}
+
+\setcounter{subsection}{0}
+\subsection{Strakes and Extensions}
+
+A strake or leading-edge extension (LEX) is a surface of very low aspect ratio at the wing root. The vortex which it generates passes back over the main wing and carries high-energy air into the boundary layer there [N \S{}2.9]. A curved strake planform tightens the vortex, and the V-tails of the F-22 are placed clear of it [N \S{}2.9]. Raymer warns that a LEX delays separation and stall but promotes pitch-up, and must therefore be used with care [R \S{}12.4]. Flow visualisation in the wind tunnel on a configuration based on the F-16 showed that the outer wing panels stalled near 20 deg while the highly swept strake continued to produce lift, and maximum lift was reached near 35 deg [NASA TP-1538].
+
+The path of the vortex downstream must also be considered. On the F-18, the vortices from the wing strakes struck the vertical tails and caused fatigue; small upright surfaces on the extensions were used to divert them [R \S{}8.2; NASA TM-4772]. No source read here quantifies the lift increment due to a strake or LEX, and none is therefore given.
+
+\setcounter{subsection}{1}
+\subsection{Canards}
+
+\begin{itemize}
+  \item{} When both wing and canard are highly swept, the canard vortex can strengthen the wing vortex and increase the lift of the wing. The effect depends on geometry and is difficult to predict; Raymer's examples are the Viggen and HiMAT [R \S{}4.5].
+  \item{} The canard should be made to stall first, for instance by giving it a higher aspect ratio than the wing; the VariEze combines this feature with a swept wing and leading-edge cuffs [R \S{}4.5].
+  \item{} An all-moving canard that can deflect 45 deg or more can force the nose down; the X-31 flew at 70 deg angle of attack with such a control [R \S{}4.5].
+  \item{} The aft strake of the X-29 also serves against pitch-up [R \S{}4.5].
+  \item{} Canard and wing interference needs specific attention [RK3 \S{}5.1.4].
+\end{itemize}
+
+\setcounter{subsection}{2}
+\subsection{Forebody Vortices}
+
+A long nose at high angle of attack sheds its own pair of vortices. On a forebody of circular section the vortex on one side tends to form before that on the other, the resulting one-sided suction draws the nose sideways, and a spin may follow. Nose strakes, or a sharp-edged "shark nose", cause the two vortices to form together [R \S{}8.2]. For departure resistance Raymer prefers an elliptical nose section which is wider than it is high, with a strake or sharp edge on each side [R \S{}16.10].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 11.} Forebody cross-sections and their vortex pairs, after R \S{}8.2 and \S{}16.10. Original diagram, qualitative.\par}
+
+The NASA tests indicate that caution is required. A flattened nose of horizontally elliptical section can provide strong static directional stability at high angle of attack, but a forebody which does so also tends to produce \emph{unstable damping in yaw}, because in yawing flight the local sideslip at the nose differs from that at the center of gravity. On the model studied, the damping in yaw became unstable near 28 deg and the instability became large above that angle; tests of the separate components showed that the nose was the cause [NASA TM-74097].
+
+Active forms of forebody control have also been used. The F-18 High Alpha Research Vehicle (HARV) flew with actuated nose strakes in its third phase. Simulation showed that an asymmetric strake failure at high load factor and an angle of attack of 40 to 55 deg gave unacceptable recovery characteristics, and a positive closure system was therefore designed [NASA TM-4772].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is an error to add a LEX for the sake of lift and to examine the lift only. The position at which its vortex meets the fins should be checked, and so should the pitching moment.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Once the wing can be flown at 30 or 40 deg, it must be established whether the airplane will remain pointed in the intended direction.
+\end{quote}
+
+\setcounter{section}{14}
+\section{Departure Resistance}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Chambers and Grafton show how the nature of the problem has changed. With an unswept wing it was mainly a problem in roll, caused by the wing itself. With swept, close-coupled fighters it became a problem in yaw. In their example, directional stability and effective dihedral were lost together, as a result of stall of the leading wing panel in sideslip, adverse sidewash and low dynamic pressure at the fin [NASA TM-74097]. $C_{n\beta}$ became negative above an angle of attack of 22 deg, and the effective dihedral had already been substantially reduced above 15 deg. In flight, lightly damped wing rock appeared in an accelerated stall and grew violent, and the airplane entered a spin.
+
+\setcounter{subsection}{1}
+\subsection{Lateral Control Departure}
+
+The lateral control departure parameter (LCDP) indicates the direction in which the airplane responds when the pilot applies aileron alone at high angle of attack [R Eq. 16.65; NASA TP-1538]:
+
+\[
+\mathrm{LCDP}=C_{n\beta}-C_{l\beta}\,\frac{C_{n\delta a}}{C_{l\delta a}}
+\]
+
+The origin of this parameter may be shown by considering linear moments due to sideslip and aileron only:
+
+Rolling and yawing moments
+
+\[
+\begin{aligned}C_l&=C_{l\beta}\beta+C_{l\delta a}\delta_a\\C_n&=C_{n\beta}\beta+C_{n\delta a}\delta_a\end{aligned}
+\]
+
+Hold the rolling moment at zero with aileron
+
+\[
+C_{l\beta}\beta+C_{l\delta a}\delta_a=0
+\]
+
+Solve for the deflection
+
+\[
+\delta_a=-\frac{C_{l\beta}}{C_{l\delta a}}\,\beta
+\]
+
+Substitute into the yawing moment
+
+\[
+C_n=C_{n\beta}\beta-C_{n\delta a}\frac{C_{l\beta}}{C_{l\delta a}}\beta
+\]
+
+Divide by the sideslip: the effective yawing stiffness is the LCDP
+
+\[
+\frac{C_n}{\beta}=C_{n\beta}-C_{l\beta}\frac{C_{n\delta a}}{C_{l\delta a}}
+\]
+
+A positive value indicates a normal response in roll. A negative value indicates reversal, so that a command to roll to the right causes the airplane to roll to the left. With an aileron-rudder interconnect, the control ratio is formed from the combined moments of both surfaces [NASA TP-1538]. On the configuration based on the F-16, the value for aileron alone became negative above 25 deg.
+
+\setcounter{subsection}{2}
+\subsection{Dynamic Directional Stability}
+
+The second parameter combines effective dihedral with directional stability through the inertia ratio. It appears in two printed forms, that of Raymer [R Eq. 16.66] and that of Chambers and Grafton [NASA TM-74097]:
+
+\[
+\begin{aligned}\text{R:}\;\;&C_{n\beta,dyn}=C_{n\beta}\cos\alpha\\&\qquad-\frac{I_{zz}}{I_{xx}}C_{l\beta}\sin\alpha\\[8pt]\text{TM:}\;\;&C_{n\beta,dyn}=C_{n\beta}\\&\qquad-\frac{I_z}{I_x}C_{l\beta}\sin\alpha\end{aligned}
+\]
+
+The material used here states these expressions without derivation, and no derivation is therefore offered. The difference between them is easily obtained:
+
+Subtract Raymer's form from the TM-74097 form; the dihedral terms are identical and cancel
+
+\[
+\Delta=C_{n\beta}-C_{n\beta}\cos\alpha
+\]
+
+Factor
+
+\[
+\Delta=C_{n\beta}\,(1-\cos\alpha)
+\]
+
+It vanishes as $\alpha\to0$; at 30 deg it is
+
+\[
+\Delta=C_{n\beta}(1-0.866)=0.134\,C_{n\beta}
+\]
+
+Since a stable value of $C_{l\beta}$ is negative, the second term \emph{adds} to the parameter. For this reason a fighter with its mass concentrated in the fuselage (large $I_z/I_x$) can retain a positive value after $C_{n\beta}$ itself has become negative.
+
+\setcounter{subsection}{3}
+\subsection{Criteria}
+
+\begin{itemize}
+  \item{} For good departure resistance both parameters should be positive, and a typical goal is a value of $C_{n\beta,dyn}$ above 0.004 [R \S{}16.10]. The derivative units attached to this goal were not recorded in the material on which this note is based; in Figure 12 they are taken to be per degree.
+  \item{} Negative $C_{n\beta,dyn}$ indicates directional divergence, and the angle where it turns negative approximates the departure angle [NASA TM-74097]. Its example reached zero near 21 deg, together with $C_{n\beta}$.
+  \item{} On Raymer's chart the F-5 stays in the good region as angle of attack rises while the F-4 crosses into the unacceptable one [R Fig. 16.29]. The chart's boundaries are not restated here.
+  \item{} On the F-16-based configuration, $C_{n\beta}$ went strongly unstable above 30 deg, yet $C_{n\beta,dyn}$ stayed positive to 40 deg, so no directional divergence was expected [NASA TP-1538].
+\end{itemize}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 12.} The two printed forms of $C_{n\beta,dyn}$ against angle of attack, and the LCDP. The derivatives are chosen inputs which are held constant with angle of attack, whereas actual derivatives are not constant. The figure should be used to study how the terms combine, and not to predict the behaviour of an airplane.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A positive $C_{n\beta,dyn}$ means no departure." A model in the NASA tests had large positive values and nevertheless diverged slowly in yaw near 30 deg against full corrective control; the probable cause was unstable damping in yaw or low rudder effectiveness, neither of which appears in the criterion [NASA TM-74097]. The derivatives also become very nonlinear near the stall [R \S{}16.10], and it should be expected that the remedy will be refined when tunnel data are available.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} If departure resistance is insufficient, the airplane must be capable of recovering from the motion which follows.
+\end{quote}
+
+\setcounter{section}{15}
+\section{Spin Recovery}
+
+\setcounter{subsection}{0}
+\subsection{Autorotation}
+
+Below the stall, rolling motion of a wing is damped: the down-going side experiences a higher angle of attack, produces more lift and opposes the motion. Beyond the stall the slope of the lift curve is reversed, so that the down-going side produces \emph{less} lift than the up-going side, and the resulting moment drives the roll. The propelling moment is nonlinear in roll rate and falls to zero at a certain rate, at which the wing settles into steady autorotation. This is the basic mechanism of the spin for airplanes with unswept wings, for which the stall angle is of the order of 15 deg [NASA TM-74097]. The motion can be initiated by an asymmetric stall: the same report describes a general-aviation twin, with propellers rotating in the same direction, in which the wing stalled unevenly and produced moments exceeding the available control power.
+
+\setcounter{subsection}{1}
+\subsection{Phases}
+
+\placeholder{Diagram (Penrose source: diagrams/spin.trio.json)}
+
+\begin{enumerate}
+  \item{} Stall
+  \item{} Departure
+  \item{} Incipient spin
+  \item{} Developed spin
+  \item{} Recovery
+\end{enumerate}
+
+{\small\color{muted}\figlabel{Figure 13.} From stall to recovery [NASA TM-74097].\par}
+
+The incipient spin extends from the start of rotation until the spin axis is vertical or nearly so, covering roughly the first two turns. In the developed spin the motion is repeated from turn to turn along an almost vertical path and is maintained by a balance of aerodynamic and inertial forces and moments, typically a nose-down aerodynamic pitching moment opposed by a nose-up inertial moment. Recovery is obtained by deflecting the controls so as to upset this balance, and the choice of controls depends on the mass and aerodynamic characteristics [NASA TM-74097]. For a fighter with its mass concentrated in the fuselage, the most effective inputs are rudder against the yaw rate and aileron \emph{with} it [NASA TP-1538]. This statement applies to one class of mass distribution and is not a universal procedure.
+
+\setcounter{subsection}{2}
+\subsection{Tail Geometry}
+
+In a spin the inner wing is completely stalled and the sideslip angle is large. The rotation must be stopped first, so that the rudder power available at high angle of attack is of primary importance [R \S{}4.5.3]. The stalled horizontal tail leaves a wake which rises at an angle of about 45 deg, and at least one third of the rudder should lie outside this wake [R \S{}4.5.3, Fig. 4.37]. A dorsal fin sheds a vortex which attaches to the fin at large sideslip angles, and a ventral fin cannot be blanketed by the wing wake [R \S{}4.5.3]. Drooping the leading edge near the tips reduces the asymmetry of lift which drives the spin [R \S{}16.10].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 14.} The rudder in the wake of a stalled horizontal tail, in side view with the nose to the left. This is a deliberately simple model constructed for this note, consisting of a rectangular rudder and a wake taken as the band swept up and aft at 45 deg from the whole chord of the tailplane. Only the slope of 45 deg and the rule of one third are taken from R \S{}4.5.3.\par}
+
+\setcounter{subsection}{3}
+\subsection{Damping Power}
+
+For airplanes with straight wings Raymer gives an empirical measure taken from NACA TN 1045. This is the tail damping power factor, which is formed from the tail damping ratio (TDR) and the unshielded rudder volume coefficient (URVC) [R \S{}16.10, Eqs. 16.67 to 16.70].
+
+\[
+\mathrm{TDPF}=\mathrm{TDR}\times\mathrm{URVC}
+\]
+
+\[
+\begin{aligned}\mathrm{TDR}&=\frac{S_F\,L^2}{S_w\,(b/2)^2}\\[4pt]\mathrm{URVC}&=\frac{S_{R1}L_1+S_{R2}L_2}{S_w\,(b/2)}\\[4pt]\mu&=\frac{W/S}{\rho\,g\,b}\end{aligned}
+\]
+
+$S_F$ is the fin area under the horizontal tail, $S_{R1}$ and $S_{R2}$ are the parts of the rudder outside the wake, $L, L_1, L_2$ are their moment arms as shown in R Fig. 16.31, $S_w$ is the wing area and $\mu$ is the relative density of the airplane. The required TDPF is read from R Fig. 16.32 as a function of the inertia parameter $(I_x-I_y)/(b^2W/g)$ for several values of $\mu$; these curves are not reproduced, and no pass or fail judgement is therefore given here. It is worthwhile to confirm that every group is dimensionless:
+
+TDR: area times length squared, over area times length squared
+
+\[
+\frac{\mathrm{ft^2\cdot ft^2}}{\mathrm{ft^2\cdot ft^2}}=1
+\]
+
+URVC: area times length, over area times length
+
+\[
+\frac{\mathrm{ft^2\cdot ft}}{\mathrm{ft^2\cdot ft}}=1
+\]
+
+The denominator of the relative density
+
+\[
+\rho g b:\;\;\frac{\mathrm{slug}}{\mathrm{ft^3}}\cdot\frac{\mathrm{ft}}{\mathrm{s^2}}\cdot\mathrm{ft}=\frac{\mathrm{slug}}{\mathrm{ft\,s^2}}
+\]
+
+With $\mathrm{slug}=\mathrm{lb\,s^2/ft}$ it has the units of wing loading
+
+\[
+\frac{\mathrm{slug}}{\mathrm{ft\,s^2}}=\frac{\mathrm{lb}}{\mathrm{ft^2}}
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 15.} Tail damping power factor and relative density computed from R Eqs. 16.67 to 16.70, with the contribution of each part of the rudder to the volume coefficient. All geometric values are invented inputs representing a light airplane.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is an error to count the whole rudder. Only the unshielded parts are included in URVC, and a change in the position of the horizontal tail can alter them more than an enlargement of the rudder. The method is stated for straight wings and should not be applied to swept-wing or fighter configurations.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Geometry provides one means of protection. The others are the control system and the pilot.
+\end{quote}
+
+\setcounter{section}{16}
+\section{Recovery and Protection}
+
+\setcounter{subsection}{0}
+\subsection{Normal Recovery}
+
+An ordinary stall is recovered by use of the normal controls, the first requirement being to reduce the angle of attack. Part 25 requires that the pilot be able to prevent a stall promptly and to recover by normal use of the controls [14 CFR 25.203], and the demonstrations required by it use normal recovery techniques [14 CFR 25.201]. The remainder of this section is concerned with cases in which this is not sufficient.
+
+\setcounter{subsection}{1}
+\subsection{Angle-of-Attack Limiting}
+
+The F-16 requires an angle-of-attack limiter because of a pitch-up near 25 deg [R \S{}4.3]. A NASA simulation of a configuration based on the F-16 shows the reason. With the center of gravity at 0.35 mean chord the static margin was about \ensuremath{-}4 percent at low angle of attack; with full nose-up stabilator the configuration would trim at 66 deg; the limiter positioned the stabilator so as to keep the angle of attack below 25 deg; and above 25 deg the stabilators lost much of their nose-down effectiveness. A weak but stable trim point corresponding to a deep stall existed near 60 deg, even with full nose-down control [NASA TP-1538].
+
+A limiter is effective only while control power is available. In a steep decelerating climb in which airspeed was exhausted, the angle of attack was driven to 70 deg despite a full nose-down command. The airplane then settled into the deep stall near 58 deg, where the control laws left the pilot with no control authority at all. Rapid, large rolls at low speed led to entries through inertia coupling. Asymmetries measured in the wind tunnel, which were small within the normal envelope, increased rapidly above 30 deg, and in one entry the yawing-moment asymmetry produced a yaw rate of about 20 deg/s [NASA TP-1538].
+
+\setcounter{subsection}{2}
+\subsection{Deep-Stall Recovery}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.310\linewidth-2\tabcolsep\relax}L{\dimexpr 0.268\linewidth-2\tabcolsep\relax}L{\dimexpr 0.412\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 9.} Recovery methods studied for the F-16-based configuration [NASA TP-1538]. Simulation from low-speed data, considered valid below about Mach 0.6, clean configuration.}\\
+\toprule
+Method & Moment increment, 55 to 60 deg & Result \\
+\midrule
+\endhead
+Reconfigure flaps (leading edge 0, trailing edge 20 deg) & About \ensuremath{-}0.018 & Not expected to be always effective \\
+Speed brakes, 60 deg & About \ensuremath{-}0.025 & Not expected to be always effective \\
+Both together & About \ensuremath{-}0.05 & Recovery in about 4 s without asymmetries and 8 s with them; a steady yaw rate of 15 deg/s or more could defeat it \\
+Pitch rocking (pilot regains the stabilators) & About 0.1 between full nose-down and nose-up & Effective in all cases studied; within 8 s when well timed, about 30 s and five cycles when not \\
+\bottomrule
+\end{longtable}
+}
+
+The technique of pitch rocking appears contrary to instinct: the pilot pulls and pushes the control in phase with the oscillation, increasing its momentum until a nose-down swing carries the airplane through the region of nose-up moment. A change to the control system was required in order to give the pilot control of the stabilators again. The report states that the methods were flight tested and were as effective as had been predicted by simulation. It also concluded that no reasonable control law, short of a limit on minimum airspeed, could prevent entries at very low speed; changes to the airframe to provide more stability or control at high angle of attack would probably be necessary.
+
+\setcounter{subsection}{3}
+\subsection{Other Protection}
+
+\begin{itemize}
+  \item{} Stick shakers give warning and stick pushers take action, so that T-tail airplanes are kept out of the dangerous region [RK3 \S{}5.1.4; NASA TM-74097].
+  \item{} All-moving canards and, on research aircraft, thrust vectoring provide moments where the conventional surfaces cannot [R \S{}4.5; NASA TM-4772].
+  \item{} An automatic spin prevention system which opposed the yaw rate stopped the build-up of yaw rate on the simulated airplane, although it did not release the airplane from the deep stall [NASA TP-1538].
+  \item{} Test programmes may carry a spin recovery parachute. On the HARV it was never fired in flight [NASA TM-4772].
+\end{itemize}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "The limiter prevents it, so the aerodynamics beyond the limit do not matter." The airplane can be carried beyond the limit by momentum, low airspeed or coupling, and in that case only the aerodynamics matter.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} It is instructive to examine the values of these quantities obtained in flight and wind-tunnel programmes.
+\end{quote}
+
+\setcounter{section}{17}
+\section{High-Alpha Data}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.376\linewidth-2\tabcolsep\relax}L{\dimexpr 0.445\linewidth-2\tabcolsep\relax}L{\dimexpr 0.169\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 10.} Published values for two fighters.}\\
+\toprule
+Aircraft and quantity & Value & Source \\
+\midrule
+\endhead
+F/A-18 $C_{L\,max}$, three wind tunnels & 1.79 at 38 deg; 1.81 and 1.82 at 40 deg & NASA TM-112360 \\
+F/A-18 LEX vortex burst in sideslip, Mach 0.6, 20 deg & Windward burst moves forward, leeward can move aft; unsteady at 40 deg & NASA TM-112360 \\
+HARV maximum trim angle, baseline & About 55 deg, limited by aerodynamic control & NASA TM-4772 \\
+HARV with six thrust vanes (three per engine) & About 15 deg more, to a maximum of 70 deg & NASA TM-4772 \\
+HARV wing rock, 38 to 45 deg & Transient wing rock eliminated by thrust vectoring & NASA TM-4772 \\
+HARV engine record & 383 high-angle flights with no unintentional engine stalls & NASA TM-4772 \\
+HARV spins & 75 attempts, 70 fully developed; yaw rates 25 to 90 deg/s & NASA TM-4772 \\
+F-16-based, outer panels and maximum lift & Panels stall near 20 deg; maximum $C_L$ near 35 deg & NASA TP-1538 \\
+F-16-based, trim and limiter & Weak stable deep stall near 60 deg; limit 25 deg & NASA TP-1538 \\
+\bottomrule
+\end{longtable}
+}
+
+A consistent pattern may be observed. Maximum lift is reached at angles of attack far above that at which the outer wing has stalled, the lift being sustained by vortices from a strake or LEX. The usable envelope is determined by control power and stability rather than by the value of this peak, and it is bounded by a limiter, extended by thrust vectoring, or both. The high-angle envelope should be planned on the basis of vortex lift, and it should then be verified that the whole of it can be controlled.
+
+\setcounter{section}{18}
+\section{Vehicle Classes}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.333\linewidth-2\tabcolsep\relax}L{\dimexpr 0.657\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 11.} Stall concerns by class.}\\
+\toprule
+Class & What the sources raise \\
+\midrule
+\endhead
+Transport & High-subsonic wings fall in the pitch-up-prone region; horns, stick shakers and T-tails; aspect ratio 10 at 30 deg sweep as a limit [N \S{}21.7; T \S{}10.7.2]. Nacelle strakes cured a premature stall on the DC-10; Krueger flaps are used mostly by large airliners [R \S{}8.2, \S{}12.4] \\
+General aviation and trainers & Check pitch-up; droop outboard of a notch recommended [R \S{}4.3, \S{}8.2]; the older FAR 23 stall speed limit of 61 kt [RK1 \S{}3.1] \\
+Fighter and supersonic & Vortex lift from strakes and LEX; limiter against pitch-up; forebody shaping; departure parameters [R \S{}12.4, \S{}16.10; N \S{}2.9] \\
+Canard and tailless & Stall the canard first; all-moving canard to pitch down; a tailless wing needs reflex or twist unless it is unstable and flight controlled [R \S{}4.5] \\
+RC models and small UAVs & Narrow tip chords run at low Reynolds number and tip stall; swept-back and low-taper wings tip stall readily; swept-forward wings stall at the root [L Ch. 5] \\
+eVTOL and larger UAVs & No source consulted addresses their stall or high-angle behaviour \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{section}{19}
+\section{Summary}
+
+The following working procedure summarizes the note.
+
+\begin{enumerate}
+  \item{} \textbf{Sections.} Identify the likely stall type at root and tip Reynolds numbers.
+  \item{} \textbf{First estimate.} $C_{L\,max}$ from R Eq. 12.15 or the chart method; check stall speed.
+  \item{} \textbf{Onset.} Compare local $c_l$, including the basic loading from twist, with local $c_{l\,max}$. Aim near 40 percent semispan with 0.1 margin at 70 percent.
+  \item{} \textbf{Shape.} Taper not much below 0.2; washout 2 to 3 deg; a better tip section before more twist.
+  \item{} \textbf{Sweep.} Assume tip stall; check the pitch-up boundary; place the tail low or protect it.
+  \item{} \textbf{Devices.} Fence or notch just outboard of the onset; droop or slat outboard; confirm in tunnel and flight.
+  \item{} \textbf{Requirements.} Write the stall tendencies into the layout; set the 1.30 buffet margin.
+  \item{} \textbf{High angle.} Count vortex lift only for sharp, slender surfaces; keep LEX vortices off the fins; shape the forebody.
+  \item{} \textbf{Departure and spin.} Keep LCDP and $C_{n\beta,dyn}$ positive; keep a third of the rudder clear; check TDPF where it applies.
+  \item{} \textbf{Protect.} Limiter, pusher or extra control power, and a way out if the limit is exceeded.
+\end{enumerate}
+
+\setcounter{subsection}{0}
+\subsection{Open Items}
+
+\begin{itemize}
+  \item{} The section $c_{l\,max}$ of 1.6 in the computed charts is illustrative; real values need airfoil data at the local Reynolds number.
+  \item{} The lifting-line results are for unswept wings and say nothing about sweep-induced tip loading.
+  \item{} Stall strips are not covered: no source opened for this note describes them.
+  \item{} Nicolai's $C_1$ curves, strake and LEX lift increments, Raymer's departure-chart boundaries and required TDPF curves are not reproduced.
+  \item{} The primary report behind the Weissman departure chart could not be opened.
+  \item{} Vortex breakdown position against angle of attack on the F/A-18 was seen only at summary level.
+  \item{} No quantified stall or high-angle guidance was found for eVTOL or UAV configurations beyond model-aircraft advice.
+\end{itemize}
+
+\setcounter{section}{20}
+\section{Source Conflicts}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.190\linewidth-2\tabcolsep\relax}L{\dimexpr 0.390\linewidth-2\tabcolsep\relax}L{\dimexpr 0.410\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 12.} Points on which the sources do not agree, or where a printed form needs care.}\\
+\toprule
+Topic & One says & Another says \\
+\midrule
+\endhead
+Stall type and thickness & R \S{}4.2: trailing-edge above about 14 percent, leading-edge about 6 to 14 percent & T 1982 App. E: boundary at 12 percent. TN 2502: trailing-edge about 15 percent and up, leading-edge about 9 to 15, thin-airfoil 9 and less; no rigid limits \\
+Washout & R: 0 to 5 deg, about 3 & K: 1 to 2 deg, rarely over 3 \\
+Pitch-up criterion & TN 1093 chart of sweep and aspect ratio, suited to taper near 1 & RM L52D16 and Report 1339: area ratio 0.69, used for very small taper \\
+Forward sweep and pitch & T \S{}10.8.3: no pitch-up & L Ch. 5: nose-up pitch \\
+Low-aspect-ratio boundary & R Eq. 12.18: $3/[(C_1+1)\cos\Lambda_{LE}]$ & N Eq. 9.4 as extracted shows 4 in place of 3; not checked against the printed page \\
+$C_{n\beta,dyn}$ & R Eq. 16.66 carries $\cos\alpha$ on $C_{n\beta}$ & TM-74097 prints no $\cos\alpha$ \\
+Flattened forebody & R \S{}16.10: wide elliptical nose desirable & TM-74097: it helps static directional stability but tends to destabilize yaw damping \\
+Stall speed limit & Textbooks: 61 kt under FAR 23 & Current 14 CFR 23.2110 as read states no figure \\
+Onset formula with twist & $\min c_{l\,max}/l$ holds for untwisted wings & With twist the basic loading must be subtracted first (Section 5.3) \\
+\bottomrule
+\end{longtable}
+}
+
+Related notes in this series: \href{https://bennygodwinm.github.io/machnotes/articles/requirements/}{Requirements} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/analysis-theory/}{Analysis Theory} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/airfoils/}{Airfoils} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-lift/}{High Lift} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/tips-and-laminar-flow/}{Tips and Laminar Flow} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/empennage-and-controls/}{Empennage and Controls} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/propulsion-integration/}{Propulsion Integration} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/aeroelasticity/}{Aeroelasticity} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-speed-design/}{High-Speed Design} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/vehicle-classes-and-airships/}{Vehicle Classes and Airships} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/geometry-and-optimization/}{Geometry and Optimization} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/test-and-certification/}{Test and Certification}
+
+\section*{Sources}
+
+\begin{enumerate}
+  \item{} [R] Raymer, D. P., \emph{Aircraft Design: A Conceptual Approach}, AIAA. \S{}\S{}4.2, 4.3, 4.5, 5.3, 8.2, 12.4, 16.10; Eqs. 5.5, 5.6, 12.15 to 12.20, 16.65 to 16.70.
+  \item{} [N] Nicolai, L. M. and Carichner, G. E., \emph{Fundamentals of Aircraft and Airship Design}, Vol. 1, AIAA. \S{}\S{}2.6, 2.9, 2.13, 4.2, 6.5, 7.7, 7.8, 9.3, 21.7.
+  \item{} [T] Torenbeek, E., \emph{Advanced Aircraft Design}, Wiley, 2013. \S{}\S{}10.7.2, 10.8.3.
+  \item{} [T 1982] Torenbeek, E., \emph{Synthesis of Subsonic Airplane Design}, Delft University Press, 1982. \S{}\S{}7.4.6, 7.5.3; Apps. E, F.
+  \item{} [K] Kundu, A. K., \emph{Aircraft Design}, Cambridge University Press. \S{}3.19; Eq. 3.42.
+  \item{} [PG] Pogosyan, M. A. (ed.), chapter on aircraft wing design, \S{}\S{}3.1, 3.2.
+  \item{} [L] Lennon, A., \emph{Basics of R/C Model Aircraft Design}, Ch. 5.
+  \item{} [RK1, RK3, RK7] Roskam, J., \emph{Airplane Design}, Parts I, III and VII.
+  \item{} McCullough, G. B. and Gault, D. E., \href{https://ntrs.nasa.gov/citations/19930083422}{NACA TN 2502}, 1951.
+  \item{} Shortal, J. A. and Maggin, B., \href{https://ntrs.nasa.gov/api/citations/19930087879/downloads/19930087879.pdf}{NACA TN 1093}, 1946.
+  \item{} Polhamus, E. C., \href{https://ntrs.nasa.gov/api/citations/19670003842/downloads/19670003842.pdf}{NASA TN D-3767}, 1966.
+  \item{} Chambers, J. R. and Grafton, S. B., \href{https://ntrs.nasa.gov/api/citations/19780005068/downloads/19780005068.pdf}{NASA TM-74097}, 1977.
+  \item{} Nguyen, L. T., Ogburn, M. E., Gilbert, W. P. et al., \href{https://ntrs.nasa.gov/api/citations/19800005879/downloads/19800005879.pdf}{NASA TP-1538}, 1979.
+  \item{} Bowers, A. H., Pahle, J. W. et al., \href{https://ntrs.nasa.gov/api/citations/19970003009/downloads/19970003009.pdf}{NASA TM-4772}, 1996.
+  \item{} NASA TM-112360 (High-Alpha Technology Program); NACA RM L52D16 and NACA Report 1339 (pitch-up area criterion).
+  \item{} 14 CFR \href{https://www.law.cornell.edu/cfr/text/14/23.2110}{23.2110}, \href{https://www.law.cornell.edu/cfr/text/14/23.2150}{23.2150}, \href{https://www.law.cornell.edu/cfr/text/14/25.201}{25.201}, \href{https://www.law.cornell.edu/cfr/text/14/25.203}{25.203} (Legal Information Institute).
+\end{enumerate}
+
+\end{document}

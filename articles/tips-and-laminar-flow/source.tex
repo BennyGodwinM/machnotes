@@ -1,0 +1,1979 @@
+% !TeX program = xelatex
+% Source for the MachNotes article "tips-and-laminar-flow".
+% Generated from index.html: text and equations are carried over verbatim.
+% Brand: light mode. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Wordmark font: fonts/InstrumentSans-Bold.ttf in the repo (in Overleaf, upload it beside this file).
+\documentclass[11pt,fleqn]{article}
+\usepackage[letterpaper,margin=1.2in,bottom=1.1in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage{array,booktabs,longtable,caption,colortbl}
+\usepackage[normalem]{ulem}
+\usepackage{url,titlesec,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0C0E}
+\definecolor{muted}{HTML}{5B6068}
+\definecolor{hair}{HTML}{E3E5E9}
+\definecolor{accent}{HTML}{1F5FD0}
+\definecolor{amber}{HTML}{A85F00}
+
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\seriffont{IBMPlexSerif-Medium.otf}
+\setmonofont{IBMPlexMono-Regular.otf}[Scale=0.92]
+\IfFileExists{InstrumentSans-Bold.ttf}
+  {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[LetterSpace=-2.5]}
+  {\IfFileExists{../../fonts/InstrumentSans-Bold.ttf}
+    {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[Path=../../fonts/,LetterSpace=-2.5]}
+    {\newfontfamily\wordmarkfont{IBMPlexSans-Bold.otf}[LetterSpace=-2.5]}}
+% Math in IBM Plex Sans; Latin Modern Math supplies only the operators Plex lacks.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{IBMPlexSans-Italic.otf}[range={it/{Latin,latin,Greek,greek}}]
+\setmathfont{IBMPlexSans-Regular.otf}[range={up/{Latin,latin,Greek,greek,num}}]
+\setmathfont{latinmodern-math.otf}[range={"03D1,"1D717}] % vartheta, absent from Plex
+\setmathfont{IBMPlexSans-Regular.otf}[range={"002B,"003D,"00D7,"2212,"00B1,"2248,"2264,"2265}]
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}%
+  \setlength{\belowdisplayskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\AtBeginDocument{\renewcommand{\phi}{\varphi}\renewcommand{\epsilon}{\varepsilon}%
+  \renewcommand{\boldsymbol}[1]{\symbf{#1}}}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+\providecommand{\checkmark}{\ensuremath{\surd}}
+
+\color{ink}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+\setlength{\mathindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\newcommand{\labeltag}[1]{{\addfontfeatures{LetterSpace=8}\ttfamily\scriptsize\color{accent}\MakeUppercase{#1}}}
+\titleformat{\section}[display]{\seriffont\fontsize{16}{20}\selectfont\raggedright}
+  {{\ttfamily\scriptsize\color{accent}SECTION \thesection}}{2pt}{}
+  [\vspace{3pt}{\color{hair}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\bfseries\normalsize\raggedright}{\color{accent}\ttfamily\small\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{hair}\hrule height 0.5pt}\vskip 6pt}
+\fancyfoot[L]{{\wordmarkfont\small Benny}\quad{\ttfamily\scriptsize\color{muted}2026-11-28}}
+\fancyfoot[R]{\ttfamily\scriptsize\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+\captionsetup{font={small,color=muted},justification=raggedright,singlelinecheck=false}
+\arrayrulecolor{hair}
+\setlength{\heavyrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% operation caption above an equation step
+\newcommand{\step}[1]{\par\addvspace{4pt}{\small\color{muted}#1\par}\nopagebreak\vspace{-8pt}}
+\newcommand{\figlabel}[1]{{\ttfamily\small\color{accent}#1}}
+\newcommand{\placeholder}[1]{\par\addvspace{8pt}{\color{hair}\hrule height 0.5pt}\vspace{6pt}%
+  {\small\color{muted}#1\par}\vspace{6pt}{\color{hair}\hrule height 0.5pt}\addvspace{8pt}}
+
+\hypersetup{pdftitle={Tips and Laminar Flow},pdfauthor={Benny Godwin M}}
+\begin{document}
+
+{\ttfamily\scriptsize\color{accent}MACHNOTES\par}
+\vspace{6pt}
+{\raggedright\seriffont\fontsize{24}{29}\selectfont Tips and Laminar Flow\par}
+\vspace{14pt}
+{\wordmarkfont\fontsize{22}{24}\selectfont Benny\par}
+\vspace{3pt}
+{\color{accent}\rule{54pt}{1.2pt}\par}
+\vspace{6pt}
+{\ttfamily\scriptsize\color{muted}2026-11-28\par}
+\vspace{16pt}
+
+Two of the largest items in the cruise drag of a transport can each be reduced by treatment of a specific part of the wing. Vortex drag is treated at the tips, by an increase of span or by bending part of the span upward. Skin friction is treated at the leading edge and over the first half of the chord, by keeping the boundary layer laminar. Both methods offer large theoretical gains, and both impose penalties in structures, manufacturing and operations. This note considers the gains and the penalties together.
+
+\setcounter{section}{0}
+\section{Overview}
+
+A wind-tunnel model of a first-generation jet transport wing, fitted with small near-vertical surfaces at its tips, gave about 20 percent less induced drag near its design condition [TN D-8260]. A Boeing 757 with suction holes in the leading edge of one wing maintained laminar flow past 65 percent of the chord [Joslin \S{}6.6]. It is because of results such as these that both subjects are repeatedly considered in design. Such results are also easily misapplied. The first figure is a fraction of one drag component of one wing at one lift coefficient. The second was obtained with a glove on part of one wing, in a test in which the suction system required about a third of the predicted value.
+
+In this note each number is therefore stated together with its basis. The first half deals with span and tips: the quantities on which induced drag depends, the effect that a tip shape or a winglet can have on it, the structural penalty, and the basis on which a fair comparison may be made. The second half deals with the boundary layer: the reasons why a laminar layer is so valuable, the mechanisms that destroy it, the methods of maintaining it by shaping and suction, and the experience to be expected in service. The account closes with separation control and behaviour at low Reynolds number.
+
+Two companion notes cover neighbouring subjects, which are not repeated here at length. \href{https://bennygodwinm.github.io/machnotes/articles/drag-compressibility-and-reduction/}{Compressibility} summarises span, tip devices, riblets and the three laminar concepts as drag-reduction options, with airline retrofit data. \href{https://bennygodwinm.github.io/machnotes/articles/drag-configuration-and-placement/}{Configuration} compares complete lifting-system arrangements. The purpose of the present note is to examine the basis of those summaries in more detail.
+
+\subsection*{Nomenclature}
+
+\begin{description}
+  \item[{$A$}] aspect ratio, $b^2/S$ (written $A_w$ by Torenbeek)
+  \item[{$A_{eff}$}] effective aspect ratio with a tip surface
+  \item[{$b$}] wing span, ft
+  \item[{$C_{D0}$}] zero-lift drag coefficient
+  \item[{$C_{DF}$}] skin-friction drag coefficient
+  \item[{$C_{Di}$}] induced drag coefficient
+  \item[{$C_f$}] flat-plate skin-friction coefficient
+  \item[{$C_L$}] wing lift coefficient
+  \item[{$c$}] chord, ft
+  \item[{$c_l$}] section lift coefficient
+  \item[{$D_i$}] induced (vortex) drag, lbf
+  \item[{$e,\,e_v$}] Oswald factor; span efficiency factor
+  \item[{$h$}] tip surface height, biplane gap, or step height (stated each time)
+  \item[{$L$}] lift, lbf
+  \item[{$M$}] Mach number
+  \item[{$q$}] dynamic pressure, $\tfrac12\rho V^2$, lb/ft\ensuremath{^{2}}
+  \item[{$Re$}] Reynolds number on length or chord
+  \item[{$Re'$}] unit Reynolds number, per ft
+  \item[{$Re_\theta$}] Reynolds number on momentum thickness
+  \item[{$S$}] wing area, ft\ensuremath{^{2}}
+  \item[{$x_{tr}$}] transition station, fraction of chord
+  \item[{$\eta_c$}] spanwise centre of lift, fraction of semispan
+  \item[{$\Lambda$}] sweep angle (leading edge unless stated)
+  \item[{$\lambda_{lam}$}] laminar fraction used for weighting
+  \item[{$\sigma$}] biplane interference factor
+\end{description}
+
+Units are US customary. Metric source values are converted and marked.
+
+Bracketed keys point to the sources: R Raymer; N Nicolai and Carichner; T Torenbeek 2013; K Kundu; PG Pogosyan; S Sobester and Forrester; L Lennon; RK2 and RK3 Roskam Parts II and III. NASA and NACA reports are cited by number or author.
+
+\setcounter{section}{1}
+\section{Topic Map}
+
+The design of tips and of laminar flow forms part of the aerodynamic design of the wing. It takes place after first values of area, span and sweep have been chosen and before the loft is frozen. It is not independent of those choices. A span limit determines whether a winglet is worth considering. Leading-edge sweep and chord Reynolds number determine which laminar technique is possible at all. The two diagrams show the order in which these questions are considered here.
+
+\placeholder{Diagram (Penrose source: diagrams/tipsequence.trio.json)}
+
+\begin{enumerate}
+  \item{} Span limit
+  \item{} Load constraint
+  \item{} Tip shape
+  \item{} Tip device
+  \item{} Loads, flutter
+  \item{} Net trade
+\end{enumerate}
+
+A poor net trade loops back to the span limit and constraint.
+
+{\small\color{muted}\figlabel{Figure 1.} The order of questions for span and tip design in this note. The dashed return path is the usual case, because the structural penalty is the last quantity to be known.\par}
+
+\placeholder{Diagram (Penrose source: diagrams/laminar.trio.json)}
+
+\begin{enumerate}
+  \item{} Sweep, Reynolds
+  \item{} Instability type
+  \item{} NLF or suction
+  \item{} Surface limits
+  \item{} Contamination plan
+  \item{} Turbulent fallback
+\end{enumerate}
+
+If the turbulent case fails requirements, the concept is reconsidered.
+
+{\small\color{muted}\figlabel{Figure 2.} The order of questions for laminar flow. The last box is a check that the airplane still meets its requirements when laminar flow is lost.\par}
+
+Two practices are recommended throughout. First, the quantity held fixed should be stated before a gain is quoted: span, root bending moment, wing area, lift, or fuel load. Second, it should be stated what the percentage is a percentage \emph{of}: induced drag, wing lift-drag ratio, airplane drag, or block fuel. A figure given without both statements cannot be interpreted.
+
+\setcounter{section}{2}
+\section{Span and Induced Drag}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Induced drag is the drag associated with the production of lift by a wing of finite span. For a planar monoplane with elliptic chord and lift distribution it takes its textbook reference form, and real wings are compared with that reference by means of the span efficiency factor $e_v$ [T \S{}4.3.2, Eqs. 4.11, 4.12]:
+
+\[
+D_i=\frac{L^2}{\pi q b^2 e_v},\qquad C_{Di}=\frac{C_L^2}{\pi A e_v}
+\]
+
+The two forms are equivalent, but they tend to suggest different conclusions. The passage from one to the other is therefore shown with every step.
+
+Coefficient of the drag, with reference area $S$
+
+\[
+C_{Di}=\frac{D_i}{qS}
+\]
+
+Substitute the force relation
+
+\[
+C_{Di}=\frac{L^2}{\pi q b^2 e_v}\cdot\frac{1}{qS}=\frac{L^2}{\pi q^2 S b^2 e_v}
+\]
+
+Write the lift through its coefficient
+
+\[
+L=qSC_L\quad\Rightarrow\quad L^2=q^2S^2C_L^2
+\]
+
+Substitute and cancel $q^2$ and one $S$
+
+\[
+C_{Di}=\frac{q^2S^2C_L^2}{\pi q^2 S b^2 e_v}=\frac{S\,C_L^2}{\pi b^2 e_v}
+\]
+
+Use $A=b^2/S$, so that $S/b^2=1/A$
+
+\[
+C_{Di}=\frac{C_L^2}{\pi A e_v}
+\]
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+According to Torenbeek, induced drag is about 40 percent of the total drag of a long-range transport in cruise, and 80 to 90 percent in the critical take-off condition with one engine failed. In that condition a 1 percent reduction of induced drag allows almost 1 percent more take-off weight [T \S{}4.7.1]. A consideration of cruise aerodynamics alone therefore underestimates the value of span. For an airplane whose engines are sized by the engine-out climb, or whose derivative has grown heavier, an increase of span may be the least expensive remedy available.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+Two spans with the same $e_v$ are compared at fixed lift and dynamic pressure.
+
+Write the drag for each span and divide
+
+\[
+\frac{D_{i2}}{D_{i1}}=\frac{L^2/(\pi q b_2^2 e_v)}{L^2/(\pi q b_1^2 e_v)}
+\]
+
+Everything but the spans cancels
+
+\[
+\frac{D_{i2}}{D_{i1}}=\left(\frac{b_1}{b_2}\right)^2
+\]
+
+A 10 percent extension, $b_2=1.1\,b_1$
+
+\[
+\frac{D_{i2}}{D_{i1}}=\frac{1}{1.1^2}=\frac{1}{1.21}=0.826
+\]
+
+At fixed wing area the aspect ratio rises by the square of the span ratio
+
+\[
+\frac{A_2}{A_1}=\frac{b_2^2/S}{b_1^2/S}=1.1^2=1.21
+\]
+
+\textbf{Worked example.} The NASA Common Research Model is listed with a 192.8 ft span and an aspect ratio of 9.0 [Vassberg et al.]. Let the span be increased by 10 percent at the same area and lift. The span then becomes $192.8\times1.1=212.1$ ft and the aspect ratio about $9.0\times1.21=10.9$. Induced drag at the same $e_v$ is reduced by $1-0.826=17.4$ percent. It should be noted that this is a computed illustration and not a design proposal, and that no weight, trim or pitch-up penalty is included.
+
+The improvement in the minimum drag of the airplane is much smaller than the change in the induced part alone would suggest. For a 10 percent larger span at fixed area, Torenbeek gives 21 percent more aspect ratio, an Oswald factor 3.3 percent lower, a Reynolds number 10 percent lower, and a minimum drag at given weight roughly 7.5 percent lower, depending on aircraft type [T \S{}4.7.1]. The 7.5 percent may be recovered from his minimum-drag relation.
+
+Minimum drag at given weight [T Eq. 4.37]
+
+\[
+D_{min}=\frac{2W}{b}\sqrt{\frac{C_{f_{eq}}S_{wet}}{\pi e}}
+\]
+
+Change span and $e$; hold wetted area, and take the friction coefficient as unchanged for this check
+
+\[
+\frac{D_{min,2}}{D_{min,1}}=\frac{b_1}{b_2}\sqrt{\frac{e_1}{e_2}}
+\]
+
+Insert $b_2/b_1=1.1$ and $e_2/e_1=1-0.033=0.967$
+
+\[
+\begin{aligned}\frac{D_{min,2}}{D_{min,1}}&=\frac{1}{1.1}\sqrt{\frac{1}{0.967}}\\&=0.9091\times1.0169\\&=0.925\end{aligned}
+\]
+
+The reduction is 7.5 percent, in agreement with the quoted value. The small rise in friction coefficient that accompanies the shorter chord has been neglected in this check.
+
+The same increase of span also carries a structural penalty. If the shape of the spanwise loading is retained and the lift is unchanged, the centre of lift on each semispan remains at the same fraction of the semispan. The bending moment at the root therefore increases in direct proportion to the span.
+
+Each semispan carries half the lift, acting at $\eta_c$ of the semispan $b/2$
+
+\[
+M_{root}=\frac{L}{2}\cdot\eta_c\,\frac{b}{2}=\frac{L\,b\,\eta_c}{4}
+\]
+
+Hold $L$ and $\eta_c$ and take the ratio of two spans
+
+\[
+\frac{M_{root,2}}{M_{root,1}}=\frac{b_2}{b_1}
+\]
+
+Only the air load about the aircraft centreline is counted here, with no inertia relief and no tip-surface forces. The result is nevertheless sufficient to show the nature of the trade: induced drag decreases as the inverse square of span, whereas the root moment increases linearly with span.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 3.} Induced drag from T Eq. 4.12 and root bending moment from the statics above, at fixed lift, dynamic pressure, $e_v$ and load shape. The span ratio is a chosen input. Neither curve includes weight, parasite drag or aeroelastic effects.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Aspect ratio sets induced drag." At given lift and speed induced drag is determined by span, as the force form shows. Aspect ratio may be used in place of span only when the wing area is held fixed [R \S{}4.3]. A reduction of area that raises the aspect ratio at the same span leaves $D_i$ unchanged.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Real wings do not have elliptic loading. The departure from the elliptic case is measured by the factor $e_v$, which depends on the spanwise position at which the lift is carried.
+\end{quote}
+
+\setcounter{section}{3}
+\section{Span Loading}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The span efficiency factor $e_v$ relates the induced drag of a lifting system to that of an elliptically loaded planar monoplane of the same span and lift. Torenbeek gives an expression for it in terms of the spanwise centre of lift $\eta_c$ of a half wing [T \S{}4.3.2, Eq. 4.13]:
+
+\[
+e_v=\left[4.5(\pi\eta_c)^2-12\,\pi\eta_c+9\right]^{-1}
+\]
+
+An elliptic load has its centre at $\eta_c=4/(3\pi)\approx0.424$, so that $\pi\eta_c=4/3$.
+
+Put $x=\pi\eta_c$ and evaluate the bracket at $x=4/3$
+
+\[
+4.5\left(\tfrac{16}{9}\right)-12\left(\tfrac43\right)+9=8-16+9=1
+\]
+
+Check that this is the largest possible $e_v$: differentiate the bracket
+
+\[
+\frac{d}{dx}\left(4.5x^2-12x+9\right)=9x-12
+\]
+
+It vanishes at the elliptic centroid, and the second derivative $9$ is positive, so the bracket is least there
+
+\[
+x=\frac{12}{9}=\frac43,\qquad e_{v,max}=1
+\]
+
+A centroid inboard of elliptic, chosen as $x=1.2$
+
+\[
+\begin{aligned}e_v&=\left[4.5(1.44)-14.4+9\right]^{-1}\\&=\frac{1}{1.08}=0.926\end{aligned}
+\]
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Torenbeek's worked cases show how the installation of other components reduces the value from the ideal. A clean trapezoidal wing has a value close to 1, and the losses due to the fuselage and engines are larger than that due to the planform [T Fig. 4.4].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.749\linewidth-2\tabcolsep\relax}L{\dimexpr 0.241\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 1.} Span efficiency factor for several cases [T Fig. 4.4].}\\
+\toprule
+Case & $e_v$ \\
+\midrule
+\endhead
+Elliptical loading & 1.000 \\
+Trapezoidal wing & 0.976 \\
+With fuselage interference & 0.948 \\
+Fuselage plus engine interference & 0.884 \\
+Fuselage-mounted engines & 0.925 \\
+\bottomrule
+\end{longtable}
+}
+
+For first estimates Raymer offers instead two curve fits to data for real aircraft for the Oswald factor, one for straight wings and one for leading-edge sweep above 30 deg, with linear interpolation between them [R \S{}12.6, Eqs. 12.48, 12.49]:
+
+\[
+e=1.78\left(1-0.045A^{0.68}\right)-0.64
+\]
+
+\[
+\begin{aligned}e={}&4.61\left(1-0.045A^{0.68}\right)\\&\times(\cos\Lambda_{LE})^{0.15}-3.1\end{aligned}
+\]
+
+He cautions that these relations apply to normal aspect ratios and sweeps and not to sailplanes. It should also be noted that the Oswald factor is a different quantity from $e_v$, because it includes the part of the parasite drag that varies with lift [T \S{}4.4.1].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The centroid relation is useful for more than the evaluation of a given loading. It also expresses the structural trade in a simple form. If the lift is moved inboard, its moment arm is shortened, so that the span may be increased for the same root bending moment. From the statics of Section 3, the product $b\,\eta_c$ is then constant.
+
+Start from an elliptic wing, $x_1=4/3$, $e_{v1}=1$. Keep $L$ and the root moment; move the centroid to $x_2=x$
+
+\[
+\frac{b_2}{b_1}=\frac{\eta_{c1}}{\eta_{c2}}=\frac{4/3}{x}
+\]
+
+Induced drag ratio, now with both span and efficiency changing
+
+\[
+\frac{D_{i2}}{D_{i1}}=\frac{1}{e_{v2}}\left(\frac{b_1}{b_2}\right)^2
+\]
+
+Substitute $1/e_{v2}$ and the span ratio; $\left(\tfrac34\right)^2=\tfrac9{16}$
+
+\[
+\frac{D_{i2}}{D_{i1}}=\tfrac{9}{16}\,x^2\left(4.5x^2-12x+9\right)
+\]
+
+Case: 15 percent more span, $x=1.333/1.15=1.159$
+
+\[
+\begin{aligned}4.5x^2-12x+9&=1.136\\ \frac{D_{i2}}{D_{i1}}&=\frac{1.136}{1.15^2}=0.859\end{aligned}
+\]
+
+Differentiate the ratio to see where it stops improving
+
+\[
+\begin{aligned}\frac{d}{dx}&\left[4.5x^4-12x^3+9x^2\right]\\&=18x^3-36x^2+18x\\&=18x\,(x-1)^2\end{aligned}
+\]
+
+The derivative is never negative for positive $x$, so that the ratio continues to decrease as the centroid is moved inboard. It is, however, flat in the neighbourhood of $x=1$, where the span is a third larger than that of the elliptic wing. This result may be compared with a primary source, with which it agrees closely. R. T. Jones solved the problem of minimum induced drag with lift and root bending moment given and span free, and found 15 percent less induced drag with 15 percent more span than the elliptic wing, with no significant further reduction between 15 and 50 percent extra span [NACA TN 2249]. The centroid expression gives 14 percent at the same span. The agreement is a check made for this note, not a claim found in either source, and the range of validity of Eq. 4.13 far from elliptic loading is not stated in the passage used.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 4.} Green: $e_v$ from T Eq. 4.13. Blue: induced drag relative to the elliptic wing when the span is adjusted to keep the same root bending moment, from the derivation above. The dashed vertical line is elliptic loading. The centroid is a chosen input.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Oswald $e$ is always between 0.9 and 1.0." Quoted ranges differ because the quantities to which they refer differ. Raymer gives 0.7 to 0.85 as typical [R \S{}12.6], Torenbeek 0.75 for turboprops to 0.85 for jetliners, trimmed [T \S{}4.4.1], Kundu 0.85 to 0.98 [K \S{}3.14], and Sobester 0.85 to 0.95 [S Ch. 8]. The factor meant, and the airplane condition to which it applies, should be stated.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} From the point of view of drag, the span should be increased. Before any tip shape is considered, the factors that prevent a simple increase of span should be established.
+\end{quote}
+
+\setcounter{section}{4}
+\section{Limits on Span}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A span limit is any consideration that prevents the wing from being made as long as the induced drag relation would favour. Some limits are soft, in the sense that the weight increases until the gain has been absorbed. Others are hard, such as the width of a parking stand.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.210\linewidth-2\tabcolsep\relax}L{\dimexpr 0.551\linewidth-2\tabcolsep\relax}L{\dimexpr 0.230\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 2.} Limits on span, as each source states them.}\\
+\toprule
+Limit & Statement & Source \\
+\midrule
+\endhead
+Structure & Wing structural weight is even more sensitive to span than induced drag is, so the trade is a multidisciplinary optimisation & T \S{}4.7.1 \\
+Airport box & An upper limit such as the 80 m box (converted: 262 ft) may be a key constraint for large transports & T \S{}4.7.1 \\
+Gate space & Winglets may stand in for physical span where investment in gates is too high & RK3 \S{}4.1.17 \\
+Wing volume & At a fixed wing volume there is an aspect ratio for greatest $L/D$; for Torenbeek's all-wing example it is only about 8 & T \S{}5.3.2, Eq. 5.18 \\
+Definition of span & A winglet is aerodynamically a folded-up part of the wing, but airport space is set by the tip-to-tip width & S \S{}8.1 \\
+Folding tips & Proposed in several high-capacity studies; those foreseen during design of the 777 found no favour with airlines & T \S{}4.7.1 footnote \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The wing-volume result requires some comment, because it is contrary to the common assumption that a higher aspect ratio is always beneficial. If the aspect ratio is raised at fixed volume, the area must increase in order to retain the volume, and this adds wetted area and profile drag [T \S{}5.3.2]. For a flying wing that must contain its payload, the gain in induced drag is soon offset by the increase in friction drag.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The binding limit should be established and recorded first, because it determines which question is being asked. If the span is free and weight is the concern, the question is how a tip extension and a winglet compare at equal structural cost. If the span is capped, an extension is not available at all, and the only question is whether the benefit of the winglet exceeds its own drag and weight penalties. For a new version of an existing airplane that must carry more weight, Raymer regards winglets as especially useful, since the span loading has increased and the addition of span is difficult and expensive [R \S{}7.8].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The span and aspect ratio of an aircraft are quoted without a statement of how the span was measured. With winglets, folding tips or wing bending in flight, the aerodynamic span, the geometric span and the parked width can all differ [S \S{}8.1].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Where the span is limited, the next least expensive means of improvement is the shape of the extreme end of the wing.
+\end{quote}
+
+\setcounter{section}{5}
+\section{Tip Shapes}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The tip shape is the form of the outermost portion of the wing, as seen both from the front and in plan view. Its importance follows from the nature of the local flow. The pressure is higher below the wing than above it, and at the end of the span there is no surface to separate the two regions. Air therefore flows around the tip from the lower surface to the upper. This reduces the pressure difference, and hence the lift, near the tip, and the flow so displaced rolls up into the trailing vortices that induce a downwash on the wing [R \S{}4.3, Fig. 4.18].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 5.} Front view of the flow around the tips of a lifting wing. Original sketch of the idea in R Fig. 4.18; not to scale.\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Every tip treatment acts on this flow. Some treatments make it more difficult for the air to pass around the tip, some move the position at which the vortex leaves the wing, and some do both. The least expensive of them require only care in the definition of the loft, and they should therefore be fully exploited before a separate surface is added.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 6.} Four tip shapes seen nose-on, after the idea of R Fig. 4.29. Original drawing; proportions are exaggerated.\par}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.097\linewidth-2\tabcolsep\relax}L{\dimexpr 0.447\linewidth-2\tabcolsep\relax}L{\dimexpr 0.447\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 3.} Simple tip shapes [R \S{}4.3].}\\
+\toprule
+Shape & Geometry & Effect stated \\
+\midrule
+\endhead
+Rounded & Smooth radius nose-on & Eases the flow around the tip; looks streamlined but is a poor shape for subsonic lift and drag \\
+Sharp & Surfaces meet in an edge & Resists the flow around the tip, raising lift and reducing induced drag; most newer low-drag tips use some sharp edge \\
+Cut-off & Flat end face & Even this beats a rounded tip, because of the sharp edges where the surfaces end \\
+Hoerner & Upper surface carried to the tip; lower surface undercut at about 30 deg to the horizontal, sometimes concave & Widely used low-drag form; the upper surface is left alone because it produces about two thirds of the lift \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+Beyond the simple shapes, the choice depends on the speed regime and on what the structure can accept.
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.226\linewidth-2\tabcolsep\relax}L{\dimexpr 0.343\linewidth-2\tabcolsep\relax}L{\dimexpr 0.334\linewidth-2\tabcolsep\relax}L{\dimexpr 0.086\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 4.} Further tip treatments.}\\
+\toprule
+Tip & Effect stated & Cost or condition & Source \\
+\midrule
+\endhead
+Drooped or upswept & Curved down or up to trap the air; raises lift and cuts drag by raising the effective span without raising the actual span & A little more wetted area, weight and torsion load; can flutter if carelessly designed & R \S{}4.3 \\
+Aft-swept & The tip vortex forms about at the tip trailing edge, so a wider trailing-edge span tends to lower drag & Higher wing torsion loads & R \S{}4.3 \\
+Cut-off, forward-swept (supersonic) & Cut at the Mach-cone angle, since area inside the tip cone contributes less lift; less torsion, helps with flutter & Used on the wings and horizontal tails of the F-15 & R \S{}4.3 \\
+Narrow, Schuemann or sheared (model aircraft) & A narrow tip lowers tip losses, and a modified tip outline brings the loading nearer elliptic & Narrow chord, low Reynolds number: risk of the tip stalling close to the ground & L Ch. 5 \\
+\bottomrule
+\end{longtable}
+}
+
+For the drooped, upswept and swept tips the source gives a direction of effect but no drag increment, and none is therefore offered here. Where a numerical value is required, it must be obtained by analysis or test of the particular wing.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A rounded tip is the streamlined, low-drag choice." Raymer states the opposite for subsonic wings: rounding assists the air in passing around the end, which is precisely the effect that is not wanted [R \S{}4.3].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The shaping of the end of the wing is the first step. The next step is the addition of a surface at the tip, either a flat plate or a small wing.
+\end{quote}
+
+\setcounter{section}{6}
+\section{Winglets}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+An end plate is a flat surface at the tip that obstructs the flow around it. A winglet is a small wing, cambered and set at incidence, mounted at the tip. This distinction is fundamental to the subject. Whitcomb observed that earlier end-plate experiments had overlooked the requirement that the vertical surface must produce a substantial side force, efficiently, in order to reduce the inflow above the tip. A flat plate of low aspect ratio is not an efficient lifting surface, and near cruise lift its own viscous drag was nearly as large as the induced drag that it saved [TN D-8260].
+
+\setcounter{subsection}{1}
+\subsection{Mechanism}
+
+Above the wing tip the flow has an inward component, toward the root, because of the air passing around the tip from below. A winglet mounted in this flow therefore meets a stream that is angled inward. Its lift, which is an inward side force, is perpendicular to the local stream, and is consequently tilted forward so that it has a component in the direction of flight. This component acts as a negative drag [R \S{}4.3, \S{}7.8; T \S{}10.8.4].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 7.} Plan view of the forces on a winglet section, flight toward the left. The inflow angle is greatly exaggerated. Original diagram.\par}
+
+A second explanation leads to the same conclusion. Like any lifting surface, the winglet produces a downwash behind it. Because the surface is upright, this downwash is directed outward, and it displaces the tip vortices farther apart. In the far field the effective span depends on the spacing of those vortices, so that the wing behaves as if its span were larger [R \S{}4.3, \S{}7.8]. Flow surveys cited by Whitcomb showed a vertical spreading of the tip vortex just downstream of the tip, so that, he remarks, the surfaces could be called vortex diffusers [TN D-8260]. The winglet also acts to some extent as an end plate, allowing the wing to carry more lift near the tip [R \S{}7.8].
+
+\setcounter{subsection}{2}
+\subsection{Effective Aspect Ratio}
+
+For conceptual design Raymer replaces the geometric aspect ratio in the methods for lift and induced drag with an effective aspect ratio [R \S{}12.4, Eqs. 12.10, 12.11]:
+
+\[
+\text{end plate:}\quad A_{eff}=A\left(1+1.9\,\frac hb\right)
+\]
+
+\[
+\text{winglet:}\quad A_{eff}=A\left(1+\frac hb\right)^2
+\]
+
+Here $h$ is the height of the end plate or winglet. The winglet form applies to a typical modern design. An expert design may justify a value of $h/b$ 25 percent higher, whereas a poor design, little better than a fin bolted to the tip, may provide no benefit at all [R \S{}12.4].
+
+Winglet height one tenth of span, $h/b=0.1$
+
+\[
+\frac{A_{eff}}{A}=(1.1)^2=1.21
+\]
+
+The same height as an end plate
+
+\[
+\frac{A_{eff}}{A}=1+1.9(0.1)=1.19
+\]
+
+Expert winglet, $h/b$ term raised by 25 percent
+
+\[
+\frac{A_{eff}}{A}=(1+1.25\times0.1)^2=1.266
+\]
+
+At fixed $C_L$ and unchanged efficiency factor, induced drag goes as the inverse of $A_{eff}$
+
+\[
+\begin{aligned}\frac{C_{Di,w}}{C_{Di}}&=\frac{C_L^2/(\pi A_{eff}e)}{C_L^2/(\pi Ae)}\\&=\frac{A}{A_{eff}}\end{aligned}
+\]
+
+For the $h/b=0.1$ winglet
+
+\[
+\frac{A}{A_{eff}}=\frac{1}{1.21}=0.826
+\]
+
+When applied to the aspect ratio 9.0 of the Common Research Model, the $h/b=0.1$ winglet gives an effective value of $9.0\times1.21=10.9$, the same number as is obtained with the 10 percent span increase of Section 3. This equality is a property of the formula and should not be regarded as a measured result. It should also be noted that the end plate and winglet expressions are rules for $A_{eff}$ only; they give no information on the added parasite drag or weight.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 8.} Effective aspect ratio ratios from R Eqs. 12.10 and 12.11, with the 25 percent "expert" allowance. Height and aspect ratio are chosen inputs. The induced drag readout holds $C_L$ and the efficiency factor.\par}
+
+Raymer's two chapters contain other statements that are not entirely consistent with these formulas. An end-plated wing is said to gain only about 80 percent of the span increase that would be suggested by adding the plate height to the span, and a well designed winglet is said to be capable of giving up to double the effective span increase obtained by adding the winglet height to the span [R \S{}4.3]. These should be read as the author's rules of thumb; see also Section 25.
+
+\setcounter{subsection}{3}
+\subsection{Geometry}
+
+Whitcomb's classic arrangement has a large upper surface placed toward the rear of the tip and, optionally, a small lower surface placed toward the front. Raymer summarises the design guidance as follows [R \S{}7.8, Fig. 7.34].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.191\linewidth-2\tabcolsep\relax}L{\dimexpr 0.559\linewidth-2\tabcolsep\relax}L{\dimexpr 0.240\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 5.} Winglet geometry guidance [R \S{}7.8, Fig. 7.34 after NASA N76-26163; TN D-8260].}\\
+\toprule
+Parameter & Guidance & Source \\
+\midrule
+\endhead
+Height & At least the wing tip chord; taller is better, the drag reduction being roughly proportional to height & R \S{}7.8 \\
+Chordwise start & The upper winglet begins where the tip airfoil is thickest & R \S{}7.8 \\
+Sweep & About that of the wing; the classic figure shows 38 deg at the leading edge & R \S{}7.8, Fig. 7.34 \\
+Cant & The figure shows 15 deg. Whitcomb's design study favoured a small outward cant, which also eases the flow at the winglet root at supercritical conditions & R Fig. 7.34; TN D-8260 \\
+Camber & Greater than the wing's, to guarantee enough side force & R \S{}7.8; TN D-8260 \\
+Incidence & 4 deg leading edge out. The upper winglet is generally toed out because the inflow angle exceeds the angle of attack it needs; the value is best found by experiment & R \S{}7.8; TN D-8260 \\
+Twist & Usually none, because the inflow falls off with height and supplies about the twist needed & TN D-8260 \\
+Thickness & About 8 percent, as low as weight and low-speed stall allow & R \S{}7.8; TN D-8260 \\
+Lower surface & Contributes less and can scrape the ground in a rolled attitude, so it is often omitted; if fitted, 7 deg incidence at its root and 11 deg at its tip & R \S{}7.8 \\
+Junction & A smooth curve from wing to winglet, seen from the front, reduces drag further; a sharp corner adds interference drag & R \S{}7.8; S \S{}9.3.2 \\
+\bottomrule
+\end{longtable}
+}
+
+Two points from the tunnel report should be considered in any sizing study. First, the winglet was designed according to supercritical wing principles, so that it would not carry a strong shock and would not separate before the wing, including at low speed with the stall control devices extended. Second, the best measured result was obtained with winglet loads about two thirds, and added wing loads about half, of those that inviscid theory gives as optimum [TN D-8260]. Loading the winglet to the theoretical optimum therefore does not give the least real drag.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A winglet is a fence at the tip." In the absence of a side force there is no winglet effect [R \S{}7.8]. The winglet is a lifting surface and requires camber, incidence and a section designed for its own Mach number.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The geometry having been described, it remains to consider what has been measured, and for which quantity.
+\end{quote}
+
+\setcounter{section}{7}
+\section{Measured Gains}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Published winglet benefits range from about 1 percent to 20 percent. This wide range suggests disagreement, but it is due mainly to differences in the quantity quoted.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.229\linewidth-2\tabcolsep\relax}L{\dimexpr 0.461\linewidth-2\tabcolsep\relax}L{\dimexpr 0.300\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 6.} Published winglet and tip-device claims. Each row is a different quantity on a different basis.}\\
+\toprule
+Source & Statement & Quantity \\
+\midrule
+\endhead
+Raymer \S{}4.3 & Can raise lift-to-drag ratio by up to 20 percent & $L/D$, upper bound \\
+Whitcomb, TN D-8260 & About 20 percent less induced drag; wing $L/D$ up about 9 percent & Tunnel, one wing, Mach 0.78, $C_L$ near 0.44 \\
+Torenbeek \S{}\S{}1.6, 2.4.1 & Winglets and sheared tips cut induced drag by up to 15 percent; winglets raise the Oswald factor 5 to 10 percent & Induced drag; $e$ \\
+Torenbeek \S{}10.8.4 & Vortex drag down 10 to 15 percent; total cruise drag on several airliners down 3.5 to 4.5 percent with winglet heights of 12 to 16 percent of semispan, against 5.5 percent for 10 percent more span with sheared tips & Vortex and total drag \\
+Kundu \S{}3.20 & About 1 percent less induced drag may be possible with a careful design & Induced drag \\
+Kundu, later summary & Some manufacturers claim up to 5 percent of induced drag, about 1.5 percent of total & Induced and total drag \\
+Pogosyan, wing tip devices & Raise $L/D$ and fuel efficiency by 3.5 to 5.5 percent & $L/D$, fuel \\
+Sobester \S{}8.1 & Tip devices promise drag reductions of 3 to 6 percent & Drag \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The two principal primary tests are described here together with their conditions. Whitcomb's was a tunnel test on a representative first-generation, narrow-body jet transport wing. In the flight programme winglets were fitted to a KC-135 tanker [Montoya, KC-135 flight results].
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.196\linewidth-2\tabcolsep\relax}L{\dimexpr 0.356\linewidth-2\tabcolsep\relax}L{\dimexpr 0.345\linewidth-2\tabcolsep\relax}L{\dimexpr 0.093\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 7.} Winglet test results with their conditions.}\\
+\toprule
+Quantity & Result & Condition & Source \\
+\midrule
+\endhead
+Induced drag, tunnel & About 20 percent lower & Mach 0.78, wing $C_L$ about 0.44 & TN D-8260 \\
+Wing $L/D$, winglets & About 9 percent higher & Same & TN D-8260 \\
+Wing $L/D$, tip extension & About 4 percent higher & Same; extension raised the root bending moment about as much as the winglets did & TN D-8260 \\
+Pitching moment & Smaller nose-down increment than with the extension & Same wing & TN D-8260 \\
+Lower winglet & Little effect on $L/D$ near design; helps at higher lift and softens the pitch break & Judged marginal overall & TN D-8260 \\
+Upper winglet incidence & 4 deg toe-out chosen; less toe-out raised drag and loads & Mach 0.78, $C_L$ 0.48 & TN D-8260 \\
+Cruise $L/D$, KC-135 prediction & 8 percent higher & Design case & Montoya \\
+Total drag, KC-135 flight & 7 percent lower, confirming the tunnel prediction & Cruise; 15 deg cant, 4 deg toe-out; design point Mach 0.78, $C_L$ 0.42 & Montoya \\
+KC-135 winglet geometry & Height 9.28 ft, tip chord 1.97 ft, leading-edge sweep 38 deg, 8 percent thick & Converted from 2.83 m and 0.60 m & Montoya \\
+\bottomrule
+\end{longtable}
+}
+
+At lift coefficients above the design value the improvement measured in the tunnel became smaller, because a strong shock formed near the junction of winglet and wing and the boundary layer began to separate [TN D-8260]. Torenbeek identifies the same hazards: the parasite drag of the winglet itself, interference at the junction, and possible shocks there, which blending is intended to reduce [T \S{}10.8.4].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+A figure expressed in induced drag may be compared with one expressed in total drag if it is multiplied by the induced share of the total and the drag added by the device is then subtracted.
+
+Split total drag into induced and other parts
+
+\[
+D=D_i+D_{other},\qquad f=\frac{D_i}{D}
+\]
+
+Induced drag falls by the fraction $r$; the device adds $\Delta D_p$ of its own
+
+\[
+D_{new}=(1-r)D_i+D_{other}+\Delta D_p
+\]
+
+Subtract from $D$ and divide by $D$, with $p=\Delta D_p/D$
+
+\[
+\frac{D-D_{new}}{D}=\frac{rD_i-\Delta D_p}{D}=rf-p
+\]
+
+Lift unchanged, so the gain in $L/D$ follows from the drag ratio $1-n$, with $n=rf-p$
+
+\[
+\frac{(L/D)_{new}}{L/D}-1=\frac{1}{1-n}-1=\frac{n}{1-n}
+\]
+
+Case: $r=0.20$, $f=0.40$ (cruise share, T \S{}4.7.1), no penalty yet
+
+\[
+n=0.20\times0.40=0.08
+\]
+
+The upper limit for the airplane is then 8 percent of cruise drag before any parasite penalty. This is reasonably consistent with the 7 percent flight figure, being somewhat above it, although the KC-135 data and Torenbeek's cruise share do not refer to the same airplane. Kundu's pair of figures, 5 percent of induced and about 1.5 percent of total drag, implies an induced share of $1.5/5=0.30$.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 9.} Net airplane drag saving $rf-p$ against induced share. All three inputs are chosen values; the added drag in particular is not taken from any test.\par}
+
+The savings measured in service, expressed in fuel, are smaller again: the companion note \href{https://bennygodwinm.github.io/machnotes/articles/drag-compressibility-and-reduction/}{Compressibility} tabulates airline retrofit block-fuel savings and added weight from a National Academies study.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The 20 percent and 9 percent results for one tunnel wing are applied to another airplane. Whitcomb notes that the gains would be significantly less for a wing whose centre of lift sat further inboard, because the basic wing tested had an approximately elliptic load [TN D-8260]. Raymer adds that an efficient wing of high aspect ratio may obtain little or no benefit, and that the largest gain is obtained by a wing below optimum aspect ratio or one carrying more weight than first intended [R \S{}4.3, \S{}12.4].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The drag saving represents only the benefit. The penalties in mass, loads, flutter and off-design behaviour must also be considered.
+\end{quote}
+
+\setcounter{section}{8}
+\section{Winglet Costs}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A winglet is a lifting surface mounted far outboard on the wing, often behind the elastic axis, where both its air load and its mass act with long arms. Its penalties are of three kinds: structural, aeroelastic and aerodynamic.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The first warning given by Raymer concerns the mass added behind the elastic axis, which can aggravate flutter. A detailed aeroelastic analysis is required, and any stiffening found necessary adds weight that reduces the net benefit [R \S{}4.3, \S{}7.8]. Pogosyan describes the same sequence of effects: wing tip devices move the mass of the wing aft and lower the flutter limit, so that the wing loading must be reduced; the wing mass increases; and lateral stability is somewhat degraded, which restricts the crosswind for landing [PG, wing tip devices].
+
+\setcounter{subsection}{2}
+\subsection{Loads in Flight}
+
+The KC-135 programme measured the structural penalty directly for three combinations of cant and incidence. Incidence is here negative for toe-out [Montoya].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.250\linewidth-2\tabcolsep\relax}L{\dimexpr 0.314\linewidth-2\tabcolsep\relax}L{\dimexpr 0.426\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 8.} KC-135 winglet flight findings [Montoya, KC-135 flight results].}\\
+\toprule
+Configuration (cant / incidence) & Drag & Loads and aeroelasticity \\
+\midrule
+\endhead
+15 deg / \ensuremath{-}4 deg (design) & 7 percent total drag reduction at cruise, as predicted & 1 g bending load at an outboard wing station 32 percent above the basic wing; average root bending stress only 2.5 percent above basic; buffet onset little changed \\
+15 deg / \ensuremath{-}2 deg & Essentially the same reduction as the design setting & Flight loads about 30 percent higher than the design setting (about 34 percent for the 1 g load at the winglet junction); outboard wing station 50 percent above basic \\
+0 deg / \ensuremath{-}4 deg & Only a slight reduction & A decrease in flutter speed, the one result that analysis had not predicted \\
+\bottomrule
+\end{longtable}
+}
+
+The middle row of the table is instructive: a change of two degrees in incidence produced no further drag reduction and a large increase in load. It is the flight counterpart of the TP-1020 result in Section 10, that toe angle exchanges small changes in efficiency for larger changes in bending moment.
+
+\setcounter{subsection}{3}
+\subsection{Weight and Off-Design Penalties}
+
+In Kundu's wing weight relation a winglet of standard size appears as a multiplying factor of 1.002 [K Eq. 8.20 and text]. This is a statistical accounting factor, small by construction, and it is not a substitute for a loads and flutter analysis of a particular retrofit. TP-1020 makes the same distinction: root bending moment is a valid index of the structural effect on a completely new wing, but the problems of retrofitting an existing wing can be resolved only by detailed analysis of that structure [TP-1020].
+
+Aerodynamically, the twist and camber of the winglet are correct for one flight condition only. At other speeds the winglet is less beneficial and can add drag [R \S{}4.3]. The added wetted area and junction interference are penalties at every condition [S \S{}9.3.2; T \S{}10.8.4].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The 2.5 percent root stress figure is read as "winglets hardly load the wing". The same airplane showed 32 percent more bending load outboard. The loads at the root and the loads on the outer wing are different design cases.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Both the benefit and the cost having been described, the proper question is a comparative one: is a winglet preferable to an equivalent expenditure on span?
+\end{quote}
+
+\setcounter{section}{9}
+\section{Winglet or Extension}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A comparison between a winglet and a planar tip extension is defined only when the structural quantity held equal has been stated. Two choices are common in the literature. In the first the bending moment at the wing root is held equal. In the second the bending moment integrated along the span, a rough indicator of the weight of bending material, is held equal [TN D-8260; TP-1020; Kroo et al. 1996].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The result of the comparison depends on this choice. At equal root bending moment, Whitcomb's winglets improved $L/D$ more than twice as much as the extension did, and the NASA parametric study that followed found the winglet to be superior across a wide range of wings [TN D-8260; TP-1020]. At equal integrated bending moment, Kroo and co-authors report that R. T. Jones showed winglets to give about as much drag saving as planar extensions, and that newer analyses with more realistic weight estimates reached similar results with a much less broad optimum [Kroo et al. 1996]. Whitcomb himself noted that winglets raise the outboard bending moments somewhat more than his extension did, while remarking that industry studies had found such differences to have a small effect on wing weight [TN D-8260].
+
+\setcounter{subsection}{2}
+\subsection{Parametric Findings}
+
+The theoretical study of Heyson, Riebe and Fulton provides the most useful single list of the factors that control the outcome. Its conclusions, condensed and reworded, are as follows [TP-1020].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.094\linewidth-2\tabcolsep\relax}L{\dimexpr 0.284\linewidth-2\tabcolsep\relax}L{\dimexpr 0.612\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 9.} Conclusions of NASA TP-1020, paraphrased.}\\
+\toprule
+No. & Variable & Finding \\
+\midrule
+\endhead
+1 & Equal root bending moment & The winglet gives the larger gain in induced efficiency \\
+2 & Winglet toe angle & A small percentage of efficiency gain can be traded for a larger percentage cut in the root moment increment \\
+3 & Tip loading & The gain is greatest, absolutely and relative to an extension, for wings heavily loaded near the tip; best of all for a wing designed to carry the winglet \\
+4 & Washout & Diminishes the benefit of both devices; washout well above current practice can make either one lose efficiency \\
+5 & Lift coefficient & With washout, the winglet gain grows with $C_L$, which should help take-off, second-segment climb and landing \\
+6 & Winglet length & Efficiency and root moment both rise with length, the moment faster, neither in proportion; the best length is a structural trade \\
+7 & Cant & Both rise as the winglet is canted outward; the advantage over an extension is greatest near vertical; the best angle is a compromise with junction drag \\
+8 & Weight index & Root bending moment is essentially proportional to the minimum bending material for a new wing; retrofits need their own structural analysis \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{3}
+\subsection{Method}
+
+Torenbeek concludes that the question of whether winglets should be fitted cannot be answered in general. One parametric study that he cites found a better winglet for almost every tip extension at equal root moment; another found more modest advantages. Each configuration has to be examined for net drag, bending moment, weight and manufacturing cost. Winglets that are designed into a wing are widely accepted as beneficial, whereas winglets fitted as add-ons can be harmful [T \S{}10.8.4]. Raymer's advice for an all-new wing is that an increase of aspect ratio is usually, though not always, the better solution, so that a trade study should be made during conceptual design [R \S{}4.3]. Roskam likewise holds that for a new wing a higher aspect ratio is preferable on grounds of weight to a lower one with winglets, while for an existing wing winglets are the lighter means of obtaining the improvement [RK3 \S{}4.1.6, \S{}4.1.17].
+
+\begin{enumerate}
+  \item{} State the limit that applies: free span, capped span, or an existing structure.
+  \item{} State the quantity held equal: root moment, integrated moment, or wing weight from a structural model.
+  \item{} Compare the net drag, including the parasite and interference drag of the device, at the cruise \emph{and} climb conditions.
+  \item{} Include weight, flutter, gate width and cost in the same objective as the drag.
+\end{enumerate}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Winglets beat span extensions." This statement is true of the equal-root-moment studies and not of the equal-integrated-moment result. If the constraint is not stated, it cannot be regarded as a finding.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} A winglet may be regarded as a folded part of the span. Other arrangements of lifting surfaces in the front view are possible, some of which are closed.
+\end{quote}
+
+\setcounter{section}{10}
+\section{Nonplanar Systems}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A nonplanar system sheds a trailing vortex sheet that is not flat as seen from behind. Its span efficiency, referred to a planar elliptic wing of the same projected span and lift, can exceed one. Torenbeek attributes the high values to the movement of vortical flow away from the middle of the span [T \S{}4.7.3].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Kroo and co-authors computed the minimum induced drag of a family of shapes, each permitted a vertical extent of 20 percent of span, with equal projected span and total lift and each assumed optimally twisted [Kroo et al. 1996]. Torenbeek's comparison figure carries the same values under slightly different names, and adds two more [T Fig. 6.1].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.752\linewidth-2\tabcolsep\relax}L{\dimexpr 0.238\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 10.} Span efficiency at a height of 20 percent of span, ideal inviscid values [Kroo et al. 1996; T Fig. 6.1].}\\
+\toprule
+Shape & $e_v$ \\
+\midrule
+\endhead
+Planar, elliptic (reference) & 1.00 \\
+Wing with dihedral (V-wing) & 1.03 \\
+Diamond or joined wing & 1.05 \\
+Winglets with end plates (T only) & 1.20 \\
+Branched or forked tips & 1.32 \\
+X-wing & 1.33 \\
+Biplane & 1.36 \\
+End plates, above and below & 1.38 \\
+Joined wing with winglets (T only) & 1.38 \\
+Upward winglets & 1.41 \\
+C-wing & 1.45 \\
+Box plane & 1.46 \\
+\bottomrule
+\end{longtable}
+}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 10.} The values of Kroo et al. 1996, redrawn as bars with a front-view sketch of each shape. Bars start at 0.90; the dashed line is the planar reference. These are inviscid optima and include no friction or interference drag.\par}
+
+Two conclusions may be drawn. First, dihedral and the joined diamond give very small gains, although the latter is a closed shape. Second, upward winglets, at 1.41, approach the value of 1.46 for the box with far less hardware. Torenbeek notes that most of these shapes carry more interference drag than the planar wing, and that radical shapes are likely to incur a large parasite drag increment as well as structural and aeroelastic difficulties [T \S{}6.2.2].
+
+\setcounter{subsection}{2}
+\subsection{Biplane Theory}
+
+Prandtl wrote the induced drag of two lifting surfaces, each optimally loaded, as the two self-induced drags plus a mutual term carrying an interference factor $\sigma$ [T \S{}4.3.3, Eq. 4.16]:
+
+\[
+\begin{aligned}D_i=\frac{1}{\pi q}\Big(&\frac{L_1^2}{b_1^2}+2\sigma\frac{L_1L_2}{b_1b_2}\\&+\frac{L_2^2}{b_2^2}\Big)\end{aligned}
+\]
+
+For equal spans $b$ the optimum division of lift is found by calculus.
+
+Set $b_1=b_2=b$ and $L_2=L-L_1$
+
+\[
+D_i=\frac{f(L_1)}{\pi qb^2}
+\]
+
+\[
+\begin{aligned}f={}&L_1^2+2\sigma L_1(L-L_1)\\&+(L-L_1)^2\end{aligned}
+\]
+
+Differentiate term by term
+
+\[
+f'=2L_1+2\sigma(L-2L_1)-2(L-L_1)
+\]
+
+Collect
+
+\[
+f'=4L_1(1-\sigma)-2L(1-\sigma)
+\]
+
+Set to zero; for $\sigma<1$ the lift splits equally
+
+\[
+L_1=\frac L2=L_2
+\]
+
+Check the curvature
+
+\[
+f''=4(1-\sigma)>0
+\]
+
+Substitute $L/2$ into $f$
+
+\[
+f=\frac{L^2}{4}+2\sigma\frac{L^2}{4}+\frac{L^2}{4}=\frac{L^2(1+\sigma)}{2}
+\]
+
+Minimum drag [T Eq. 4.18]
+
+\[
+D_{i,min}=\frac{L^2}{\pi qb^2}\cdot\frac{1+\sigma}{2}
+\]
+
+Compare with $L^2/(\pi qb^2e_v)$
+
+\[
+e_v=\frac{2}{1+\sigma}
+\]
+
+Gap 20 percent of span, $\sigma=0.485$
+
+\[
+e_v=\frac{2}{1.485}=1.347,\qquad\frac{1+\sigma}{2}=0.743
+\]
+
+Torenbeek quotes this result as $e_v=1.35$ and 26 percent less induced drag than the monoplane of the same span and lift. It should be noted that this is not quite the 1.36 of the optimised-shape table, which was computed by a different method. In the printing used here the minimum-drag expression shows the lift without its square in the extracted text; the derivation above and the dimensions both require $L^2$.
+
+For unequal spans Raymer expresses the same theory as a span efficiency, with $\mu$ the ratio of the shorter span to the longer and $r$ the ratio of the lift on the shorter wing to that on the longer [R \S{}12.6, Eq. 12.50]. The expression follows from that of Prandtl.
+
+Take wing 1 as the longer. Then $b_2=\mu b_1$, $L_2=rL_1$, $L=L_1(1+r)$
+
+\[
+D_i=\frac{L_1^2}{\pi qb_1^2}\left(1+\frac{2\sigma r}{\mu}+\frac{r^2}{\mu^2}\right)
+\]
+
+Put everything over $\mu^2$ and replace $L_1$ by $L/(1+r)$
+
+\[
+D_i=\frac{L^2}{\pi qb_1^2}\cdot\frac{\mu^2+2\sigma\mu r+r^2}{\mu^2(1+r)^2}
+\]
+
+The reciprocal of the last factor is the efficiency on the longer span
+
+\[
+e_v=\frac{\mu^2(1+r)^2}{\mu^2+2\sigma\mu r+r^2}
+\]
+
+Raymer finds the theory to be somewhat optimistic in comparison with aircraft data, and suggests that the result be multiplied by 0.8 before it is used, with the aspect ratio defined as the longer span squared divided by the \emph{total} area of both wings [R \S{}12.6]. In round terms, a pair of wings separated by an infinite distance would have half the induced drag of a monoplane of equal span, while a good practical design yields about 30 percent reduction [R \S{}4.4].
+
+The interference factor comes from Prandtl's chart, plotted against gap and span ratio. Laitone's approximation to it [T Eq. 4.17] is
+
+\[
+\sigma\,\frac{b_1}{b_2}=1-\left[1+\left(\frac{b_1}{2h}\right)^2\right]^{-1/2}
+\]
+
+and is stated to be within 2 percent only for $b_2/b_1$ below 0.3. Applying it outside that range, to equal spans at $h/b=0.2$, gives $1-(1+2.5^2)^{-1/2}=0.629$ rather than the 0.485 quoted from the chart. Use the chart value for equal spans.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 11.} Biplane induced drag relative to a monoplane of the longer span and the same total lift, from T Eq. 4.16. The interference factor is an input to be read from Prandtl's chart for the chosen gap and span ratio; the chart is not reproduced, and the slider does not compute the gap. No 0.8 practical factor is applied.\par}
+
+Munk's stagger theorem states that a fore-and-aft displacement of the surfaces does not change the total induced drag, provided that the spanwise lift distribution on each remains the same [T \S{}4.3.3]. This permits the theory to be applied to a wing and tail. It does not apply in the same way to a canard, whose wake distorts the loading of the wing behind it; Torenbeek gives a modified form with a factor below one on the foreplane term [T Eq. 4.19].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.402\linewidth-2\tabcolsep\relax}L{\dimexpr 0.388\linewidth-2\tabcolsep\relax}L{\dimexpr 0.201\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 11.} Induced drag relative to a monoplane of equal span and lift.}\\
+\toprule
+System & Relative induced drag & Source \\
+\midrule
+\endhead
+Biplane, gap 20 percent of span & 0.74 ($\sigma$ 0.485, $e_v$ 1.35) & T \S{}4.3.3 \\
+Biplane, very large gap & 0.5 & R \S{}4.4 \\
+Biplane, good practical design & About 0.7 & R \S{}4.4 \\
+Box plane, height over span 0.3 & 0.60 & T \S{}4.3.4 \\
+Box plane, height equal to semispan & 0.50 & T \S{}4.3.4 \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{3}
+\subsection{Closed Systems and C-Wings}
+
+Prandtl showed that the least induced drag of a stack of identical parallel surfaces equals that of a closed system, the box plane: two equal-span wings joined by vertical surfaces at the tips. At the optimum the horizontal surfaces carry equal lift, each with a constant part plus an elliptic part [T \S{}4.3.4]. Kroo showed that closure itself gives no special advantage, and that the optimum load is not unique: a vortex loop of constant circulation can be added around any closed shape, by changing the relative incidence of the surfaces, without changing lift or induced drag [T \S{}4.3.4].
+
+Practical experience has been discouraging. Lockheed's transonic box plane study confirmed the low induced drag in the tunnel, but then found symmetric and antisymmetric flutter well below the required speed that could not be adequately suppressed, and no significant saving in wing and tail weight in comparison with a monoplane. The work was abandoned. Torenbeek adds that the low induced drag is obtained at the cost of more parasite drag and lower maximum lift, owing to the small chord Reynolds numbers and the non-lifting vertical surfaces, and that a box plane does not lend itself to a family of derivatives [T \S{}6.5.1].
+
+The C-wing retains the useful part of the box. If the upper surface is extended only 10 percent of span inward from each tip, the span efficiency reaches a value within about 1 percent of that of the complete box [Kroo et al. 1996]. Its optimum loading differs from that of the box: the main wing carries all the upward lift, the vertical surfaces carry a large inward load, and the small horizontal extensions a slight download. The C-wing satisfies the 80 m box requirement without a significant induced drag penalty. The published 600-passenger design was nevertheless found to be inferior to an optimised conventional airplane in weight and performance, a conclusion that may hold only up to about that size, and the structural dynamics of such a design present a formidable problem [T \S{}6.5.2].
+
+\setcounter{subsection}{4}
+\subsection{Wake Shape Alone}
+
+Vortex drag is determined by the shape of the wake and not by that of the wing, so that part of the effect can be obtained from a planar wing whose wake leaves at different heights. For crescent or strongly forward-swept trailing edges the gain is very small, about 1 percent or less unless the aspect ratio is very low. A deliberately exaggerated split-tip wing, tested at NASA Ames, showed a span efficiency near 1.10, compared with about 0.98 for an elliptic reference wing, with wake roll-up roughly doubling the gain expected from a straight wake [Kroo et al. 1996]. For the same family of reasons, upward bending of a wing under load does not necessarily increase the induced drag [T \S{}4.7.2].
+
+\setcounter{subsection}{5}
+\subsection{Constraint and Optimum}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.290\linewidth-2\tabcolsep\relax}L{\dimexpr 0.478\linewidth-2\tabcolsep\relax}L{\dimexpr 0.222\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 12.} The minimum induced drag answer depends on the question.}\\
+\toprule
+Held fixed & Result & Source \\
+\midrule
+\endhead
+Span, planar wing & Elliptic loading, $e_v=1$ & T Eq. 4.11 \\
+Lift and root bending moment, span free & 15 percent more span, 15 percent less induced drag; downwash varies linearly along the semispan & NACA TN 2249 \\
+Span and height, closed system & Box plane; load distribution not unique & T \S{}4.3.4 \\
+Span, 20 percent height & Winglets 1.41, C-wing 1.45, box 1.46 & Kroo et al. \\
+Integrated bending moment & Winglets save about as much as planar extensions & Kroo et al., citing Jones \\
+Span capped, whatever the bending & The bending comparison is beside the point; only the device adds effective span & Kroo et al. \\
+\bottomrule
+\end{longtable}
+}
+
+The root-moment solution with span free is treated further in \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform}, and the arrangement of whole airplanes around boxes, joined wings and trusses in \href{https://bennygodwinm.github.io/machnotes/articles/drag-configuration-and-placement/}{Configuration}.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Reading a span efficiency of 1.46 as a 46 percent better airplane. The figure is an inviscid vortex drag ratio at one height. Friction on the additional surfaces, interference, flutter and weight are all excluded from it.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} This concludes the treatment of induced drag. Before the other major component of cruise drag is considered, the principal results are reviewed.
+\end{quote}
+
+\setcounter{section}{11}
+\section{Midpoint Review}
+
+The first half of the note may be summarised in five statements.
+
+\begin{enumerate}
+  \item{} At given lift and dynamic pressure, induced drag varies as the inverse of the span squared. Aspect ratio may be used as a substitute for span only at fixed area.
+  \item{} The span efficiency of a planar wing cannot exceed one; movement of the lift inboard reduces the efficiency but permits a larger span at the same root moment.
+  \item{} A winglet functions by producing a side force in the inflow over the tip and by spreading the vortices; it is a wing and must be designed as such.
+  \item{} Every quoted benefit refers to a particular quantity, basis and condition; the constraint determines whether the winglet or the extension is superior.
+  \item{} The theoretical optima for nonplanar systems are large, but the closed forms have so far lost their advantage because of flutter, weight and parasite drag.
+\end{enumerate}
+
+The remainder of the note deals with a different subject, to which the same discipline applies. Laminar flow also offers a large gain, which depends on a stated extent of surface, a stated Reynolds number and sweep, and a stated condition of cleanliness.
+
+\setcounter{section}{12}
+\section{Friction and Laminar Flow}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The boundary layer is the thin region next to the skin in which viscosity brings the air to rest at the surface. As long as it flows in smooth layers it is described as laminar; once it has become mixed and unsteady it is turbulent, and it then exerts a larger drag on the surface. For a smooth flat plate the two skin-friction coefficients at length Reynolds number $Re$ are [R \S{}12.5, Eq. 12.26; N \S{}2.3, Eqs. 2.21, 2.22; T \S{}4.2, Eq. 4.6]:
+
+\[
+C_{f,lam}=\frac{1.328}{\sqrt{Re}}
+\]
+
+\[
+C_{f,turb}=\frac{0.455}{(\log_{10}Re)^{2.58}}
+\]
+
+The logarithm is to base ten. Raymer's turbulent expression includes a Mach number correction that is negligible at low speed [R \S{}12.5]; the equation for it did not survive in the copy checked, and the incompressible form is therefore used here. Nicolai uses the laminar form below a Reynolds number of $5\times10^5$, and Raymer likewise places natural transition on a smooth flat plate at a local Reynolds number of roughly half a million [N \S{}2.3; R \S{}12.5].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.657\linewidth-2\tabcolsep\relax}L{\dimexpr 0.333\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 13.} Friction share and the evidence for what laminar flow is worth.}\\
+\toprule
+Statement & Source \\
+\midrule
+\endhead
+Thin wings (thickness 20 percent or less) and streamlined bodies: zero-lift drag is 70 to 80 percent skin friction, and $C_{D0}\approx1.2\,C_{DF}$ & N \S{}2.3 \\
+Wide-body cruise drag: skin friction about 50 percent, induced about 40 percent & T \S{}4.6, \S{}4.7, Fig. 4.16 \\
+Deliberately tripping the wing leading edge on the VariEze, Long-EZ and Bellanca Skyrocket raised whole-airplane cruise drag by 25 percent & R \S{}12.5, citing NASA tests \\
+Laminar friction drag is an order of magnitude below turbulent & T \S{}4.6.3 \\
+Skin-friction drag can be doubled if the flow is turbulent instead of laminar & R \S{}12.5 \\
+Business aircraft wings designed for natural laminar flow: 5 to 10 percent drag reduction & T \S{}4.6.3 \\
+\bottomrule
+\end{longtable}
+}
+
+It should be noted that the 25 percent is a whole-airplane figure obtained by tripping the wing alone, which shows the extent to which those clean composite or smooth airframes depended on their laminar runs.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The ratio of the two flat-plate coefficients is obtained by division.
+
+Turbulent over laminar
+
+\[
+\begin{aligned}\frac{C_{f,turb}}{C_{f,lam}}={}&\frac{0.455}{(\log_{10}Re)^{2.58}}\\&\times\frac{\sqrt{Re}}{1.328}\end{aligned}
+\]
+
+Collect the constants, $0.455/1.328=0.3426$
+
+\[
+k(Re)=0.3426\,\frac{\sqrt{Re}}{(\log_{10}Re)^{2.58}}
+\]
+
+At $Re=10^7$: $\sqrt{Re}=3162.3$ and $7^{2.58}=151.5$
+
+\[
+k=0.3426\times\frac{3162.3}{151.5}=7.15
+\]
+
+The coefficients themselves
+
+\[
+C_{f,lam}=4.20\times10^{-4},\quad C_{f,turb}=3.00\times10^{-3}
+\]
+
+At $Re=10^8$: $\sqrt{Re}=10^4$ and $8^{2.58}=213.8$
+
+\[
+k=0.3426\times\frac{10^4}{213.8}=16.0
+\]
+
+Coefficients
+
+\[
+C_{f,lam}=1.33\times10^{-4},\quad C_{f,turb}=2.13\times10^{-3}
+\]
+
+The ratio is not constant but increases with Reynolds number. For reference, the design Reynolds number of 40 million of the Common Research Model [Vassberg et al.] lies between the two cases.
+
+No real surface remains laminar to its trailing edge. In conceptual design a weighted average of the two coefficients is therefore taken, according to the laminar fraction that is expected to be attained [R \S{}12.5].
+
+Weighted coefficient with laminar fraction $\lambda_{lam}$
+
+\[
+\begin{aligned}C_f={}&\lambda_{lam}C_{f,lam}\\&+(1-\lambda_{lam})C_{f,turb}\end{aligned}
+\]
+
+Divide by the fully turbulent value, with $C_{f,lam}=C_{f,turb}/k$
+
+\[
+\frac{C_f}{C_{f,turb}}=\frac{\lambda_{lam}}{k}+1-\lambda_{lam}
+\]
+
+Saving fraction
+
+\[
+s=1-\frac{C_f}{C_{f,turb}}=\lambda_{lam}\left(1-\frac1k\right)
+\]
+
+Case: $Re=10^7$, $\lambda_{lam}=0.5$, $1/k=0.140$
+
+\[
+s=0.5\times0.860=0.430
+\]
+
+Carry it to the zero-lift drag, if all friction were so treated and $C_{D0}=1.2\,C_{DF}$
+
+\[
+\frac{\Delta C_{D0}}{C_{D0}}=\frac{s\,C_{DF}}{1.2\,C_{DF}}=\frac{0.430}{1.2}=0.36
+\]
+
+The last result is an upper bound and not a prediction, since it assumes that every wetted surface, including the fuselage, is half laminar. If only a share $w$ of the friction drag arises from treated surfaces, the result should be multiplied by $w$. The same consideration applies at the next level: a given saving in zero-lift drag is a smaller saving in total drag.
+
+Pogosyan gives a closed expression, with a Mach number factor, for a wing with transition at $x_{tr}$ [PG \S{}3.3, Eq. 32]:
+
+\[
+\begin{aligned}C_{f}={}&\frac{0.455}{(1+0.1M^2)^{2/3}(\lg Re)^{2.58}}\\&\times\left(1-x_{tr}+\frac{40}{Re^{2/3}}x_{tr}^{5/8}\right)^{4/5}\end{aligned}
+\]
+
+Evaluate at $M=0$, $Re=10^7$, $x_{tr}=0.7$. First $40/Re^{2/3}=8.62\times10^{-4}$ and $0.7^{5/8}=0.800$
+
+\[
+1-0.7+(8.62\times10^{-4})(0.800)=0.3007
+\]
+
+Raise to the power $4/5$
+
+\[
+\frac{C_f}{C_{f,turb}}=0.3007^{0.8}=0.382
+\]
+
+Weighted rule at the same point
+
+\[
+1-0.7\,(1-0.140)=0.398
+\]
+
+For transition anywhere from the leading edge to 70 percent chord at this Reynolds number, the two methods differ by at most about 0.016 of the turbulent value, according to a comparison computed for this note. Neither should be extended to full chord. At $x_{tr}=1$ the Pogosyan form gives 0.0035 of the turbulent value, whereas the value for a fully laminar plate is 0.140 of the turbulent value.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 12.} Friction coefficient relative to fully turbulent, from R's weighted-average rule (using the flat-plate expressions) and from PG Eq. 32 at Mach 0. The weighted rule takes the laminar fraction equal to the transition station, with each coefficient evaluated at the full length Reynolds number. Both inputs are chosen values.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Turbulent friction is twice laminar." Raymer's doubling is a loose statement about skin-friction drag on whole components. The flat-plate coefficients, by contrast, differ by a factor of about 7 at $Re=10^7$ and 16 at $10^8$, which is what Torenbeek's "order of magnitude" refers to.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The benefit depends entirely on the position of transition, and the causes of transition are therefore considered next.
+\end{quote}
+
+\setcounter{section}{13}
+\section{Transition Mechanisms}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Transition is the change from laminar to turbulent flow. On an airplane wing it may be brought about in several distinct ways, each of which requires its own remedy. For complex three-dimensional shapes it is, in Raymer's words more or less, estimated rather than predicted; it depends on shape, speed, Mach number, pressure gradient, surface smoothness and even rain and insects [R \S{}12.5].
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.173\linewidth-2\tabcolsep\relax}L{\dimexpr 0.322\linewidth-2\tabcolsep\relax}L{\dimexpr 0.309\linewidth-2\tabcolsep\relax}L{\dimexpr 0.186\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 14.} Routes to transition on a wing.}\\
+\toprule
+Route & What it is & Remedy & Source \\
+\midrule
+\endhead
+Tollmien-Schlichting (TS) & Amplification of streamwise travelling waves; the controlling cause below about 25 deg sweep & Favourable pressure gradient; suction & T \S{}4.6.3; Joslin \S{}3.1 \\
+Crossflow (CF) & Co-rotating vortices from the spanwise flow component in a swept-wing boundary layer; first cause above about 25 deg at high Reynolds number & Leading-edge suction, smaller leading-edge radius, less sweep & T \S{}4.6.3; Joslin \S{}3.1 \\
+Attachment line & Turbulence, for instance from the fuselage boundary layer, travelling out along the line where the flow divides, contaminating both surfaces outboard & Keep $Re_\theta$ low, small leading-edge radius, diverter at the root, local suction & T \S{}4.6.3; Joslin \S{}3.1; Braslow \\
+Roughness, steps, gaps, waviness & Local disturbances from the build standard & Manufacturing tolerances and finish & Joslin \S{}3.2; R \S{}12.5 \\
+Contamination & Insects, dirt, ice, flight through ice cloud & Shields, cleaning, non-stick coatings & R \S{}12.5; T \S{}4.6.4; Braslow \\
+Taylor-G\"ortler & Vortices over concave surfaces, such as parts of some lower surfaces & Judged not very significant for suction laminar flow applications & Joslin \S{}3.1 \\
+\bottomrule
+\end{longtable}
+}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 13.} Where the three principal routes act on a swept half wing. Original schematic after the descriptions in Joslin \S{}3.1 and Braslow; the zone sizes are not predictions.\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The two chordwise instabilities impose opposing requirements. A favourable (falling) pressure gradient damps TS waves but promotes crossflow, so that the designer of a swept laminar wing must select a pressure distribution that keeps the combined growth of the two small [Joslin \S{}3.1]. Attachment-line contamination is more serious than either in one respect: if it occurs inboard, the whole outer wing is turbulent from the leading edge, and no amount of shaping farther aft will recover laminar flow. This difficulty was encountered in the X-21 suction-wing flight programme, in which turbulence originating at the fuselage or from insect debris spread along much of the span [Braslow].
+
+\setcounter{subsection}{2}
+\subsection{Attachment Line}
+
+The state of the attachment line is assessed by means of the Reynolds number based on its momentum thickness, $Re_\theta$.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.662\linewidth-2\tabcolsep\relax}L{\dimexpr 0.328\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 15.} Attachment-line observations gathered by Joslin [\S{}3.1].}\\
+\toprule
+Observation & $Re_\theta$ \\
+\midrule
+\endhead
+Critical value for two-dimensional linear instability, subsonic flow & 245 \\
+Pfenninger, flight: laminar below, contaminated above & 100 \\
+Gregory and Love 1965, tunnel: complete turbulence & above 95 \\
+Gaster 1967, flight: first turbulent spots & above 88 \\
+Cumpsty and Head; Poll: turbulence damped & below 99 \\
+Cumpsty and Head; Poll: leading edge fully turbulent & above 114 \\
+Arnal, Juillen and Casalis 1992: contamination observed & 101 \ensuremath{\pm} 4 \\
+JetStar flight article (Maddalon et al. 1989): contamination transition & above 94 \\
+Guide for very small disturbances (Carlson 1964) & keep below 150 \\
+Guide for large disturbances (Carlson 1964) & keep below 100 \\
+\bottomrule
+\end{longtable}
+}
+
+Joslin's summary is that disturbances are damped below about 100 and that the flow becomes turbulent above that value; between 100 and the linear critical value care must be taken not to trip the flow. $Re_\theta$ may be lowered by a reduction of the leading-edge radius or of the unit Reynolds number, and a smaller radius also shortens the crossflow region. The sources opened do not give $Re_\theta$ as a function of radius, sweep and Mach number, and no sizing formula is therefore offered.
+
+\setcounter{subsection}{3}
+\subsection{Prediction}
+
+The usual engineering tool is the $e^N$ method, in which the growth of disturbances is integrated along the flow and transition is assumed to occur when the logarithmic amplification $N$ reaches a value correlated from experiments. Joslin reports values of about 9 to 11 for transition in the aft part of a wing, and notes that near the leading edge the surface curvature must be included in the analysis in order to recover values in that range [Joslin, transition prediction]. For conceptual work, Raymer's advice is to estimate an attainable laminar percentage and to leave its refinement to later methods [R \S{}12.5].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} A strong favourable gradient is applied to a swept wing to suppress TS waves, and a long laminar run is expected. The same gradient, however, accelerates the growth of crossflow.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Sweep determines which instability is dominant. The amount of sweep that natural laminar flow can tolerate is considered next.
+\end{quote}
+
+\setcounter{section}{14}
+\section{Sweep Limits}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+There is no single sweep angle at which natural laminar flow ceases. The published thresholds were obtained from different experiments and refer to slightly different questions.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.353\linewidth-2\tabcolsep\relax}L{\dimexpr 0.220\linewidth-2\tabcolsep\relax}L{\dimexpr 0.417\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 16.} Sweep thresholds, each from its own evidence and not merged.}\\
+\toprule
+Source & Sweep & What it says \\
+\midrule
+\endhead
+Braslow, from F-111 and F-14 flight and Langley and Ames tunnel data & about 18 deg & Attainable laminar extent unaffected by sweep up to this value; appreciably reduced by crossflow above it \\
+Torenbeek \S{}4.6.3 & below 18 deg & Laminar runs up to some 50 percent chord observed on lifting surfaces \\
+Gray 1952, flight, in Joslin & above 20 or 25 deg & Leading-edge radius is a direct measure of the limit of laminar flow; more radius, less laminar flow \\
+Anscombe and Illingworth 1956, tunnel, in Joslin & above 25 to 30 deg & A critical speed appears with striations in the surface flow and transition at 50 to 60 percent chord, moving forward with speed \\
+Torenbeek \S{}4.6.3 & 25 deg & TS leads below, crossflow above (at high Reynolds number) \\
+Joslin \S{}3.1 summary & 0 to 10; 10 to 30; above 30 deg & TS transition; both mechanisms interacting, with little understood of the interaction; crossflow dominant, often very near the leading edge, so that suction is required \\
+\bottomrule
+\end{longtable}
+}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 14.} The ranges of the table on one sweep axis. The dashed line is about 37 deg, the leading-edge sweep of the Common Research Model computed from its 35 deg quarter-chord value.\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Sweep is only one of the two limiting quantities, the other being chord Reynolds number. Torenbeek notes that mid-size and large transports reach chord Reynolds numbers of 40 to 100 million at the root and 8 to 20 million at the tip, so that active control is the only means of obtaining laminar flow over most of such a wing [T \S{}4.6.4]. His chart of attainable laminar extent against sweep and Reynolds number, compiled from flight tests, shows that the natural region is confined to small sweep and low Reynolds number, and that it shrinks as the leading-edge radius increases [T Fig. 4.18].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The wing should be located on the chart before a concept is chosen. Below roughly 18 deg of leading-edge sweep and at modest Reynolds number, natural laminar flow may be planned. Well above that value, either suction, at least in the leading-edge region, or turbulent flow should be assumed. In the intermediate range the question can be settled only by stability analysis and test. Forward sweep is thought to favour natural laminar flow, since the leading-edge flow moves inboard and is not contaminated by the fuselage boundary layer [T \S{}10.8.3]. In a related flight experiment on a 757, a 10 ft span smooth glove swept 21 deg was used to study engine noise. It was found that noise did not appear to disturb crossflow significantly, although it might be of consequence where two-dimensional disturbances are as strong [Braslow].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Natural laminar flow works up to 25 degrees." The 25 deg figure is the angle at which, according to Torenbeek, the leading \emph{mechanism} changes from TS to crossflow. The flight-based limit for an undiminished laminar \emph{extent} is about 18 deg.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Within the limits of sweep and Reynolds number, the passive method is to shape the pressure distribution.
+\end{quote}
+
+\setcounter{section}{15}
+\section{Natural Laminar Flow}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Natural laminar flow (NLF) is laminar flow maintained by shape and surface condition alone, with no supply of energy. The shape is arranged so that the surface pressure continues to fall from the leading edge aft for as great a distance as possible [Braslow; R \S{}12.5]. It cannot fall over the whole chord, because the pressure must return towards its free-stream value by the trailing edge.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Torenbeek describes NLF as a proven technique, applied on business and commuter airplanes flying at subsonic speed, with 5 to 10 percent drag reduction on business aircraft designed for it and a few percent on high-subsonic transports [T \S{}4.6.3]. It requires no system weight, but it does constrain the position of maximum thickness, the sweep, the leading-edge devices and the build quality. Torenbeek also notes that a maximum thickness placed far aft may produce strong shocks and wave drag at high speed.
+
+\setcounter{subsection}{2}
+\subsection{Pressure Shaping}
+
+On a smooth surface transition usually occurs just downstream of the point of minimum pressure, which is usually near the maximum thickness, and laminar-flow airfoils therefore have their maximum thickness much farther aft than older sections [R \S{}12.5]. A laminar layer cannot tolerate a rising pressure and will become turbulent at the maximum thickness point at the latest, or earlier if the surface is rough [N \S{}7.3].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 15.} Upper-surface suction on a conventional section with an early peak and on a section shaped for NLF. Qualitative sketch drawn for this note; no scale and no computed data. The dots mark where transition would be expected, just aft of the suction peak.\par}
+
+The aft pressure recovery presents a boundary-layer problem of its own. The section families and their drag buckets are treated in \href{https://bennygodwinm.github.io/machnotes/articles/airfoils/}{Airfoils}.
+
+\setcounter{subsection}{3}
+\subsection{A Worked Case: NLF(1)-0416}
+
+Somers designed a section for general aviation that was intended to combine the high maximum lift of NASA's low-speed airfoils with the low cruise drag of the NACA 6-series, and tested it in the Langley Low-Turbulence Pressure Tunnel [TP-1861]. Its objectives illustrate the requirements of a mature laminar design.
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.330\linewidth-2\tabcolsep\relax}L{\dimexpr 0.232\linewidth-2\tabcolsep\relax}L{\dimexpr 0.196\linewidth-2\tabcolsep\relax}L{\dimexpr 0.232\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 17.} NLF(1)-0416 objectives, calculations and tunnel results [TP-1861].}\\
+\toprule
+Item & Objective or limit & Calculated & Measured \\
+\midrule
+\endhead
+Maximum $c_l$, $Re$ 3.0 million & 1.76 & 1.64 & About 1.69 \\
+$c_d$ at $c_l$ 0.4, $Re$ 4.0 million & Similar to 6-series & 0.0063 & Not tabulated here \\
+Extent of favourable upper-surface gradient & Limit 0.30 chord & 0.26 chord & Not tabulated here \\
+Thickness ratio & 0.12 minimum & \multicolumn{2}{L{\dimexpr 0.428\linewidth-2\tabcolsep\relax}}{0.16 design value} \\
+$c_m$ at $c_l=0$ & Limit \ensuremath{-}0.10 & \ensuremath{-}0.11 & About \ensuremath{-}0.09 \\
+\bottomrule
+\end{longtable}
+}
+
+The decisive requirement did not concern drag. The maximum lift was not to fall significantly with transition fixed near the leading edge on both surfaces, so that contamination by insects would not raise the stalling speed. In the tunnel, roughness had no significant effect on maximum lift at any Reynolds number tested, upper-surface transition moved slowly and steadily forward with increasing lift instead of moving abruptly at the edge of a bucket, and with transition fixed nothing was lost in comparison with similar turbulent sections [TP-1861].
+
+\setcounter{subsection}{4}
+\subsection{Method}
+
+\begin{enumerate}
+  \item{} Fix the design lift coefficient, Reynolds number, Mach number and sweep.
+  \item{} Set the position at which the favourable gradient ends on each surface, then satisfy the thickness, moment and Mach number limits around it.
+  \item{} Design the pressure recovery so that early transition does not cause separation of the turbulent layer.
+  \item{} Require that maximum lift and handling are acceptable in the fully turbulent condition; credit the laminar run as a drag benefit only.
+\end{enumerate}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "The section is laminar, so the wing will be." Rain, dirt and insects can eliminate the drag bucket [R \S{}4.2, \S{}12.5], and a spanwise gap or step ahead of the intended transition point terminates the laminar run at that position.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Shaping presupposes a surface of sufficient quality that it does not itself trip the flow. The required quality is considered next.
+\end{quote}
+
+\setcounter{section}{16}
+\section{Surface Quality}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Three kinds of surface imperfection are of importance. Waviness is a departure from the intended contour (fairness). Steps and gaps are two-dimensional discontinuities, usually located at joints. Roughness consists of three-dimensional elements such as a rivet head, a paint particle or an insect [Joslin \S{}3.2].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The X-21 suction aircraft were built with great care to close tolerances, but the standard attained was still not sufficient: discontinuities at spanwise splices and chipped filler tripped the flow [Braslow]. Joslin judges that current production manufacturing methods have made the problem of waviness surmountable [Joslin \S{}3.2].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.255\linewidth-2\tabcolsep\relax}L{\dimexpr 0.443\linewidth-2\tabcolsep\relax}L{\dimexpr 0.292\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 18.} Surface-quality evidence.}\\
+\toprule
+Item & Statement & Source \\
+\midrule
+\endhead
+Finish & Low-drag sections give their reductions only on a fair and smooth surface; the finish referred to is sanding chordwise with No. 320 paper & NACA TR-824 \\
+Practical minimum drag & For practical wings of moderate thickness, minimum $c_d$ of the order of 0.0080, set by surface condition & NACA TR-824, conclusion 3 \\
+Waviness, King Cobra flight tests & Reducing waviness to \ensuremath{\pm}0.001 in. gave laminar runs to 60 to 65 percent chord; temperatures later in the season made insect contamination unavoidable & Joslin \S{}3.2, after Smith and Higton \\
+Multiple waves & Allowable waviness one third of the single-wave value; chordwise waves allowed twice the spanwise value; sweep lowers the allowance & Joslin \S{}3.2.1 \\
+Roughness in the leading-edge region & Maximum allowable suggested as 0.2 mm (converted: 0.0079 in.) & Reneaux and Blanchard 1992, in Joslin \S{}6.6 \\
+Roughness in strong crossflow & Diameter-to-height ratios of 0.5 to 5.0 permissible, from JetStar experience & Joslin \S{}3.2.3 \\
+Gaps, cracks, insects & Even a dried insect splatter turns the flow turbulent; avoid spanwise cracks and gaps & R \S{}12.5 \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Step and Gap Criteria}
+
+Joslin quotes criteria for two-dimensional discontinuities, attributed to Braslow and co-workers, which are expressed as a Reynolds number based on the size of the feature [Joslin \S{}3.2.2]. Let $Re'$ be the unit Reynolds number per foot, $h$ a step height in feet and $g$ a gap width in feet:
+
+Forward-facing step
+
+\[
+Re'\,h=1800\quad\Rightarrow\quad h_{fwd}=\frac{1800}{Re'}
+\]
+
+Aft-facing step, half the forward allowance
+
+\[
+h_{aft}=\frac{900}{Re'}
+\]
+
+Gap with the flow crossing it
+
+\[
+g=\frac{15\,000}{Re'}
+\]
+
+Gap running along the flow, one seventh of that
+
+\[
+g_{along}=\frac{g}{7}
+\]
+
+Case: $Re'=2.0\times10^6$ per ft (chosen); multiply feet by 12 for inches
+
+\[
+\begin{aligned}h_{fwd}&=9.0\times10^{-4}\ \text{ft}=0.0108\ \text{in.}\\h_{aft}&=0.0054\ \text{in.}\\g&=0.0075\ \text{ft}=0.090\ \text{in.}\end{aligned}
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 16.} Allowable two-dimensional step heights from the criteria quoted in Joslin \S{}3.2.2, in thousandths of an inch. The unit Reynolds number is a chosen input. These criteria do not cover waviness or three-dimensional roughness, and suction wings have further limits.\par}
+
+The same quantity governs the effect of flight condition: if the unit Reynolds number is raised, by flight at lower altitude or higher speed, every allowance is reduced in proportion. A higher altitude is therefore favourable to a laminar surface. For three-dimensional roughness Joslin quotes a roughness Reynolds number between 250 and 600 as apparently causing early transition up to Mach 2. In one flight test at Mach 0.68 and 26,000 ft, the critical heights at 22 percent chord were 0.0105 in. for a single sphere, 0.007 in. for a single disk and 0.0055 in. for a distributed band of beads; at 2.5 percent chord, where the layer is much thinner, they were reduced to 0.007 in. for the sphere and 0.004 in. for the disk [Joslin \S{}3.2]. A critical waviness formula is also given there but is not reproduced, because it could not be read reliably from the scanned page.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} A tolerance demonstrated at one test point is adopted as a drawing tolerance for all locations. The allowance in fact depends on unit Reynolds number, chordwise station, sweep and pressure gradient.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Where the sweep and Reynolds number are too large for shaping alone to succeed, the boundary layer must be thinned continuously, which is accomplished by suction.
+\end{quote}
+
+\setcounter{section}{17}
+\section{Suction and Hybrid Control}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Laminar flow control (LFC) is active control, usually by suction, that maintains laminar flow beyond the Reynolds number at which transition would otherwise occur [Joslin \S{}2.1]. A small part of the boundary layer is removed through porous material, narrow slots or fine perforations, and the layer that remains is more stable [T \S{}4.6.4]. In hybrid laminar flow control (HLFC) suction is applied only in the leading-edge region, and shaping is relied upon farther aft [T \S{}4.6.5; Braslow].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+On highly swept wings the sweep-induced crossflow can be controlled only by suction [Braslow]. The theoretical fuel saving is up to 30 percent with suction on both sides of wing and tail [T \S{}4.6.4], a figure that no other single aerodynamic technology approaches. The history of the subject shows how great the interval between theory and practical hardware has been.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.484\linewidth-2\tabcolsep\relax}L{\dimexpr 0.506\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 19.} Early laminar-flow milestones; Reynolds numbers are on length [Braslow].}\\
+\toprule
+Work & Laminar flow reached \\
+\midrule
+\endhead
+Langley slot-suction tunnel tests from 1939 & 7 million \\
+Natural laminar flow measured in the Low-Turbulence Pressure Tunnel (no suction) & Order of 16 million \\
+Pfenninger, slotted suction, first model & Full chord to about 10 million (designed for 25 million) \\
+Pfenninger, slotted suction, second model & Full chord to 16 to 17 million (designed for 20 million) \\
+British RAE, porous surface on a Vampire aircraft, from 1953 work & Full chord to 29 million (Joslin reports 26 million at Mach 0.70 for the flight tests) \\
+\bottomrule
+\end{longtable}
+}
+
+A recurring difficulty in the suction tests was that the flow became more sensitive to discrete surface disturbances and slot irregularities as the Reynolds number increased, even though theory indicated that suction was stabilising [Braslow]. The X-21 flights of the 1960s provided three further practical lessons, concerning surface fairness, spanwise contamination along the attachment line, and the loss of laminar flow in or near visible cirrus, which was recovered as soon as the aircraft left the ice crystals.
+
+In the JetStar leading-edge flight test two kinds of suction leading edge were fitted, one slotted and one perforated, with the glove sweep reduced from the 33 deg of the wing to 30 deg in order to reduce the crossflow. The slots were 0.004 in. wide. The perforations were 0.0025 in. in diameter, spaced 0.035 in. apart, with more than 4,000 per square foot [Braslow]. The aircraft was operated in airline-type service conditions and extensive laminar flow was demonstrated [Joslin \S{}6].
+
+\setcounter{subsection}{2}
+\subsection{Hybrid Layout}
+
+In HLFC suction is applied in the leading-edge box, ahead of the front spar, where the crossflow and attachment-line problems arise, and a favourable pressure gradient over the wing box is used to control TS growth. No suction ducting is then required through the main structure, which greatly reduces complexity and cost. On large wings the system may be used inboard, where the chords are long, with plain NLF outboard [T \S{}4.6.5; Braslow].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 17.} The hybrid arrangement on a wing section. Original schematic of the concept described in T \S{}4.6.5 and Braslow; proportions are illustrative.\par}
+
+A practical alternative, applicable also to full LFC, is to treat only the upper surface, which has the higher velocities and friction. The lower surface can then be provided with retractable leading-edge devices and access panels, and is not subject to the tightest tolerances, at the cost of more drag [T \S{}4.6.4; Braslow]. A European design study considered an HLFC wing swept 27.5 deg, with suction to 20 percent chord and favourable gradients to 60 percent chord on the upper and 55 percent on the lower surface, at Mach 0.82, $C_L$ 0.44 and a maximum chord Reynolds number of 42 million. The following results were computed [Joslin \S{}6.7].
+
+\begin{itemize}
+  \item{} Computed transition from 25 percent chord at the root to 55 percent at the tip, with a mean suction velocity of 0.1 m/s (converted: 0.33 ft/s).
+  \item{} Suction on both surfaces: wing viscous drag 45 percent below turbulent, total drag 10 percent below.
+  \item{} Suction on the upper surface only: viscous drag 29 percent below, total drag 6.3 percent below.
+\end{itemize}
+
+\setcounter{subsection}{3}
+\subsection{The 757 Flight Test}
+
+Boeing, NASA and the US Air Force flew a large HLFC glove on part of the left wing of a 757 from February 1990 to August 1991. The glove had a perforated titanium skin, suction to the front spar that could be reversed for purging, and a Krueger shield for protection against insects and for high lift. The design point was Mach 0.80 at $C_L$ 0.50 [Joslin \S{}6.6; T \S{}4.6.5; Braslow].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.216\linewidth-2\tabcolsep\relax}L{\dimexpr 0.491\linewidth-2\tabcolsep\relax}L{\dimexpr 0.283\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 20.} Reported results of the 757 HLFC test.}\\
+\toprule
+Quantity & Report & Source \\
+\midrule
+\endhead
+Laminar extent & Transition delayed as far back as the rear spar around the design point; most hot films laminar beyond 65 percent chord in a sample condition & Joslin \S{}6.6 \\
+Suction flow & About one third of the initial design prediction & Joslin \S{}6.6, citing Maddalon 1991 \\
+Local drag & Wake-rake reduction of about 29 percent with the system operating & Joslin \S{}6.6 \\
+Airplane drag & A \emph{projected} 6 percent reduction & Joslin \S{}6.6, citing Maddalon 1991 \\
+Transition past suction & Several feet past the end of suction & Braslow \\
+Transition past suction & 30 to 50 percent chord past the end of suction & T \S{}4.6.5 \\
+Systems & Surface quality met with existing manufacturing; Krueger effective as insect shield & T \S{}4.6.5; Braslow \\
+\bottomrule
+\end{longtable}
+}
+
+Joslin adds that the need for only a third of the predicted suction revealed a significant uncertainty in the design tools, and Braslow notes that no generally available technical report of the flight tests had been published [Joslin \S{}6.6; Braslow]. In a related nacelle flight demonstration in 1992, laminar flow was obtained to as much as 43 percent of nacelle length, which was its design objective [Joslin \S{}6.8].
+
+\setcounter{subsection}{4}
+\subsection{Benefit Estimates}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.179\linewidth-2\tabcolsep\relax}L{\dimexpr 0.318\linewidth-2\tabcolsep\relax}L{\dimexpr 0.332\linewidth-2\tabcolsep\relax}L{\dimexpr 0.162\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 21.} Benefit estimates by concept, each with its assumption.}\\
+\toprule
+Concept & Estimate & Assumption & Source \\
+\midrule
+\endhead
+NLF, business aircraft & 5 to 10 percent drag & Wings designed for NLF & T \S{}4.6.3 \\
+NLF, transport & A few percent & High-subsonic application & T \S{}4.6.3 \\
+NLF degraded, P-180 Avanti & 8 to 10 percent more level-flight power & Maker's report on loss of laminar flow & T \S{}4.6.6 footnote \\
+HLFC, 300-passenger twin & About 15 percent fuel (Braslow: block fuel; Torenbeek: mission fuel) & 50 percent chord laminar on the wing upper surface and both tail surfaces & Braslow; T \S{}4.6.6 \\
+HLFC on nacelles & At least a further 1 percent fuel & Laminar to 40 percent of nacelle length & Braslow; T \S{}4.6.6 \\
+LFC & Up to 30 percent fuel & Laminar to 60 percent chord on both sides of wing and tail, long range & T \S{}4.6.4, \S{}4.6.6 \\
+Suction, all costs counted & Only a marginal payoff shown by studies to date & Weight, complexity, power and volume of the hardware included & R \S{}12.5 \\
+\bottomrule
+\end{longtable}
+}
+
+Torenbeek adds that both the percentage of chord held laminar and the gain in $L/D$ decrease as the size of the airplane increases at a given transition Reynolds number, and that LFC cannot be retrofitted: it must be included in the design from the early conceptual stage [T \S{}4.6.6].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The 757 test is quoted as "6 percent airplane drag saved". The 6 percent is a projection from a glove on part of one wing, reported through a secondary citation. It is not a measured airplane drag.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} A laminar wing that performs successfully on the test airplane must also perform successfully in airline service, for example after the fifth sector of a rainy day.
+\end{quote}
+
+\setcounter{section}{18}
+\section{Laminar Operation}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The operation of a laminar surface requires that the leading edge be kept clean, free of ice and undamaged, and that performance be planned for the occasions when this is not achieved.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+In Torenbeek's judgement the main concern is not whether laminar flow can be obtained but whether it can be maintained reliably and economically [T \S{}4.6.6]. The operational influences that he lists are roughness and waviness, joints and steps, ice cloud and ice protection, engine noise, and clogging of the suction surface.
+
+\setcounter{subsection}{2}
+\subsection{Protection}
+
+\begin{itemize}
+  \item{} \textbf{Krueger flap.} This device extends from the lower surface, shields the leading edge from insects and provides high lift, and leaves the upper surface unbroken when stowed. It is effective, at some cost in maximum lift [T \S{}4.6.4; Braslow].
+  \item{} \textbf{No slats or spanwise cracks.} Laminar flow is unlikely behind the gap of a leading-edge slat or flap, so a Krueger may be preferable [R \S{}12.5; Joslin \S{}6.6].
+  \item{} \textbf{Fluid spray.} A shield or system that sprays a cleaning or freezing-point depressant fluid [T \S{}4.6.4, Fig. 4.19]; on the JetStar, slots around the stagnation line ejected such a fluid [Braslow].
+  \item{} \textbf{Heated purge.} The 757 arrangement could reverse the suction flow to purge the holes, and the earlier design covered thermal anti-icing that way [T \S{}4.6.5; Braslow].
+  \item{} \textbf{Non-stick coatings.} On a 757 test aircraft, engineered coatings reduced insect accretion by a nominal 41 percent against uncoated panels [Lin and Whalen]. This represents a reduction in the number of insect strikes that adhere, not their elimination.
+  \item{} \textbf{Cleaning and inspection.} Dirt, washing, de-icing and a suction failure in flight all appear in Torenbeek's list of open operating and certification questions [T Fig. 4.22]; damage by ground vehicles is a further concern on lower surfaces [T \S{}4.6.4].
+\end{itemize}
+
+\setcounter{subsection}{3}
+\subsection{Mission Assumptions}
+
+Raymer considers the case of a short-haul airliner on the last sector of a long day, when dirt and insect remains have reduced the laminar area sufficiently to affect both range and stalling speed; such aircraft may require reserves and approach speeds based on the worst case [R \S{}12.5]. Kundu treats high-subsonic aircraft as turbulent from the leading edge for the estimation of friction [K \S{}3.5]. A reasonable interpretation of both is that reserves, stall speed and field performance should be sized for the turbulent airplane, and that laminar flow should be counted as a saving that is obtained in favourable conditions.
+
+\setcounter{subsection}{4}
+\subsection{Attainable Area}
+
+For conceptual estimates Raymer offers his own best estimates of the share of wetted area that can be kept laminar [R \S{}12.5, Table 12.4].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.506\linewidth-2\tabcolsep\relax}L{\dimexpr 0.213\linewidth-2\tabcolsep\relax}L{\dimexpr 0.271\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 22.} Attainable laminar flow as a percentage of wetted area [R Table 12.4].}\\
+\toprule
+Class and construction & Fuselage, \% & Wing and tails, \% \\
+\midrule
+\endhead
+General aviation, smooth metal, no rivets or cracks & 10 & 35 \\
+General aviation, smooth molded composite & 25 & 50 \\
+Sailplane, smooth molded composite & 35 & 70 \\
+Helicopter, traditional design & 0 & 0 \\
+Helicopter, smooth design & 20 & 20 \\
+Civil jet, classic production metal & 5 & 10 \\
+Civil jet, research goal, passive & 25 & 50 \\
+Civil jet, research goal, active suction & 50 & 80 \\
+Military aircraft with camouflage & 0 & 0 \\
+Supersonic, current & 0 & 0 \\
+Supersonic, research goal, active suction & 20 & 40 \\
+\bottomrule
+\end{longtable}
+}
+
+The notes to the table are as important as the tabulated values [R Table 12.4]. The percentages refer to the whole wetted area, not to the chord of an airfoil or the length from the nose. Laminar flow is unlikely behind the cracks associated with movable surfaces, unlikely within about one diameter on each side of a wing-mounted engine, and more difficult to obtain with increasing sweep. Behind a propeller the values should be reduced: the area in the propwash is multiplied by 0.8 for the fuselage and 0.9 for wing and tails, the two factors being read in the order of the columns. Later tests suggest that some laminar flow does survive in this region. A well-built composite airplane such as the Piaggio P.180 can have laminar flow over as much as half of the wings and tails and 20 to 35 percent of the fuselage [R \S{}12.5].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The table value is used without regard to the exclusions. A twin with wing-mounted engines, slats and leading-edge joints may retain little of the quoted area, and an optimistic estimate appears later as a shortfall in range [R \S{}12.5].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Where the flow will in any case be turbulent, some reduction of its friction is still possible.
+\end{quote}
+
+\setcounter{section}{19}
+\section{Riblets}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Riblets are very fine grooves aligned with the flow, separated by sharp ridges, and are usually applied as an adhesive film. They interfere with the vortices next to the wall in a \emph{turbulent} boundary layer [T \S{}4.6.2]. Torenbeek gives a groove width of about 0.05 mm (converted: 0.002 in.).
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.360\linewidth-2\tabcolsep\relax}L{\dimexpr 0.440\linewidth-2\tabcolsep\relax}L{\dimexpr 0.190\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 23.} Riblet results.}\\
+\toprule
+Result & Value & Source \\
+\midrule
+\endhead
+Best drag reduction, V-grooves in a low-speed tunnel & 8 percent of flat-plate drag & Walsh \\
+Optimum size in wall units & Height and spacing parameters $h^+$ and $s^+$ about 15 & Walsh \\
+Yaw to the flow & Little change at 15 deg; benefit lost at 30 deg & Walsh \\
+Flat-plate tunnel potential; aircraft potential & 7 to 8 percent; up to 2 percent of airplane drag & T \S{}4.6.2 \\
+A320 flight test, some 75 percent of wetted surface filmed & About 1.5 percent airplane drag & T \S{}4.6.2 \\
+Wing upper surface, horizontal tail and upper fuselage & About 1 percent fuel on a long-haul airliner; film durable over an 18-month trial & T \S{}4.6.2 \\
+Summed projection including form and leakage effects & 16 percent of fuselage drag or 4 percent of airplane drag & Walsh (a projection) \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The spacing in wall units may be converted into a physical dimension. Walsh's definition is $s^+=(s\,V/\nu)\sqrt{c_f/2}$, with $c_f$ the local skin-friction coefficient.
+
+Write $V/\nu$ as the unit Reynolds number $Re'$
+
+\[
+s^+=s\,Re'\sqrt{c_f/2}
+\]
+
+Solve for the spacing
+
+\[
+s=\frac{s^+}{Re'\sqrt{c_f/2}}
+\]
+
+Case: $s^+=15$, $Re'=2.0\times10^6$ per ft, $c_f=0.0025$ (last two chosen)
+
+\[
+s=\frac{15}{(2.0\times10^6)(0.03536)}=2.1\times10^{-4}\ \text{ft}
+\]
+
+In inches
+
+\[
+s=0.0025\ \text{in.}
+\]
+
+This result agrees in order of size with Torenbeek's 0.002 in. Walsh also notes that the optimum physical size changes only weakly along a fuselage, so that one film dimension can be used for a whole airplane. Service experience with a modern film is quoted in \href{https://bennygodwinm.github.io/machnotes/articles/drag-compressibility-and-reduction/}{Compressibility}.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The riblet saving is added to a laminar saving over the same area. Riblets act on turbulent flow; where the layer is laminar they can provide no improvement.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The reduction of friction is one purpose of boundary-layer control. The other is the prevention of separation from the surface.
+\end{quote}
+
+\setcounter{section}{20}
+\section{Separation Control}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Separation occurs when air that has been slowed by viscosity near the surface is unable to follow a turn or to advance against a pressure rise [R \S{}8.2]. The remedies either mix high-energy air down into the layer, contain the separated region, remove the low-energy air, or add momentum to it.
+
+\setcounter{subsection}{1}
+\subsection{Vortex Generators and Fences}
+
+A vortex generator is a small vane set at an angle to the local flow just ahead of the region of difficulty. Its streamwise vortex exchanges high-energy outer air with slow air near the wall, and the flow is then able to follow a much greater turn [R \S{}8.2, Fig. 8.8].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.252\linewidth-2\tabcolsep\relax}L{\dimexpr 0.508\linewidth-2\tabcolsep\relax}L{\dimexpr 0.230\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 24.} Passive devices.}\\
+\toprule
+Device & Job and character & Source \\
+\midrule
+\endhead
+Vortex generator & Delays separation and stall; almost no added parasite drag even on a flat plate, and a large drag saving if it prevents separation. Delays wing stall but still does not let the wing reach its maximum lift & R \S{}8.2 \\
+Low-profile vortex generator & Height 10 to 50 percent of boundary-layer thickness; most effective where the separation point is fairly fixed and the devices sit close upstream & Lin 2002 (abstract only) \\
+Fence & Placed just outboard of where stall starts to stop it spreading; also blocks the outward drift of boundary-layer air on swept wings & R \S{}8.2; K \S{}3.20 \\
+Notch or snag & A vortex that acts as a virtual fence & R \S{}8.2 \\
+Vortilon & A small strake below the leading edge; at high angle of attack the outward-turned local flow makes it shed a vortex over the wing & R \S{}8.2 \\
+Nacelle and body strakes & Cure local separations found late, as on the DC-10 nacelles and the stretched DC-9 forward fuselage & R \S{}8.2 \\
+\bottomrule
+\end{longtable}
+}
+
+In contrast with Raymer's "almost no drag", Kundu states that the added drag of vortex generators must be tolerated in order to obtain their benefit [K \S{}3.20]. The best locations are found by trial and error in the tunnel and in flight [R \S{}8.2]; in conceptual design a drag allowance should be retained for them and no attempt made to position them. Their role in stall behaviour is developed in \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall}.
+
+\setcounter{subsection}{2}
+\subsection{Suction and Blowing}
+
+Suction pumps remove the thickening layer before it separates, with an effect similar to that of a leading-edge flap: both the stall angle and the maximum lift are increased [R \S{}12.4]. In blowing, bleed or pumped air is directed rearward through slots over a flap or leading edge in order to re-energise the layer [R \S{}12.4]. Blowing at a flap knee makes use of the Coanda effect: a fast jet remains attached to a convex surface provided that the jet depth is not large compared with the radius of the turn. Upper-surface blowing on the Boeing YC-14 demonstrator applied the same principle to the engine exhaust [N \S{}9.6.1]. These powered methods obtain lift at the expense of bleed air, ducting and additional failure cases; the mass-flow demands should be considered in the propulsion study. Quantified circulation-control increments were not found in the passages used.
+
+\setcounter{subsection}{3}
+\subsection{Sweeping-Jet Control on a Vertical Tail}
+
+The vertical tail of a twin is sized for an engine failure at low speed. If the flow over the rudder can be kept attached at large deflection, the fin may be made smaller. NASA and Boeing developed sweeping-jet actuators from small tunnel tests to flight on a 757 vertical tail, and the sequence of results shows how the estimates settle as the fidelity of testing increases [Lin and Whalen].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.256\linewidth-2\tabcolsep\relax}L{\dimexpr 0.327\linewidth-2\tabcolsep\relax}L{\dimexpr 0.407\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 25.} Active flow control on the 757 vertical tail, rudder at 30 deg where stated [Lin and Whalen].}\\
+\toprule
+Level & Side-force or rudder effectiveness increase & Condition \\
+\midrule
+\endhead
+Subscale tunnel, 14 percent model & Up to 50 percent and more (synthetic jets: 20 percent) & Zero sideslip; jet momentum coefficient 1.7 percent (synthetic: 0.248 percent) \\
+Full-scale tunnel, 40 by 80 ft & About 20 percent or more & 31 of 37 actuators selected \\
+Estimate from flight and tunnel data & 13 to 16 percent & Critical sideslip 0 to \ensuremath{-}7.5 deg \\
+Flight, as measured & 6 percent & Sideslip near +5 deg \\
+\bottomrule
+\end{longtable}
+}
+
+The authors state that the 13 to 16 percent could permit about 12 percent less fin area, and a systems study projected about 0.9 percent cruise drag reduction for a large twin-aisle airplane. The critical sideslip range lay partly outside that which was flown, so that the number relevant to the design decision is an estimate that depends partly on the tunnel data.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The surface is sized from the small-model figure. The same technology gave values above 50 percent at subscale and 13 to 16 percent as a flight-condition estimate.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} At very low Reynolds number the laminar layer, which is so valuable at transport scale, becomes a source of difficulty.
+\end{quote}
+
+\setcounter{section}{21}
+\section{Low Reynolds Number}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+At chord Reynolds numbers below a few hundred thousand the boundary layer is often still laminar when it reaches the region of rising pressure. It then separates, becomes turbulent in the free shear layer, and may reattach, enclosing a laminar separation bubble [Lissaman 1983].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Near $Re=10^5$ a long bubble can cover 20 to 30 percent of the chord and alter the pressure distribution; at higher values a short bubble, a few percent of chord in length, acts mainly as the means of transition. With increasing angle of attack a short bubble can burst, producing an abrupt stall and hysteresis. The bubble length corresponds to a Reynolds number of roughly 50,000, a figure that Lissaman attributes to Carmichael [Lissaman 1983].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.268\linewidth-2\tabcolsep\relax}L{\dimexpr 0.528\linewidth-2\tabcolsep\relax}L{\dimexpr 0.194\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 26.} Low Reynolds number regimes; the bounds are statements, not sharp limits.}\\
+\toprule
+Chord Reynolds number & Behaviour & Source \\
+\midrule
+\endhead
+Below $10^4$ & Insect flight & Lissaman \\
+About 70,000 & Critical value: smooth-section $L/D$ rises by more than an order of magnitude through it; rough or tripped sections show no abrupt change & Lissaman \\
+40,000 to 100,000 & Lift-curve plateau near zero angle on symmetrical sections, reduced by zig-zag trips & Selig et al. 1996 \\
+80,000 to 150,000 & Bubble-dominated high-lift sections with hysteresis loops & Selig et al. 1996 \\
+Toward 200,000 & Bubble more often avoidable with transition ahead of the adverse gradient & Lissaman \\
+Above 500,000 & Bubble usually avoided & Lissaman \\
+Model aircraft, below 500,000 & Predominantly laminar layer; lower maximum lift than at full scale & N Ch. 13 \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The section and the trip should be chosen together, from tunnel data at the flight Reynolds number, and transition should be located ahead of the pressure recovery either by shaping or by a trip. The mechanics of the bubble, the estimate of its length and an interactive version of that estimate are given in \href{https://bennygodwinm.github.io/machnotes/articles/airfoils/}{Airfoils}.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A turbulator always helps a model wing." The evidence is that trips reduced particular bubble effects on particular sections at particular Reynolds numbers. This evidence cannot be transferred to an untested combination.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The treatment of tips and laminar flow differs between a sailplane, an airliner and a fighter. The practice is therefore summarised by class.
+\end{quote}
+
+\setcounter{section}{22}
+\section{Vehicle Classes}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.247\linewidth-2\tabcolsep\relax}L{\dimexpr 0.508\linewidth-2\tabcolsep\relax}L{\dimexpr 0.235\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 27.} Tip practice by vehicle class.}\\
+\toprule
+Class & What the sources say & Source \\
+\midrule
+\endhead
+Transport & For a new wing, higher aspect ratio beats lower aspect ratio plus winglets on weight; for an existing wing winglets are lighter than span. The 747-400 used winglets where gate width limited span & RK3 \S{}4.1.6, \S{}4.1.17 \\
+Business jet & Among the first to adopt winglets for lower induced drag & RK2 \S{}3.1.5 \\
+General aviation, propeller & Sharp-edged or Hoerner tips; winglets mostly add-ons for a little more efficiency & R \S{}4.3 \\
+Supersonic fighter & Cut-off, forward-swept tip at the Mach-cone angle, less torsion; F-15 wings and tails & R \S{}4.3 \\
+Model aircraft & Narrow tips lower tip losses; Schuemann and sheared tips; mind tip stall near the ground & L Ch. 5 \\
+Span-loader freighter & A large tip chord gains more from winglets: two near-vertical winglets of 861 ft\ensuremath{^{2}} each (converted from 80 m\ensuremath{^{2}}) assumed, conservatively, to raise the aerodynamic aspect ratio 20 percent, from 4.5 to 5.4 & T \S{}5.5.5 \\
+\bottomrule
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.277\linewidth-2\tabcolsep\relax}L{\dimexpr 0.480\linewidth-2\tabcolsep\relax}L{\dimexpr 0.233\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 28.} Laminar flow by vehicle class. Percentages are fuselage / wing and tails, of wetted area, from R Table 12.4.}\\
+\toprule
+Class & What the sources support & Source \\
+\midrule
+\endhead
+Sailplane & Smooth composite: 35 / 70 & R Table 12.4 \\
+Light general aviation and turboprop & Smooth composite 25 / 50; the P.180 up to half of wings and tails; NLF(1)-0416 as a section designed for the class & R \S{}12.5; TP-1861 \\
+Business and commuter & NLF proven; 5 to 10 percent drag on business aircraft & T \S{}4.6.3 \\
+Transport & Classic metal 5 / 10; HLFC and LFC remain the route to more & R \S{}12.5; Braslow; Joslin \\
+Supersonic and military & Current supersonic 0 / 0; camouflaged military 0 / 0; supersonic research goal 20 / 40 & R Table 12.4 \\
+Small unmanned and model aircraft & Below $Re$ 500,000, bubbles and trips govern more than attainable area & N Ch. 13; Lissaman \\
+\bottomrule
+\end{longtable}
+}
+
+The pattern is consistent. Winglets are above all a means of dealing with retrofits and span limits, whereas on a clean-sheet wing the same structural allowance is usually applied to aspect ratio. Passive laminar flow is limited to small sweep, modest Reynolds number and smooth construction; beyond these conditions suction is required, together with the associated systems.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} A practice is transferred from one class to another without its conditions, for example when the laminar extent of a sailplane is assumed for a swept transport wing.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The principal results are now summarised.
+\end{quote}
+
+\setcounter{section}{23}
+\section{Summary}
+
+\begin{enumerate}
+  \item{} \textbf{Span first.} $D_i=L^2/(\pi qb^2e_v)$. An increase of ten percent in span gives 17 percent less induced drag and roughly 7.5 percent less minimum drag, at the cost of a heavier wing.
+  \item{} \textbf{Know the loading.} $e_v=1$ at $\pi\eta_c=4/3$. Movement of the lift inboard reduces the efficiency but permits a larger span at equal root moment.
+  \item{} \textbf{Shape the tip.} Sharp edges are preferable to rounding; Hoerner, swept and cut-off tips each have an appropriate regime.
+  \item{} \textbf{Treat the winglet as a wing.} $A_{eff}=A(1+h/b)^2$ applies to a typical design; the benefit of a poor design may be nothing.
+  \item{} \textbf{Quote with basis.} The figures of 20 percent in induced drag, 9 percent in wing $L/D$ and 7 percent in airplane drag are three different measurements.
+  \item{} \textbf{Name the constraint} before a choice is made between winglet and extension.
+  \item{} \textbf{Friction is the larger prize.} Flat-plate turbulent friction is 7 to 16 times the laminar value from $Re$ 10 to 100 million, but only the laminar fraction contributes to the saving.
+  \item{} \textbf{Find the transition route.} TS, crossflow and attachment line each require their own control; $Re_\theta$ near 100 is the warning level for the attachment line.
+  \item{} \textbf{NLF below about 18 deg of sweep;} HLFC or LFC at larger sweep.
+  \item{} \textbf{Design the turbulent airplane too.} Maximum lift, reserves and approach speed should remain acceptable when laminar flow is lost.
+\end{enumerate}
+
+The subject as a whole requires careful accounting by the designer. Each of the attractive percentages quoted here becomes smaller as it is transferred from component to airplane, from airplane to mission, and from test conditions to service. Those methods whose benefits remain after this process are nevertheless well worth having.
+
+\setcounter{section}{24}
+\section{Source Conflicts}
+
+The places where the sources differ, or where a printed statement did not follow, are listed below. Open questions are given after the table.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.227\linewidth-2\tabcolsep\relax}L{\dimexpr 0.381\linewidth-2\tabcolsep\relax}L{\dimexpr 0.381\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 29.} Differences and cautions met in preparing this note.}\\
+\toprule
+Topic & Difference & Treatment here \\
+\midrule
+\endhead
+Winglet benefit & Raymer: $L/D$ up to 20 percent. Whitcomb: induced drag about 20 percent, wing $L/D$ about 9 percent. Kundu: about 1 percent induced. Pogosyan 3.5 to 5.5, Sobester 3 to 6 percent & Different quantities and bases; each quoted with its own \\
+Winglet against extension & Winglet ahead at equal root moment; about equal at equal integrated moment & Different constraints, not an aerodynamic dispute \\
+End plate and winglet rules & Raymer's formulas for $A_{eff}$ are not obviously the same as his statements about 80 percent of the added height, or up to double it & Both reported; how "height added to span" is counted for two tips is not spelled out \\
+Box plane heights & Torenbeek's text gives 60 percent at height over span 0.3 and 50 percent at height equal to the semispan; his figure's axis is labelled $2h/b$ & Text values used; check the figure before relying on the abscissa \\
+Biplane interference factor & 0.485 from Prandtl's chart; Laitone's formula gives 0.629 at equal span and $h/b=0.2$ & Formula is outside its stated range there; chart value used \\
+Biplane efficiency & 1.35 from Prandtl theory; 1.36 from Kroo's optimisation; Raymer applies a 0.8 practical factor & Kept separate \\
+Names of 1.03 and 1.05 shapes & Dihedral and diamond in Kroo; V-wing and joined wing in Torenbeek & Both names given \\
+Pogosyan friction form & At $x_{tr}=1$ it gives 0.0035 of the turbulent value, against 0.140 for a laminar plate & Use limited to $x_{tr}$ up to about 0.7 \\
+Turbulent friction ratio & "Doubled" (Raymer) against "order of magnitude" (Torenbeek) & Whole component against flat plate \\
+Sweep limit for NLF & 18 deg; 20 or 25; 25 to 30; mechanism ranges of 10 and 30 deg & Listed with their evidence \\
+757 transition location & Beyond 65 percent chord (Joslin); several feet past suction (Braslow); 30 to 50 percent chord past suction (Torenbeek) & Different descriptions; the chordwise extent of suction was not found, so they cannot be reconciled \\
+HLFC fuel basis & Block fuel (Braslow) against mission fuel (Torenbeek) & Each wording kept \\
+Vampire porous-suction Reynolds number & 29 million (Braslow); 26 million at Mach 0.70 in flight (Joslin \S{}5.4) & Both reported \\
+Vortex generator drag & Almost none (Raymer) against a drag penalty to be tolerated (Kundu) & Both reported \\
+\bottomrule
+\end{longtable}
+}
+
+\textbf{Open items.} Not quantified in the material used: the drag change of drooped, upswept and swept tips; a general wetted-area and weight increment for winglets; the dependence of winglet gain on aspect ratio and span loading beyond the stated trend; attachment-line $Re_\theta$ as a function of leading-edge radius, sweep and Mach number; circulation-control momentum coefficients and lift increments; and tip devices on sailplanes and at low Reynolds number. No figures for current production laminar tail surfaces on airliners are used.
+
+Related notes in this series: \href{https://bennygodwinm.github.io/machnotes/articles/requirements/}{Requirements} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/analysis-theory/}{Analysis Theory} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/airfoils/}{Airfoils} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-lift/}{High Lift} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/empennage-and-controls/}{Empennage and Controls} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/propulsion-integration/}{Propulsion Integration} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/aeroelasticity/}{Aeroelasticity} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-speed-design/}{High-Speed Design} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/vehicle-classes-and-airships/}{Vehicle Classes and Airships} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/geometry-and-optimization/}{Geometry and Optimization} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/test-and-certification/}{Test and Certification}
+
+\section*{Sources}
+
+\begin{enumerate}
+  \item{} [R] Raymer, D. P., \emph{Aircraft Design: A Conceptual Approach}, 6th ed., AIAA, 2018. \S{}\S{}4.2 to 4.4, 7.8, 8.2, 12.4 to 12.6; Eqs. 12.10, 12.11, 12.26, 12.48 to 12.50; Table 12.4; Figs. 4.18, 4.29, 7.34, 8.8.
+  \item{} [N] Nicolai, L. M. and Carichner, G. E., \emph{Fundamentals of Aircraft and Airship Design}, Vol. 1, AIAA. \S{}\S{}2.3, 7.3, 9.6; Ch. 13.
+  \item{} [T] Torenbeek, E., \emph{Advanced Aircraft Design}, Wiley, 2013. \S{}\S{}1.6, 2.4, 4.2 to 4.7, 5.3, 5.5, 6.2, 6.5, 10.8; Eqs. 4.11 to 4.13, 4.16 to 4.19, 4.37, 5.18.
+  \item{} [K] Kundu, A. K., \emph{Aircraft Design}, Cambridge University Press. \S{}\S{}3.5, 3.14, 3.20; Eq. 8.20.
+  \item{} [PG] Pogosyan, M. (ed.), \emph{Aircraft Design}. Wing design chapter: \S{}3.3, Eq. 32; wing tip devices.
+  \item{} [S] Sobester, A. and Forrester, A. I. J., \emph{Aircraft Aerodynamic Design: Geometry and Optimization}, Wiley. \S{}\S{}8.1, 9.3.2.
+  \item{} [L] Lennon, A., \emph{Basics of R/C Model Aircraft Design}. Ch. 5.
+  \item{} [RK2, RK3] Roskam, J., \emph{Airplane Design}, Part II \S{}3.1.5 and Part III \S{}\S{}4.1.6, 4.1.17.
+  \item{} [TN D-8260] Whitcomb, R. T., NASA TN D-8260, 1976. \href{https://ntrs.nasa.gov/api/citations/19760019075/downloads/19760019075.pdf}{A design approach and wind-tunnel results for wing-tip mounted winglets}.
+  \item{} [Montoya] Montoya, L. C., \href{https://ntrs.nasa.gov/api/citations/19810010485/downloads/19810010485.pdf}{KC-135 winglet flight results}, NASA.
+  \item{} [TP-1020] Heyson, H. H., Riebe, G. D. and Fulton, C. L., NASA TP-1020, 1977. \href{https://ntrs.nasa.gov/api/citations/19770026168/downloads/19770026168.pdf}{Parametric study of winglets and wing-tip extensions}.
+  \item{} [NACA TN 2249] Jones, R. T., 1950. \href{https://ntrs.nasa.gov/api/citations/19760012005/downloads/19760012005.pdf}{Spanwise distribution of lift for minimum induced drag with given lift and bending moment}.
+  \item{} [Kroo et al. 1996] Kroo, I., McMasters, J. and Smith, S. C., \href{https://ntrs.nasa.gov/api/citations/19960023622/downloads/19960023622.pdf}{Highly nonplanar lifting systems}.
+  \item{} [Joslin] Joslin, R. D., \href{https://ntrs.nasa.gov/api/citations/19980232017/downloads/19980232017.pdf}{Overview of laminar flow control}, NASA/TP-1998-208705.
+  \item{} [Braslow] Braslow, A. L., \href{https://www.nasa.gov/wp-content/uploads/2023/04/sp-4513.pdf}{A History of Suction-Type Laminar-Flow Control with Emphasis on Flight Research}, NASA Monographs in Aerospace History 13, 1999.
+  \item{} [TP-1861] Somers, D. M., NASA TP-1861, 1981. \href{https://ntrs.nasa.gov/citations/19810015487}{Natural-laminar-flow airfoil for general aviation}.
+  \item{} [TR-824] Abbott, I. H., Von Doenhoff, A. E. and Stivers, L., NACA Report 824, 1945. \href{https://ntrs.nasa.gov/api/citations/19930090976/downloads/19930090976.pdf}{Summary of airfoil data}.
+  \item{} [Walsh] Walsh, M. J., \href{https://ntrs.nasa.gov/api/citations/19880005573/downloads/19880005573.pdf}{Riblet drag reduction}, NASA conference paper.
+  \item{} [Lin and Whalen] Lin, J. C., Whalen, E. A. and co-authors, \href{https://ntrs.nasa.gov/api/citations/20160007668/downloads/20160007668.pdf}{Innovative flow control concepts for drag reduction}, NASA, 2016.
+  \item{} [Lin 2002] Lin, J. C., Review of research on low-profile vortex generators, \emph{Progress in Aerospace Sciences} 38, 2002 (abstract only).
+  \item{} [Lissaman 1983] Lissaman, P. B. S., Low-Reynolds-number airfoils, \emph{Annual Review of Fluid Mechanics} 15.
+  \item{} [Selig et al. 1996] Selig, M. S., Guglielmo, J. J., Broeren, A. P. and Gigu\`ere, P., AIAA 96-0062. \href{https://m-selig.web.engr.illinois.edu/pubs/SeligGuglielmoBroerenGiguere-1996-AIAA-1996-0062.pdf}{Experiments on airfoils at low Reynolds numbers}.
+  \item{} [Vassberg et al.] Vassberg, J. C., DeHaan, M. A., Rivers, S. M. and Wahls, R. A., AIAA 2008-6919. \href{https://ntrs.nasa.gov/api/citations/20080034653/downloads/20080034653.pdf}{Common Research Model}.
+\end{enumerate}
+
+\end{document}

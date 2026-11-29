@@ -1,0 +1,483 @@
+% !TeX program = xelatex
+% Source for the MachNotes article "drag-compressibility-and-reduction".
+% Generated from index.html: text and equations are carried over verbatim.
+% Brand: light mode. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Wordmark font: fonts/InstrumentSans-Bold.ttf in the repo (in Overleaf, upload it beside this file).
+\documentclass[11pt,fleqn]{article}
+\usepackage[letterpaper,margin=1.2in,bottom=1.1in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage{array,booktabs,longtable,caption,colortbl}
+\usepackage[normalem]{ulem}
+\usepackage{url,titlesec,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0C0E}
+\definecolor{muted}{HTML}{5B6068}
+\definecolor{hair}{HTML}{E3E5E9}
+\definecolor{accent}{HTML}{1F5FD0}
+\definecolor{amber}{HTML}{A85F00}
+
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\seriffont{IBMPlexSerif-Medium.otf}
+\setmonofont{IBMPlexMono-Regular.otf}[Scale=0.92]
+\IfFileExists{InstrumentSans-Bold.ttf}
+  {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[LetterSpace=-2.5]}
+  {\IfFileExists{../../fonts/InstrumentSans-Bold.ttf}
+    {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[Path=../../fonts/,LetterSpace=-2.5]}
+    {\newfontfamily\wordmarkfont{IBMPlexSans-Bold.otf}[LetterSpace=-2.5]}}
+% Math in IBM Plex Sans; Latin Modern Math supplies only the operators Plex lacks.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{IBMPlexSans-Italic.otf}[range={it/{Latin,latin,Greek,greek}}]
+\setmathfont{IBMPlexSans-Regular.otf}[range={up/{Latin,latin,Greek,greek,num}}]
+\setmathfont{latinmodern-math.otf}[range={"03D1,"1D717}] % vartheta, absent from Plex
+\setmathfont{IBMPlexSans-Regular.otf}[range={"002B,"003D,"00D7,"2212,"00B1,"2248,"2264,"2265}]
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}%
+  \setlength{\belowdisplayskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\AtBeginDocument{\renewcommand{\phi}{\varphi}\renewcommand{\epsilon}{\varepsilon}%
+  \renewcommand{\boldsymbol}[1]{\symbf{#1}}}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+\providecommand{\checkmark}{\ensuremath{\surd}}
+
+\color{ink}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+\setlength{\mathindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\newcommand{\labeltag}[1]{{\addfontfeatures{LetterSpace=8}\ttfamily\scriptsize\color{accent}\MakeUppercase{#1}}}
+\titleformat{\section}[display]{\seriffont\fontsize{16}{20}\selectfont\raggedright}
+  {{\ttfamily\scriptsize\color{accent}SECTION \thesection}}{2pt}{}
+  [\vspace{3pt}{\color{hair}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\bfseries\normalsize\raggedright}{\color{accent}\ttfamily\small\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{hair}\hrule height 0.5pt}\vskip 6pt}
+\fancyfoot[L]{{\wordmarkfont\small Benny}\quad{\ttfamily\scriptsize\color{muted}2026-11-28}}
+\fancyfoot[R]{\ttfamily\scriptsize\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+\captionsetup{font={small,color=muted},justification=raggedright,singlelinecheck=false}
+\arrayrulecolor{hair}
+\setlength{\heavyrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% operation caption above an equation step
+\newcommand{\step}[1]{\par\addvspace{4pt}{\small\color{muted}#1\par}\nopagebreak\vspace{-8pt}}
+\newcommand{\figlabel}[1]{{\ttfamily\small\color{accent}#1}}
+\newcommand{\placeholder}[1]{\par\addvspace{8pt}{\color{hair}\hrule height 0.5pt}\vspace{6pt}%
+  {\small\color{muted}#1\par}\vspace{6pt}{\color{hair}\hrule height 0.5pt}\addvspace{8pt}}
+
+\hypersetup{pdftitle={Compressibility},pdfauthor={Benny Godwin M}}
+\begin{document}
+
+{\ttfamily\scriptsize\color{accent}MACHNOTES\par}
+\vspace{6pt}
+{\raggedright\seriffont\fontsize{24}{29}\selectfont Compressibility\par}
+\vspace{14pt}
+{\wordmarkfont\fontsize{22}{24}\selectfont Benny\par}
+\vspace{3pt}
+{\color{accent}\rule{54pt}{1.2pt}\par}
+\vspace{6pt}
+{\ttfamily\scriptsize\color{muted}2026-11-28\par}
+\vspace{16pt}
+
+Drag, part 3 of 4. This note considers the effect of Mach number on the drag polar and its consequences for wing sweep and thickness, gives a brief treatment of low-speed drag, and then reviews which methods of drag reduction have given results in practice, and at what cost.
+
+The drag polar of Part 2 does not account for the effect of Mach number. For a light airplane this is entirely justified, but not for a transport cruising near Mach 0.8, where regions of supersonic flow on the wing are terminated by shock waves. The drag coefficient then depends on Mach number as well as on lift coefficient.
+
+Torenbeek states clearly that the transonic drag characteristics cannot be derived analytically in the conceptual design stage, and that computational methods are required for a complete description. The designer can, however, select a geometry for which the compressibility penalty in the design condition is small. This selection is the subject of the first half of this note. The second half deals with drag reduction, where the aerodynamic benefit is seldom the only consideration.
+
+\setcounter{section}{0}
+\section{Drag Rise}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The \textbf{critical Mach number} $M_{crit}$ is the flight Mach number at which the local flow first becomes supersonic and shock waves begin to form. The \textbf{drag-divergence Mach number} $M_{dd}$ is the somewhat higher Mach number at which they begin to have a substantial effect on drag. \textbf{Compressibility drag} $\Delta C_{D_c}$ is the increment added to the low-speed polar.
+
+Torenbeek (\S{}4.4.4) distinguishes three regions with increasing Mach number. Initially the skin friction coefficient decreases slightly, by up to 5\% at Mach 1.0. Above the critical value, which depends on lift coefficient, the drag increases gradually as the shock waves become stronger and the boundary layer thickens; at a lift coefficient of 0.6 this gradual increase begins near Mach 0.6. Finally, strong shock waves cause flow separation and the drag rises sharply.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The drag-divergence Mach number is closely related to the design point of a long-range wing. According to Torenbeek, the compressibility penalty is typically five to ten counts in fuel-economical cruise, and may rise to about twenty counts in high-speed cruise.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The Mach number at which drag divergence begins depends on its definition, and several definitions are in use.
+
+{\small\color{muted}\figlabel{TBL 3.1} Definitions of drag divergence.\par}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.307\linewidth-2\tabcolsep\relax}L{\dimexpr 0.296\linewidth-2\tabcolsep\relax}L{\dimexpr 0.387\linewidth-2\tabcolsep\relax}}
+\toprule
+Definition & Criterion & Source \\
+\midrule
+\endhead
+Slope (Douglas and U.S. Air Force) & $\partial C_D/\partial M = 0.10$ & Raymer \S{}12.5.10; Torenbeek \S{}4.4.4 prefers it \\
+Boeing & Drag rise of 20 counts & Raymer \S{}12.5.10 \\
+\bottomrule
+\end{longtable}
+}
+
+Raymer states that the Douglas value is typically 0.06 Mach higher than the Boeing value and corresponds to a drag rise of perhaps 80 to 100 counts. The Boeing value is about 0.08 above the critical Mach number. Jet transports usually cruise at approximately the Boeing divergence Mach number, and their maximum level speed is near the Douglas value.
+
+Since lift increases the local velocity over the upper surface, drag divergence occurs earlier at higher lift coefficients. Raymer gives the example of the Boeing 727, with a divergence Mach number of about 0.86 at a lift coefficient of 0.1 and about 0.82 at 0.3.
+
+\subsubsection*{Drawing the Rise}
+
+For initial analysis, Raymer gives a graphical construction of the complete transonic drag rise. The wave drag at Mach 1.2 is estimated from the Sears-Haack relation with an efficiency factor, about 4.0 for a transport, even though the airplane will never fly at this speed. The value at Mach 1.05 is taken to be equal to it, and the value at Mach 1.0 to be about half of it. The rise at the divergence Mach number is 20 counts by definition, and the rise begins about 0.08 below this Mach number. A smooth curve is faired through these points.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{The drag-divergence Mach number of this wing is 0.82.} The statement is incomplete unless the definition and the lift coefficient are given. Values obtained with the two common definitions may differ by 0.06, although both are correct.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The definition establishes the design target. The target is met by the selection of sweep and thickness.
+\end{quote}
+
+\setcounter{section}{1}
+\section{Sweep and Thickness}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The permissible thickness of a transonic airfoil section for a given lift coefficient and divergence Mach number is expressed by \textbf{Korn's equation} (Torenbeek Eq. 10.46):
+
+\[
+M_{dd} + t/c + 0.10\,c_l = \kappa
+\]
+
+where the technology factor $\kappa$ is about 0.95 for supercritical sections. These sections have a large leading-edge radius, little curvature over the middle part of the upper surface and considerable camber at the rear, which permits a large supercritical region terminated by a weak shock.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Thickness ratio is one of the most important variables in wing design. A thicker wing has more structural depth and more fuel volume, and for a given span it is lighter. Sweepback permits a greater thickness at a given Mach number, at the cost of weight and low-speed performance. The benefit of advanced airfoil sections can be used either to reduce sweep or to increase thickness.
+
+\placeholder{Image: TF-8A research aircraft marked Supercritical Wing, on static display \\ \url{https://images-assets.nasa.gov/image/EC95-43002-2/EC95-43002-2~medium.jpg}}
+
+{\small\color{muted}\figlabel{PHOTO 3.1} The TF-8A supercritical wing research airplane on static display at NASA Dryden. NASA/Dennis Taylor, 1995, EC95-43002-2.\par}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+For second-generation supercritical sections, Torenbeek uses an empirical expression with a stronger dependence on lift (Eq. 10.47), with $M^\star = 0.935$:
+
+\[
+M_{dd} + t/c + 0.10\,c_l^{1.5} = M^\star
+\]
+
+Simple sweep theory is used to apply this expression to the wing. The Mach number, thickness ratio and lift coefficient are those in the direction normal to the sweep line, with a factor of 1.1 to account for the higher loading of the outboard sections. The angle $\Lambda$ is the sweep angle of the outboard mid-chord line (Eq. 10.48):
+
+\[
+M_{dd}\cos\Lambda + \frac{t/c}{\cos\Lambda} + 0.10\left(\frac{1.1\,C_L}{\cos^2\Lambda}\right)^{1.5} = M^\star
+\]
+
+\step{Multiply every term by $\cos^3\Lambda$}
+
+\[
+M_{dd}\cos^4\Lambda + (t/c)\cos^2\Lambda + 0.10\,(1.1\,C_L)^{1.5} = M^\star\cos^3\Lambda
+\]
+
+\step{Solve for the thickness group (Eq. 10.49)}
+
+\[
+(t/c)\cos^2\Lambda = \cos^3\Lambda\,(M^\star - M_{dd}\cos\Lambda) - 0.115\,C_L^{1.5}
+\]
+
+The sweep angle for which this group is a maximum is found next. Only the first term depends on $\Lambda$.
+
+\step{Write $c = \cos\Lambda$ and differentiate $M^\star c^3 - M_{dd}c^4$}
+
+\[
+3M^\star c^2 - 4M_{dd}c^3 = 0
+\]
+
+\step{Solve for $c$ (Eq. 10.50)}
+
+\[
+\cos\Lambda = 0.75\,\frac{M^\star}{M_{dd}}
+\]
+
+This characteristic sweep angle is independent of the lift coefficient. It implies that at the divergence Mach number the velocity component normal to the mid-chord line should correspond to $0.75M^\star$. Torenbeek notes that this agrees with statistical data for transport and executive airplanes, for which the product of design Mach number and $\cos\Lambda$ is about 0.70.
+
+\subsubsection*{Worked Example}
+
+Consider a transport wing with $M_{dd} = 0.80$ and $C_L = 0.55$.
+
+\step{Characteristic sweep}
+
+\[
+\cos\Lambda = 0.75 \times \frac{0.935}{0.80} = 0.877 \quad\Rightarrow\quad \Lambda = 28.8^\circ
+\]
+
+\step{Cube of the cosine and the bracket}
+
+\[
+\cos^3\Lambda = 0.674, \qquad M^\star - M_{dd}\cos\Lambda = 0.935 - 0.701 = 0.234
+\]
+
+\step{Lift term}
+
+\[
+0.115 \times 0.55^{1.5} = 0.115 \times 0.408 = 0.047
+\]
+
+\step{Thickness group}
+
+\[
+(t/c)\cos^2\Lambda = (0.674)(0.234) - 0.047 = 0.111
+\]
+
+\step{Thickness ratio}
+
+\[
+t/c = \frac{0.111}{0.877^2} = 0.144
+\]
+
+\step{Statistical check}
+
+\[
+0.80 \times 0.877 = 0.70
+\]
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{Take the sweep that gives the most thickness and stop there.} Torenbeek recommends a sweep angle a few degrees less than the weight optimum. The penalty is small, the low-speed characteristics are improved, and a higher aspect ratio remains possible where pitch-up is the limiting factor.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} These relations are more easily assessed as curves than as single values.
+\end{quote}
+
+\setcounter{section}{2}
+\section{Compressibility Trade}
+
+The first plot shows the thickness group of Eq. 10.49 as a function of sweep angle, for the selected divergence Mach number and for values 0.05 above and below it. The dots indicate the characteristic sweep. The second plot shows the permissible thickness ratio at the selected sweep angle as a function of the divergence Mach number.
+
+\subsection*{\figlabel{FIG 3.1} Sweep and Thickness Trade}
+
+\subsubsection*{Thickness group against sweep}
+
+\placeholder{Interactive plot: see the web page.}
+
+\subsubsection*{Available thickness ratio against divergence Mach}
+
+Model: Torenbeek Eqs. 10.49 and 10.50, empirical relations for second-generation supercritical sections. Computed curves, not a redrawing of the book's figure. Negative values mean no wing of that sweep meets the condition. The relations are not a drag prediction.
+
+\setcounter{section}{3}
+\section{Low-Speed Drag}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+With slats, flaps and landing gear extended, the airplane has a different polar for each setting. Extended high-lift devices increase the profile drag, part-span flaps also increase the vortex drag, and the tail download required to trim the flap pitching moment adds trim drag.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The engines are often sized by the requirement to climb after take-off with one engine inoperative. According to Torenbeek, induced drag amounts to 80 to 90\% of the total drag in this condition, and for take-off a low drag is at least as important as a high lift. Multi-slotted Fowler flaps with full-span slats can increase the maximum lift coefficient by up to 100\%, but the climb requirement must still be satisfied.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+Instead of using a separate polar for each flap angle, Torenbeek (\S{}4.5.5, Eq. 4.36) approximates the drag-to-lift ratio at the take-off safety speed $V_2 = 1.2V_S$ for different flap settings by a single straight line, valid for $1.2 \lt C_{L_2} \lt 1.8$:
+
+\[
+\left(\frac{C_D}{C_L}\right)_{V_2} = C_0 + \frac{C_{L_2}}{\pi A E}
+\]
+
+with $C_0 = 0.025$ for the parasite drag with flaps extended and a modified Oswald factor $E = 0.85$. The required thrust-to-weight ratio follows from the equilibrium of forces along the flight path, with one of $n$ engines inoperative and a climb gradient $\sin\gamma$:
+
+\[
+\frac{T}{W} = \frac{n}{n-1}\left(\frac{C_D}{C_L} + \sin\gamma\right)
+\]
+
+\subsubsection*{Worked Example}
+
+Consider an assumed twin-engine airplane with $A = 9$, $C_{L_2} = 1.5$ and a required gradient of 0.024.
+
+\[
+\frac{C_D}{C_L} = 0.025 + \frac{1.5}{\pi(9)(0.85)} = 0.025 + 0.0624 = 0.0874
+\]
+
+\[
+\frac{T}{W} = 2\,(0.0874 + 0.024) = 0.223
+\]
+
+The lift-dependent term is more than twice as large as the constant term. The climb gradient has been assumed for illustration only; the required value is given by the applicable regulation.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{Use Eq. 4.36 as the take-off polar.} The equation is the locus of points at one speed margin, each point corresponding to a different flap setting. It is not valid at other speeds.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Drag has now been considered over the flight envelope. The remaining question is how it can be reduced.
+\end{quote}
+
+\setcounter{section}{4}
+\section{Friction Reduction}
+
+In the cruise drag of a wide-body transport, skin friction accounts for about 50\% and vortex drag for about 40\%. Form drag, which is made up of many small items, is typically five to ten counts.
+
+\subsection*{Wetted Area}
+
+A reduction of wetted area saves drag as well as structural weight and therefore deserves continuous attention, although large savings usually require a change of configuration. The wetted area of a conventional tube-and-wing airliner is five to six times its wing planform area, compared with about 2.5 times for an all-wing airplane. The gain obtained from smaller changes is modest: at constant span, a 10\% reduction of wing area improves $L/D$ by only 1.6\%, provided the altitude is reduced to maintain the optimum lift coefficient.
+
+\subsection*{Riblets}
+
+\textbf{Riblets} are very fine grooves aligned with the flow, which suppress the formation of vortices near the wall. Torenbeek reports a reduction of friction drag of 7 to 8\% on flat plates in the wind tunnel, up to 2\% for a complete airplane, and about 1.5\% measured on an A320 with some 75\% of its wetted surface covered. Lufthansa Technik reports a fuel saving of around 1\% for its AeroSHARK film on 777 variants, as of October 2026. The height of the riblets is about 50 micrometres, or 0.002 in.
+
+\subsection*{Laminar Flow}
+
+Laminar skin friction is an order of magnitude lower than turbulent friction, so that the potential benefit is correspondingly large. The difficulty lies in maintaining laminar flow. At sweep angles below about 25\textdegree{}, transition is caused by the amplification of streamwise waves, whereas at higher sweep angles crossflow instability occurs first. In addition, turbulence from the fuselage boundary layer can propagate along the leading edge.
+
+{\small\color{muted}\figlabel{TBL 3.2} Three laminar-flow concepts, Torenbeek \S{}4.6.\par}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.153\linewidth-2\tabcolsep\relax}L{\dimexpr 0.243\linewidth-2\tabcolsep\relax}L{\dimexpr 0.347\linewidth-2\tabcolsep\relax}L{\dimexpr 0.246\linewidth-2\tabcolsep\relax}}
+\toprule
+Concept & Means & Reported potential & Obstacle \\
+\midrule
+\endhead
+Natural (NLF) & Shaping for favourable pressure gradient & 5 to 10\% drag on business aircraft; a few percent on high-subsonic transports & Limited to modest sweep and Reynolds number \\
+Active control (LFC) & Suction over the surface & Up to 30\% fuel, theoretically, with both sides of wing and tail & Ducting, power, weight, cost and maintenance \\
+Hybrid (HLFC) & Suction at the leading edge, shaping behind & About 15\% mission fuel for a 300-seat twin with upper wing and tail treated & Surface quality, insects, ice, certification \\
+\bottomrule
+\end{longtable}
+}
+
+Natural laminar flow has been observed up to about 50\% of chord on surfaces with a leading-edge sweep of less than 18\textdegree{}. Large transports reach chord Reynolds numbers of 40 to 100 million at the wing root, and for these only active control can provide laminar flow over most of the wing. A hybrid laminar flow glove was successfully flight tested by Boeing on a 757 in 1990. In 2015, however, Aviation Week reported that Boeing had removed the technique from the 777X because the drag benefit did not justify it.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{The technology has been demonstrated, so the saving can be booked.} In Torenbeek's judgement, the main concern is not whether laminar flow can be obtained but whether it can be maintained reliably and economically. Furthermore, laminar flow control cannot be retrofitted and must be incorporated from the beginning of the design.
+\end{quote}
+
+\setcounter{section}{5}
+\section{Induced Drag Reduction}
+
+\subsection*{Span}
+
+Since induced drag at a given dynamic pressure is proportional to the square of the span loading, increasing the span is the direct means of reducing it. For a given wing area, a 10\% increase in span raises the aspect ratio by 21\%, lowers the Oswald factor by 3.3\% and the Reynolds number by 10\%, and reduces the minimum drag by roughly 7.5\%. In the take-off with one engine inoperative, a 1\% reduction of induced drag permits almost 1\% more take-off weight. The span is limited by structural considerations and, for large airplanes, by airport restrictions such as the 80 m box.
+
+\subsection*{Wing-Tip Devices}
+
+A \textbf{winglet} is located in the inward flow above the wing tip. Its lift has a forward component, and it displaces the trailing vortex sheet outward and upward. Torenbeek gives vortex drag reductions of 10 to 15\%, and total cruise drag reductions of 3.5 to 4.5\% on several airliners with winglet heights of 12 to 16\% of semi-span, compared with 5.5\% for a 10\% span increase using sheared tips.
+
+Whitcomb's flight tests on a KC-135 measured a 20\% reduction of induced drag and a 7\% increase of $L/D$. The gains reported from airline service, expressed in fuel, are smaller.
+
+\placeholder{Image: KC-135 aircraft with winglets in flight over mountains \\ \url{https://images-assets.nasa.gov/image/EC79-11484/EC79-11484~medium.jpg}}
+
+{\small\color{muted}\figlabel{PHOTO 3.2} KC-135 fitted with winglets, flying south of Edwards. NASA, 1979, EC79-11484.\par}
+
+{\small\color{muted}\figlabel{TBL 3.3} Airline winglet retrofits, National Academies (2007), p. 40.\par}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.255\linewidth-2\tabcolsep\relax}L{\dimexpr 0.374\linewidth-2\tabcolsep\relax}L{\dimexpr 0.361\linewidth-2\tabcolsep\relax}}
+\toprule
+Airplane & Block fuel saving & Added weight, lb \\
+\midrule
+\endhead
+737-700 & 2.4 to 4.0\% & 241 to 340 \\
+737-800 & 3.2\% & 380 to 520 \\
+757-200ER & 3.3\% & 1,358 \\
+\bottomrule
+\end{longtable}
+}
+
+The sequence from 20\% in induced drag to 7\% in $L/D$ and about 3\% in fuel should be kept in mind. Induced drag is only part of the total drag, and the parasite drag and weight of the device reduce the gain. The economic assessment may still be unfavourable: a National Academies study projected a payback period of 23.5 years for winglets on the KC-135R, assuming by analogy a fuel saving of 4.9\% and a fuel price of \$2.51 per gallon.
+
+\subsection*{Winglet or Extension}
+
+In a parametric study cited by Torenbeek, with equal wing root bending moment, a superior winglet design was found for almost every tip extension; another study found more modest advantages. Torenbeek concludes that the question cannot be answered in general. Winglets which are integrated in the original wing design are widely accepted as beneficial, whereas winglets added afterwards can be detrimental.
+
+\subsection*{Non-Planar and Braced Wings}
+
+Spanwise camber and non-planar systems can give a span efficiency well above unity, as shown in Part 2 for the biplane and the boxplane. A related approach retains a planar wing but supports it by bracing, so that the span can be increased. The X-66 truss-braced demonstrator of NASA and Boeing was announced with a span of 145 ft. In April 2025 NASA described a Boeing proposal to pause the flight demonstrator, retaining the design and hardware for later consideration, and to concentrate on thin-wing work.
+
+\setcounter{section}{6}
+\section{Wave Drag Reduction}
+
+One means of reducing wave drag is the use of sweep and supercritical sections, treated above. Another is concerned with the volume distribution of the complete airplane. Whitcomb's wind tunnel tests in early 1952 showed that indentation of the body reduced the drag-rise \emph{increment} of unswept and delta wing combinations near Mach 1 by about 60\%. This principle is known as the \textbf{area rule}.
+
+The principle was demonstrated in practice by Convair. The second YF-102, flown in January 1954, could not exceed Mach 1 in level flight. The redesigned F-102A first flew on 24 December 1954 and became supersonic during its initial climb.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{Area ruling cut the drag by 60\%.} The reduction applies to the increment due to the transonic drag rise, as measured in particular tests, and not to the total drag. Raymer also warns that empirical build-up methods which treat wing and fuselage separately cannot predict the benefit at all.
+\end{quote}
+
+\setcounter{section}{7}
+\section{Wing Weight}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Torenbeek's \textbf{wing penalty function} (\S{}10.3.4) assigns three items to the wing: the structural weight of the wing and horizontal tail, the engine weight required to overcome their drag, and the mission fuel burned for the same purpose. Minimization of this function gives the same optimum as minimization of the take-off weight, but it does not require knowledge of the weights which are not affected by the wing.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Each of the induced drag devices discussed above requires additional structure. Wing weight is even more sensitive to span than induced drag is, so that the optimum span for the airplane is shorter than the span which is optimum from an aerodynamic point of view.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The conflict is clearly illustrated by the effect of thickness. The profile drag of wing and tail increases with thickness ratio (Eq. 10.39):
+
+\[
+C_{D_p} = 2\,d_{w+h}\,\{1 + r\,(t/c)\cos^2\Lambda\}\,C_f
+\]
+
+where $d_{w+h}$, typically 1.2 to 1.3, accounts for the tail and $r$ lies between 2.5 and 3.5. Structural weight, on the other hand, decreases as the wing becomes thicker. The sum has a minimum, but according to Torenbeek it occurs at a thickness ratio which is too high to be of practical use for a transonic airliner. In practice the sweep angle is therefore selected first, followed by the greatest thickness ratio for which the compressibility drag is acceptable, as computed in Section 2.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{Minimum drag is the objective.} Drag is only one term of the objective. A configuration change which saves drag counts, but costs more in structure weight, in the fuel needed to carry that weight and in purchase price, does not improve the airplane.
+\end{quote}
+
+\section*{Source Differences}
+
+{\small\color{muted}\figlabel{TBL 3.4} Differences between sources found in preparing this note.\par}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.252\linewidth-2\tabcolsep\relax}L{\dimexpr 0.738\linewidth-2\tabcolsep\relax}}
+\toprule
+Topic & Difference \\
+\midrule
+\endhead
+Drag divergence & Slope and 20-count definitions differ by about 0.06 Mach (Raymer). \\
+Winglet benefit & 20\% induced drag and 7\% $L/D$ in the KC-135 tests; 3.5 to 4.5\% total cruise drag (Torenbeek); about 2.4 to 4\% block fuel in service. \\
+Riblets & Up to 2\% airplane drag in research (Torenbeek); around 1\% fuel in service. \\
+\bottomrule
+\end{longtable}
+}
+
+\section*{Outlook}
+
+The conventional arrangement has so far been assumed. Part 4 compares alternative configurations, considers the location of the major components, and concludes with the management of drag estimates during a development program.
+
+\section*{Sources}
+
+\begin{enumerate}
+  \item{} Torenbeek, E., \emph{Advanced Aircraft Design}, Wiley, 2013. \S{}4.4.4 to 4.7, \S{}10.3, \S{}10.6, \S{}10.8.4, \S{}10.9; Eqs. 4.36, 10.39, 10.46 to 10.50.
+  \item{} Raymer, D. P., \emph{Aircraft Design: A Conceptual Approach}, 6th ed., AIAA, 2018. \S{}12.5.10; Figs. 12.32, 12.35.
+  \item{} NASA Spinoff, \href{https://spinoff.nasa.gov/node/10666}{winglet flight tests}.
+  \item{} National Academies, \href{https://www.nationalacademies.org/read/11839/page/40}{winglet fuel savings, p. 40}, 2007, and \href{https://www.nationalacademies.org/read/11837/chapter/8}{KC-135R study, chapter 6}.
+  \item{} Lufthansa Technik, \href{https://www.lufthansa-technik.com/en/aeroshark}{AeroSHARK}; Lufthansa Group, \href{https://newsroom.lufthansagroup.com/en/nature-as-a-role-model-lufthansa-group-and-basf-roll-out-sharkskin-technology/}{sharkskin release}, 2021.
+  \item{} Aviation Week, \href{https://aviationweek.com/air-transport/boeing-ditches-drag-reduction-system-777x}{Boeing ditches drag-reduction system on 777X}, 2015.
+  \item{} Boeing, \href{https://investors.boeing.com/investors/news/press-release-details/2023/U.S.-Airlines-to-Support-NASA-Boeing-Sustainable-Flight-Demonstrator-Project/default.aspx}{Sustainable Flight Demonstrator release}, 2023; NASA, \href{https://www.nasa.gov/aeronautics/nasa-boeing-new-thin-wing-aircraft/}{thin-wing announcement}, 2025.
+  \item{} NASA, \href{https://www.nasa.gov/history/SP-4219/Chapter5.html}{SP-4219, chapter 5} (area rule).
+  \item{} NASA photographs EC95-43002-2 and EC79-11484; \href{https://www.nasa.gov/nasa-brand-center/images-and-media/}{usage guidelines}.
+\end{enumerate}
+
+\end{document}

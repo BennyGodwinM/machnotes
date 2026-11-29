@@ -1,0 +1,2352 @@
+% !TeX program = xelatex
+% Source for the MachNotes article "empennage-and-controls".
+% Generated from index.html: text and equations are carried over verbatim.
+% Brand: light mode. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Wordmark font: fonts/InstrumentSans-Bold.ttf in the repo (in Overleaf, upload it beside this file).
+\documentclass[11pt,fleqn]{article}
+\usepackage[letterpaper,margin=1.2in,bottom=1.1in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage{array,booktabs,longtable,caption,colortbl}
+\usepackage[normalem]{ulem}
+\usepackage{url,titlesec,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0C0E}
+\definecolor{muted}{HTML}{5B6068}
+\definecolor{hair}{HTML}{E3E5E9}
+\definecolor{accent}{HTML}{1F5FD0}
+\definecolor{amber}{HTML}{A85F00}
+
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\seriffont{IBMPlexSerif-Medium.otf}
+\setmonofont{IBMPlexMono-Regular.otf}[Scale=0.92]
+\IfFileExists{InstrumentSans-Bold.ttf}
+  {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[LetterSpace=-2.5]}
+  {\IfFileExists{../../fonts/InstrumentSans-Bold.ttf}
+    {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[Path=../../fonts/,LetterSpace=-2.5]}
+    {\newfontfamily\wordmarkfont{IBMPlexSans-Bold.otf}[LetterSpace=-2.5]}}
+% Math in IBM Plex Sans; Latin Modern Math supplies only the operators Plex lacks.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{IBMPlexSans-Italic.otf}[range={it/{Latin,latin,Greek,greek}}]
+\setmathfont{IBMPlexSans-Regular.otf}[range={up/{Latin,latin,Greek,greek,num}}]
+\setmathfont{latinmodern-math.otf}[range={"03D1,"1D717}] % vartheta, absent from Plex
+\setmathfont{IBMPlexSans-Regular.otf}[range={"002B,"003D,"00D7,"2212,"00B1,"2248,"2264,"2265}]
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}%
+  \setlength{\belowdisplayskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\AtBeginDocument{\renewcommand{\phi}{\varphi}\renewcommand{\epsilon}{\varepsilon}%
+  \renewcommand{\boldsymbol}[1]{\symbf{#1}}}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+\providecommand{\checkmark}{\ensuremath{\surd}}
+
+\color{ink}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+\setlength{\mathindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\newcommand{\labeltag}[1]{{\addfontfeatures{LetterSpace=8}\ttfamily\scriptsize\color{accent}\MakeUppercase{#1}}}
+\titleformat{\section}[display]{\seriffont\fontsize{16}{20}\selectfont\raggedright}
+  {{\ttfamily\scriptsize\color{accent}SECTION \thesection}}{2pt}{}
+  [\vspace{3pt}{\color{hair}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\bfseries\normalsize\raggedright}{\color{accent}\ttfamily\small\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{hair}\hrule height 0.5pt}\vskip 6pt}
+\fancyfoot[L]{{\wordmarkfont\small Benny}\quad{\ttfamily\scriptsize\color{muted}2026-11-28}}
+\fancyfoot[R]{\ttfamily\scriptsize\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+\captionsetup{font={small,color=muted},justification=raggedright,singlelinecheck=false}
+\arrayrulecolor{hair}
+\setlength{\heavyrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% operation caption above an equation step
+\newcommand{\step}[1]{\par\addvspace{4pt}{\small\color{muted}#1\par}\nopagebreak\vspace{-8pt}}
+\newcommand{\figlabel}[1]{{\ttfamily\small\color{accent}#1}}
+\newcommand{\placeholder}[1]{\par\addvspace{8pt}{\color{hair}\hrule height 0.5pt}\vspace{6pt}%
+  {\small\color{muted}#1\par}\vspace{6pt}{\color{hair}\hrule height 0.5pt}\addvspace{8pt}}
+
+\hypersetup{pdftitle={Empennage and Controls},pdfauthor={Benny Godwin M}}
+\begin{document}
+
+{\ttfamily\scriptsize\color{accent}MACHNOTES\par}
+\vspace{6pt}
+{\raggedright\seriffont\fontsize{24}{29}\selectfont Empennage and Controls\par}
+\vspace{14pt}
+{\wordmarkfont\fontsize{22}{24}\selectfont Benny\par}
+\vspace{3pt}
+{\color{accent}\rule{54pt}{1.2pt}\par}
+\vspace{6pt}
+{\ttfamily\scriptsize\color{muted}2026-11-28\par}
+\vspace{16pt}
+
+The wing is designed to carry the airplane. The tail is designed to maintain its attitude and to change that attitude on demand, and it must be able to do both with an engine inoperative, with the flaps down and with the center of gravity in its most unfavorable position. This note follows the design of the tail surfaces from a first estimate of area to the calculation of hinge moments. Every algebraic step is written out, and the inputs may be varied by the reader.
+
+\setcounter{section}{0}
+\section{Overview}
+
+The tail is an unusual component to design. In cruise it often performs no visible function: it produces a small force, usually downward, together with the associated drag. If it were removed, the airplane would be lighter and cleaner. In most layouts it would also be impossible to fly. The purpose of the surfaces behind or ahead of the wing is to produce moments, and these moments are required for three separate functions: to \emph{trim} the airplane in each flight condition, to provide \emph{stability} after a disturbance, and to \emph{control} the airplane when the pilot or a computer commands a change.
+
+These three functions do not determine the same dimension. Stability depends on the complete surface and on its position. Control depends on the movable part of the surface and on its range of travel. Trim depends on the position of the center of gravity in the particular flight. If the surface is sized for only one of these functions, a deficiency in one of the others is likely to be discovered, usually at a late stage, when a change of surface position also requires changes to the wing position, the landing gear and the weight statement.
+
+The approach followed here is the usual one in aircraft design practice. A first area is obtained from a historical ratio. The historical values are then replaced by moment balances based on the data of the airplane itself. Directional and lateral behaviour are treated next, followed by the control surfaces and the forces required to move them. Relations that can be derived from a free-body diagram are derived. Empirical relations are identified as such.
+
+\subsection*{Nomenclature}
+
+\begin{description}
+  \item[{$A$}] aspect ratio
+  \item[{$a_w, a_h, a_v$}] lift-curve slope of wing, horizontal tail, fin, per rad
+  \item[{$b$}] wing span, ft
+  \item[{$c, \bar c$}] wing mean chord, ft
+  \item[{$c_f/c$}] control chord over surface chord
+  \item[{$c_{HT}, c_{VT}$}] tail volume coefficients (Raymer symbols)
+  \item[{$C_h$}] hinge-moment coefficient
+  \item[{$C_l, C_m, C_n$}] rolling, pitching, yawing moment coefficients
+  \item[{$C_L$}] lift coefficient
+  \item[{$C_{Mac}$}] moment coefficient about the aerodynamic center
+  \item[{$l_h, l_v$}] horizontal and vertical tail arms, ft
+  \item[{$P$}] roll rate, rad/s
+  \item[{$q$}] dynamic pressure, lbf/ft\ensuremath{^{2}}
+  \item[{$S, S_h, S_v$}] wing, horizontal tail and fin areas, ft\ensuremath{^{2}}
+  \item[{$SM$}] static margin, fraction of chord
+  \item[{$V$}] true airspeed, ft/s
+  \item[{$V_H, V_v$}] horizontal and vertical tail volume in a stability relation
+  \item[{$x$}] distance aft along the fuselage, ft or chords
+  \item[{$\alpha, \beta$}] angle of attack, sideslip angle
+  \item[{$\Gamma$}] dihedral angle
+  \item[{$\delta_e, \delta_r, \delta_a$}] elevator, rudder, aileron deflection
+  \item[{$\varepsilon$}] downwash angle
+  \item[{$\eta_h$}] tail dynamic pressure ratio $q_h/q$
+  \item[{$\lambda$}] taper ratio
+  \item[{$\Lambda$}] sweep angle
+  \item[{$\sigma$}] sidewash angle
+  \item[{$\tau$}] control effectiveness, $\Delta\alpha_{0L}/\delta$
+\end{description}
+
+Units are US customary. Angles in stability relations are in radians unless a value is quoted per degree. Signs: nose-up pitching moment, nose-right yawing moment and right-wing-down rolling moment are positive. A tail load is positive upward.
+
+Bracketed keys point to the sources: R Raymer, N Nicolai and Carichner, T Torenbeek 2013, T 1982 Torenbeek 1982, P Pogosyan, L Lennon, V08 Vassberg and others (AIAA 2008-6919), and NACA and NASA reports by number.
+
+\setcounter{section}{1}
+\section{Section Map}
+
+The design of the empennage begins when a wing and a body are available, and its results influence both. The tail arm depends on the fuselage length. The required area depends on the range of center-of-gravity travel, which in turn depends on the loading and on the position of the wing. The size of the fin depends on the position of the engines. The work is therefore iterative, and in each pass an assumption is replaced by a calculation.
+
+\placeholder{Diagram (Penrose source: diagrams/sizing.trio.json)}
+
+\begin{enumerate}
+  \item{} Arrangement
+  \item{} Volume estimate
+  \item{} Stability limit
+  \item{} Trim limit
+  \item{} Fin and rudder
+  \item{} Hinge moments
+\end{enumerate}
+
+A change of center of gravity or wing position requires a return to the volume estimate.
+
+{\small\color{muted}\figlabel{Figure 1.} Order of work in this note. The dashed return path is a routine part of the process: wing position, loading and tail area are solved together [T \S{}6.3.2].\par}
+
+Chapters 3 to 5 deal with the choice of arrangement. Chapters 6 and 7 give a first size and shape. Chapters 8 to 11 treat the longitudinal problem in detail. After a review, chapters 13 and 14 consider control power in pitch, chapters 15 to 19 consider yaw, roll and high angle of attack, and chapter 20 considers the forces required to move the surfaces. In chapters 21 and 22 the numbers are compared with data for small and full-scale aircraft.
+
+Several related subjects are treated in separate notes. Wing planform, dihedral guidelines and placement are discussed in \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform}. Deep stall, departure and spin damping are discussed in \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall}. The drag due to trim is considered in \href{https://bennygodwinm.github.io/machnotes/articles/drag-polar-and-max-ld/}{Drag Polar}.
+
+\setcounter{section}{2}
+\section{Sizing Criteria}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A sizing criterion is a single requirement that the surface must satisfy: a moment that it must balance, a derivative that must have a certain sign or magnitude, or a maneuver that it must complete. Each criterion, solved by itself, gives an area, and the largest of these areas is adopted. Stability and control are independent functions, so that the horizontal surface is sized for each separately, and several Mach numbers are checked [N \S{}23.3].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.149\linewidth-2\tabcolsep\relax}L{\dimexpr 0.283\linewidth-2\tabcolsep\relax}L{\dimexpr 0.558\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 1.} Sizing criteria [N \S{}\S{}11.2, 11.3, 23.3, 23.4].}\\
+\toprule
+Surface & Criterion & Requirement as stated \\
+\midrule
+\endhead
+Horizontal & Static longitudinal stability & $C_{M\alpha}$ negative at all flight speeds; business jets and transports about \ensuremath{-}0.7 to \ensuremath{-}1.5 per rad \\
+Horizontal & Maneuverability & Fighter $C_{M\alpha}$ near zero or positive; positive needs a stability augmentation system \\
+Horizontal & Takeoff and landing & Rotate about the main gear at $V_{TO}$ to the takeoff angle; rotate and trim at $C_L = 0.8\,C_{L\,max}$ on approach \\
+Horizontal & Trim drag & Below 10 percent of total drag in cruise; many designers use 5 percent for range-dominated vehicles \\
+Horizontal & High-g maneuver & Enough control power to trim the high-g condition (fighters) \\
+Vertical & Takeoff and landing & One engine out at low speed, or severe crosswind \\
+Vertical & Maneuverability & May size the fin of a fighter \\
+Vertical & Subsonic cruise stability & $C_{n\beta} > 0$; typically 0.08 to 0.17 per rad at Mach 0.8 (business jets, transports) \\
+Vertical & High-speed stability & Above Mach 2, a minimum of $C_{n\beta} = 0.08$ may size the fin \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{1}
+\subsection{Wider Duties}
+
+Raymer states the critical control cases in operational terms. For the horizontal tail or canard they are typically nosewheel liftoff, low-speed flight with flaps down and transonic maneuvering. For the fin they are engine-out flight at low speed, maximum roll rate and spin recovery [R \S{}4.5]. Control power depends on the movable surface as well as on the tail area. For example, several airliners use double-hinged rudders in order to gain engine-out power without a larger fin than is needed for Dutch-roll damping, and fighters including the YF-12 and F-107 used all-moving fins [R \S{}4.5].
+
+\setcounter{subsection}{2}
+\subsection{Regulatory Signs}
+
+The civil rules are mainly qualitative. FAR Parts 23 and 25 and MIL-HDBK-1797 require the elevator-fixed neutral point to lie aft of the center of gravity for every loading of an aft-tail airplane, and they require $C_{n\beta} > 0$ [N \S{}23.1]. The same references require left aileron force for left sideslip, which for conventional controls implies $C_{l\beta} < 0$; it is also necessary for the roll and pitch damping to be negative in order to meet the handling requirements [N \S{}23.1]. The British Civil Airworthiness Requirements are quoted as allowing a stick-fixed static margin no lower than \ensuremath{-}0.05 [N \S{}23.1].
+
+Part 25 specifies the forces that must be felt by the pilot. In the specified conditions a pull is required to hold a speed below the trim speed and a push to hold a speed above it, and the average slope of the stable stick force curve may not be less than 1 lbf per 6 kt [14 CFR 25.173]. Directional and lateral stability are required over stated speed ranges, with control forces and deflections roughly proportional to sideslip [14 CFR 25.177].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The horizontal tail is sized for stability, the result is found to be satisfactory, and no further cases are examined. A larger area may be required by takeoff rotation or by the flaps-down trim case at the forward center of gravity.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The list of criteria should be written down before a tail is chosen, because the critical item differs between a transport and a fighter. The next question is the position of the surfaces.
+\end{quote}
+
+\setcounter{section}{3}
+\section{Aft-Tail Arrangements}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The conventional arrangement has a horizontal surface on the rear fuselage and a single fin above it. The alternative arrangements move one or both surfaces: to the top of the fin (T), part way up the fin (cruciform), or to the ends of the stabilizer (H), or they combine the two into a V. Probably 70 percent or more of aircraft in service use the conventional arrangement. For most designs it gives adequate stability and control at the lowest weight; it also operates in usually smooth air, has structure available for attachment and permits simple linkages [R \S{}4.5].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 2.} Six aft arrangements seen from behind. Blue: mainly horizontal surfaces. Green: fins. Idea of [R Fig. 4.30]; original diagram, not to scale.\par}
+
+\setcounter{subsection}{1}
+\subsection{Trade-offs}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.156\linewidth-2\tabcolsep\relax}L{\dimexpr 0.438\linewidth-2\tabcolsep\relax}L{\dimexpr 0.396\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 2.} Advantages and penalties of each aft arrangement [R \S{}4.5].}\\
+\toprule
+Arrangement & Gain & Cost \\
+\midrule
+\endhead
+Conventional & Smooth flow, good structure, easy linkages, lightest for most designs & Stabilizer can sit in wing wake, propwash or jet exhaust \\
+T-tail & End plate allows a smaller fin; stabilizer clear of wake and propwash; less buffet and fatigue; allows aft-fuselage engine pods (DC-9, 727) & Heavier, because the fin carries the stabilizer; deep stall risk \\
+Cruciform & Lifts the stabilizer from jet exhaust (B-1B) or exposes the lower rudder at high angle of attack; lighter penalty than a T & No end-plate area reduction \\
+H-tail & Fins in undisturbed air at high angle of attack, or rudders in propwash for engine-out; end plates allow a smaller horizontal tail; can lower tail height for hangars & Heavier than conventional \\
+V-tail & Less interference drag & Sized to about the same total area; control mixer; adverse roll-yaw coupling \\
+Inverted V & Proverse roll-yaw coupling; said to reduce spiralling & Ground clearance \\
+Y and inverted Y & Y avoids ruddervator mixing and its lower fin can protect a pusher propeller; the F-4 inverted Y keeps the surfaces out of the wake & Extra surface or anhedral geometry \\
+Twin fins & Rudders off the centerline, clear of wing and forebody blanketing; lower height; common on large modern fighters & Usually heavier than one fin of equal area, though often more effective \\
+Boom-mounted & Allows a pusher propeller or a heavy engine near the center of gravity & Booms usually heavier than a conventional fuselage \\
+Ring tail & Attractive as a shroud and tail in one & Proved inadequate in application \\
+\bottomrule
+\end{longtable}
+}
+
+Torenbeek estimates the penalty of carrying an aft tail at all as roughly 10 percent of parasite drag and 3 percent of empty weight [T \S{}6.3]. The total area of the empennage is commonly between 30 and 45 percent of wing area [T \S{}6.1]. These figures explain why unconventional layouts continue to be proposed.
+
+\setcounter{subsection}{2}
+\subsection{V-Tail Angle}
+
+Raymer gives two statements about the V-tail. According to a simple projection of forces, the required area is the Pythagorean combination of the two conventional areas, with a dihedral equal to the arctangent of their ratio. NACA research subsequently showed that the V surfaces must be nearly as large as the two separate surfaces combined, with a dihedral equal to the arctangent of the \emph{square root} of the ratio, near 45 deg [R \S{}4.5, \S{}6.5]. The two statements differ by one factor of $\cos\Gamma$, and it is instructive to see where this factor enters.
+
+Let a V of total panel area $S_V$ have dihedral $\Gamma$. Only the component of each panel's normal force that is vertical helps in pitch
+
+\[
+F_z \propto S_V\,C_{N}\cos\Gamma
+\]
+
+Force projection alone: take $C_N$ as given, and require the pitch and yaw components to equal the two conventional areas
+
+\[
+\begin{aligned}S_V\cos\Gamma&=S_h\\ S_V\sin\Gamma&=S_v\end{aligned}
+\]
+
+Divide the second by the first, then square and add
+
+\[
+\begin{aligned}\tan\Gamma&=S_v/S_h\\ S_V&=\sqrt{S_h^2+S_v^2}\end{aligned}
+\]
+
+Now include the angle of attack. A pitch change $\Delta\alpha$ changes each panel's own angle of attack by only $\Delta\alpha\cos\Gamma$, so $C_N$ carries a second $\cos\Gamma$; in yaw the factor is $\sin\Gamma$ twice
+
+\[
+\begin{aligned}S_V\cos^2\Gamma&=S_h\\ S_V\sin^2\Gamma&=S_v\end{aligned}
+\]
+
+Add, using $\cos^2\Gamma+\sin^2\Gamma=1$
+
+\[
+S_V=S_h+S_v
+\]
+
+Divide, then take the square root
+
+\[
+\tan\Gamma=\sqrt{S_v/S_h}
+\]
+
+The second result is identical with Raymer's working rule, which agrees with his remark that the penalty arises mainly from the effect of large dihedral on the change in angle of attack. The derivation is a strip argument that neglects interference between the panels. For $S_v/S_h = 0.75$, an illustrative ratio, $\Gamma = \arctan\sqrt{0.75} = 40.9$ deg.
+
+The roll-yaw coupling has a simple explanation. On a V-tail, application of right pedal deflects the right ruddervator down and the left one up. The combined side force moves the tail to the left and the nose to the right, but the same pair of deflections also rolls the airplane to the left, which opposes the intended turn. With an inverted V the rolling moment assists the turn [R \S{}4.5].
+
+\setcounter{subsection}{3}
+\subsection{Stabilizer Height}
+
+The height of the horizontal tail relative to the wing is of critical importance for behaviour at the stall. If the tail enters the wing wake at the stall, control may be lost and pitch-up may follow, and several T-tailed aircraft have encountered a deep stall from which they could not recover [R \S{}4.5]. Low tails are best for stall recovery. A tail roughly in line with the wing is acceptable for a subsonic airplane but can cause difficulty at supersonic speed because of the wing wake [R \S{}4.5, Fig. 4.33]. A T-tail requires a wing that does not pitch up of its own accord, with enough stability to recover while the tail is blanketed; some general aviation aircraft use the resulting buffet as a stall warning [R \S{}4.5].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A V-tail saves a third of the tail wetted area." This would be true if the projection of forces were a complete account. When the V-tail is sized for equal stability and control, little area is saved; the remaining advantage is lower interference drag, obtained at the cost of a control mixer.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The arrangements considered so far have the surfaces behind the wing. If the surfaces are placed ahead of the wing, or omitted, the signs of several effects are changed.
+\end{quote}
+
+\setcounter{section}{4}
+\section{Foreplanes and Tailless}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A \emph{control canard} is a foreplane used for pitch control, carrying little lift in trimmed flight. A \emph{lifting canard} carries a share of the weight all the time. A \emph{tandem wing} is the limit in which the two surfaces are comparable in size. A \emph{three-surface} airplane has both a foreplane and an aft tail. A \emph{tailless} airplane trims with the wing itself [R \S{}4.5].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.139\linewidth-2\tabcolsep\relax}L{\dimexpr 0.425\linewidth-2\tabcolsep\relax}L{\dimexpr 0.425\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 3.} Layouts without a conventional aft tail [R \S{}4.5; T \S{}6.4; N \S{}\S{}11.4, 11.5].}\\
+\toprule
+Layout & Stated benefit & Stated cost \\
+\midrule
+\endhead
+Control canard & Pitch surface in undisturbed flow; an all-moving canard with 45 deg or more of nose-down travel can force recovery from pitch-up & If the surface locks the airplane is extremely unstable; needs a fast, very reliable flight control system \\
+Lifting canard & Can be made to stall first and lower the nose; positive foreplane lift with flaps down, so the wing can be smaller [T] & Center of gravity far forward for stability; aft wing carries less than its share; wing flaps hard to use; destabilizing \\
+Tandem wing & Front wing can stall first; suits a bulky load carried between the wings & Front-wing downwash destabilizes; the theoretical halving of induced drag is not seen \\
+Three-surface & In theory minimum trim drag, because canard and tail can act in opposite directions; more room for fuel and balance [T \S{}6.4.2] & Weight, complexity, interference drag; larger loading shift with payload \\
+Tailless & Lowest weight and drag if it can be made to work & Reflexed or twisted wing if stable; very sensitive to center-of-gravity position \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{1}
+\subsection{The Tandem Claim}
+
+The claim made for tandem wings can easily be reproduced, and its weakness can equally easily be identified.
+
+Induced drag of one wing of span $b$ carrying lift $L$, span efficiency $e$
+
+\[
+D_1=\frac{L^2}{q\,\pi e\,b^2}
+\]
+
+Two wings, each of the same span $b$, each carrying $L/2$
+
+\[
+D_{each}=\frac{(L/2)^2}{q\,\pi e\,b^2}=\frac{D_1}{4}
+\]
+
+Add the two
+
+\[
+D_{pair}=2\cdot\frac{D_1}{4}=\frac{D_1}{2}
+\]
+
+The essential assumption is that the two wings are "each of the same span". Two wings of half the area with the original span require twice the aspect ratio, with the associated weight, and practical tandem designs do not adopt this [R \S{}4.5]. In addition, the rear wing operates in the downwash of the front wing, which tilts its lift vector aft and adds a drag that is not included in the formula. The effect on stability is more serious: a nose-up disturbance acts in full on the front wing and in reduced measure on the rear wing, which is the reverse of what is required. Natural stability then requires the center of gravity to be well forward, so that the aft wing is underused and both surfaces are larger [R \S{}4.5].
+
+\setcounter{subsection}{2}
+\subsection{Canard Trim}
+
+Pogosyan treats the downwash of the canard on the wing explicitly. The canard induces an additional force on the wing, $L_{ind} = \eta_i L_c$, opposite in sense to the canard lift, with $\eta_i$ typically \ensuremath{-}0.7 to \ensuremath{-}0.9 for a canard close to the wing [P \S{}2.3]. In what follows $x$ is taken positive aft, $l_c = x_{cg} - x_c$ is the canard arm and $L_w$ the wing-body lift.
+
+Moments about the center of gravity; a force acting aft of it gives nose down, hence each term is force times $(x_{cg}-x)$
+
+\[
+\begin{aligned}0={}&L_w(x_{cg}-x_w)+L_c\,l_c\\&+L_{ind}(x_{cg}-x_{ind})\end{aligned}
+\]
+
+Insert $L_{ind}=\eta_i L_c$ and collect $L_c$
+
+\[
+\begin{aligned}0={}&L_w(x_{cg}-x_w)\\&+L_c\,[\,l_c+\eta_i(x_{cg}-x_{ind})\,]\end{aligned}
+\]
+
+Solve for the canard load [P Eq. 14]
+
+\[
+L_c=\frac{-(x_{cg}-x_w)\,L_w}{l_c+\eta_i(x_{cg}-x_{ind})}
+\]
+
+With the center of gravity ahead of the wing-body aerodynamic center, $x_{cg} < x_w$, the canard lift is upward. In order to trim deployed flaps the canard must supply still more lift, and its maximum lift coefficient limits the performance of the airplane. For a given center-of-gravity range the canard must operate at a higher angle than the wing ("longitudinal dihedral"), which favours a swept foreplane of low aspect ratio [P \S{}2.3]. Torenbeek's scissor plot for a canard shows that both limits move forward as the foreplane area is increased, the forward limit being the more sensitive, so that the design tends toward a large foreplane and a small usable range [T \S{}6.4.1].
+
+The destabilizing effect of a foreplane is large. Per unit of canard volume coefficient it moves the aerodynamic center forward by about 1 to 1.5 chords, roughly two to three times as far as the same volume at the rear moves it aft [P \S{}2.3]. A canard layout also tends to have a short fin arm and a long, destabilizing forebody [T \S{}6.4.1]. Torenbeek concludes that a pure canard is not a viable airliner concept, although the Beechcraft Starship showed that a business airplane could be certificated with one; 45 were delivered [T \S{}6.4.1].
+
+\setcounter{subsection}{3}
+\subsection{Canard Instability}
+
+Relaxed stability alters the situation. Calculations quoted by Pogosyan place the minimum trim penalty for a canard airplane at a static instability of about 20 to 30 percent of chord, which is greater than for an aft tail. If the canard is combined with wing elevons, the practical optimum is reduced to about 15 percent, which is the practice on maneuvering canard fighters [P \S{}2.3]. At high angle of attack an all-moving canard retains nose-down authority if its deflection range is sufficient, about 50 to 70 deg, whereas its nose-up authority is rapidly lost [P \S{}2.3].
+
+\setcounter{subsection}{4}
+\subsection{Tailless}
+
+In the absence of a horizontal surface the neutral point is the wing-body aerodynamic center. A naturally stable tailless airplane therefore requires its center of gravity to be ahead of that point and a positive $C_{Mac}$ obtained by reflex, twist or section camber [N \S{}22.4; R \S{}16.3]. Trim is provided by elevons. Their lift acts near 70 to 80 percent of the local chord at low speed and moves toward the middle of the flapped chord at supersonic speed [P \S{}2.4].
+
+Lift is wing lift at incidence plus elevon lift
+
+\[
+L=L_w+L_e
+\]
+
+Moments about the center of gravity, wing and elevon lift at $x_w$ and $x_e$ [P Eq. 24]
+
+\[
+\begin{aligned}0={}&L_w(x_{cg}-x_w)\\&+L_e(x_{cg}-x_e)\end{aligned}
+\]
+
+Replace $L_w$ by $L-L_e$
+
+\[
+\begin{aligned}0={}&L(x_{cg}-x_w)\\&+L_e\,[(x_{cg}-x_e)\\&\qquad-(x_{cg}-x_w)]\end{aligned}
+\]
+
+The bracket reduces to $x_w-x_e$; solve for the elevon share
+
+\[
+\frac{L_e}{L}=\frac{x_{cg}-x_w}{x_e-x_w}
+\]
+
+With the center of gravity ahead of the aerodynamic center, the elevon share is negative: the trailing edge is deflected upward and the airplane carries less lift than its incidence alone would give. For this reason a stable tailless layout has limited high-lift capability, and its center of gravity is placed as far aft as stability permits [P \S{}2.4]. The vertical tail may also be omitted, but a completely tailless shape is probably the most difficult configuration to stabilize by any means; yaw control must then be obtained from devices on the wing, such as the split drag rudders of the B-2, or from vectored thrust [R \S{}4.5].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A canard lifts upward on both surfaces, so it is more efficient than an airplane with a download." The foreplane is destabilizing, so that on a stable canard airplane the foreplane must be heavily loaded and the wing underloaded, and the wing must then be larger to meet the stall speed. A modern aft-tail airplane with relaxed stability also flies with an upload, so that a comparison with an older design carrying a download is misleading [R \S{}4.5].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} A foreplane or a tailless layout should be chosen only for a reason that can be stated. Whatever the choice, the next step is the determination of an area.
+\end{quote}
+
+\setcounter{section}{5}
+\section{Volume Coefficients}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The effectiveness of a tail in producing a moment is proportional to the force on it and to its moment arm, and the force is proportional to the area. The product of area and arm has the dimensions of a volume. Division by a wing area and a wing length gives a dimensionless number [R \S{}6.5, Eqs. 6.26 to 6.29; N Eqs. 11.1, 11.2]:
+
+\[
+\begin{aligned}c_{HT}&=\frac{L_{HT}\,S_{HT}}{\bar c_w\,S_w}\\[6pt] c_{VT}&=\frac{L_{VT}\,S_{VT}}{b_w\,S_w}\end{aligned}
+\]
+
+Pitching moments scale with wing chord, and the horizontal coefficient therefore uses $\bar c_w$. The yawing moments that a fin must counter are most directly related to span, and the vertical coefficient accordingly uses $b_w$ [R \S{}6.5].
+
+\setcounter{subsection}{1}
+\subsection{Why This Form}
+
+Pitch moments about the wing aerodynamic center, positive nose up [T Eq. 6.1]
+
+\[
+\begin{aligned}M={}&M_{ac}+W(x_{cg}-x_{ac})\\&-L_h(x_h-x_{ac})\end{aligned}
+\]
+
+Trim: set $M=0$ and write $l_h=x_h-x_{ac}$
+
+\[
+L_h\,l_h=M_{ac}+W(x_{cg}-x_{ac})
+\]
+
+Coefficient forms, with the tail seeing its own dynamic pressure $q_h$
+
+\[
+\begin{aligned}L_h&=C_{Lh}\,q_h S_h\\ M_{ac}&=C_{Mac}\,q S\bar c\\ W&=C_L\,qS\end{aligned}
+\]
+
+Substitute
+
+\[
+\begin{aligned}&C_{Lh}\,q_hS_hl_h\\&\quad=C_{Mac}\,qS\bar c\\&\qquad+C_L\,qS(x_{cg}-x_{ac})\end{aligned}
+\]
+
+Divide by $qS\bar c$ [T Eq. 6.2]
+
+\[
+\begin{aligned}C_{Lh}&\,\frac{S_h l_h}{S\bar c}\,\frac{q_h}{q}\\&=C_{Mac}+C_L\frac{x_{cg}-x_{ac}}{\bar c}\end{aligned}
+\]
+
+The group $S_h l_h/(S\bar c)$ appears as a separate factor. For airplanes with similar wing moments, center-of-gravity ranges and tail lift capability, the right side of the equation is similar, and the group may therefore be expected to be similar as well. This is the whole justification for the use of historical data. It also defines the limit of their validity.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+\begin{enumerate}
+  \item{} Estimate the arm as a fraction of the fuselage length (Table 6). Raymer measures it from the wing quarter chord to the tail quarter chord [R \S{}6.5, Fig. 6.2].
+  \item{} Select the coefficient for the class (Table 4).
+  \item{} Solve $S_{HT} = c_{HT}\bar c_w S_w/L_{HT}$ and $S_{VT} = c_{VT} b_w S_w/L_{VT}$.
+  \item{} Apply the adjustments for the arrangement (Table 6).
+  \item{} Define the areas in the same way as the source: horizontal tail area to the centerline, canard area exposed only, and the areas of twin fins summed [R \S{}6.5].
+\end{enumerate}
+
+Nicolai uses the same algebra with a different arm, measured from the initial estimate of the center of gravity to the quarter chord of the tail mean chord. His fin area is the exposed side-view area, and his horizontal area includes the carryover on the aft fuselage [N \S{}\S{}11.2, 11.3, Fig. 11.1].
+
+\setcounter{subsection}{3}
+\subsection{Class Values}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.344\linewidth-2\tabcolsep\relax}L{\dimexpr 0.157\linewidth-2\tabcolsep\relax}L{\dimexpr 0.175\linewidth-2\tabcolsep\relax}L{\dimexpr 0.157\linewidth-2\tabcolsep\relax}L{\dimexpr 0.157\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 4.} Typical tail volume coefficients [R Table 6.4; N Table 11.8]. A dash means that source lists no such class.}\\
+\toprule
+Class & R $c_{HT}$ & R $c_{VT}$ & N $C_{HT}$ & N $C_{VT}$ \\
+\midrule
+\endhead
+Sailplane & 0.50 & 0.02 & 0.53 & 0.022 \\
+Homebuilt & 0.50 & 0.04 & --- & --- \\
+General aviation, single & 0.70 & 0.04 & 0.7 & 0.032 \\
+General aviation, twin & 0.80 & 0.07 & 0.76 & 0.06 \\
+Agricultural & 0.50 & 0.04 & --- & --- \\
+Twin turboprop (R); twin business (N) & 0.90 & 0.08 & 0.91 & 0.09 \\
+Flying boat & 0.70 & 0.06 & --- & --- \\
+Jet trainer & 0.70 & 0.06 & 0.6 & 0.06 \\
+Jet fighter & 0.40 & 0.07 to 0.12 & 0.5 & 0.076 \\
+Military cargo or bomber & 1.00 & 0.08 & --- & --- \\
+Jet transport & 1.00 & 0.09 & 1.0 & 0.083 \\
+Intelligence and surveillance & --- & --- & 0.34 & 0.014 \\
+\bottomrule
+\end{longtable}
+}
+
+Raymer notes with regard to the fighter fin that a long fuselage with high wing loading requires the larger value [R Table 6.4]. Nicolai suggests a canard volume coefficient of 0.10 to 0.11, based on the arm from the center of gravity and the exposed canard area [N Eq. 11.3], and observes that aircraft without a horizontal tail still use similar values for the fin [N \S{}11.5].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.319\linewidth-2\tabcolsep\relax}L{\dimexpr 0.671\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 5.} Selected individual aircraft behind Nicolai's averages, horizontal / vertical [N Tables 11.1 to 11.4, 11.7].}\\
+\toprule
+Group & Examples \\
+\midrule
+\endhead
+Light propeller singles & Cardinal 0.60 / 0.038; Skylane 0.71 / 0.047; Cherokee 0.61 / 0.037; Tiger 0.76 / 0.024; Skywagon 207 0.92 / 0.046 \\
+Light twins & Cessna 310 0.95 / 0.063; Cessna 402 1.07 / 0.08; PA-31 0.84 / 0.056; Duchess 0.67 / 0.053 \\
+Business and commuter & King Air B200 0.91 / 0.065; DHC-8 1.47 / 0.121; Falcon 0.68 / 0.063; Citation 500 0.73 / 0.081; Learjet 35 0.65 / 0.066 \\
+Transports & C-130E 0.94 / 0.053; C-5A 0.62 / 0.079; L-1011 0.83 / 0.055; 727-200 0.82 / 0.11; 737-300 1.35 / 0.10; 747-200 0.74 / 0.079; 757-200 1.15 / 0.086; 767-200 0.94 / 0.067; A300 1.12 / 0.094 \\
+Military trainers & T-34 0.76 / 0.048; L-39 0.58 / 0.083; Alpha Jet 0.43 / 0.084; Hawk and T-45 0.61 / 0.059; T-37 0.68 / 0.041 \\
+High-altitude surveillance & U-2S 0.34 / 0.014; Global Hawk 0.32 / 0.0186; Condor 0.53 / 0.012 \\
+\bottomrule
+\end{longtable}
+}
+
+The scatter within a single class is large. The transports in Table 5 range from 0.62 to 1.35 horizontally, and the source table extends to 1.48 (BAe 146). A class average should be regarded only as a starting value for a layout.
+
+\setcounter{subsection}{4}
+\subsection{Adjustments}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.308\linewidth-2\tabcolsep\relax}L{\dimexpr 0.682\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 6.} Tail arm and arrangement corrections [R \S{}6.5].}\\
+\toprule
+Case & Rule \\
+\midrule
+\endhead
+Arm, front propeller & About 60 percent of fuselage length \\
+Arm, engines on the wing & About 50 to 55 percent \\
+Arm, aft engines & About 45 to 50 percent \\
+Arm, sailplane & About 65 percent \\
+All-moving tail & Volume coefficient may be reduced 10 to 15 percent \\
+T-tail & $c_{VT}$ down about 5 percent (end plate); $c_{HT}$ down about 5 percent (clean air) \\
+H-tail & $c_{HT}$ down about 5 percent \\
+V-tail & Total area of the two separate surfaces; $\Gamma = \arctan\sqrt{S_{VT}/S_{HT}}$, near 45 deg \\
+Active flight control & Areas down about 10 percent, only if trim, engine-out and nosewheel liftoff are still met \\
+Control canard & $c_{HT}$ about 0.1, from few examples; arm about 30 to 50 percent of fuselage length \\
+Lifting canard & No volume method; split the total area, typically about 25 percent canard and 75 percent wing; 50 and 50 is a tandem \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{5}
+\subsection{Fuselage Method}
+
+Torenbeek gives a statistical estimate in which the fuselage appears directly, applicable to jetliners designed after 1970, with a quoted standard deviation under 10 percent [T App. A.3, Eqs. A.7, A.8]. In these relations $\bar c_w = S_w/b_w$, and $w$, $h$ and $l$ are the fuselage width, height and length.
+
+\[
+\begin{aligned}S_h l_h={}&0.2\,(S_w\bar c_w+2w_f^2 l_f)\\&\times\frac{A_w+2}{A_w-2}\end{aligned}
+\]
+
+\[
+S_v l_v=0.03\,(S_w b_w+10\,h_f^2 l_f)
+\]
+
+The aspect ratio factor represents the effect of aspect ratio on the downwash at the tail. Both sides of each relation are volumes in any consistent unit. The same appendix notes that the statistics do not confirm the expected saving of area for a high-set stabilizer, and suggests that sizing for deep stall may be the reason [T App. A.3]. Existing jet airliners have values of $S_h/S$ between 0.15 and 0.35, with a smaller but still significant variation in volume coefficient [T \S{}6.3.3].
+
+\setcounter{subsection}{6}
+\subsection{Worked Example}
+
+The wing of the NASA Common Research Model is taken as an example: $S = 4{,}130$ ft\ensuremath{^{2}}, $b = 192.8$ ft, aspect ratio 9, reference chord 275.8 in = 22.98 ft [V08 Table 1]. The 100 ft tail arm and the 20 ft by 20 ft by 200 ft fuselage used below are chosen inputs and are not CRM data.
+
+Raymer jet transport, horizontal
+
+\[
+\begin{aligned}S_{HT}&=\frac{1.00\times22.98\times4130}{100}\\&=949\ \text{ft}^2\end{aligned}
+\]
+
+Raymer jet transport, vertical
+
+\[
+\begin{aligned}S_{VT}&=\frac{0.09\times192.8\times4130}{100}\\&=717\ \text{ft}^2\end{aligned}
+\]
+
+Torenbeek A.7: $\bar c_w=4130/192.8=21.42$ ft and $(9+2)/(9-2)=1.571$
+
+\[
+\begin{aligned}S_hl_h&=0.2\,(88{,}470+160{,}000)\\&\quad\times1.571\\&=78{,}090\ \text{ft}^3\end{aligned}
+\]
+
+Divide by the same arm
+
+\[
+S_h=78{,}090/100=781\ \text{ft}^2
+\]
+
+Torenbeek A.8, then divide by the arm
+
+\[
+\begin{aligned}S_vl_v&=0.03\,(796{,}260\\&\qquad+800{,}000)\\&=47{,}890\ \text{ft}^3\\S_v&=479\ \text{ft}^2\end{aligned}
+\]
+
+The published area of the CRM horizontal tail is 1,000 ft\ensuremath{^{2}} [V08], which at the arm chosen here corresponds to $c_{HT} = 1.05$. The two methods differ by a fifth for the horizontal surface and by a half for the vertical surface. Neither result can be called wrong: the methods are based on different data sets, and one of them takes account of a fuselage whose dimensions were merely assumed here.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 3.} First tail areas by volume coefficient [R Eqs. 6.28, 6.29] and by fuselage statistics [T Eqs. A.7, A.8]. The reference chord is taken as $S/b$. The T-tail switch applies Raymer's 5 percent reductions to the volume method only. Eqs. A.7 and A.8 are jetliner statistics; moving the sliders to a light airplane takes them outside their data.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The two columns of Table 4 are used interchangeably. The arms are measured from different points, so that a coefficient from one source combined with an arm defined as in the other gives an area that is supported by neither source.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The area alone does not define the surface. Its shape must also be chosen.
+\end{quote}
+
+\setcounter{section}{6}
+\section{Tail Geometry}
+
+\setcounter{subsection}{0}
+\subsection{Planform Values}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.149\linewidth-2\tabcolsep\relax}L{\dimexpr 0.195\linewidth-2\tabcolsep\relax}L{\dimexpr 0.241\linewidth-2\tabcolsep\relax}L{\dimexpr 0.178\linewidth-2\tabcolsep\relax}L{\dimexpr 0.227\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 7.} Tail aspect and taper ratio for first layout [R Table 4.3].}\\
+\toprule
+Class & Horizontal $A$ & Horizontal $\lambda$ & Vertical $A$ & Vertical $\lambda$ \\
+\midrule
+\endhead
+Fighter & 3 to 4 & 0.2 to 0.4 & 0.6 to 1.4 & 0.2 to 0.4 \\
+Sailplane & 6 to 10 & 0.3 to 0.5 & 1.5 to 2.0 & 0.4 to 0.6 \\
+Others & 3 to 5 & 0.3 to 0.6 & 1.3 to 2.0 & 0.3 to 0.6 \\
+T-tail & --- & --- & 0.7 to 1.2 & 0.6 to 1.0 \\
+\bottomrule
+\end{longtable}
+}
+
+T-tail fins are short and only slightly tapered in order to reduce the weight penalty of carrying the stabilizer at the top, and some general aviation airplanes use untapered horizontal tails to reduce cost [R \S{}4.5].
+
+\setcounter{subsection}{1}
+\subsection{Sweep and Thickness}
+
+\begin{itemize}
+  \item{} The leading-edge sweep of the horizontal tail is usually about 5 deg more than that of the wing. This tends to cause the tail to stall after the wing and gives it a higher critical Mach number, which protects the elevator effectiveness from the effects of shock formation [R \S{}4.5].
+  \item{} On low-speed airplanes the sweep of the horizontal tail is often chosen to give a straight elevator hinge line, with the left and right elevators connected in order to reduce the tendency to flutter [R \S{}4.5].
+  \item{} Fin sweep is about 35 to 55 deg. On a low-speed airplane there is little reason, other than appearance, for sweep beyond 20 deg; on a fast airplane the fin is swept in order to keep its critical Mach number above that of the wing [R \S{}4.5].
+  \item{} The thickness ratio of the tail is usually similar to that of the wing. On a high-speed airplane the horizontal tail is often about 10 percent thinner [R \S{}4.5].
+  \item{} A lifting canard or tandem wing is designed as a wing, not as a tail [R \S{}4.5].
+\end{itemize}
+
+The exact planform is not critical at an early stage. A surface whose proportions agree by inspection with those of similar designs, so that it "looks right", is usually adequate, provided that the area is correct [R \S{}4.5]. Tail sections are usually symmetric; uncambered four-digit sections are still used for this purpose, as discussed in \href{https://bennygodwinm.github.io/machnotes/articles/airfoils/}{Airfoils}.
+
+\setcounter{subsection}{2}
+\subsection{Control Surface Chords}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.345\linewidth-2\tabcolsep\relax}L{\dimexpr 0.183\linewidth-2\tabcolsep\relax}L{\dimexpr 0.154\linewidth-2\tabcolsep\relax}L{\dimexpr 0.154\linewidth-2\tabcolsep\relax}L{\dimexpr 0.154\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 8.} Guidelines for elevator and rudder chord as a fraction of surface chord [R Table 6.5]. The $\tau$ columns apply the empirical plain-flap fit of chapter 13 [R Eq. 16.18].}\\
+\toprule
+Class & Elevator & $\tau$ & Rudder & $\tau$ \\
+\midrule
+\endhead
+Fighter and attack & 0.30 (a) & 0.60 & 0.30 & 0.60 \\
+Jet transport & 0.25 (b) & 0.53 & 0.32 & 0.62 \\
+Jet trainer & 0.35 & 0.65 & 0.35 & 0.65 \\
+Business jet & 0.32 (b) & 0.62 & 0.30 & 0.60 \\
+General aviation single & 0.45 & 0.74 & 0.40 & 0.70 \\
+General aviation twin & 0.36 & 0.66 & 0.46 & 0.75 \\
+Sailplane & 0.43 & 0.73 & 0.40 & 0.70 \\
+\bottomrule
+\end{longtable}
+}
+
+(a) Supersonic types usually employ an all-moving tail with no separate elevator. (b) Often all-moving with an elevator in addition. Elevators and rudders generally extend from the side of the fuselage to the tip, or to about 90 percent of the tail span. Some fast airplanes use rudders of large chord extending only to about half span, in order to avoid a loss of rudder effectiveness similar to aileron reversal. Control surfaces are usually tapered in the same manner as the parent surface, so that the chord fraction remains constant and the spars remain straight [R \S{}6.6].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The tail is given the same sweep and thickness as the wing. It then encounters compressibility effects and stall at the same time as the wing, which is precisely the condition in which it is needed.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} A surface has now been obtained from historical data. Its adequacy must be established by mechanics.
+\end{quote}
+
+\setcounter{section}{7}
+\section{Pitching Moment}
+
+\setcounter{subsection}{0}
+\subsection{Free Body}
+
+The pitching moment about the center of gravity is the sum of contributions from the wing lift acting at the wing aerodynamic center, the pitching moment of the wing itself, the flaps, the fuselage, the tail, the thrust line and the turning of air at an inlet or propeller disk [R \S{}16.3, Eqs. 16.4 to 16.7].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 4.} Wing lift and moment, weight, and a tail download. Original diagram; compare [R Fig. 16.3; N Fig. 21.4].\par}
+
+In Raymer's notation, with lengths in mean chords and an upload on the tail positive [R Eq. 16.7]:
+
+\[
+\begin{aligned}C_{m\,cg}={}&C_L(\bar x_{cg}-\bar x_{acw})\\&+C_{mw}+C_{mw\delta f}\delta_f\\&+C_{m\,fus}\\&-\eta_h\frac{S_h}{S_w}C_{Lh}\\&\quad\times(\bar x_{ach}-\bar x_{cg})\\&-\frac{T}{qS_w}\bar z_t\\&+\frac{F_p}{qS_w}(\bar x_{cg}-\bar x_p)\end{aligned}
+\]
+
+The ratio $\eta_h = q_h/q$ ranges from about 0.85 to 0.95, with 0.90 as a typical value [R Eq. 16.6]. The drag of the wing and tail, and the moment of the tail about its own aerodynamic center, are small and usually neglected [R \S{}16.3].
+
+\setcounter{subsection}{1}
+\subsection{Nicolai's Three Forms}
+
+Nicolai writes the same balance for three layouts, with every distance positive as drawn and $x_w$ denoting the distance of the center of gravity from the wing-body aerodynamic center, measured aft of it for the aft-tail case and ahead of it for the canard and tailless cases [N Eqs. 21.1 to 21.3]. The wing-lift term is $+C_Lx_w/c$ with an aft tail and $-C_Lx_w/c$ otherwise. The aft tail adds $-C_{LT}V_H\eta_T$ and the canard adds $+C_{Lc}V_c$, without an efficiency factor because the canard operates in undisturbed air. Both retain the wing drag term $C_Dz/c$, the wing moment, the thrust term and an inlet term.
+
+\setcounter{subsection}{2}
+\subsection{Contributions}
+
+\textbf{Fuselage and nacelles} are difficult to estimate without wind-tunnel data. A first value may be obtained from [R Eq. 16.25, after NACA TR-711]
+
+\[
+\begin{aligned}C_{m\alpha\,fus}&=\frac{K_{fus}W_f^2L_f}{\bar c\,S_w}\\&\qquad\text{per deg}\end{aligned}
+\]
+
+where $W_f$ is the maximum width, $L_f$ the length and $K_{fus}$ an empirical factor read from a chart as a function of the position of the wing along the body [R Fig. 16.14].
+
+\textbf{Inlet or propeller force.} Air that is turned at the propeller disk or inlet face produces a normal force [R Eqs. 16.26 to 16.28; N Eqs. 21.7, 21.8].
+
+Momentum: normal force is mass flow times the change in vertical velocity, for turning angle $\alpha_p$
+
+\[
+F_p=\dot m\,V\tan\alpha_p\approx\dot m V\alpha_p
+\]
+
+If the mass flow is unknown, take a capture area ratio of one
+
+\[
+\dot m\approx\rho V A_{inlet}
+\]
+
+Substitute
+
+\[
+\begin{aligned}F_p&\approx\rho V^2A_{inlet}\,\alpha_p\\&=2qA_{inlet}\,\alpha_p\end{aligned}
+\]
+
+Differentiate with angle of attack, holding $\dot m$ and $V$
+
+\[
+F_{p\alpha}=\dot m V\,\frac{\partial\alpha_p}{\partial\alpha}
+\]
+
+With arm $l_i$ ahead of the center of gravity, make it a moment coefficient and write $q=\tfrac12\rho V^2$
+
+\[
+\begin{aligned}C_{m\alpha\,i}&=\frac{\dot mV\,l_i}{qS\bar c}\frac{\partial\alpha_p}{\partial\alpha}\\&=\frac{2\dot m\,l_i}{\rho VS\bar c}\frac{\partial\alpha_p}{\partial\alpha}\end{aligned}
+\]
+
+The derivative $\partial\alpha_p/\partial\alpha$ is the upwash derivative for an inlet ahead of the wing, being greater than one at subsonic speed and equal to one at supersonic speed; behind the wing it is the downwash derivative; and for an inlet under the wing the flow has already been turned, so that the force is approximately zero [R \S{}16.3; N \S{}21.4]. The mass flow is expressed in slugs per second. A propeller or inlet ahead of the center of gravity is destabilizing, whereas a pusher propeller behind it is stabilizing [R \S{}16.3].
+
+\textbf{Wing height and thrust line.} As a rough rule, a high wing increases the static margin by 10 percent of the height of the wing above the center of gravity divided by the mean chord. A thrust axis above the center of gravity increases the \emph{apparent} static margin by about 0.25 percent for each 1 percent of chord, through the change of thrust with speed, and an axis below the center of gravity decreases it by the same amount. It has no effect on the immediate response to a pitch disturbance and should not be used to justify a reduction of the power-off margin [R \S{}16.3].
+
+\textbf{Aerodynamic center.} For wings of high aspect ratio at subsonic speed it lies near 25 percent chord, within about 1 percent, and it moves to about 45 percent at supersonic speed [R \S{}16.3]; Nicolai uses about 50 percent for supersonic flight [N \S{}22.2].
+
+\setcounter{subsection}{3}
+\subsection{Trim and Critical Cases}
+
+The airplane is trimmed by setting the total moment to zero through a change of tail incidence or elevator angle, or in some cases of center-of-gravity position. Because a change of tail load changes the total lift, the angle of attack must be found by iteration together with it [R \S{}16.3; N \S{}22.2]. The principal static trim cases are takeoff and landing with flaps and gear down, and flight at high transonic speed. The most forward center of gravity is usually critical for trim and the most aft for stability [R \S{}16.3].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The arm of the tail is measured from the wrong point. $C_{Mac}$ and wing lift are referred to the wing aerodynamic center, the moment sum to the center of gravity. If an arm measured from one origin is used in an equation written about the other, the result is an error, not easily detected, of the order of one chord multiplied by the tail load.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Stability is determined by one derivative of this equation.
+\end{quote}
+
+\setcounter{section}{8}
+\section{Neutral Point}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Static stability in pitch requires that a change of angle of attack produce a moment opposing it: $C_{m\alpha} < 0$ [R \S{}16.3]. There is one position of the center of gravity at which $C_{m\alpha}$ is zero. This position is the \emph{neutral point}, which is effectively the aerodynamic center of the complete airplane and is the most aft position before instability occurs [R \S{}16.3; N \S{}22.1]. The \emph{static margin} is the distance of the center of gravity ahead of this point, expressed in mean chords:
+
+\[
+SM=\frac{x_{np}-x_{cg}}{\bar c}
+\]
+
+\setcounter{subsection}{1}
+\subsection{Derivation}
+
+Only the wing and tail are retained, the inlet, thrust and fuselage terms being omitted. Let $\Delta = (x_{cg}-x_{ac})/\bar c$, positive when the center of gravity is aft of the wing aerodynamic center. The tail arm $l_h$ is measured from the wing aerodynamic center, so that the arm from the center of gravity is $l_h - \Delta\bar c$.
+
+Moment about the center of gravity
+
+\[
+\begin{aligned}C_m={}&C_{Mac}+C_{Lw}\Delta\\&-\eta_h\frac{S_h}{S}C_{Lh}\left(\frac{l_h}{\bar c}-\Delta\right)\end{aligned}
+\]
+
+The wing angle of attack changes by $\alpha$, the tail by less because of downwash
+
+\[
+\begin{aligned}\frac{dC_{Lw}}{d\alpha}&=a_w\\ \frac{dC_{Lh}}{d\alpha}&=a_h\left(1-\frac{d\varepsilon}{d\alpha}\right)\end{aligned}
+\]
+
+Name the tail term
+
+\[
+T_a=\eta_h\frac{S_h}{S}a_h\left(1-\frac{d\varepsilon}{d\alpha}\right)
+\]
+
+Differentiate the moment with $\alpha$
+
+\[
+C_{m\alpha}=a_w\Delta-T_a\left(\frac{l_h}{\bar c}-\Delta\right)
+\]
+
+Collect the terms in $\Delta$
+
+\[
+C_{m\alpha}=(a_w+T_a)\Delta-T_a\frac{l_h}{\bar c}
+\]
+
+Neutral point: set $C_{m\alpha}=0$ and solve for $\Delta$
+
+\[
+\Delta_{np}=\frac{T_a\,l_h/\bar c}{a_w+T_a}
+\]
+
+Rearranged, $T_a l_h/\bar c=(a_w+T_a)\Delta_{np}$. Substitute that back
+
+\[
+C_{m\alpha}=(a_w+T_a)(\Delta-\Delta_{np})
+\]
+
+The static margin is $\Delta_{np}-\Delta$, and $a_w+T_a$ is the total lift-curve slope $C_{L\alpha}$
+
+\[
+C_{m\alpha}=-C_{L\alpha}\,SM
+\]
+
+Divide by the slope [R Eq. 16.11]
+
+\[
+SM=-\frac{C_{m\alpha}}{C_{L\alpha}}=-\frac{dC_m}{dC_L}
+\]
+
+This result corresponds to Raymer's Eq. 16.10 and Torenbeek's Eqs. 6.3 and 6.4 [T \S{}6.3.1]. Torenbeek's version of the neutral point may usefully be expressed in words: it lies behind the wing aerodynamic center by a distance equal to the tail arm multiplied by the share of the tail in any change of lift [T \S{}6.3.1]. Pogosyan's Eq. 9 has the same structure [P \S{}2.2].
+
+The neutral point lies behind the wing aerodynamic center for an aft tail, at that center for a tailless airplane and ahead of it for a canard: it moves toward whichever horizontal surface is added [N \S{}22.1].
+
+\setcounter{subsection}{2}
+\subsection{Two Slopes}
+
+Nicolai writes $C_{M\alpha} = -SM\,C_{L\alpha WB}$, using the \emph{wing-body} slope [N Eqs. 22.2, 23.1], whereas the derivation above gives the total slope. When the static margin is defined from the neutral point, the total slope is the consistent choice. Nicolai's form omits $T_a$, which in the example below is about 10 percent of the total. Torenbeek takes the airplane slope as 1.10 times the tail-off value [T \S{}6.3.3].
+
+\setcounter{subsection}{3}
+\subsection{Worked Example}
+
+The CRM areas are used, giving $S_h/S = 1000/4130 = 0.242$ [V08], with the chosen values $l_h/\bar c = 4.5$, $\eta_h = 0.90$ and $d\varepsilon/d\alpha = 0.40$. The slopes $a_w = 4.16$ and $a_h = 3.55$ per rad are obtained from the formula of chapter 10 at Mach 0.2 with the published aspect ratios, the quarter-chord sweeps being used in place of the sweep at maximum thickness, which is an approximation.
+
+Tail term
+
+\[
+\begin{aligned}T_a&=0.90\times0.242\\&\quad\times3.55\times0.60\\&=0.464\end{aligned}
+\]
+
+Neutral point behind the wing aerodynamic center
+
+\[
+\begin{aligned}\Delta_{np}&=\frac{0.464\times4.5}{4.16+0.464}\\&=0.451\end{aligned}
+\]
+
+Center of gravity chosen 0.35 chords aft of the aerodynamic center
+
+\[
+SM=0.451-0.35=0.101
+\]
+
+Total-slope form, then the wing-slope form
+
+\[
+\begin{aligned}C_{m\alpha}&=-4.62\times0.101=-0.47\\C_{m\alpha}&\approx-4.16\times0.101=-0.42\end{aligned}
+\]
+
+The fuselage is not included in this value. A real fuselage moves the neutral point forward, so that the margin calculated above is optimistic.
+
+\setcounter{subsection}{4}
+\subsection{Moment Curve}
+
+Integrating the slope in lift coefficient gives a straight line [R Eq. 16.11]:
+
+\[
+C_m=C_{m0}-SM\,C_L
+\]
+
+When the margin is positive the line has a negative slope and crosses zero at a single trim lift coefficient, $C_{m0}/SM$. When the margin is zero the moment does not vary with lift. When the margin is negative the line has a positive slope: a trim point exists, but it is unstable and a control system is required. Aft movement of the center of gravity rotates the line toward the horizontal.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 5.} Pitching moment about the center of gravity against lift coefficient, with the neutral point computed from chapter 9 and the tail slope from [R Eq. 12.6] at Mach 0.2, 37 deg sweep. $C_{m0}$ is an illustrative input. Fuselage, thrust and inlet terms are omitted.\par}
+
+\setcounter{subsection}{5}
+\subsection{Targets}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.319\linewidth-2\tabcolsep\relax}L{\dimexpr 0.525\linewidth-2\tabcolsep\relax}L{\dimexpr 0.146\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 9.} Static margin targets and corrections, as fraction of mean chord.}\\
+\toprule
+Case & Value & Source \\
+\midrule
+\endhead
+Transport, most aft center of gravity & +5 to +10 percent & R \S{}16.3 \\
+General aviation & More stable still; Cessna 172 about 19 percent & R \S{}16.3 \\
+Earlier fighters & About +5 percent & R \S{}16.3 \\
+Relaxed stability (F-16, F-22, F-35) & Zero to \ensuremath{-}15 percent & R \S{}16.3 \\
+Transport, design rule & +4 to +7 percent & N \S{}23.2 \\
+Fighter, design rule & Neutral to +3 percent & N \S{}23.2 \\
+Normal flight, general & About +3 to +10 percent & N \S{}22.2 \\
+F-16, Mach 0.9 cruise & \ensuremath{-}6 percent & N \S{}22.2 \\
+Power-on allowance, jets & Margin reduced about 1 to 3 percent & R \S{}16.3 \\
+Power-on allowance, propeller & About 2 percent lost per chord length the propeller is ahead of the center of gravity & R \S{}16.3 \\
+Stick-free & Stick-free neutral point typically 2 to 5 percent ahead of stick-fixed & R \S{}16.5 \\
+\bottomrule
+\end{longtable}
+}
+
+A practical procedure is to set the margin at the aft center of gravity from the value for the class and then to check the margin remaining after the allowances for power and free stick. At the conceptual stage the power-off stability is calculated without the inlet or propeller term, and the effect of power is treated as an allowance based on similar aircraft [R \S{}16.3].
+
+Nicolai also gives a rapid rule for placement. Starting from the wing-body stage, the addition of an aft tail or a canard will move the neutral point about 5 percent of chord behind or ahead of the aerodynamic center respectively, which permits a first target for the center of gravity [N \S{}23.2, Table 23.2].
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.150\linewidth-2\tabcolsep\relax}L{\dimexpr 0.201\linewidth-2\tabcolsep\relax}L{\dimexpr 0.201\linewidth-2\tabcolsep\relax}L{\dimexpr 0.219\linewidth-2\tabcolsep\relax}L{\dimexpr 0.219\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 10.} Approximate neutral point and center of gravity, percent mean chord [N Table 23.2].}\\
+\toprule
+Layout & Subsonic n.p. & Subsonic c.g. & Supersonic n.p. & Supersonic c.g. \\
+\midrule
+\endhead
+Aft tail & 40 & 35 & 55 & 50 \\
+Tailless & 35 & 30 & 50 & 45 \\
+Canard & 30 & 25 & 45 & 40 \\
+\bottomrule
+\end{longtable}
+}
+
+The table assumes a wing aerodynamic center at 35 percent chord at subsonic speed and 50 percent at supersonic speed. Since 35 percent is not the quarter chord of thin-airfoil theory, it should be read as Nicolai's assumed wing-body value.
+
+For $C_{m\alpha}$ itself, both Raymer and Nicolai plot target values against Mach number from existing aircraft [R Fig. 16.4; N Fig. 23.1]. Nicolai's text quotes \ensuremath{-}0.7 to \ensuremath{-}1.5 per rad for business jets and transports [N \S{}11.3]. It should be noted, however, that his own margin rule, with $C_{M\alpha} = -SM\,C_{L\alpha}$ and a slope near 5, would give only about \ensuremath{-}0.2 to \ensuremath{-}0.4. The two statements cannot be reconciled without much larger margins or slopes. The margin rule and the derivative range should therefore be treated as separate data, and it should be established which of them the calculated values satisfy.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Positive static margin, so positive $C_{m\alpha}$." The two have opposite signs. A stable airplane has $SM > 0$ and $C_{m\alpha} < 0$ [R \S{}16.3].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} In the expression for the neutral point the tail volume is multiplied by three factors, each of which is less than ideal.
+\end{quote}
+
+\setcounter{section}{9}
+\section{Tail Effectiveness}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+In $T_a$ the contribution of the tail is reduced by the downwash factor $1 - d\varepsilon/d\alpha$, by the dynamic pressure ratio $\eta_h$, and by the use of a lift-curve slope $a_h$ appropriate to a swept surface of low aspect ratio. These factors multiply the tail volume in every stability and trim relation.
+
+\setcounter{subsection}{1}
+\subsection{Downwash}
+
+Immediately behind the wing the flow is theoretically deflected by an angle about equal to the wing angle of attack. The downwash angle decreases with distance, to about half the wing angle of attack at a typical tail position. It also varies across the span, approaching zero near the wing tips, and this variation reduces the average value experienced by the tail by about 5 percent [R \S{}16.3]. Near Mach 0.9 the downwash derivative increases by about 30 to 40 percent and then decreases at higher speed [R \S{}16.3]; at supersonic speed the downwash at the tail is reduced [N \S{}22.2].
+
+The angle of attack of the tail is then the airplane angle of attack plus the tail incidence less the downwash angle, $\alpha_h = \alpha + i_h - \varepsilon$ [R \S{}16.3]. Both books present charts for the subsonic gradient and no simple formula. Raymer's charts apply to unswept wings at low speed, with a separate increment for flaps that depends on tail height [R Figs. 16.12, 16.13]. Nicolai uses the design charts of NACA TR-648 for several taper ratios, aspect ratios, tail distances and heights [N Fig. 21.8]. Nicolai's condition for their use is that the tail remain outside the wake at all lift coefficients; near or within the wake the downwash changes sharply, the tail efficiency is reduced and the buffet becomes unpleasant [N \S{}21.4].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 6.} Downwash and wake behind a lifting wing. A low stabilizer sits closer to the wake than a high one. Original qualitative sketch; no scales.\par}
+
+\setcounter{subsection}{2}
+\subsection{Typical Inputs}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.554\linewidth-2\tabcolsep\relax}L{\dimexpr 0.237\linewidth-2\tabcolsep\relax}L{\dimexpr 0.199\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 11.} Torenbeek's comparison inputs for civil jets [T \S{}6.3.3]. The product is computed here.}\\
+\toprule
+Quantity & Low tail & T-tail \\
+\midrule
+\endhead
+$q_h/q$ & 0.85 & 0.95 \\
+$d\varepsilon/d\alpha$ & 0.40 & 0.30 \\
+$(1-d\varepsilon/d\alpha)\,q_h/q$ & 0.51 & 0.665 \\
+\bottomrule
+\end{longtable}
+}
+
+On these inputs a T-tail is about 30 percent more effective per unit volume. Torenbeek's own summary is that the combination of wing-mounted engines and a high-set tail is difficult to improve upon when minimum tail size is the objective; the 747-100, with low wing and low tail, had 1.7 times the tail area ratio of the high-wing, T-tailed C-5A and a 40 percent larger volume coefficient [T \S{}6.3.3]. He also considers it remarkable that no airliner with engines under a low wing had adopted a T-tail.
+
+\setcounter{subsection}{3}
+\subsection{Lift Slope}
+
+Raymer's semi-empirical subsonic slope, per rad [R Eqs. 12.6 to 12.8]:
+
+\[
+\begin{aligned}a&=\frac{2\pi A}{2+\sqrt{4+K}}\,\frac{S_{exp}}{S_{ref}}F\\[6pt]K&=\frac{A^2\beta^2}{\eta^2}\left(1+\frac{\tan^2\Lambda_{t}}{\beta^2}\right)\end{aligned}
+\]
+
+where $\beta^2 = 1 - M^2$, $\eta$ is the airfoil efficiency (about 0.95 if unknown), $\Lambda_t$ the sweep of the line of maximum thickness and $F$ a fuselage lift factor. In the tail calculations of this note the exposed-area and fuselage factors are omitted. For transonic corrections to the tail slope these books give only trends: the tail slope increases at transonic speed and decreases at supersonic speed, so that the airplane becomes more stable in the one regime and less stable in the other [N \S{}22.2].
+
+\setcounter{subsection}{4}
+\subsection{Corrections}
+
+\begin{itemize}
+  \item{} Unsealed elevator gap: reduce the tail lift-curve slope about 20 percent [R \S{}16.3].
+  \item{} Free elevator: the slope is reduced by about 50 percent of the share of the elevator in the tail area (chapter 20) [R \S{}16.5].
+  \item{} Fin: the effective aspect ratio is about 55 percent above the geometric value because the fuselage and horizontal tail act as end plates [R \S{}16.4]; Nicolai uses 1.55 times [N \S{}21.6]. With an unsealed rudder gap the slope is reduced about 20 percent [R \S{}16.4].
+  \item{} Flexibility: a typical swept transport at high subsonic speed loses about 20 percent of the wing slope, 30 percent of the tail contribution to pitching moment and 50 percent of the elevator effectiveness, and the wing aerodynamic center moves forward by about 10 percent of chord. Bending of the fuselage in pitch reduces the tail incidence as the angle of attack increases. Stiff, short fighters are less affected; the effects increase with dynamic pressure [R \S{}16.6].
+\end{itemize}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} A lift-curve slope of $2\pi$ per radian is used for the tail. At aspect ratio 4 and 35 deg of sweep the formula gives little more than half of that value, and the position of the neutral point changes accordingly.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The effectiveness of the tail having been established, the tail area and the center-of-gravity range can be determined together.
+\end{quote}
+
+\setcounter{section}{10}
+\section{Center of Gravity}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The aerodynamic limits of the center of gravity are the positions beyond which the airplane cannot be trimmed or is not sufficiently stable. The operational range is the range actually produced by the loading of fuel, payload and stores. A plot of both aerodynamic limits against tail area is known as the \emph{scissor plot}, or X-plot [T \S{}6.3.2, Fig. 6.5].
+
+The forward limit is usually determined by trim and rotation at high lift with the landing flaps extended, in which condition a download on the tail is required while the large nose-down $C_{Mac}$ of the flapped wing is acting, and by takeoff rotation, which is sensitive to the position of the main gear. The aft limit of a naturally stable airplane is determined mainly by the minimum stability margin en route; for transonic airliners the high-speed condition is in general dominant [T \S{}\S{}6.3.1, 6.3.2].
+
+\setcounter{subsection}{1}
+\subsection{Forward Limit}
+
+Trim relation at maximum lift, $x=(x_{cg}-x_{ac})/\bar c$
+
+\[
+\begin{aligned}&C_{Lh}\frac{S_h l_h}{S\bar c}\frac{q_h}{q}\\&\quad=C_{Mac}+C_{L\,max}\,x\end{aligned}
+\]
+
+Divide by everything that multiplies $S_h/S$
+
+\[
+\frac{S_h}{S}=\frac{C_{Mac}+C_{L\,max}\,x}{C_{Lh}\,(l_h/\bar c)(q_h/q)}
+\]
+
+Here $C_{Lh}<0$, so $S_h/S>0$ requires a negative numerator
+
+\[
+x<-\frac{C_{Mac}}{C_{L\,max}}
+\]
+
+The required area increases linearly as the center of gravity is moved forward.
+
+\setcounter{subsection}{2}
+\subsection{Aft Limit}
+
+Torenbeek imposes an absolute margin $x_{sm}$ by placing the center of gravity at $x_{np} - x_{sm}$ [T Eq. 6.3]. In the following, $a_{wh}$ denotes the lift-curve slope of the complete airplane.
+
+From chapter 9, the neutral point satisfies $a_{wh}\,\Delta_{np}=T_a l_h/\bar c$. Insert $\Delta_{np}=x+x_{sm}/\bar c$ [T Eq. 6.4]
+
+\[
+\begin{aligned}a_h&\left(1-\frac{d\varepsilon}{d\alpha}\right)\frac{S_h l_h}{S\bar c}\frac{q_h}{q}\\&=a_{wh}\left(x+\frac{x_{sm}}{\bar c}\right)\end{aligned}
+\]
+
+Divide by the factors on $S_h/S$
+
+\[
+\frac{S_h}{S}=\frac{a_{wh}\,(x+x_{sm}/\bar c)}{a_h(1-\varepsilon_\alpha)(l_h/\bar c)(q_h/q)}
+\]
+
+This is a straight line in $x$ with positive slope
+
+\[
+\begin{aligned}D&=a_h(1-\varepsilon_\alpha)\,\frac{l_h}{\bar c}\,\frac{q_h}{q}\\[4pt]\frac{d(S_h/S)}{dx}&=\frac{a_{wh}}{D}\end{aligned}
+\]
+
+\setcounter{subsection}{3}
+\subsection{Minimum Tail}
+
+The smallest tail is that for which the distance between the two lines is just equal to the required center-of-gravity range. Torenbeek states the result [T Eq. 6.5]. It is derived here from the two limits, with allowance for an aerodynamic center that lies a distance $\Delta x_{ac}$ further aft with the landing flaps extended than en route. Let $V = S_h l_h/(S\bar c)$, $\eta = q_h/q$ and $k = (1-\varepsilon_\alpha)\,a_h/a_{wh}$.
+
+Aft limit, measured from the en-route aerodynamic center
+
+\[
+x_{aft}=kV\eta-\frac{x_{sm}}{\bar c}
+\]
+
+Forward limit, from the landing aerodynamic center
+
+\[
+x_{fwd}=\frac{C_{Lh}V\eta-C_{Mac}}{C_{L\,max}}
+\]
+
+Refer both to one datum and set the difference equal to the range
+
+\[
+\frac{\Delta x_{cg}}{\bar c}=x_{aft}-x_{fwd}-\frac{\Delta x_{ac}}{\bar c}
+\]
+
+Substitute
+
+\[
+\begin{aligned}\frac{\Delta x_{cg}}{\bar c}={}&kV\eta\\&-\frac{x_{sm}+\Delta x_{ac}}{\bar c}\\&-\frac{C_{Lh}}{C_{L\,max}}V\eta\\&+\frac{C_{Mac}}{C_{L\,max}}\end{aligned}
+\]
+
+Collect the terms in $V$
+
+\[
+\begin{aligned}V\eta&\left(k-\frac{C_{Lh}}{C_{L\,max}}\right)\\&=\frac{\Delta x_{cg}+\Delta x_{ac}+x_{sm}}{\bar c}\\&\quad-\frac{C_{Mac}}{C_{L\,max}}\end{aligned}
+\]
+
+Solve
+
+\[
+\begin{aligned}N&=\frac{\Delta x_{cg}+\Delta x_{ac}+x_{sm}}{\bar c}\\&\qquad-\frac{C_{Mac}}{C_{L\,max}}\\[4pt]V&=\frac{N}{\left(k-\dfrac{C_{Lh}}{C_{L\,max}}\right)\eta}\end{aligned}
+\]
+
+This reproduces Torenbeek's Eq. 6.5, with the assumption that $q_h/q$ has the same value at both speeds.
+
+\setcounter{subsection}{4}
+\subsection{Typical Inputs}
+
+For civil jets with inherent stability Torenbeek uses the values of Table 11 together with $a_{wh} = 1.10\,a_w$, a minimum margin $x_{sm} = 0.02\,l_h$, an aerodynamic center variation of 0.05, a flaps-down $C_{Mac} = -0.3$ times the lift coefficient at zero angle of attack, and a maximum tail download $C_{Lh} = -0.80$ [T \S{}6.3.3].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 7.} Scissor plot from [T Eqs. 6.2, 6.4] with $x_{sm} = 0.02\,l_h$ and no aerodynamic-center shift. The horizontal bar is the smallest tail that covers the required range. Defaults follow [T \S{}6.3.3] for a low tail; arm, $C_{L\,max}$, $C_{Mac}$, slope ratio and range are illustrative.\par}
+
+\setcounter{subsection}{5}
+\subsection{Balancing}
+
+For a layout that is not balanced, the areas given by the two aerodynamic limits for the loading range are different, and one limit is therefore dominant. The design is balanced by moving the wing along the fuselage until the operational range fits closely between the limits [T \S{}6.3.2]. Pogosyan constructs the same plot with a margin of at least 5 percent and a limit on landing angle of attack, and adds a line representing the nose-down moment margin at high angle of attack, which sets a lower bound on the tail area of a fighter. He notes that a relaxation of the margin from 5 to 2.5 percent through automation can widen the aft envelope by about 2.5 percent of chord or reduce the tail area by about 5 percent in his examples [P \S{}2.2].
+
+The result depends on the configuration. With wing-mounted engines the center of the cabin remains close to the center of gravity of the empty airplane, so that the range is small. Aft-mounted engines widen the range, and such airplanes can incur high trim drag with a full cabin. An engine arrangement ahead of the wing and a T-tail on a swept fin both increase the tail arm [T \S{}6.3.3].
+
+Nicolai also discusses the operational aspects. A travel of less than about 10 percent of chord is usually tolerable for subsonic aircraft, although the figure varies. Supersonic aircraft should move the center of gravity aft in flight, usually by fuel sequencing, in order to follow the aerodynamic center. Fuel is sequenced to maintain the position as tanks are emptied and stores are released. Unloading should not leave the airplane liable to settle on its tail, a loading placard being the last resort. Movement of the wing is an effective remedy, but it is a last resort late in the design because it disturbs the inlets and the area ruling [N \S{}23.2].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The minimum tail size is read from the point at which the two lines cross. At that point the permissible range is zero. The tail should be sized where the gap between the lines is equal to the range required by the loading.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The results established so far are now reviewed.
+\end{quote}
+
+\setcounter{section}{11}
+\section{Midpoint Review}
+
+The longitudinal problem has now been solved analytically. A first area was obtained from a volume coefficient, and a moment balance showed why that ratio arises. Differentiation of the balance gave the neutral point, which depends on the tail through $T_a$ and the tail arm. The two limits, trim at the forward position and stability at the aft position, then expressed the area as a function of the center-of-gravity range.
+
+\begin{itemize}
+  \item{} Stability is determined by the position of the center of gravity relative to the neutral point.
+  \item{} Trim at the forward limit is determined by the download that the tail can produce.
+  \item{} The effectiveness is $\eta_h a_h (1 - d\varepsilon/d\alpha)$, and each of these factors depends on the configuration.
+  \item{} Values taken from books are inputs to which conditions are attached, and the definition of the tail arm is one of these conditions.
+\end{itemize}
+
+It has not yet been shown that the surface can be \emph{moved} through a sufficient angle to perform these functions, and nothing has been said about yaw and roll. Both subjects are treated next.
+
+\setcounter{section}{12}
+\section{Control Power}
+
+\setcounter{subsection}{0}
+\subsection{Flap Effectiveness}
+
+The elevator, rudder and aileron act as plain flaps. Deflection through moderate angles does not change the lift-curve slope but shifts the zero-lift angle [R \S{}16.3]. The control effectiveness $\tau$ is the magnitude of this shift per unit deflection.
+
+The flap adds a lift increment $\Delta C_L=(\partial C_L/\partial\delta_f)\,\delta_f$ at fixed angle
+
+\[
+C_L=a\,(\alpha-\alpha_{0L})+\Delta C_L
+\]
+
+Write the same lift as a shifted zero-lift angle
+
+\[
+C_L=a\,(\alpha-\alpha_{0L}-\Delta\alpha_{0L})
+\]
+
+Equate and cancel the common part
+
+\[
+-a\,\Delta\alpha_{0L}=\frac{\partial C_L}{\partial\delta_f}\delta_f
+\]
+
+Divide by $a$ [R Eqs. 16.15, 16.16]
+
+\[
+\Delta\alpha_{0L}=-\frac1a\frac{\partial C_L}{\partial\delta_f}\delta_f
+\]
+
+The lift derivative is obtained from the airfoil value together with a factor for large deflection, the flapped area ratio, the sweep of the hinge line and a factor of 0.9 for tip losses [R Eq. 16.17]:
+
+\[
+\begin{aligned}\frac{\partial C_L}{\partial\delta_f}={}&0.9\,K_f\left(\frac{\partial c_l}{\partial\delta_f}\right)\\&\times\frac{S_{flapped}}{S_{ref}}\cos\Lambda_{HL}\end{aligned}
+\]
+
+A control flap typically reaches a deflection of about 30 deg. The method can overpredict, to the extent of implying more lift per degree than is obtained by moving the whole surface, and Raymer therefore offers an empirical fit as a reasonable upper limit [R Eq. 16.18]:
+
+\[
+\begin{aligned}\tau={}&1.576\left(\frac{c_f}{c}\right)^3\\&-3.458\left(\frac{c_f}{c}\right)^2\\&+2.882\,\frac{c_f}{c}\end{aligned}
+\]
+
+At a 30 percent chord control
+
+\[
+\begin{aligned}\tau&=1.576(0.027)-3.458(0.09)\\&\quad+2.882(0.30)\\&=0.043-0.311+0.865\\&=0.596\end{aligned}
+\]
+
+Check the end: the whole surface moving
+
+\[
+\begin{aligned}\tau&=1.576-3.458+2.882\\&=1.000\end{aligned}
+\]
+
+The fit gives a value of one when the "flap" comprises the whole chord, as it should. An unsealed hinge gap loses about 15 percent of the lift increment due to the flap, and at higher speed the increment follows the variation of lift-curve slope with Mach number [R \S{}16.3]. Nicolai reads the same quantity from a chart as a function of the ratio of control area to surface area [N Fig. 21.14].
+
+\setcounter{subsection}{1}
+\subsection{Elevator Power}
+
+Tail lift with elevator, for an elevator on a fixed stabilizer
+
+\[
+C_{Lh}=a_h\,(\alpha_h+\tau\,\delta_e)
+\]
+
+Its moment about the center of gravity, with volume $V_H=S_hl/(S\bar c)$ on the arm from the center of gravity
+
+\[
+C_{m,tail}=-\eta_h V_H\,C_{Lh}
+\]
+
+Differentiate with $\delta_e$ [N Eq. 22.10b]
+
+\[
+C_{M\delta}=-\eta_h V_H\,a_h\,\tau
+\]
+
+For an all-moving tail the deflection changes $\alpha_h$ itself, so $\tau=1$ [N Eq. 22.10a]
+
+\[
+C_{M\delta}=-\eta_h V_H\,a_h
+\]
+
+\setcounter{subsection}{2}
+\subsection{Trim Deflection}
+
+Nicolai writes the moment as linear in angle of attack and deflection, with the zero-angle moment collecting the wing moment, drag offset and thrust [N Eqs. 22.9, 22.11]:
+
+\[
+\begin{aligned}C_{M0}={}&C_{M\,ac\,w}+C_{D0}\frac{z}{\bar c}\\&+\frac{T z_T}{qS\bar c}\end{aligned}
+\]
+
+Linear moment model
+
+\[
+C_M=C_{M0}+C_{M\alpha}\alpha+C_{M\delta}\delta_e
+\]
+
+Trim: set $C_M=0$ and solve for the deflection
+
+\[
+\delta_e=\frac{-C_{M0}-C_{M\alpha}\alpha}{C_{M\delta}}
+\]
+
+Stability relation [N Eq. 22.2]
+
+\[
+C_{M\alpha}=-SM\,C_{L\alpha}
+\]
+
+With $\alpha$ from zero lift, $C_L=C_{L\alpha}\alpha$, so
+
+\[
+-C_{M\alpha}\,\alpha=SM\,C_L
+\]
+
+Substitute [N Eq. 22.12]
+
+\[
+\delta_e=\frac{-C_{M0}+SM\,C_L}{C_{M\delta}}
+\]
+
+Positive deflection is here taken as trailing edge down. Because $C_{M\delta}$ is negative, an increase of $C_L$ with a positive margin requires additional trailing-edge-up deflection. The slope of deflection against lift is proportional to the static margin and becomes zero at the neutral point. The usual maximum deflection of about 20 deg determines the most forward position of the center of gravity [N \S{}22.2, Fig. 22.3].
+
+\setcounter{subsection}{3}
+\subsection{Trim Load and Drag}
+
+If the balance is instead solved for the tail lift, the tail load is obtained. With positive margin the trim load is usually downward, so that the wing-body must produce additional lift to carry it, and the load factor relation must be solved by iteration [N Eqs. 22.3, 22.4]:
+
+\[
+n=\frac{q\,(C_LS+\eta_T C_{LT}S_T)}{W}
+\]
+
+The extracted text of the copy used shows $K_T$ in this relation. Since $K_T$ is the drag factor defined below, whereas the term in question is a lift, the tail efficiency $\eta_T$ is written here. The trim drag at 1 g is the drag due to lift associated with the tail load [N Eq. 22.5]:
+
+\[
+D_{trim}=\eta_T\,q\,S_T\,K_T\,C_{LT}^2
+\]
+
+Here $K_T$ is the drag-due-to-lift factor of the tail. The zero-lift drag of the tail is already included in the $C_{D0}$ of the airplane. If the trim drag exceeds 10 percent of the total drag, the center of gravity should be moved aft, the tail volume increased by means of area or arm (which also tends to move the center of gravity aft), or the tail aspect ratio increased [N \S{}22.2]. Raymer's total, including trim, is [R Eq. 16.34]
+
+\[
+\begin{aligned}C_{Di}={}&K\,[a_w(\alpha+i_w)]^2\\&+\eta_h\frac{S_h}{S}K_h\,C_{Lh}^2\end{aligned}
+\]
+
+He adds two refinements. First, the downwash tilts the lift vector of the tail, so that a download has a small forward component that offsets part of the trim drag, whereas the lift vector of an upload is tilted aft; the magnitude is the tail load multiplied by the sine of the downwash angle. Second, a deflected elevator adds a small amount of parasite drag, which is one reason why many airplanes are trimmed by means of a variable-incidence stabilizer [R \S{}16.3].
+
+\setcounter{subsection}{4}
+\subsection{Moving Aft}
+
+Nicolai's example is a composite lightweight fighter at Mach 0.9. As the center of gravity is moved aft, the trim load changes from a download to an upload [N Figs. 22.1, 22.2].
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.220\linewidth-2\tabcolsep\relax}L{\dimexpr 0.079\linewidth-2\tabcolsep\relax}L{\dimexpr 0.079\linewidth-2\tabcolsep\relax}L{\dimexpr 0.079\linewidth-2\tabcolsep\relax}L{\dimexpr 0.175\linewidth-2\tabcolsep\relax}L{\dimexpr 0.175\linewidth-2\tabcolsep\relax}L{\dimexpr 0.182\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 12.} Center-of-gravity cases in Nicolai's lightweight fighter chart [N Fig. 22.1].}\\
+\toprule
+c.g., percent chord & 31 & 37 & 43 & 47 & 52 & 57 \\
+Static margin, percent & +12 & +7 & +1 & \ensuremath{-}3 & \ensuremath{-}8 & \ensuremath{-}13 \\
+\bottomrule
+\end{longtable}
+}
+
+The total cruise drag reaches a minimum near a margin of \ensuremath{-}8 percent, about 3 percent below its value at +5 percent; beyond this point the trim drag increases more rapidly than the wing drag due to lift decreases [N \S{}22.2]. Whether this is worthwhile depends on the fuel saved in comparison with the weight and cost of the augmentation system. For the F-16 it was found to be worthwhile. Torenbeek makes the further point that relaxed stability allows the wing to be moved forward and the arm to be lengthened, which reduces the tail size [T \S{}6.3.4].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 8.} Elevator angle to trim against lift coefficient [N Eq. 22.12] with $\tau$ from [R Eq. 16.18] and $\eta_h = 0.9$, and the $\pm 20$ deg limits [N \S{}22.2]. Readouts give the tail load from the trim balance [T Eq. 6.2] and trim drag from [N Eq. 22.5] with $S_T/S = 0.24$. A chord ratio of 1 represents an all-moving tail. The moment inputs are chosen, and the same $C_{M0}$ is used as $C_{Mac}$ in the load balance, which holds only if drag and thrust offsets are zero.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Moving the center of gravity aft only costs stability." Aft movement also changes the tail load from a download toward an upload and reduces the trim drag, up to a certain point [N \S{}22.2].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Level flight is the least demanding case. Larger demands on the control are made in the pull-up, rotation and flare.
+\end{quote}
+
+\setcounter{section}{13}
+\section{Maneuver and Rotation}
+
+\setcounter{subsection}{0}
+\subsection{Pull-Up}
+
+In a pull-up at load factor $n$ the airplane carries additional lift and also pitches at a steady rate, a motion that is resisted by the tail. Nicolai's estimate of the pitch damping is [N Eq. 22.24]
+
+\[
+C_{Mq}=-2.2\,\eta_T V_H\,a_T\,\frac{l_T}{\bar c}
+\]
+
+Pitch rate in a pull-up, with the extra $(n-1)g$ of normal acceleration
+
+\[
+q_{pitch}=\frac{(n-1)\,g}{V}
+\]
+
+Make it dimensionless as the damping derivative requires
+
+\[
+\frac{q_{pitch}\,\bar c}{2V}=\frac{(n-1)\,g\,\bar c}{2V^2}
+\]
+
+Level flight at 1 g gives $mg=\tfrac12\rho V^2 S\,C_{L1}$, so
+
+\[
+\frac{g}{V^2}=\frac{\rho S\,C_{L1}}{2m}
+\]
+
+Substitute
+
+\[
+\frac{q_{pitch}\,\bar c}{2V}=(n-1)\frac{\rho S\bar c}{4m}C_{L1}
+\]
+
+The added moments must still sum to zero: stability, damping and control
+
+\[
+\begin{aligned}0={}&-SM\,(n-1)C_{L1}\\&+C_{Mq}(n-1)\frac{\rho S\bar c}{4m}C_{L1}\\&+C_{M\delta}\,\Delta\delta\end{aligned}
+\]
+
+Solve for the added deflection [N Eq. 22.23]
+
+\[
+\begin{aligned}\Delta\delta={}&-\frac{-SM+\dfrac{\rho S\bar c}{4m}C_{Mq}}{C_{M\delta}}\\&\times(n-1)\,C_{L1}\end{aligned}
+\]
+
+The mass $m$ is expressed in slugs and the density in slug/ft\ensuremath{^{3}}. The additional deflection is larger than would be required by stability alone, because the pitch damping must also be overcome; it is added to the trim deflection at 1 g [N \S{}22.5]. A purely kinematic estimate of the tail damping gives a factor of 2 where Nicolai has 2.2, and the difference may be interpreted as an allowance for the rest of the airplane.
+
+\setcounter{subsection}{1}
+\subsection{Level Turn}
+
+In a level turn the load factor is determined by the bank angle $\phi$ as $n = 1/\cos\phi$. The pitch rate has a smaller form, being proportional to $n - 1/n$, because gravity supplies a smaller part of the normal acceleration [N \S{}22.8, Eq. 22.27]:
+
+\[
+\begin{aligned}\Delta\delta={}&-\frac{C_{L1}}{C_{M\delta}}\Big[-SM\,(n-1)\\&+C_{Mq}\frac{\rho S\bar c}{4m}\Big(n-\frac1n\Big)\Big]\end{aligned}
+\]
+
+\setcounter{subsection}{2}
+\subsection{Canard and Tailless}
+
+For a canard the control power is $V_c a_c$ and the trim deflection is $\alpha_c = (-C_{M0} + SM\,C_L)/C_{M\alpha c}$ [N Eq. 22.19]. The canard trim load is upward with positive margin and reverses as the margin passes through zero, so that relaxed stability is of less benefit to a canard airplane than to an aft-tail airplane [N \S{}22.3]. A tailless airplane has little pitch damping; if $C_{Mq} = 0$ is assumed, the maneuver deflection is simply $n$ times the value at 1 g, and the maneuver point coincides with the aerodynamic center [N \S{}22.7]. Because the arm of the elevon is short, its trim drag is substantially higher [R \S{}16.3].
+
+\setcounter{subsection}{3}
+\subsection{Takeoff Rotation}
+
+The elevator of a tricycle airplane should be capable of rotating the nose at 80 percent of takeoff speed with the center of gravity fully forward; that of a taildragger should be capable of lifting the tail at half the takeoff speed with the center of gravity fully aft [R \S{}16.3]. At the instant at which the nosewheel is unloaded, the main gear carries the weight less the lift, and rolling friction (a coefficient of 0.03 is typical) acts aft at the ground. Let $a = x_{cg} - x_{ac}$, $l = x_h - x_{cg}$, let $e$ be the distance of the main gear behind the center of gravity, $z$ the height of the center of gravity, and $M_t$ the thrust moment.
+
+Gear normal force
+
+\[
+N=W-L_w-L_h
+\]
+
+Moments about the center of gravity, nose up positive
+
+\[
+\begin{aligned}0={}&M_{ac}+L_w a-L_h\,l+M_t\\&-N\,e-\mu N\,z\end{aligned}
+\]
+
+Write $d=e+\mu z$ and insert $N$
+
+\[
+\begin{aligned}0={}&M_{ac}+L_wa-L_hl+M_t\\&-(W-L_w-L_h)\,d\end{aligned}
+\]
+
+Collect the terms in $L_h$
+
+\[
+\begin{aligned}L_h(l-d)={}&M_{ac}+L_wa+M_t\\&-(W-L_w)\,d\end{aligned}
+\]
+
+Solve
+
+\[
+\begin{aligned}M&=M_{ac}+L_wa+M_t\\L_h&=\frac{M-(W-L_w)\,d}{l-d}\end{aligned}
+\]
+
+A negative result represents the required download. Aft movement of the main gear increases $d$ and with it the demand on the tail, and for this reason the gear position and tail size are determined together. Nicolai's recommended angle between the center of gravity and the main wheel (his Table 8.5) is intended to keep the tail size acceptable [N \S{}23.3]. Ground effect must be included.
+
+\setcounter{subsection}{4}
+\subsection{Ground Effect}
+
+Within a height of about 20 percent of the span above the ground, the lift-curve slopes of wing and tail increase by about 10 percent and the downwash is reduced to about half, so that more elevator is required to hold the nose up. The elevator must be able to trim the airplane in ground effect with full flaps and the center of gravity fully forward, both at idle and at full power, with some authority remaining for the flare [R \S{}16.3]. Nicolai identifies the approach at idle power, with flaps down and at high angle of attack, as often the critical case that determines the forward limit, ground effect adding stability and making the case more severe [N \S{}23.3].
+
+\setcounter{subsection}{5}
+\subsection{Speed Stability}
+
+In addition to stability with respect to angle of attack, an airplane requires stability with respect to velocity: an increase of speed should produce forces that tend to reduce it. For most contributors the former implies the latter; the principal additional effect is the variation of thrust with speed on a high or low thrust line [R \S{}16.3].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Rotation is checked at the aft center of gravity, where the requirement is easily met. For a tricycle airplane the critical case is the forward limit.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The same three concepts of stability, trim and control are now applied to the directional problem, the plane of interest being turned through ninety degrees.
+\end{quote}
+
+\setcounter{section}{14}
+\section{Directional Stability}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Directional, or weathercock, stability requires a yawing moment that turns the nose into the relative wind: $C_{n\beta} > 0$ [N \S{}21.6; R \S{}16.4]. The value for the airplane is the sum of contributions from the fuselage, wing and fin [N Eq. 21.20]:
+
+\[
+\begin{aligned}C_{n\beta}={}&C_{n\beta\,fus}+C_{n\beta\,wing}\\&+V_v\,a_v\left(1+\frac{d\sigma}{d\beta}\right)\frac{q_v}{q}\end{aligned}
+\]
+
+\setcounter{subsection}{1}
+\subsection{Fin Term}
+
+The fin sees its own sideslip, altered by sidewash from the fuselage, and its own dynamic pressure
+
+\[
+\beta_v=\left(1+\frac{d\sigma}{d\beta}\right)\beta
+\]
+
+Side force on the fin
+
+\[
+Y_v=q_v\,S_v\,a_v\,\beta_v
+\]
+
+Yawing moment on the arm $l_v$ behind the center of gravity
+
+\[
+N_v=Y_v\,l_v
+\]
+
+Make it a coefficient by dividing by $qSb$
+
+\[
+\begin{aligned}C_{n\,v}={}&\frac{q_v}{q}\,\frac{S_vl_v}{Sb}\,a_v\\&\times\left(1+\frac{d\sigma}{d\beta}\right)\beta\end{aligned}
+\]
+
+Differentiate with $\beta$ and write $V_v=S_vl_v/(Sb)$ [N Eq. 21.21]
+
+\[
+C_{n\beta\,v}=V_v\,a_v\left(1+\frac{d\sigma}{d\beta}\right)\frac{q_v}{q}
+\]
+
+The slope $a_v$ is calculated with the effective aspect ratio, 1.55 times the geometric value [N \S{}21.6], or about 55 percent higher [R \S{}16.4]. The product of the sidewash and dynamic pressure factors, which is difficult to determine separately, is estimated empirically [N Eq. 21.15; R Eq. 16.51]:
+
+\[
+\begin{aligned}\Big(1+&\frac{d\sigma}{d\beta}\Big)\frac{q_v}{q}=0.724\\&+\frac{3.06\,(S'_v/S)}{1+\cos\Lambda_{c/4}}\\&+0.4\frac{z_w}{d}+0.009A\end{aligned}
+\]
+
+$S'_v$ is the fin area extended to the fuselage centerline, $\Lambda_{c/4}$ the quarter-chord sweep of the wing, $A$ the wing aspect ratio, $d$ the maximum fuselage depth and $z_w$ the vertical distance from the wing root chord to the fuselage centerline [N \S{}21.5]. The sign convention of $z_w$ is not defined clearly enough in the copy used for it to be stated here, and it is therefore set to zero in the figure below. For $S'_v/S = 0.15$, 35 deg and $A = 9$ the factor is $0.724 + 0.252 + 0.081 = 1.06$.
+
+\setcounter{subsection}{2}
+\subsection{Fuselage and Wing}
+
+The fuselage in sideslip behaves as a lifting body whose neutral point is usually ahead of the center of gravity, and it is therefore strongly destabilizing [N Eq. 21.23; R Eq. 16.50]:
+
+\[
+C_{n\beta\,fus}=-1.3\,\frac{Vol}{S\,b}\,\frac{h}{w}
+\]
+
+per rad, where $Vol$ is the fuselage volume and $h/w$ the ratio of mean depth to mean width. The wing contribution arises from the difference in lift and drag between the two wing panels in sideslip and depends on the square of the lift coefficient, sweep, aspect ratio and center-of-gravity position [N Eq. 21.22; R Eq. 16.44]; aft sweep is stabilizing. Its equation could not be extracted legibly enough to be reproduced. The contribution is small, so that the fin remains the principal means of counteracting the fuselage [N \S{}21.6]. A propeller or inlet ahead of the center of gravity is destabilizing in yaw, as it is in pitch [R \S{}16.4].
+
+\setcounter{subsection}{3}
+\subsection{Mach Number}
+
+The wing and fuselage terms are nearly independent of Mach number, but $a_v$ is not. The effectiveness of the fin reaches a maximum near Mach 1 and can decrease by a factor of three between subsonic speed and Mach 3, so that directional stability deteriorates at high Mach number. On the XB-70 the wing tips were folded down to add vertical area [N \S{}21.6, Fig. 21.13]. Fuselage bending reduces the effectiveness of the fin in the same way as that of the stabilizer [R \S{}16.6].
+
+\setcounter{subsection}{4}
+\subsection{Targets}
+
+The typical values of 0.08 to 0.17 per rad at Mach 0.8 for transports and business jets, and the minimum of 0.08 above Mach 2, are listed in Table 1 [N \S{}11.2]. Raymer and Nicolai give target curves against Mach number [R Fig. 16.20; N Fig. 23.4]. Raymer's suggested targets are somewhat below a NASA curve, and he cautions that the final values require dynamic analysis with wind-tunnel data: on more than one occasion the fin size or dihedral has been changed after first flight, for example on the F-100 and B-25 [R \S{}16.4].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 9.} Directional stability against fin area from [N Eqs. 21.15, 21.20, 21.21, 21.23] with the fin slope from [R Eq. 12.6] at 1.55 times the geometric aspect ratio. Wing aspect ratio 9, wing sweep 35 deg, $z_w = 0$, fin area used for $S'_v$, wing contribution omitted. The band is 0.08 to 0.17 [N \S{}11.2]. All geometry is chosen.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The fin of a fast airplane is sized at low Mach number. The case of the aft center of gravity should be checked at the Mach number at which $a_v$ is lowest.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Stability keeps the nose straight in normal conditions. In abnormal conditions the nose must be kept straight by the rudder.
+\end{quote}
+
+\setcounter{section}{15}
+\section{Rudder Sizing}
+
+\setcounter{subsection}{0}
+\subsection{Requirements}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.175\linewidth-2\tabcolsep\relax}L{\dimexpr 0.408\linewidth-2\tabcolsep\relax}L{\dimexpr 0.408\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 13.} Directional control requirements as stated.}\\
+\toprule
+Source & Engine failure & Crosswind and other \\
+\midrule
+\endhead
+R \S{}16.4 & Zero sideslip at takeoff speed, 1.1 times stall speed, most aft c.g.; rudder preferably no more than 20 deg & Crosswind 20 percent of takeoff speed, about 11.5 deg sideslip; again no more than 20 deg; check aileron authority there too \\
+N \S{}\S{}21.6, 23.4.3 & Section 21.6: zero sideslip at 1.2 times takeoff speed. Section 23.4.3: zero sideslip at all speeds above 1.2 times stall speed, gear down, best flaps, one outboard engine out with its drag, others at full power & 90 deg crosswind up to 0.2 of takeoff speed; overcome adverse yaw in abrupt rolls; maximum deflection 20 deg \\
+14 CFR 25.149 & Minimum control speed $V_{MC}$ no more than 1.13 $V_{SR}$; straight flight with no more than 5 deg of bank; rudder force not above 150 lbf; heading change not above 20 deg in recovery; most unfavorable c.g. & On the ground, $V_{MCG}$ with rudder alone for yaw and a path deviation no more than 30 ft \\
+\bottomrule
+\end{longtable}
+}
+
+It should be noted that the regulation and the design rules do not make the same statement. The design rules require zero sideslip, which is conservative in comparison with a regulation that permits 5 deg of bank, and each source adopts its own reference speed.
+
+\setcounter{subsection}{1}
+\subsection{Yaw Balance}
+
+Raymer writes the balance for a twin with one engine inoperative as [R Eqs. 16.35, 16.36]
+
+\[
+\begin{aligned}N={}&N_{wing}+N_{fus}\\&+N_{w\delta a}\delta_a\\&+F_v(x_{acv}-x_{cg})\\&-TY_p-DY_p\\&-F_p(x_{cg}-x_p)\\[4pt]L={}&L_{wing}+L_{w\delta a}\delta_a\\&-F_vZ_v\end{aligned}
+\]
+
+Zero sideslip and neutral ailerons remove the wing, aileron and fuselage terms; neglect the propeller normal force. Trim needs $N=0$
+
+\[
+\begin{aligned}0={}&F_v(x_{acv}-x_{cg})\\&-(T+D)\,Y_p\end{aligned}
+\]
+
+The fin must supply
+
+\[
+F_v=\frac{(T+D)\,Y_p}{x_{acv}-x_{cg}}
+\]
+
+In coefficient form, with engine arm $l_e$ and the drag of the dead engine $D_e$ [N Eq. 21.24]
+
+\[
+0=-\frac{(T+D_e)\,l_e}{qSb}+C_{n\delta r}\,\delta_r
+\]
+
+Solve for the rudder angle
+
+\[
+\delta_r=\frac{(T+D_e)\,l_e}{qSb\,C_{n\delta r}}
+\]
+
+Crosswind: sideslip moment against rudder moment, magnitudes [N Eq. 21.25]
+
+\[
+\delta_r=\frac{C_{n\beta}\,\beta}{C_{n\delta r}}
+\]
+
+The sideslip for a crosswind of $0.2V$
+
+\[
+\beta=\arcsin 0.2=11.54^\circ
+\]
+
+The rudder power is estimated as [N Eq. 21.26]
+
+\[
+C_{n\delta r}\approx0.9\,a_v\,V_v\,\tau
+\]
+
+This is the fin term of chapter 15 with the deflection converted into an equivalent sideslip by means of $\tau$. Nicolai solves these equations for the largest value of $\tau$ required and reads the rudder area from his chart [N \S{}21.6, Fig. 21.14].
+
+\setcounter{subsection}{2}
+\subsection{Worked Example}
+
+All inputs in this example are chosen values: $S = 4{,}130$ ft\ensuremath{^{2}}, $b = 192.8$ ft, a sum of thrust and dead-engine drag of 60,000 lbf at an arm of 32 ft, 150 kt (253 ft/s) at sea level with $\rho = 0.002377$ slug/ft\ensuremath{^{3}}, a fin of 600 ft\ensuremath{^{2}} at 95 ft, $a_v = 3.0$ and a rudder chord ratio of 0.30.
+
+Dynamic pressure
+
+\[
+\begin{aligned}q&=\tfrac12(0.002377)(253.2)^2\\&=76.2\ \text{psf}\end{aligned}
+\]
+
+Yawing coefficient to be countered
+
+\[
+\begin{aligned}C_n&=\frac{60{,}000\times32}{76.2\times4130\times192.8}\\&=0.0317\end{aligned}
+\]
+
+Fin volume and rudder power
+
+\[
+\begin{aligned}V_v&=\frac{600\times95}{4130\times192.8}=0.0716\\C_{n\delta r}&=0.9(3.0)(0.0716)(0.596)\\&=0.115\ \text{per rad}\end{aligned}
+\]
+
+Rudder angle for the engine
+
+\[
+\begin{aligned}\delta_r&=0.0317/0.115\\&=0.275\ \text{rad}=15.7^\circ\end{aligned}
+\]
+
+Crosswind with $C_{n\beta}=0.10$
+
+\[
+\delta_r=\frac{0.10\times0.2014}{0.115}=10.0^\circ
+\]
+
+Both angles are within the 20 deg limit. At lower speed the rudder angle required for the engine case increases as $1/V^2$, whereas that for the crosswind case, which is defined as a fraction of speed, does not change.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 10.} Rudder angle against speed for engine-out trim [N Eqs. 21.24, 21.26] and for an 11.5 deg crosswind sideslip [N Eq. 21.25], sea level, wing 4,130 ft\ensuremath{^{2}} and 192.8 ft. The 20 deg line is the stated limit. Geometry and thrust are chosen; $\tau$ from [R Eq. 16.18]. Linear theory: it ignores fin stall and bank angle.\par}
+
+\setcounter{subsection}{3}
+\subsection{Remedies}
+
+If the power of the rudder is insufficient, a larger fin is effective but carries penalties in weight and drag. The alternatives are a rudder of larger chord or span, a double-hinged rudder as on the DC-10, an all-moving fin as on the F-107 and SR-71 (which gives the most power per unit area but is heavy), or engines moved inboard at the cost of wing weight [R \S{}16.4]. The engine-out rudder deflection and the propwash also produce a rolling moment. This is usually of minor importance, but a short-coupled airplane with widely spaced engines may require a large aileron deflection, whose adverse yaw then aggravates the yawing case [R \S{}16.4].
+
+\setcounter{subsection}{4}
+\subsection{Other Yawing Moments}
+
+\begin{itemize}
+  \item{} Propeller swirl changes the sideslip at a fin located above the fuselage; for the usual clockwise rotation, as seen from behind, it yaws the nose slightly to the left [R \S{}16.4].
+  \item{} A propeller disk inclined to the flow in a climb produces more thrust on the down-going blade ("p-effect"), which again yaws the airplane to the left and is difficult to predict. Many single-engine airplanes have 1 or 2 deg of fin incidence or an inclined thrust line to counteract these effects [R \S{}16.4].
+  \item{} Aileron deflection produces adverse yaw: the up-going wing, which carries more lift, has more induced drag. Spoilers produce proverse yaw instead [R \S{}16.4]. Adverse yaw is greatest at high lift and full aileron deflection, so that steep turns at low speed may be critical for the rudder [N \S{}23.4.3].
+\end{itemize}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The engine-out case is checked at the forward center of gravity. The fin arm is shortest, and the case most severe, with the center of gravity aft [R \S{}16.4].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Sideslip also produces a rolling moment. This coupling constitutes the lateral part of the problem.
+\end{quote}
+
+\setcounter{section}{16}
+\section{Lateral Stability}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The \emph{dihedral effect} $C_{l\beta}$ is the rolling moment due to sideslip. A negative value raises the wing that leads into the sideslip and is the condition for static lateral stability; it is a necessary but not a sufficient condition for dynamic lateral stability [N \S{}21.5]. A negative value also prevents the spiral mode from being divergent [N \S{}23.1]. A roll angle by itself produces no static moment: a banked airplane sideslips, and the restoring moment arises from the sideslip [R \S{}16.4].
+
+The contributions are additive [N Eqs. 21.10, 21.11]: those of the basic wing and its sweep, of geometric dihedral, of a wing-body interaction determined by wing height, and of the fin.
+
+\setcounter{subsection}{1}
+\subsection{Geometric Dihedral}
+
+The formula [N Eq. 21.12; R Eq. 16.45] may be obtained from a strip argument.
+
+In sideslip $\beta$, a panel with dihedral $\Gamma$ has its angle of attack changed by about $\beta\Gamma$, up on the leading side, down on the other. Lift change on a strip at $y$ with section slope $a$
+
+\[
+dL=\pm q\,a\,\beta\,\Gamma\,c(y)\,dy
+\]
+
+Both panels give a rolling moment of the same sense, opposing the sideslip
+
+\[
+\mathcal L=-2qa\beta\Gamma\int_0^{b/2}c\,y\,dy
+\]
+
+Straight taper
+
+\[
+c(y)=c_r\left[1-(1-\lambda)\frac{2y}{b}\right]
+\]
+
+Integrate term by term
+
+\[
+\begin{aligned}&\int_0^{b/2}cy\,dy\\&\;=\frac{c_rb^2}{4}\left[\frac12-\frac{1-\lambda}{3}\right]\\&\;=\frac{c_rb^2}{24}(1+2\lambda)\end{aligned}
+\]
+
+Replace the root chord with $c_r=2S/[b(1+\lambda)]$
+
+\[
+\int_0^{b/2}cy\,dy=\frac{Sb\,(1+2\lambda)}{12\,(1+\lambda)}
+\]
+
+Divide the moment by $qSb\,\beta$
+
+\[
+C_{l\beta\,\Gamma}=-\frac{a\,\Gamma\,(1+2\lambda)}{6\,(1+\lambda)}
+\]
+
+Which is the printed form
+
+\[
+C_{l\beta\,\Gamma}=-0.25\,a\,\Gamma\,\frac{2(1+2\lambda)}{3(1+\lambda)}
+\]
+
+The printed formula therefore corresponds exactly to strip theory, with the wing lift-curve slope $a$ per rad and $\Gamma$ in radians. Raymer's rule of thumb gives a smaller value: he defines one degree of effective dihedral as $C_{l\beta} = -0.0002$ per deg of sideslip, which is 0.0115 per rad [R \S{}16.4]. The NACA summary gives the same value of 0.0002 for aspect ratio 6 [NACA Report 927]. For $a = 4.6$, $\lambda = 1$, the formula gives 0.020 per rad for each degree of dihedral, about 1.7 times as much. The equation may be used for comparison between layouts, but the value itself should be expected to be settled by wind-tunnel test.
+
+\setcounter{subsection}{2}
+\subsection{Sweep and Wing Height}
+
+The contribution of the basic wing with sweep is read from charts, per unit lift coefficient, as a function of aspect ratio, taper and sweep, and it therefore increases with $C_L$ [N Fig. 21.10; R Fig. 16.21]. According to Raymer's rough equivalence, 10 deg of sweepback is worth about 1 deg of dihedral; forward sweep has the opposite effect and requires more geometric dihedral [R \S{}4.3]. Lennon is reported to give a much stronger effect of 2 to 3 deg of sweep per degree [L Ch. 9]; that book is a scanned copy and the figure was not re-read against it.
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.113\linewidth-2\tabcolsep\relax}L{\dimexpr 0.240\linewidth-2\tabcolsep\relax}L{\dimexpr 0.332\linewidth-2\tabcolsep\relax}L{\dimexpr 0.304\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 14.} Wing-fuselage term by wing position [N Eq. 21.13]. The last two columns are for comparison.}\\
+\toprule
+Wing & $C_{l\beta}$, per rad & Same in effective degrees (computed) & NACA Report 927 \\
+\midrule
+\endhead
+High & \ensuremath{-}0.0344 & +3.0 & About 3 deg more than geometric \\
+Middle & 0 & 0 & --- \\
+Low & +0.0458 & \ensuremath{-}4.0 & About 3 deg less than geometric \\
+\bottomrule
+\end{longtable}
+}
+
+The mechanism is the cross-flow about the fuselage: the air that is displaced over and under the body increases the lift of the leading wing on a high-wing airplane and decreases it on a low-wing airplane. The effect is often incorrectly described as a pendulum effect [R \S{}4.3]. Raymer also gives a formula in terms of wing height and fuselage size [R Eq. 16.46]:
+
+\[
+\begin{aligned}C_{l\beta\,wf}={}&-1.2\sqrt{A}\\&\times\frac{Z_{wf}\,(D_f+W_f)}{b^2}\end{aligned}
+\]
+
+where $Z_{wf}$ is the height of the wing above the fuselage centerline and $D_f$, $W_f$ are the depth and width of the fuselage. A low wing has a negative value of $Z_{wf}$ and a destabilizing, positive term.
+
+\setcounter{subsection}{3}
+\subsection{Fin Contribution}
+
+The same fin side force as in chapter 15, now acting a height $z_v$ above the roll axis through the center of gravity
+
+\[
+Y_v=q_v\,S_v\,a_v\left(1+\frac{d\sigma}{d\beta}\right)\beta
+\]
+
+It rolls the airplane away from the sideslip
+
+\[
+\mathcal L_v=-Y_v\,z_v
+\]
+
+Divide by $qSb$ and differentiate [N Eq. 21.14]
+
+\[
+\begin{aligned}C_{l\beta\,v}={}&-a_v\left(1+\frac{d\sigma}{d\beta}\right)\\&\times\frac{q_v}{q}\,\frac{S_v\,z_v}{S\,b}\end{aligned}
+\]
+
+The height $z_v$ is measured to the axis aligned with the relative wind, so that this term changes considerably with angle of attack [R \S{}16.4]. The contribution of a ventral fin has the opposite sign [N \S{}21.5].
+
+\setcounter{subsection}{4}
+\subsection{How Much}
+
+Raymer suggests a value of $C_{l\beta}$ opposite in sign to $C_{n\beta}$, with about half its magnitude at subsonic speed and about equal magnitude at transonic speed [R \S{}16.4]. Nicolai's first approximation is $C_{l\beta} = -C_{n\beta}$ at Mach 1 [N Eq. 21.16]. An excessive value aggravates Dutch roll and slows the response to aileron and spoiler [N \S{}21.5]. Counteracting Dutch roll then requires more fin area, and many high-wing swept transports such as the C-5 have anhedral in order to remove excess dihedral effect [R \S{}4.3].
+
+The NACA summary expresses the upper limit in terms of flight behaviour: the lateral oscillation that follows release of the controls should damp to half amplitude in less than two cycles, and the rate of roll with the rudder fixed should never fall to zero because of the sideslip produced. It also notes that power on a tractor airplane often reduces the effective dihedral, most at low speed with flaps down [NACA Report 927]. An uneven distribution of the propwash over the wing in sideslip can be destabilizing in roll [R \S{}16.4].
+
+In practice the dihedral is usually not fixed by analysis, because the errors are large; it is determined after wind-tunnel tests covering a range of angle of attack, power and flap settings [N \S{}21.5]. Values for a first layout, by wing position and sweep, are tabulated in \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform}.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Dihedral is free lateral stability." An excessive amount leads to Dutch roll and sluggish response in roll, and sweep and a high wing position may already provide more than is required.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Attached flow has been assumed throughout the preceding discussion. At high angle of attack the function of the tail is different.
+\end{quote}
+
+\setcounter{section}{17}
+\section{High Angle of Attack}
+
+\setcounter{subsection}{0}
+\subsection{Pitch-Up}
+
+Pitch-up is a longitudinal instability at high lift, in which the moment becomes nose-up as the wing begins to stall. It is caused by tip stall, which moves the center of pressure of the wing forward, by blanketing of the aft tail by the separated wake, or by both [N \S{}21.7]. If the tail then lacks sufficient authority to lower the nose, the result is pitch hang-up and, with a stalled wing, possibly a deep stall from which recovery is impossible.
+
+The T-tail provides one solution to this problem but also introduces a hazard of its own. In 1963 new T-tailed transports, including the BAC-111 and Trident, had accidents resulting from unrecoverable deep stalls, in which the control power of the horizontal tail weakens at post-stall angles. The C-5 flew for over three decades with a T-tail, stick shakers and a stall limiter; after re-engining, a lower thrust line reduced the nose-down authority and the limiter was set to lower angles. Early F-16As experienced pitch hang-up above 35 deg, which was cured by a larger horizontal tail [N \S{}21.7]. Nicolai gives charts of wing aspect ratio against sweep, and of tail position against arm, on which the regions that pitch up are marked [N Fig. 21.15]; the F-4, whose wing lies in the unfavourable region, used dihedral at the wing tips and anhedral on the tail to keep the tail out of the wake.
+
+\setcounter{subsection}{1}
+\subsection{Spin Recovery}
+
+In a spin the airplane descends while rotating about a nearly vertical axis, with the inner wing fully stalled and a large sideslip. The rotation must be stopped and the sideslip reduced before the angle of attack can usefully be decreased, and the rudder must therefore be effective at high angle of attack [R \S{}4.5]. The stalled horizontal tail leaves a wake rising at about 45 deg, and at least a third of the rudder should lie outside it [R \S{}4.5, Fig. 4.37]. Nicolai's graphical check, for maneuvering aircraft, draws one line at 30 deg from the trailing edge of the horizontal tail and another at 60 deg from its leading edge, and places the rudder outside the region between them [N \S{}11.7].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 11.} Side view with the wake of a stalled horizontal tail rising at 45 deg across part of the rudder. Idea of [R Fig. 4.37]; original diagram, not to scale.\par}
+
+The rudder may be uncovered by moving the horizontal tail forward or aft relative to the fin. A T-tail uncovers the rudder completely but introduces the risk of pitch-up. A dorsal fin sheds a vortex that attaches to the fin at high sideslip, which prevents the large sideslip angles observed in spins and augments the rudder; a ventral fin performs a similar function and cannot be blanketed by the wing wake [R \S{}4.5]. The NACA summary describes a related fault at low speed, known as "rudder lock": at large sideslip the fin stalls, the floating rudder moves to full deflection, and the pilot must force it back. Dorsal fins proved very successful in preventing it [NACA Report 927].
+
+\setcounter{subsection}{2}
+\subsection{Departure Parameters}
+
+The susceptibility of fighters to spinning correlates with two parameters [N \S{}23.4.2, Eqs. 23.2, 23.3]:
+
+\[
+\begin{aligned}C_{n\beta\,dyn}={}&C_{n\beta}\\&-C_{l\beta}\frac{I_{zz}}{I_{xx}}\tan\alpha\\[8pt]\mathrm{LCSP}={}&C_{n\beta}-C_{l\beta}\frac{C_{n\delta a}}{C_{l\delta a}}\end{aligned}
+\]
+
+The first parameter should remain positive over the whole operating range of angle of attack; otherwise the airplane is prone to spin in hard turns without roll. The second indicates roll reversal where it crosses zero. Other sources print the first parameter with different trigonometric factors, and none of them gives a derivation; the forms, criteria and tail damping power factor are compared in \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall}.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A low in-line tail is safe because it is low." Such a tail is acceptable at subsonic speed but can cause difficulty at supersonic speed in the wing wake [R \S{}4.5].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The remaining axis is roll, about which there is no static restoring moment to be overcome, but only damping.
+\end{quote}
+
+\setcounter{section}{18}
+\section{Roll Control}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The aileron deflection $\delta_a$ is here taken as the average of the left and right deflections. Some texts use the total, and the definition should therefore be checked before a derivative is adopted from another source [R \S{}16.4]. Positive deflection produces a roll to the right. The ailerons have no effect on lateral \emph{stability} [N \S{}23.5].
+
+\setcounter{subsection}{1}
+\subsection{Steady Roll Rate}
+
+Rolling moment: damping in roll plus aileron power [N Eq. 21.17a]
+
+\[
+C_l=C_{lp}\frac{Pb}{2V}+C_{l\delta a}\,\delta_a
+\]
+
+In a steady roll the moments balance
+
+\[
+0=C_{lp}\frac{Pb}{2V}+C_{l\delta a}\,\delta_a
+\]
+
+Move the control term across
+
+\[
+C_{lp}\frac{Pb}{2V}=-C_{l\delta a}\,\delta_a
+\]
+
+Solve for the rate [N Eq. 21.17b]
+
+\[
+P=-\frac{2V}{b}\,\frac{C_{l\delta a}}{C_{lp}}\,\delta_a
+\]
+
+The damping derivative $C_{lp}$ is negative; Nicolai reads it from a chart as a function of aspect ratio, sweep and taper [N Fig. 21.11] and refers to a strip or handbook method for $C_{l\delta a}$ [R Eq. 16.48]. The group $Pb/2V$ is the tangent of the angle of the helix traced by the wing tip. For a given deflection it is the same at any speed, so that the airplane banks through the same angle per unit distance flown and the roll rate increases with speed [NACA Report 927].
+
+\setcounter{subsection}{2}
+\subsection{Strip Estimate}
+
+An estimate by strip theory shows which quantities determine the helix angle. It overstates both derivatives, since the full section slope $a$ is assigned to each strip, but the error partly cancels in their ratio.
+
+Aileron from $y_1$ to $y_2$ on both wings, lift change $a\tau\delta_a$ per unit $q$ and area, arm $y$
+
+\[
+C_{l\delta a}=\frac{2a\tau}{Sb}\int_{y_1}^{y_2}c\,y\,dy
+\]
+
+Rolling at $P$, a strip at $y$ sees an extra angle $Py/V$; the resisting moment over both wings is
+
+\[
+\mathcal L=-2qa\frac{P}{V}\int_0^{b/2}c\,y^2dy
+\]
+
+Divide by $qSb$ and by $Pb/2V$
+
+\[
+C_{lp}=-\frac{4a}{Sb^2}\int_0^{b/2}c\,y^2dy
+\]
+
+Rectangular wing, $S=cb$
+
+\[
+C_{lp}=-\frac{4a}{cb^3}\cdot\frac{cb^3}{24}=-\frac a6
+\]
+
+Aileron from 50 to 90 percent of semispan
+
+\[
+\begin{aligned}C_{l\delta a}&=\frac{2a\tau}{b^2}\cdot\frac{b^2}{8}(0.9^2-0.5^2)\\&=0.14\,a\tau\end{aligned}
+\]
+
+Ratio: the section slope cancels
+
+\[
+\frac{Pb}{2V}=-\frac{C_{l\delta a}}{C_{lp}}\delta_a=0.84\,\tau\,\delta_a
+\]
+
+With $\tau = 0.4$, the value assumed in the NACA report for an aileron of 20 percent chord, and a deflection of 15 deg (0.262 rad), the estimate is 0.088. The worked example of the report for a fighter, using finite-wing derivatives, gives 0.068 at the same deflection, and the report quotes military requirements calling for more than 0.07 at low and cruising speeds [NACA Report 927].
+
+\setcounter{subsection}{3}
+\subsection{Requirements}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.084\linewidth-2\tabcolsep\relax}L{\dimexpr 0.476\linewidth-2\tabcolsep\relax}L{\dimexpr 0.261\linewidth-2\tabcolsep\relax}L{\dimexpr 0.169\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 15.} Roll performance by class [N \S{}23.5, Table 23.3, citing MIL-HDBK-1797]. The mean rate is computed here as angle over time and ignores the time taken to accelerate in roll.}\\
+\toprule
+Class & Airplanes & Requirement & Mean rate, deg/s \\
+\midrule
+\endhead
+I & Small light: utility, primary trainer, light observation & 60 deg in 1.3 s & 46 \\
+II & Medium weight, low to medium maneuverability: light and medium transport, tanker, tactical bomber, heavy attack & 45 deg in 1.4 s & 32 \\
+III & Large heavy: heavy transport, heavy bomber, patrol & 30 deg in 1.5 s & 20 \\
+IVA & High maneuverability: interceptor, attack, observation & 90 deg in 1.3 s & 69 \\
+IVB & Air-to-air fighter & 90 deg in 1.0 s; 360 deg in 2.8 s & 90; 129 \\
+IVC & Air-to-ground with external stores & 90 deg in 1.7 s & 53 \\
+\bottomrule
+\end{longtable}
+}
+
+The ailerons should be sized for the class, after which the rudder should be checked against the adverse yaw that they produce. Aileron authority should also be checked in the 11.5 deg sideslip case: an airplane with a large dihedral effect may not have sufficient aileron to prevent itself from rolling away from the sideslip [R \S{}16.4].
+
+\setcounter{subsection}{4}
+\subsection{Aileron Layout}
+
+\begin{itemize}
+  \item{} Ailerons typically extend from about 50 to 90 percent of semispan. The outermost tenth adds little because of the tip vortex, but may be used to carry an aileron mass balance [R \S{}6.6].
+  \item{} Ailerons and flaps are typically 15 to 25 percent of wing chord; Raymer gives a chart of aileron span against chord [R \S{}6.6, Fig. 6.3].
+  \item{} An unsealed gap costs about 15 percent of effectiveness [R \S{}16.4].
+  \item{} Spoilers permit full-span flaps, produce proverse yaw and augment roll control at low speed, but their response is very nonlinear and they are difficult to use with manual controls [R \S{}\S{}6.6, 16.4].
+  \item{} Several fighters obtain roll control by differential movement of the horizontal tails [R \S{}6.6].
+  \item{} Mass balance, consisting of weight ahead of the hinge line, is used together with aerodynamic balance to prevent control-surface flutter [R \S{}6.6].
+\end{itemize}
+
+\setcounter{subsection}{5}
+\subsection{Reversal}
+
+At high dynamic pressure the load on the aileron twists the wing in the sense that opposes the aileron. The loss of rolling effectiveness may be anywhere from 50 percent to more than 100 percent, and beyond 100 percent the airplane rolls in the wrong direction. The ailerons of the B-47 had no effect at about 470 kt, and the use of spoilers restored control up to much higher speeds. On transports the outboard ailerons are locked at high speed and inboard ailerons or spoilers are used [R \S{}\S{}6.6, 16.6]. A short, stiff fighter with a wing of low aspect ratio is less affected [R \S{}16.6].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The ailerons of a thin swept wing are sized from rigid-wing derivatives. Flexibility can remove half of the effect or more.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The forces required to move the surfaces have not so far been considered.
+\end{quote}
+
+\setcounter{section}{19}
+\section{Hinge Moments}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The hinge moment is the aerodynamic moment about the hinge axis. It determines the stick force of a manual control, the size of an actuator and part of the structural load. It is made dimensionless by means of the dynamic pressure at the surface and the product of the span and the square of the chord of the control [NACA Report 927]:
+
+\[
+\begin{aligned}H={}&(C_{h\alpha}\,\alpha_T+C_{h\delta}\,\delta+C_{h0})\\&\times q_T\,b_e\,c_e^2\end{aligned}
+\]
+
+$C_{h\delta}$ determines the heaviness of the control and $C_{h\alpha}$ its tendency to float [T 1982 \S{}9.2.4]. A trim tab changes $C_{h0}$. The linear form applies to plain surfaces below the stall. Balanced surfaces can be nonlinear, and it is worthwhile to aim for linear behaviour in design [NACA Report 927].
+
+\setcounter{subsection}{1}
+\subsection{Worked Example}
+
+The example in the NACA report considers plain ailerons with $C_{h\alpha} = -0.003$ and $C_{h\delta} = -0.007$ per deg, a span of 6.7 ft and a chord of 1 ft, a deflection of 15 deg, and a change of $-2.8$ deg in local angle of attack caused by the roll itself [NACA Report 927].
+
+Hinge coefficient of the down-going aileron
+
+\[
+\begin{aligned}C_h={}&(-2.8)(-0.003)\\&+15\,(-0.007)\\={}&0.0084-0.105\\={}&-0.0966\end{aligned}
+\]
+
+Multiply by span and chord squared
+
+\[
+\begin{aligned}H&=-0.0966\times6.7\times1^2\,q\\&=-0.647\,q\end{aligned}
+\]
+
+With $q=\tfrac12(0.002378)V^2$, $V$ in ft/s
+
+\[
+H=-0.00077\,V^2\ \text{ft$\cdot$lbf}
+\]
+
+The report finds that with plain ailerons full deflection cannot be obtained with a stick force of 30 lbf above 158 mph (137 kt, converted), and that above this speed the attainable roll rate decreases as the deflection is limited by stick force. The requirement that it quotes for nonmilitary airplanes is full aileron deflection with 30 lbf of stick force or 80 lbf of wheel force up to 0.8 of maximum level speed. In order to meet military high-speed requirements on that airplane, the hinge moments had to be reduced to about a third of the plain-surface value.
+
+\setcounter{subsection}{2}
+\subsection{Floating and Stick-Free Stability}
+
+A free surface settles where its hinge moment is zero (take $C_{h0}=0$)
+
+\[
+0=C_{h\alpha}\,\alpha_T+C_{h\delta}\,\delta_f
+\]
+
+Floating angle [NACA Report 927]
+
+\[
+\delta_f=-\frac{C_{h\alpha}}{C_{h\delta}}\,\alpha_T
+\]
+
+Tail lift with the surface free
+
+\[
+C_{Lh}=a_h\,(\alpha_T+\tau\,\delta_f)
+\]
+
+Substitute the floating angle
+
+\[
+C_{Lh}=a_h\left(1-\tau\frac{C_{h\alpha}}{C_{h\delta}}\right)\alpha_T
+\]
+
+So the free-elevator slope is the fixed slope times
+
+\[
+F=1-\tau\,\frac{C_{h\alpha}}{C_{h\delta}}
+\]
+
+With $C_{h\delta}$ negative, a negative value of $C_{h\alpha}$ causes the surface to float with the wind, so that $F < 1$ and the stick-free neutral point is ahead of the stick-fixed one. A positive value of $C_{h\alpha}$ causes it to float against the wind, so that $F > 1$, and the stick-free point moves aft [NACA Report 927]. The same applies in yaw, where floating of the rudder reduces directional stability [R \S{}16.5]. In Raymer's worst case, an elevator that contributes nothing, the fraction of tail slope lost is equal to the fraction of the tail area occupied by the elevator. His typical balanced free elevator loses half of this amount, so that a 40 percent elevator costs about 20 percent of the tail slope [R \S{}16.5]. Floating behaviour is difficult to predict even from wind-tunnel tests because of the strong influence of the boundary layer, and an overbalanced surface that adds stability can give unusual control forces. With fully powered controls a stick-fixed analysis is justified [R \S{}16.5].
+
+\setcounter{subsection}{3}
+\subsection{Stick Force}
+
+The force applied by the pilot is proportional to the hinge moment, $F_s = K H$, where $K$ is determined by the linkage [NACA Report 927]. In steady trimmed flight both the tail angle and the elevator angle depend on $C_L = (W/S)/q$.
+
+Tail angle and elevator angle as linear functions of $C_L$, constants $\alpha_{T0}$, $\delta_0$ (chapter 13)
+
+\[
+\begin{aligned}\alpha_T&=\alpha_{T0}+\frac{C_L}{a_w}(1-\varepsilon_\alpha)\\\delta&=\delta_0+\frac{SM}{C_{M\delta}}C_L\end{aligned}
+\]
+
+Insert in the hinge coefficient, collecting constants into $C_0$
+
+\[
+\begin{aligned}C_h={}&C_0+C_L\Big[C_{h\alpha}\frac{1-\varepsilon_\alpha}{a_w}\\&+C_{h\delta}\frac{SM}{C_{M\delta}}\Big]\end{aligned}
+\]
+
+Take $C_{h\delta}/C_{M\delta}$ outside the bracket
+
+\[
+C_h=C_0+C_L\,\frac{C_{h\delta}}{C_{M\delta}}\,SM'
+\]
+
+where what remains is
+
+\[
+\begin{aligned}SM'={}&SM\\&+\frac{C_{h\alpha}}{C_{h\delta}}\,\frac{C_{M\delta}(1-\varepsilon_\alpha)}{a_w}\end{aligned}
+\]
+
+Insert $C_{M\delta}=-\eta V_Ha_h\tau$
+
+\[
+\begin{aligned}SM'={}&SM-\eta V_H a_h\,\tau\,\frac{C_{h\alpha}}{C_{h\delta}}\\&\times\frac{1-\varepsilon_\alpha}{a_w}\end{aligned}
+\]
+
+Multiply $C_h$ by $q\,\eta\, b_ec_e^2$ and $K$, using $qC_L=W/S$
+
+\[
+\begin{aligned}F_s={}&K\eta\, b_ec_e^2\Big[q\,C_0\\&+\frac WS\,\frac{C_{h\delta}}{C_{M\delta}}\,SM'\Big]\end{aligned}
+\]
+
+Two conclusions follow. First, $SM'$ is the stick-free static margin: the term subtracted is $(1-F)$ times the contribution of the tail to the neutral point, referred to the wing slope. Second, the trim tab is used to set $C_0$ so that the force is zero at the trim speed, after which the force at other speeds scales with wing loading and $SM'$. The stick-free margin therefore determines the force gradient, and this is the means by which the stick-free neutral point is found in flight test, whereas the stick-fixed point is found from the elevator angle [NACA Report 927].
+
+\setcounter{subsection}{4}
+\subsection{Force per g}
+
+In a pull-up the tail angle changes with airplane angle and with the curved path
+
+\[
+\begin{aligned}\Delta\alpha_T={}&(n-1)\frac{C_{L1}}{a_w}(1-\varepsilon_\alpha)\\&+\frac{(n-1)\,g\,l}{V^2}\end{aligned}
+\]
+
+Use $g/V^2=\rho SC_{L1}/2m$
+
+\[
+\begin{aligned}\Delta\alpha_T={}&(n-1)\,C_{L1}\\&\times\left[\frac{1-\varepsilon_\alpha}{a_w}+\frac{\rho Sl}{2m}\right]\end{aligned}
+\]
+
+Add $C_{h\delta}$ times the maneuver deflection of chapter 14, multiply by $q\eta b_ec_e^2K$, use $qC_{L1}=W/S$ and divide by $n-1$
+
+\[
+\begin{aligned}\frac{F_s}{n-1}={}&K\eta\,b_ec_e^2\\&\times\frac WS\,\frac{C_{h\delta}}{C_{M\delta}}\Big[SM'\\&+\frac{\rho S}{4m}\Big(-C_{Mq}\bar c\\&\qquad+2l\,C_{M\delta}\frac{C_{h\alpha}}{C_{h\delta}}\Big)\Big]\end{aligned}
+\]
+
+The force per g is independent of speed. One part of it increases with wing loading, with the product of control span and chord squared, and with the distance of the center of gravity from the stick-free neutral point. The other part increases with air density and tail length, is independent of center-of-gravity position and diminishes with altitude. These are the properties stated by the NACA report on the basis of its own analysis [NACA Report 927], which provides a useful check on the algebra. Its guide values for the maximum force per g are below 50 lbf for transports and heavy bombers, below 15 for dive and torpedo bombers and below 8 for fighters and other highly maneuverable types, with at least 30 lbf required to reach the allowable load factor. On fighters and bombers, plain unbalanced elevators fail to meet these values over a useful range of center-of-gravity positions.
+
+\setcounter{subsection}{5}
+\subsection{Aerodynamic Balance}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.203\linewidth-2\tabcolsep\relax}L{\dimexpr 0.393\linewidth-2\tabcolsep\relax}L{\dimexpr 0.393\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 16.} Balance devices [NACA Report 927; T 1982 \S{}9.2.4].}\\
+\toprule
+Device & Effect & Caution \\
+\midrule
+\endhead
+Overhang or set-back hinge & Most commonly used; effect depends on overhang length and nose shape; a blunt nose cuts hinge moments at small angles & A very blunt nose separates early, limiting travel; response can be nonlinear; small coefficients may overbalance \\
+Unshielded horn & Large effect on hinge moments; size measured by area moment about the hinge & Loads the surface in torsion; ice on an unshielded horn [T 1982] \\
+Balancing tab, geared opposite & Lowers $C_{h\delta}$ with little change in $C_{h\alpha}$; a tab chord near 0.2 of the control chord loses least effectiveness & Some loss of control effectiveness \\
+Beveled trailing edge & Acts like a deflected tab, reducing the hinge coefficients & Overbalance at small angles if unsealed; seal the gap \\
+Sealed internal balance & Similar to overhang & Seal leaks must be small against the vents \\
+Servo and spring tabs & Pilot drives a tab; very low forces; a spring tab does not overbalance [T 1982] & A servo tab overbalances at the stall [T 1982] \\
+\bottomrule
+\end{longtable}
+}
+
+Because different devices change $C_{h\alpha}$ and $C_{h\delta}$ in different proportions, two devices may be combined in order to select the pair of values independently [NACA Report 927]. Torenbeek reports a limit from the literature of $C_{h\alpha} < -\tfrac13 C_{h\delta}$, and that the reduction of $C_{h\delta}$ for manual control becomes problematic above about 50,000 lbf of airplane weight [T 1982 \S{}9.2.4]; those pages are scanned and were not re-read here. The larger and faster the airplane, the closer the balance must be, and production tolerances then become a source of scatter. The NACA report concludes that some form of booster is needed for large aircraft.
+
+\setcounter{subsection}{6}
+\subsection{All-Moving Tail}
+
+For an all-moving stabilizer the hinge moment is the tail lift multiplied by the distance from the hinge to the aerodynamic center of the tail, the positions being expressed in tail mean chords [P Eq. 11]:
+
+\[
+\begin{aligned}M_h&=L_{HT}\,(x_h-x_{ac})\,c_h\\&=qS_h\,c_h\,C_{Lh}\,(x_h-x_{ac})\end{aligned}
+\]
+
+Here $c_h$ is the mean chord of the tail. Substitution of the trim load from chapter 6 shows why the result does not depend directly on dynamic pressure:
+
+Trim balance with load factor $n$
+
+\[
+\begin{aligned}L_h\,l_h={}&M_{ac}\\&+nW(x_{cg}-x_{ac,w})\end{aligned}
+\]
+
+When the wing moment term is small
+
+\[
+L_h\approx nW\,\frac{x_{cg}-x_{ac,w}}{l_h}
+\]
+
+Insert in the hinge moment
+
+\[
+\begin{aligned}M_h\approx{}&nW\,\frac{x_{cg}-x_{ac,w}}{l_h}\\&\times c_h(x_h-x_{ac})\end{aligned}
+\]
+
+The hinge moment is determined by the load factor, weight and center-of-gravity position, and by the Mach number through the two aerodynamic centers [P Eq. 12]. The hinge axis is usually slightly ahead of the subsonic aerodynamic center of the tail, so that subsonic moments are small. At supersonic speed the center moves aft, and on a stable or nearly neutral airplane the moment increases sharply [P \S{}2.2, Fig. 11]. At equal static instability the hinge moments of a canard are about twice those of an aft tail, and they decrease as the instability is increased [P \S{}2.3].
+
+\placeholder{Diagram (Penrose source: diagrams/forces.trio.json)}
+
+\begin{enumerate}
+  \item{} Balance shape
+  \item{} Hinge coefficients
+  \item{} Floating angle
+  \item{} Free neutral point
+  \item{} Force gradient
+\end{enumerate}
+
+{\small\color{muted}\figlabel{Figure 12.} The chain by which a detail at the hinge line affects the force felt by the pilot.\par}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 13.} Floating angle of a free elevator against tail angle of attack, and the free-elevator factor and stick-free margin from section 20.3 and 20.4, with $a_h = 3.5$, $a_w = 4.5$ per rad and $\eta_h = 0.9$ (chosen). The default hinge coefficients are the plain-surface values used in [NACA Report 927]; $\tau$ from [R Eq. 16.18].\par}
+
+If the figure is evaluated with the default values for a plain surface, the stick-free shift is found to be well above Raymer's typical 2 to 5 percent. This is consistent, because his value applies to elevators with aerodynamic balance, which reduces $C_{h\alpha}$.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The surface is balanced as closely as possible in order to lighten the stick force. If the balance passes beyond zero, the surface tends to drive itself further from neutral. Very close balance also makes the forces in rapid pull-ups dangerously light [NACA Report 927].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The same principles apply at model scale, although the limits are different.
+\end{quote}
+
+\setcounter{section}{20}
+\section{Small Aircraft}
+
+\setcounter{subsection}{0}
+\subsection{Radio-Controlled Models}
+
+Lennon sizes the horizontal tail of a model from the wing area WA and the tail moment arm TMA [L Ch. 7]. The basis is a wing of aspect ratio 6, an arm of 2.5 mean chords and a tail area of 20 percent of the wing area:
+
+\[
+\mathrm{HTA}=\frac{2.5\,\mathrm{MAC}\times0.20\,\mathrm{WA}}{\mathrm{TMA}}
+\]
+
+Multiply both sides by TMA
+
+\[
+\begin{aligned}&\mathrm{HTA}\times\mathrm{TMA}\\&\quad=0.50\,\mathrm{MAC}\times\mathrm{WA}\end{aligned}
+\]
+
+Divide by MAC times WA: the rule is a fixed volume coefficient
+
+\[
+\frac{\mathrm{HTA}\times\mathrm{TMA}}{\mathrm{MAC}\times\mathrm{WA}}=0.50
+\]
+
+\begin{itemize}
+  \item{} The tail chord should be at least 5 in, because of the low Reynolds number; an aspect ratio of 4 to 5 with constant chord should be used [L Ch. 7].
+  \item{} At these Reynolds numbers symmetric sections such as the Eppler E168 give more lift and less drag than flat plates [L Ch. 7].
+  \item{} Where the chord limit is restrictive, a longer arm is preferable to more area.
+\end{itemize}
+
+These points are reported from a scanned book that was not re-read for this note. The coefficient of 0.50 matches Raymer's sailplane and homebuilt values (Table 4).
+
+\setcounter{subsection}{1}
+\subsection{Long-Endurance Aircraft}
+
+High-altitude surveillance aircraft represent the opposite extreme, with a horizontal volume near 0.32 to 0.53 and a vertical volume of only 0.012 to 0.019 (Table 5), very long spans appearing in the denominator of the fin coefficient [N Table 11.7].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} A flat sheet tail is used on the assumption that section shape cannot be of importance at model scale. Lennon is reported to find that it is.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Finally, data for two actual airplanes are presented for comparison with the numbers above.
+\end{quote}
+
+\setcounter{section}{21}
+\section{Reference Aircraft}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.271\linewidth-2\tabcolsep\relax}L{\dimexpr 0.422\linewidth-2\tabcolsep\relax}L{\dimexpr 0.297\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 17.} Tail data for a transport research geometry and a research fighter. CRM from [V08]; HARV from [NASA TM-4772 Table 1], except where noted.}\\
+\toprule
+Quantity & Common Research Model & F/A-18 HARV \\
+\midrule
+\endhead
+Wing area, ft\ensuremath{^{2}} & 4,130 (trapezoidal 4,000) & 400 \\
+Wing span, ft & 192.8 & 37.4 \\
+Wing aspect ratio & 9.0 & 3.5 \\
+Wing quarter-chord sweep, deg & 35 & 20.0 (TM-102692, TM-101724; not re-read) \\
+Horizontal tail area, ft\ensuremath{^{2}} & 1,000 & 88.26 phase one; 86.48 later phases (stabilator) \\
+Tail area over wing area (computed) & 0.242 & 0.221 phase one \\
+Horizontal tail span & 840 in (70 ft) & 21.6 ft \\
+Tail aspect ratio (computed) & 4.9 & Not computed; see Table 18 \\
+Tail quarter-chord sweep, deg & 37 & 42.8 (TM-102692; not re-read) \\
+Tail taper and mean chord & 0.35; 184.7 in & --- \\
+Tail sections & Symmetric, 10 percent at center to 8 percent at tip; tip twisted 3 deg leading edge up & --- \\
+Fins & Not defined in the paper & Twin, canted 20 deg out (not re-read) \\
+Center of gravity, percent chord & About 28, trimmed at zero tail incidence (computed flow solution) & 21.9 phase one; 23.8 phases two and three \\
+\bottomrule
+\end{longtable}
+}
+
+The CRM tail was designed to be robust at the dive Mach number and to be suitably sized for typical stability and control requirements; its tip section is twisted to provide washout for a surface whose lift is downward [V08 \S{}3.0]. Its area ratio lies within the range of 0.15 to 0.35 for jet airliners. Its quarter-chord sweep is 2 deg more than that of the wing; the 5 deg guide of chapter 7 is stated for the leading edge, so that the two are not directly comparable. The tail arm was not found in the material read, and no CRM volume coefficient is therefore stated. The planform area of the HARV fin was not found either, so that its vertical volume is also left open.
+
+The two reference values, area ratios of about 0.22 and 0.24, provide a useful check on the reasonableness of a new layout. It should be remembered, however, that one refers to a fighter with an all-moving tail and a computer in the control loop, and the other to a research transport shape.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Area ratios are compared between airplanes with different tail arms. The quantity to be compared is a volume coefficient, and then only when the arm is defined in the same way.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The following summary presents the steps of the procedure in order.
+\end{quote}
+
+\setcounter{section}{22}
+\section{Summary}
+
+\begin{enumerate}
+  \item{} List every criterion for both surfaces and adopt the largest area (chapter 3).
+  \item{} Start from the conventional tail and depart from it only for a stated reason (chapters 4 and 5).
+  \item{} Size by volume coefficient, using the values of one source with its own definition of the arm (chapter 6), then choose the shape from Tables 7 and 8.
+  \item{} Compute the neutral point using a tail slope appropriate to a swept surface of low aspect ratio, together with the downwash and dynamic pressure ratio: $\Delta_{np} = T_a (l_h/\bar c)/(a_w + T_a)$.
+  \item{} Set the aft limit from the static margin, less the allowances for power and free stick; set the forward limit from flaps-down trim, rotation and approach. Size the tail where the gap between the limits is equal to the loading range.
+  \item{} Check the elevator travel: $\delta_e = (-C_{M0} + SM\,C_L)/C_{M\delta}$, within about 20 deg, in maneuver and in ground effect.
+  \item{} Check the trim drag against the figure of 10 percent of total drag.
+  \item{} Size the fin for $C_{n\beta}$ at the aft center of gravity and the most unfavorable Mach number, and the rudder for engine-out and crosswind.
+  \item{} Set the dihedral last, as a provisional value, which should be expected to change after wind-tunnel testing.
+  \item{} Size the ailerons for the roll class, with allowance for flexibility.
+  \item{} Check hinge moments, floating behaviour and stick force before the control system is frozen.
+\end{enumerate}
+
+The following items remain open: no CRM tail arm or HARV fin area was found; tail downwash, rudder effectiveness as a function of area ratio and pitch-up boundaries are available only in the form of charts; the transonic change of tail slope is given only as a trend; and typical hinge-moment coefficients are not tabulated beyond the single pair of plain-surface values quoted above.
+
+\setcounter{section}{23}
+\section{Source Conflicts}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.210\linewidth-2\tabcolsep\relax}L{\dimexpr 0.366\linewidth-2\tabcolsep\relax}L{\dimexpr 0.414\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 18.} Points on which sources differ, or where a printed form needs care.}\\
+\toprule
+Topic & One says & Another says \\
+\midrule
+\endhead
+Tail arm & R: wing quarter chord to tail quarter chord & N: initial center of gravity to tail quarter chord \\
+Class volumes & R: single-engine GA 0.70 and 0.04; fighter 0.40 horizontal & N: 0.7 and 0.032; fighter 0.5 \\
+Static margin & R: transport 5 to 10 percent at aft c.g. & N: 4 to 7 percent as a design rule \\
+Slope in $C_{m\alpha}=-SM\,a$ & R Eq. 16.10, T Eq. 6.4: total slope & N Eq. 22.2: wing-body slope; about 10 percent smaller in the example \\
+$C_{m\alpha}$ values & N \S{}11.3: \ensuremath{-}0.7 to \ensuremath{-}1.5 per rad for transports & N \S{}23.2 margins imply roughly \ensuremath{-}0.2 to \ensuremath{-}0.4 with slopes near 5 \\
+747 against C-5A & T: 747-100 volume coefficient 40 percent larger & N Table 11.3: 747-200 0.74, C-5A 0.62, about 19 percent larger (different variant and definitions) \\
+Supersonic aerodynamic center & R: about 45 percent chord & N: about 50 percent \\
+Engine-out speed & R: 1.1 stall speed; N \S{}23.4.3: above 1.2 stall speed & N \S{}21.6: 1.2 takeoff speed; 14 CFR 25.149: $V_{MC}$ not above 1.13 $V_{SR}$ \\
+V-tail dihedral & R \S{}4.5 force projection: arctangent of the area ratio & R working rule: arctangent of its square root (section 4.3 reconciles them) \\
+Effective dihedral unit & R and NACA Report 927: 0.0002 per deg & N Eq. 21.12 and R Eq. 16.45: about 0.020 per rad per degree at $a=4.6$, taper 1 \\
+Sweep as dihedral & R: about 10 deg of sweep per degree & L Ch. 9 as reported: 2 to 3 deg per degree \\
+Spin clearance & R: 45 deg wake, one third of rudder clear & N \S{}11.7: 30 and 60 deg lines \\
+Roll requirement print & \multicolumn{2}{L{\dimexpr 0.780\linewidth-2\tabcolsep\relax}}{In the text of N Table 23.3 as extracted, "600 in 1.3 s" and similar are degree signs read as zeros; N's own text gives 90 deg in one second for fighters} \\
+Tailless elevon share & \multicolumn{2}{L{\dimexpr 0.780\linewidth-2\tabcolsep\relax}}{The extracted text of P Eq. 26 shows a denominator that does not follow from P Eq. 24; section 5.5 derives $x_e - x_w$. The printed page was not viewed} \\
+Canard optimum instability & P \S{}2.3 text: 20 to 25 percent chord & P \S{}2.3 summary: 20 to 30 percent \\
+HARV stabilator area & TM-4772 Table 1: 88.26 ft\ensuremath{^{2}}, span 21.6 ft & TM-102692 as recorded: 16.35 m\ensuremath{^{2}} (176 ft\ensuremath{^{2}}, converted) labelled wetted; not re-read \\
+\bottomrule
+\end{longtable}
+}
+
+Related notes in this series: \href{https://bennygodwinm.github.io/machnotes/articles/requirements/}{Requirements} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/analysis-theory/}{Analysis Theory} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/airfoils/}{Airfoils} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-lift/}{High Lift} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/tips-and-laminar-flow/}{Tips and Laminar Flow} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/propulsion-integration/}{Propulsion Integration} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/aeroelasticity/}{Aeroelasticity} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-speed-design/}{High-Speed Design} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/vehicle-classes-and-airships/}{Vehicle Classes and Airships} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/geometry-and-optimization/}{Geometry and Optimization} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/test-and-certification/}{Test and Certification}
+
+\section*{Sources}
+
+\begin{enumerate}
+  \item{} [R] Raymer, D. P., \emph{Aircraft Design: A Conceptual Approach}, 6th ed., AIAA. \S{}\S{}4.3, 4.5, 6.5, 6.6, 12.4, 16.3 to 16.6; Eqs. 6.26 to 6.29, 12.6 to 12.8, 16.4 to 16.18, 16.25 to 16.28, 16.34 to 16.36, 16.45, 16.46, 16.50, 16.51; Tables 4.3, 6.4, 6.5.
+  \item{} [N] Nicolai, L. M. and Carichner, G. E., \emph{Fundamentals of Aircraft and Airship Design}, Vol. 1, AIAA. Chapters 11 and 21 to 23.
+  \item{} [T] Torenbeek, E., \emph{Advanced Aircraft Design}, Wiley, 2013. \S{}\S{}6.1, 6.3, 6.4; Eqs. 6.1 to 6.5, A.7, A.8.
+  \item{} [T 1982] Torenbeek, E., \emph{Synthesis of Subsonic Airplane Design}, Delft University Press, 1982. \S{}9.2.4.
+  \item{} [P] Pogosyan, M. A. (ed.), \emph{Aircraft Design}, chapter by N. K. Liseitsev and others on configuration selection, \S{}\S{}2.2 to 2.4; Eqs. 9, 11 to 14, 24 to 26.
+  \item{} [L] Lennon, A., \emph{Basics of R/C Model Aircraft Design}, Chs. 7 and 9.
+  \item{} [NACA Report 927] Phillips, W. H., \href{https://ntrs.nasa.gov/api/citations/19930091992/downloads/19930091992.pdf}{Appreciation and Prediction of Flying Qualities}, NACA.
+  \item{} [V08] Vassberg, J. C. et al., \href{https://www.nasa.gov/wp-content/uploads/2015/04/AIAA-2008-6919-Vassberg_compliant2.pdf}{Development of a Common Research Model for Applied CFD Validation Studies}, AIAA 2008-6919.
+  \item{} Bowers, A. H. et al., \href{https://ntrs.nasa.gov/api/citations/19970003009/downloads/19970003009.pdf}{An Overview of the NASA F-18 High Alpha Research Vehicle}, NASA TM-4772, 1996.
+  \item{} NASA TM-102692 and TM-101724, F/A-18 HARV geometry as recorded in Table 17.
+  \item{} 14 CFR \href{https://www.law.cornell.edu/cfr/text/14/25.149}{25.149}, \href{https://www.law.cornell.edu/cfr/text/14/25.173}{25.173}, \href{https://www.law.cornell.edu/cfr/text/14/25.177}{25.177} (Legal Information Institute).
+\end{enumerate}
+
+\end{document}

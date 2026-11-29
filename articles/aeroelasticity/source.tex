@@ -1,0 +1,2239 @@
+% !TeX program = xelatex
+% Source for the MachNotes article "aeroelasticity".
+% Generated from index.html: text and equations are carried over verbatim.
+% Brand: light mode. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Wordmark font: fonts/InstrumentSans-Bold.ttf in the repo (in Overleaf, upload it beside this file).
+\documentclass[11pt,fleqn]{article}
+\usepackage[letterpaper,margin=1.2in,bottom=1.1in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage{array,booktabs,longtable,caption,colortbl}
+\usepackage[normalem]{ulem}
+\usepackage{url,titlesec,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0C0E}
+\definecolor{muted}{HTML}{5B6068}
+\definecolor{hair}{HTML}{E3E5E9}
+\definecolor{accent}{HTML}{1F5FD0}
+\definecolor{amber}{HTML}{A85F00}
+
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\seriffont{IBMPlexSerif-Medium.otf}
+\setmonofont{IBMPlexMono-Regular.otf}[Scale=0.92]
+\IfFileExists{InstrumentSans-Bold.ttf}
+  {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[LetterSpace=-2.5]}
+  {\IfFileExists{../../fonts/InstrumentSans-Bold.ttf}
+    {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[Path=../../fonts/,LetterSpace=-2.5]}
+    {\newfontfamily\wordmarkfont{IBMPlexSans-Bold.otf}[LetterSpace=-2.5]}}
+% Math in IBM Plex Sans; Latin Modern Math supplies only the operators Plex lacks.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{IBMPlexSans-Italic.otf}[range={it/{Latin,latin,Greek,greek}}]
+\setmathfont{IBMPlexSans-Regular.otf}[range={up/{Latin,latin,Greek,greek,num}}]
+\setmathfont{latinmodern-math.otf}[range={"03D1,"1D717}] % vartheta, absent from Plex
+\setmathfont{IBMPlexSans-Regular.otf}[range={"002B,"003D,"00D7,"2212,"00B1,"2248,"2264,"2265}]
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}%
+  \setlength{\belowdisplayskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\AtBeginDocument{\renewcommand{\phi}{\varphi}\renewcommand{\epsilon}{\varepsilon}%
+  \renewcommand{\boldsymbol}[1]{\symbf{#1}}}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+\providecommand{\checkmark}{\ensuremath{\surd}}
+
+\color{ink}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+\setlength{\mathindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\newcommand{\labeltag}[1]{{\addfontfeatures{LetterSpace=8}\ttfamily\scriptsize\color{accent}\MakeUppercase{#1}}}
+\titleformat{\section}[display]{\seriffont\fontsize{16}{20}\selectfont\raggedright}
+  {{\ttfamily\scriptsize\color{accent}SECTION \thesection}}{2pt}{}
+  [\vspace{3pt}{\color{hair}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\bfseries\normalsize\raggedright}{\color{accent}\ttfamily\small\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{hair}\hrule height 0.5pt}\vskip 6pt}
+\fancyfoot[L]{{\wordmarkfont\small Benny}\quad{\ttfamily\scriptsize\color{muted}2026-11-28}}
+\fancyfoot[R]{\ttfamily\scriptsize\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+\captionsetup{font={small,color=muted},justification=raggedright,singlelinecheck=false}
+\arrayrulecolor{hair}
+\setlength{\heavyrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% operation caption above an equation step
+\newcommand{\step}[1]{\par\addvspace{4pt}{\small\color{muted}#1\par}\nopagebreak\vspace{-8pt}}
+\newcommand{\figlabel}[1]{{\ttfamily\small\color{accent}#1}}
+\newcommand{\placeholder}[1]{\par\addvspace{8pt}{\color{hair}\hrule height 0.5pt}\vspace{6pt}%
+  {\small\color{muted}#1\par}\vspace{6pt}{\color{hair}\hrule height 0.5pt}\addvspace{8pt}}
+
+\hypersetup{pdftitle={Aeroelasticity},pdfauthor={Benny Godwin M}}
+\begin{document}
+
+{\ttfamily\scriptsize\color{accent}MACHNOTES\par}
+\vspace{6pt}
+{\raggedright\seriffont\fontsize{24}{29}\selectfont Aeroelasticity\par}
+\vspace{14pt}
+{\wordmarkfont\fontsize{22}{24}\selectfont Benny\par}
+\vspace{3pt}
+{\color{accent}\rule{54pt}{1.2pt}\par}
+\vspace{6pt}
+{\ttfamily\scriptsize\color{muted}2026-11-28\par}
+\vspace{16pt}
+
+A wing is an elastic structure which also produces lift. Under load it bends and twists, and the twist in turn alters the load. In most conditions an equilibrium is reached, in a shape which differs slightly from that shown on the drawing. In some conditions, however, no satisfactory equilibrium is reached: the twist increases without limit, the aileron acts in the reverse sense, or the structure extracts energy from the airstream and oscillates until it fails. This note treats the interaction from stiffness scaling to flutter, gust loads and the weight of each remedy, with every algebraic step shown.
+
+\setcounter{section}{0}
+\section{Overview}
+
+In conceptual design the wing is usually represented as a rigid body. The planform is given a sweep angle, the sections a twist distribution and the ailerons a chord and a span, and the aerodynamic methods subsequently applied assume that all of these remain as specified. In reality they do not. The wing of a transport airplane carries a lift equal to several times its own weight, and the supporting structure deflects under this load. The deflection changes the local angle of attack, the change of angle of attack changes the lift, and this lift is itself the cause of the deflection.
+
+The study of this closed loop is known as aeroelasticity. In its mild form it presents a problem of bookkeeping: the shape in flight differs from the shape as manufactured, and the manufactured shape must therefore be deliberately made different from the desired one. In its severe forms it imposes limits on speed. Above a certain speed a wing may fail in torsion; above another the ailerons roll the airplane in the wrong direction; and above a third a small oscillation increases instead of decaying. Each of these limits is a property of the structure and the air in combination, and none of them can be determined from aerodynamics or stress analysis alone.
+
+The configuration designer cannot leave these matters entirely to specialists, on account of their cost. The usual remedy is additional stiffness, which requires material, and the weight of this material cannot be removed by any later refinement. Sweep, aspect ratio, thickness, engine position, control-surface layout and wing-tip devices are all selected early in the design, and each of them affects one or more of these limits.
+
+\subsection*{Nomenclature}
+
+\begin{description}
+  \item[{$A$}] aspect ratio, $b^2/S$
+  \item[{$b$}] wing span, ft
+  \item[{$b_{st}$}] structural span along the elastic axis, ft
+  \item[{$c,\ \bar c$}] chord and mean chord $S/b$, ft
+  \item[{$C_{L\alpha}$}] lift-curve slope, per rad
+  \item[{$c_{m\delta}$}] section moment about the aerodynamic center per control angle
+  \item[{$e$}] distance of the elastic axis aft of the aerodynamic center, ft
+  \item[{$GJ$}] torsional stiffness, lbf\ensuremath{\cdot}ft\ensuremath{^{2}}
+  \item[{$K_\theta$}] torsional spring stiffness, ft\ensuremath{\cdot}lbf/rad
+  \item[{$K,\ K_g$}] gust alleviation factor
+  \item[{$n$}] load factor, lift divided by weight
+  \item[{$q$}] dynamic pressure, lbf/ft\ensuremath{^{2}}
+  \item[{$q_D,\ q_R$}] divergence and reversal dynamic pressures
+  \item[{$S$}] wing area, ft\ensuremath{^{2}}
+  \item[{$t/c$}] thickness ratio; subscript $r$ at the root
+  \item[{$U,\ U_{de}$}] gust velocity and derived equivalent gust velocity, ft/s
+  \item[{$V$}] flight speed, ft/s
+  \item[{$W/S$}] wing loading, lbf/ft\ensuremath{^{2}}
+  \item[{$\delta$}] control-surface deflection, rad
+  \item[{$\eta$}] semispan station, $2y/b$
+  \item[{$\eta_{cp}$}] spanwise centre of pressure of a half wing
+  \item[{$\theta,\ \varphi$}] twist, nose up positive
+  \item[{$\Theta$}] bending slope of the elastic axis, rad
+  \item[{$\lambda$}] taper ratio, tip chord over root chord (see Section 3.4)
+  \item[{$\Lambda$}] sweep angle, aft positive
+  \item[{$\mu$}] airplane mass ratio in the gust formula
+  \item[{$\rho$}] air density, slug/ft\ensuremath{^{3}}; sea level 0.002377
+\end{description}
+
+Units are US customary, with speeds in ft/s unless knots are stated. Values given in SI by a source are converted and marked.
+
+Bracketed keys point to the sources: R Raymer, N Nicolai and Carichner, T Torenbeek 2013, K Kundu, P the Pogosyan volume, L Lennon, RK3 Roskam Part III.
+
+\setcounter{section}{1}
+\section{Subject Map}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A flexible airplane is acted upon by three kinds of force: aerodynamic forces, elastic forces arising from the deformed structure, and inertia forces arising from the acceleration of mass. In examining any aeroelastic problem, it is most useful to ask first which of the three are involved. When only aerodynamic and elastic forces are involved, the problem is termed \textbf{static}. The structure then moves so slowly that mass is of no consequence, and the question is at what position it comes to rest, or whether it can do so at all. When inertia forces are also involved, the problem is \textbf{dynamic} [P Wing \S{}5.1].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.127\linewidth-2\tabcolsep\relax}L{\dimexpr 0.273\linewidth-2\tabcolsep\relax}L{\dimexpr 0.589\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 1.} Sorting aeroelastic problems by the forces that couple [P Wing \S{}5.1; N \S{}19.8; R \S{}8.3; K \S{}5.2].}\\
+\toprule
+Class & Problem & What happens \\
+\midrule
+\endhead
+Static & Divergence & Torsional stiffness cannot hold a stable position as speed rises [N \S{}19.8]. \\
+Static & Control reversal & The airplane responds opposite to the control input [N \S{}19.8]. \\
+Static & Flexure effects & Wing flex changes the load distribution and can cause longitudinal static instability [P Wing \S{}5.1]. \\
+Dynamic & Flutter & Motion and aerodynamic load are phased so that energy taken from the stream matches what damping removes [N \S{}19.8]. \\
+Dynamic & Buffeting & Unsteady separated flow shakes the structure [K \S{}5.2.1; T \S{}10.7.2]. \\
+Dynamic & Gust and landing response & Outside disturbances excite the elastic airframe [P Wing \S{}5.1]. \\
+\bottomrule
+\end{longtable}
+}
+
+Nicolai adds a further family in which the flexible airframe couples with the flight-control and propulsion systems, called aero-propulsion-servo-elasticity [N \S{}19.8]. This family is mentioned here but is not treated further.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Little aeroelastic analysis has traditionally been performed in conceptual design, because the required distributions of mass and stiffness are not yet available. Nicolai's judgement is that this carries little program risk when the configuration resembles one already flown, and that a first-order analysis becomes imperative for very thin wings, very slender fuselages, unusual control surfaces or large masses in unusual places. Such an analysis typically estimates the bending stiffness $EI$ and torsional stiffness $GJ$ of wing, fuselage and tail, possibly with a simple beam finite-element model [N \S{}19.8]. The purpose is twofold: to demonstrate that the configuration is feasible, and to include the weight of stiffening before the weight statement becomes fixed.
+
+\placeholder{Diagram (Penrose source: diagrams/map.trio.json)}
+
+\begin{enumerate}
+  \item{} Wing stiffness
+  \item{} Static twist
+  \item{} Static limits
+  \item{} Flutter
+  \item{} Flight loads
+  \item{} Structural weight
+\end{enumerate}
+
+Added weight changes the stiffness and starts the loop again.
+
+{\small\color{muted}\figlabel{Figure 1.} The order of treatment in this note. Stiffness determines the amount by which the wing twists, static twist leads to the limits of divergence and reversal, inertia introduces flutter, the flight envelope determines the loads, and all of these finally appear as structural weight.\par}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+In each of the cases below, the following questions should be asked in order: whether inertia is of consequence, which stiffness is involved (bending, torsion or the coupling between them), in which direction the sweep acts, and what the least costly remedy is. Both divergence and reversal can be traced to insufficient torsional stiffness [N \S{}19.8], and for this reason torsion appears repeatedly in what follows.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "The structure is strong enough, so it is stiff enough." Strength is concerned with whether the material can withstand the load, whereas stiffness is concerned with the deflection that occurs under it. A wing may have generous strength margins and nevertheless experience aileron reversal within the flight envelope.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Before the effect of deflection on the air loads is considered, it is useful to establish how the deflection varies with the geometry of the wing.
+\end{quote}
+
+\setcounter{section}{2}
+\section{Stiffness Scaling}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The deflection of a cantilever wing may be summarised by two quantities: the tip deflection as a fraction of span, $f/b$, and the tip twist. Pogosyan's wing chapter gives each as a coefficient times a geometry group [P Wing Eqs. 57 and 58]:
+
+\[
+\frac{f}{b}=B_1\,\frac{A}{(t/c)_r}\,\frac{\lambda_P+1}{\lambda_P}
+\]
+
+\[
+\frac{\varphi_{tip}}{b}=B_2\,T\,\frac{A}{(t/c)_r^{\,2}}
+\]
+
+Here $B_1$ depends on the spanwise load and the spar section inertias, $T$ is a torque applied at the tip, and the twist relation is stated for an untapered wing. The symbol $\lambda_P$ is written with a subscript for a reason explained in Section 3.4.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The exponents in these relations are significant. The deflection is proportional to aspect ratio and inversely proportional to the root thickness ratio. According to the same source, the twist is proportional to aspect ratio and inversely proportional to the \emph{square} of the thickness ratio. Thinning a wing from 12 to 10 percent at fixed aspect ratio therefore raises the deflection ratio by $0.12/0.10=1.20$ and the twist ratio by $(0.12/0.10)^2=1.44$. Consequently, when a wing is made thinner to delay the drag rise, or its aspect ratio is increased to reduce induced drag, torsional stiffness is sacrificed more rapidly than bending stiffness.
+
+\setcounter{subsection}{2}
+\subsection{Derivation}
+
+Both relations can be derived from elementary considerations, and the derivation shows which quantities have been held constant. In the case of bending, assume that the covers are worked to the same stress $\sigma$ at all spanwise stations, and let $h$ denote the depth of the box. The derivation below is worked for this note from elementary beam theory; $k_f$ is a pure number that absorbs the shape of the moment and depth distributions.
+
+Curvature of a symmetric beam whose outer fibres carry stress $\sigma$ at depth $h$
+
+\[
+\kappa=\frac{2\sigma}{E\,h}
+\]
+
+Integrate curvature twice over the semispan, taking $h$ as a multiple of the root depth
+
+\[
+f=k_f\,\frac{\sigma\,(b/2)^2}{E\,h_r}
+\]
+
+Root depth from thickness ratio and root chord
+
+\[
+h_r=(t/c)_r\,c_r
+\]
+
+Root chord of a straight-tapered wing with $\lambda=c_t/c_r$, from $S=b\,c_r(1+\lambda)/2$ and $S=b^2/A$
+
+\[
+c_r=\frac{2S}{b(1+\lambda)}=\frac{2b}{A(1+\lambda)}
+\]
+
+Substitute the depth
+
+\[
+f=k_f\,\frac{\sigma b^2}{4E}\cdot\frac{A(1+\lambda)}{2b\,(t/c)_r}
+\]
+
+Divide by span
+
+\[
+\frac{f}{b}=\left(\frac{k_f\,\sigma}{8E}\right)\frac{A\,(1+\lambda)}{(t/c)_r}
+\]
+
+This is Eq. 57 with $B_1=k_f\sigma/8E$, provided the covers stay at the same working stress as the geometry changes. For torsion, Pogosyan starts from the single-cell thin-wall result $\varphi=\dfrac{T\,\ell}{4GF^2}\oint\dfrac{ds}{\delta}$, where $F$ is the area enclosed by the box, $\delta$ the wall thickness and $\ell$ the length twisted [P Wing \S{}5.1].
+
+For similar box shapes, the enclosed area scales with chord times depth
+
+\[
+F=k_F\,c^2\,(t/c)
+\]
+
+The wall integral scales with chord over wall thickness
+
+\[
+\oint\frac{ds}{\delta}=k_p\,\frac{c}{\delta}
+\]
+
+Twist per unit length
+
+\[
+\frac{\varphi}{\ell}=\frac{T}{4G\,k_F^2c^4(t/c)^2}\cdot\frac{k_p\,c}{\delta}
+\]
+
+Collect the powers of chord
+
+\[
+\frac{\varphi}{\ell}=\frac{k_p}{4Gk_F^2}\cdot\frac{T}{c^3\,\delta\,(t/c)^2}
+\]
+
+At fixed area, $c^2=S/A$; with wall thickness $\delta$ fixed
+
+\[
+\frac{\varphi}{\ell}\propto\frac{T\,A^{3/2}}{(t/c)^2}
+\]
+
+With wall thickness scaled in proportion to chord instead
+
+\[
+\frac{\varphi}{\ell}\propto\frac{T\,A^{2}}{(t/c)^2}
+\]
+
+The inverse square dependence on thickness ratio is obtained exactly. The linear dependence on aspect ratio, however, does not follow from the box formula under either of these two natural assumptions. It holds only if the product $c^3\delta$ varies as $1/A$, and this is not stated by the source. The thickness exponent of Eq. 58 may therefore be regarded as sound, whereas the aspect-ratio exponent depends on the manner in which $B_2$ was held constant. In either case the direction of the effect is the same, and a wing of higher aspect ratio twists more.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 2.} Tip deflection and tip twist relative to a reference wing chosen for display (aspect ratio 9, root thickness 0.12, taper 0.3), against root thickness ratio at the chosen aspect ratio. Deflection follows P Eq. 57 and twist follows P Eq. 58 as printed. The dotted curve is the fixed-wall-thickness box of the derivation above, which has aspect ratio to the 1.5 power. Taper enters the deflection only.\par}
+
+\setcounter{subsection}{3}
+\subsection{Taper Convention}
+
+The taper factor in Eq. 57 is printed as $(\lambda+1)/\lambda$. With the usual Western definition, tip chord over root chord, that factor would increase without limit as the tip chord was reduced, which is incorrect, since a pointed wing of the same area has a \emph{longer} and deeper root. The factor is correct if $\lambda_P$ is root chord over tip chord, because then
+
+Invert the definition
+
+\[
+\lambda=\frac{1}{\lambda_P}
+\]
+
+and the printed factor becomes
+
+\[
+\begin{aligned}\frac{\lambda_P+1}{\lambda_P}&=1+\frac{1}{\lambda_P}\\&=1+\lambda\end{aligned}
+\]
+
+which is exactly the factor the beam derivation produced. The same chapter's parameter table speaks of induced drag being least at a taper of 2.0 to 2.5, which is meaningful only if the ratio is defined as root over tip. This note uses $\lambda=c_t/c_r$ throughout and writes $\lambda_P$ when quoting that chapter. Other parts of the same book appear to use the ratio of tip to root, and each equation should therefore be checked.
+
+\setcounter{subsection}{4}
+\subsection{Sweep Effect}
+
+With other parameters equal, an increase of sweepback results in greater flexibility [P Wing \S{}5.1]. A plot in the same section of tip displacement and tip twist of a swept torsion-box wing relative to a straight one rises to roughly 1.4 to 1.5 at 50 deg [P Wing Fig. 21; values read from a graph, so treat them as approximate].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A thinner wing is lighter, so it must be fine structurally." The parameter table in the same chapter, as its text layer reads, marks decreasing thickness with wing mass down and stiffness up [P Wing Table 1]. However, Eqs. 57 and 58 of the same chapter show that deflection and twist \emph{increase} as the thickness is reduced. The equations should be followed, and the result confirmed by means of a weight method in which stiffness or stress is held constant.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The magnitude of the bending is of less importance than its effect on the angle of attack, and this effect depends on the direction of sweep.
+\end{quote}
+
+\setcounter{section}{3}
+\section{Bend-Twist Coupling}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A conventional wing box bends about lines which are at right angles to the box itself, as if it were hinged along these lines [R \S{}23.4, Fig. 23.4]. On an unswept wing these lines run in the fore-and-aft direction, so that bending raises the tip without altering the angle between a streamwise section and the flow. On a swept wing the hinge lines are inclined to the flow. Two points on the same streamwise section are then located at different distances along the box and are raised by different amounts, with the result that the incidence of the section changes although no twisting has occurred.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+In the case of aft sweep, the trailing-edge point of a streamwise section is situated farther outboard along the axis than the leading-edge point. It is therefore raised more, and the section rotates nose down. This effect is known as washout. The tip angle of attack is reduced, the lift moves inboard and the root bending moment decreases [R \S{}14.3; T \S{}11.5.6]. In the case of forward sweep the geometry is reversed. Bending increases the incidence at the tip, which increases the tip lift, and this in turn increases the bending.
+
+\setcounter{subsection}{2}
+\subsection{Derivation}
+
+Place the elastic axis at sweep $\Lambda$. Let $x$ run aft and $y$ outboard; let $s$ be distance out along the axis and $x_n$ distance aft of the axis measured at right angles to it. Let $h(s)$ be the upward bending deflection and $\varphi(s)$ the nose-up twist about the axis. The geometrical analysis which follows has been worked out for this note.
+
+Coordinates along and across the swept axis
+
+\[
+\begin{aligned}s&=x\sin\Lambda+y\cos\Lambda\\x_n&=x\cos\Lambda-y\sin\Lambda\end{aligned}
+\]
+
+Vertical displacement of a point: bending, less the drop that nose-up twist gives points aft of the axis
+
+\[
+w=h(s)-x_n\,\varphi(s)
+\]
+
+A streamwise section is a line of constant $y$; its nose-up change of incidence is minus the slope $\partial w/\partial x$
+
+\[
+\begin{aligned}\frac{\partial w}{\partial x}&=h'(s)\sin\Lambda-\varphi\cos\Lambda\\&\quad-x_n\,\varphi'(s)\sin\Lambda\end{aligned}
+\]
+
+Evaluate on the elastic axis, $x_n=0$, and write $\Theta=h'(s)$ for the bending slope
+
+\[
+\Delta\alpha=\varphi\cos\Lambda-\Theta\sin\Lambda
+\]
+
+These two terms govern the static aeroelastic behaviour of a swept wing. Twist contributes through $\cos\Lambda$ and can have either sign, depending on where the lift acts relative to the elastic axis. The contribution of bending is proportional to $\sin\Lambda$, and it reduces the incidence for aft sweep and increases it for forward sweep. The same combination, $\varphi\cos\Lambda-\Theta\sin\Lambda$, appears under the integral in Pogosyan's expression for the lift change of an elastic wing [P Wing Eq. 60]:
+
+\[
+\begin{aligned}\Delta C_{L,el}&\approx\frac{2}{S}\int_0^{b/2}\!\Delta\alpha\,C_{L\alpha}\,c\,dy\\\Delta\alpha&=\varphi\cos\Lambda-\Theta\sin\Lambda\end{aligned}
+\]
+
+Its companion, Eq. 61, adds the lever arm from the leading edge of the mean aerodynamic chord to the local centre of pressure, which turns the integral into the elastic pitching moment, although the printed left side still reads as a lift coefficient.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 3.} Change in streamwise incidence against sweep of the elastic axis, from the relation just derived. The deflections are chosen inputs and do not represent the response of any particular wing. On an actual wing they would also vary with sweep.\par}
+
+\setcounter{subsection}{3}
+\subsection{Critical Case}
+
+Since the sign of the bending coupling depends on the direction of sweep, the aeroelastic problem which determines the structure differs between the types of wing. Torenbeek sketches the speeds for divergence, aileron reversal and flutter against sweep and states the consequences in words [T \S{}11.5.6, Fig. 11.9].
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.164\linewidth-2\tabcolsep\relax}L{\dimexpr 0.253\linewidth-2\tabcolsep\relax}L{\dimexpr 0.309\linewidth-2\tabcolsep\relax}L{\dimexpr 0.264\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 2.} Which aeroelastic case tends to size the wing [T \S{}11.5.6]. The flutter column adds the trend in [P Wing Table 1].}\\
+\toprule
+Wing & Divergence & Aileron reversal & Flutter \\
+\midrule
+\endhead
+Straight or nearly straight & Usually covered once the reversal requirement is met & Sets the torsional stiffness & Must be investigated separately \\
+Sweptback & Relieved: upward bending unloads the outboard wing & Usually the critical case; some high-aspect-ratio swept wings have had trouble & Relieved by the same unloading; limit speed rises with sweep \\
+Forward swept & Critical; composite tailoring is the most adaptable cure & No statement in this passage & No statement in this passage \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Sweepback is aeroelastically good." Sweepback is favourable with respect to divergence and, according to these sources, with respect to flutter. It is unfavourable for control effectiveness, and it also shifts the aerodynamic center. A given sweep angle thus improves one limit while worsening another.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The loop appears in its simplest form in the case of forward sweep, since bending and lift then reinforce each other until failure occurs.
+\end{quote}
+
+\setcounter{section}{4}
+\section{Torsional Divergence}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Divergence is the static instability in which the aerodynamic moment produced by a small extra twist exceeds the elastic moment that the same twist produces to resist it. No oscillation is involved. Above the divergence speed no stable position exists, and the surface continues to twist or bend until it fails [N \S{}19.8; R \S{}23.4].
+
+\placeholder{Diagram (Penrose source: diagrams/divergence.trio.json)}
+
+\begin{enumerate}
+  \item{} Lift rises
+  \item{} Wing bends up
+  \item{} Tip incidence rises
+  \item{} Tip lift rises
+\end{enumerate}
+
+The additional lift re-enters the loop, and the stiffness must be sufficient for each successive increment to be smaller than the preceding one.
+
+{\small\color{muted}\figlabel{Figure 4.} The static divergence loop for a forward-swept wing [R \S{}23.4; N \S{}7.7].\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+This is the fundamental problem of the forward-swept wing. The structure must be designed so that the divergence speed lies above the maximum placard speed, often at the expense of a substantial weight penalty [R \S{}23.4]. Torenbeek states that with a conventional metal structure the problem cannot be solved without an excessive weight penalty [T \S{}10.8.3]. Forward sweep offers genuine advantages, among them a stall which begins inboard, a smaller root bending moment at equal span and the absence of pitch-up [T \S{}10.8.3]. Divergence is the reason why so few aircraft of this type have been built.
+
+\setcounter{subsection}{2}
+\subsection{Typical Section}
+
+The textbooks listed here describe the mechanism but give no formula for the divergence speed which is suitable for conceptual design. The classical point of departure is the \emph{typical section}. This is a rigid two-dimensional section, representing a characteristic spanwise station, which is restrained at its elastic axis by a torsion spring $K_\theta$. The static analysis is set out in NASA/TP-2000-210310 [Heeg, Eqs. 11 to 15]. Let $e$ be the distance by which the elastic axis lies aft of the aerodynamic center, $\alpha_0$ the incidence set before the spring deflects, and $\theta$ the elastic twist.
+
+Aerodynamic nose-up moment about the elastic axis
+
+\[
+M_A=q\,S\,e\,C_{L\alpha}\,(\alpha_0+\theta)
+\]
+
+Elastic restoring moment
+
+\[
+M_S=K_\theta\,\theta
+\]
+
+Equilibrium
+
+\[
+K_\theta\,\theta=qSeC_{L\alpha}\,(\alpha_0+\theta)
+\]
+
+Move every term in $\theta$ to the left
+
+\[
+\left(K_\theta-qSeC_{L\alpha}\right)\theta=qSeC_{L\alpha}\,\alpha_0
+\]
+
+Solve for the twist
+
+\[
+\theta=\frac{qSeC_{L\alpha}}{K_\theta-qSeC_{L\alpha}}\,\alpha_0
+\]
+
+The twist grows without limit when the denominator vanishes, which defines the divergence dynamic pressure
+
+\[
+q_D=\frac{K_\theta}{S\,e\,C_{L\alpha}}
+\]
+
+Divide numerator and denominator of the twist by $K_\theta$
+
+\[
+\theta=\frac{q/q_D}{1-q/q_D}\,\alpha_0
+\]
+
+Total incidence, rigid plus elastic
+
+\[
+\begin{aligned}\alpha_0+\theta&=\alpha_0\left(1+\frac{q/q_D}{1-q/q_D}\right)\\&=\frac{\alpha_0}{1-q/q_D}\end{aligned}
+\]
+
+The last result is of particular importance. Well below the divergence condition the flexible section already carries more load than the rigid one, and at half the divergence dynamic pressure the incidence, and hence the lift, is doubled. The limit is approached by way of a steadily increasing amplification. For this reason a margin on speed is required, and a wing which is near its limit already behaves abnormally.
+
+\setcounter{subsection}{3}
+\subsection{Speed Form}
+
+Dynamic pressure is $q=\tfrac12\rho_{sl}V_e^2$ in equivalent airspeed $V_e$, so
+
+\[
+V_{e,D}=\sqrt{\frac{2K_\theta}{\rho_{sl}\,S\,e\,C_{L\alpha}}}
+\]
+
+With chosen inputs $K_\theta=200{,}000$ ft\ensuremath{\cdot}lbf/rad, $S=100$ ft\ensuremath{^{2}}, $e=0.5$ ft and $C_{L\alpha}=5.0$ per rad:
+
+Divergence dynamic pressure
+
+\[
+\begin{aligned}q_D&=\frac{200{,}000}{(100)(0.5)(5.0)}\\&=800\ \text{lbf/ft}^2\end{aligned}
+\]
+
+Equivalent airspeed at sea-level density
+
+\[
+\begin{aligned}V_{e,D}&=\sqrt{\frac{2(800)}{0.002377}}\\&=820\ \text{ft/s}\end{aligned}
+\]
+
+Three means of influencing this speed are apparent from the expression. The speed increases as the square root of the stiffness, so that a doubling of the divergence speed requires four times the stiffness. When the elastic axis is moved toward the aerodynamic center, the speed increases without limit as $e$ approaches zero. When the axis is ahead of the aerodynamic center, $e$ is negative and the section cannot diverge. The NASA study notes the same inverse dependence on that offset, and warns that in its small wind-tunnel model a pivot error of 1/16 in. would have cut the divergence dynamic pressure to 75 percent of the expected value [Heeg].
+
+\setcounter{subsection}{4}
+\subsection{Forward Sweep}
+
+The typical section possesses only a torsional freedom. On a forward-swept wing the bending term of Section 4.3 must be added with its sign reversed, so that the wing can diverge even when its sections alone could not. A finite-wing estimate needs the spanwise stiffness distribution and a lifting method; the NACA treatment for swept and unswept wings of arbitrary stiffness is Diederich's Report 1000 [NACA TR-1000, listed for further work and not used for numbers here]. Two flight programs have shown that the problem can be controlled. The X-29 first flew in December 1984 and demonstrated composite tailoring against divergence without a large structural penalty, a technique later applied to the forward-swept wing of the AGM-129 cruise missile [N \S{}7.7]. The Russian Su-47 used composite panels with an unbalanced layer, discussed next [P Combat chapter].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Forward sweep always diverges." Every forward-swept wing has a divergence speed. The design problem is to ensure that this speed lies safely beyond the flight envelope, and with a tailored composite wing this can be achieved at little or no weight penalty [R \S{}23.4; T \S{}10.8.3].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The remedy which made forward sweep practical consists not so much in adding stiffness as in giving it a suitable direction.
+\end{quote}
+
+\setcounter{section}{5}
+\section{Aeroelastic Tailoring}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A composite laminate has a high stiffness in the direction of its fibres and a low stiffness across them. By selecting the number of plies in each direction, the designer determines not only the stiffness of a wing box in bending and torsion but also the coupling between the two, so that a bending load produces a prescribed twist. This is \textbf{bend-twist coupling}, and the structure designed around it is aeroelastically tailored [R \S{}23.4].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Two benefits are distinguished by Raymer. In the first place, composites are typically stiffer than aluminum, which raises the divergence speed without any special arrangement of the plies, and many general-aviation designs use this to afford a modest forward sweep. In the second place, if a sufficient number of plies is laid in the appropriate direction, the box is constrained to bend about lines determined by those plies, as if the hinge lines of Section 4.1 had been rotated. Bending then causes no increase of tip incidence, and when this is properly done the weight penalty is small [R \S{}23.4]. Torenbeek agrees that composite construction has made it possible to eliminate divergence with little or no penalty [T \S{}10.8.3].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+In the notation of Section 4.3, tailoring creates a twist that is tied to bending, so that $\varphi\cos\Lambda$ can be made to offset $-\Theta\sin\Lambda$. Setting their sum to zero gives the coupling needed for no change in streamwise incidence.
+
+Require no incidence change
+
+\[
+\varphi\cos\Lambda-\Theta\sin\Lambda=0
+\]
+
+Solve for the twist the laminate must supply per unit bending slope
+
+\[
+\frac{\varphi}{\Theta}=\tan\Lambda
+\]
+
+For 25 deg of forward sweep, $\Lambda=-25$ deg
+
+\[
+\begin{aligned}\frac{\varphi}{\Theta}&=\tan(-25^\circ)\\&=-0.47\end{aligned}
+\]
+
+It follows that about half a degree of nose-down twist must accompany each degree of bending slope. This is a purely kinematic result, worked out for this note, and it gives no information on the laminate which would provide this ratio.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.283\linewidth-2\tabcolsep\relax}L{\dimexpr 0.483\linewidth-2\tabcolsep\relax}L{\dimexpr 0.224\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 3.} Ways of arranging stiffness against static aeroelastic effects.}\\
+\toprule
+Arrangement & What it does & Source \\
+\midrule
+\endhead
+Stiffer material & Composite in place of aluminum raises divergence speed; used for modest forward sweep & R \S{}23.4 \\
+Directional plies & Rotates the effective bending hinge so tips see no added incidence & R \S{}23.4, Fig. 23.4 \\
+Leading-edge downward twist stiffness & Tailored to counter the incidence gain of a forward-swept wing & N \S{}7.7 \\
+Unbalanced composite layer & Shifts the stiffness axis outside the planform; the chosen layup avoided divergence and control reversal over the operating speeds & P Combat chapter, Fig. 22 \\
+Aero-isoclinic layout & Aerodynamic centers placed on the elastic axis to minimise deformation (Victor) & RK3 Ch. 4 \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Tailoring should not be regarded as stiffness which can be added at a late stage. The coupling ratio is a design variable of the composite wing which affects the loads, flutter and the jig shape simultaneously, and it must therefore be included in the layout from the beginning.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Even at speeds below divergence, flexibility alters the distribution of the load, with consequences for performance, stability and structural sizing.
+\end{quote}
+
+\setcounter{section}{6}
+\section{Flexible Loads}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Load redistribution is the difference between where lift acts on the rigid shape and where it acts once the structure has taken up its flight shape. The phenomenon is related to divergence, but in this case the loop converges, although to a different load.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Two effects are distinguished by Torenbeek. Deflections which shift the lift inboard depend on the bending stiffness, whereas those which shift it outboard depend on the torsional stiffness. The usual result is a small inboard shift of the centre of pressure on sweptback wings and a still smaller outboard shift on straight wings [T \S{}11.5.6]. Small shifts of the load may nevertheless be accompanied by large changes in stability and control, as is shown by Raymer's figures for a swept transport [R \S{}16.6].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.413\linewidth-2\tabcolsep\relax}L{\dimexpr 0.577\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 4.} Effects of flexibility on a typical swept-wing transport at high subsonic speed [R \S{}16.6].}\\
+\toprule
+Quantity & Change from the rigid value \\
+\midrule
+\endhead
+Wing lift-curve slope & Reduced about 20 percent \\
+Tail contribution to pitching moment & Reduced about 30 percent \\
+Elevator effectiveness & Reduced about 50 percent \\
+Wing aerodynamic center & Moves forward about 10 percent of mean aerodynamic chord \\
+Aileron effectiveness & Reduced by 50 to over 100 percent; past 100 percent is reversal \\
+\bottomrule
+\end{longtable}
+}
+
+The mechanisms responsible for these changes are as follows [R \S{}16.6]. A swept wing washes out under load, which lowers its lift-curve slope and moves its aerodynamic center forward, a destabilising change. Bending of the fuselage reduces the incidence of the horizontal tail as the angle of attack increases, which weakens its restoring moment, and lateral bending has the same effect on the fin. All of these effects are proportional to dynamic pressure and are therefore greatest at high speed and low altitude. A fighter with a low aspect ratio and a short fuselage is much less affected. Pogosyan shows the same forward movement of the aerodynamic center with wing flex across sweep angles at Mach 2 [P Wing Fig. 25].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The effect may be visualised by means of the loop of Section 5.3. For a structure that washes in, the load on the flexible wing grows over the rigid load as $1/(1-q/q_D)$. For a structure that washes out, the same algebra applies with a negative $q_D$, so the factor is less than one and falls steadily with dynamic pressure; with a chosen $q/q_D=-0.25$ it is $1/1.25=0.80$. This interpretation is offered as an aid to understanding and is not a method for estimating the values given in Table 4.
+
+For design work the stability derivatives should come from a flexible-aircraft model, with wind-tunnel values on a rigid model corrected for deflection, wherever dynamic pressure is high. Computational estimates of the elastic lift and moment follow Eqs. 60 and 61, which need the twist and bending slope at every station and therefore an iteration between the aerodynamic and structural models.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The tail should not be sized on the basis of rigid derivatives and a rigid aerodynamic center. On a flexible swept transport the effectiveness of the tail is reduced, while the aerodynamic center which it must restrain has moved forward.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Since the structure will deflect in flight, it can be manufactured in such a way that the deflection brings it into the desired shape.
+\end{quote}
+
+\setcounter{section}{7}
+\section{Jig Shape}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The \textbf{jig shape} is the unloaded shape to which the wing is built, held in its assembly fixtures. It differs from the 1-g flight shape by the elastic deflection and twist under the flight load.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+A long-range airplane requires a particular twist distribution in cruise in order to maintain a nearly elliptic spanwise loading and a high lift-to-drag ratio. If this twist were specified on the drawings, the wing would possess it only while at rest in the jig. For a sweptback wing the jig shape at the tip may differ from the 1-g shape by up to several degrees [T \S{}10.8.3, footnote 4]. A difference of several degrees is comparable with the total aerodynamic twist of the wing, and it can therefore not be regarded as a minor refinement.
+
+\setcounter{subsection}{2}
+\subsection{Derivation}
+
+Let $\varphi_\alpha(y)$ be the twist the aerodynamics wants in flight and $\varphi_{el}^{pred}(y)$ the elastic twist predicted for the design condition, both nose up positive [P Wing \S{}5.1].
+
+Build the part with the predicted elastic twist taken out
+
+\[
+\varphi_{jig}(y)=\varphi_\alpha(y)-\varphi_{el}^{pred}(y)
+\]
+
+In flight the structure adds whatever twist it really develops
+
+\[
+\varphi_{flight}(y)=\varphi_{jig}(y)+\varphi_{el}^{act}(y)
+\]
+
+Substitute the jig twist
+
+\[
+\varphi_{flight}=\varphi_\alpha-\varphi_{el}^{pred}+\varphi_{el}^{act}
+\]
+
+When the prediction is good, the last two terms cancel
+
+\[
+\varphi_{flight}\approx\varphi_\alpha
+\]
+
+The error left in flight is exactly the prediction error
+
+\[
+\varphi_{flight}-\varphi_\alpha=\varphi_{el}^{act}-\varphi_{el}^{pred}
+\]
+
+As an illustration with chosen values at a station near the tip, let the aerodynamic requirement be $-3.0$ deg and let the structural model predict an elastic washout of $-2.0$ deg. The jig twist is $-3.0-(-2.0)=-1.0$ deg. If the washout of the actual wing is 2.4 deg, the twist in flight is $-1.0-2.4=-3.4$ deg, which represents an error of $-0.4$ deg.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 5.} Jig, elastic and flight twist for an aft-swept wing. The shapes of the curves have been invented in order to show the signs and the subtraction, and they do not represent data.\par}
+
+\setcounter{subsection}{3}
+\subsection{Method}
+
+The target for the twist in cruise should be fixed first, and the jig twist should then be derived from it. The jig twist is a result that moves whenever stiffness, load distribution or design weight moves, so it should be recomputed with each structural cycle and carried onto both the part drawings and the tooling drawings [P Wing \S{}5.1]. It should be noted that the cancellation applies only to the condition for which it was computed. At another weight or load factor the elastic twist is different, and the wing then has a twist which differs from the aerodynamic requirement.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} A wind-tunnel model built to the jig twist should not be compared with predictions for the cruise condition. Every geometry file should state whether it represents the jig shape, the 1-g cruise shape or some other loaded shape.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The twist which results from steady lift can be compensated in manufacture. This is not possible for the twist caused by a control deflection, since such deflections occur at times chosen by the pilot.
+\end{quote}
+
+\setcounter{section}{8}
+\section{Aileron Reversal}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A downward deflection of an aileron increases the lift, and it also produces a nose-down twisting moment because the additional load acts well aft on the section. On a flexible wing this moment twists the wing nose down, which cancels a part of the lift added by the aileron. The loss increases with speed. At the \textbf{reversal speed} the two cancel and the aileron produces no rolling moment; above it the airplane rolls opposite to the command [P Wing \S{}5.1; R \S{}6, \S{}16.6].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The standard example is the B-47, the first transonic jet with a thin, highly swept wing. Its aileron roll effectiveness decreased to zero at about 470 kt, and at higher speeds an "up" aileron twisted the wing sufficiently to roll the airplane in the opposite direction [R \S{}16.6, Fig. 16.24]. Flight was normally restricted to below 455 kt [R \S{}23.9]. The usable speed range was extended by means of spoilers.
+
+\setcounter{subsection}{2}
+\subsection{Reversal Condition}
+
+For a wing element of length $dy$, the lift coefficient with aileron deflected on a rigid wing is the value at incidence $\alpha_0+\alpha$ plus the aileron increment. On the elastic wing the aileron moment twists the element by $\varphi$, reducing the incidence [P Wing Eq. 59].
+
+Rigid element, aileron deflected
+
+\[
+\begin{aligned}C_{l,rig}&=\frac{dC_l}{d\alpha}(\alpha_0+\alpha)\\&\quad+\Delta C_l(\delta_a)\end{aligned}
+\]
+
+Elastic element: incidence is reduced by the twist
+
+\[
+\begin{aligned}C_{l,el}&=\frac{dC_l}{d\alpha}\big[(\alpha_0+\alpha)-\varphi\big]\\&\quad+\Delta C_l(\delta_a)\end{aligned}
+\]
+
+Expand the bracket
+
+\[
+\begin{aligned}C_{l,el}&=\frac{dC_l}{d\alpha}(\alpha_0+\alpha)\\&\quad+\Delta C_l(\delta_a)-\frac{dC_l}{d\alpha}\varphi\end{aligned}
+\]
+
+Subtract the aileron-neutral value to isolate what the aileron does
+
+\[
+\Delta C_{l,eff}=\Delta C_l(\delta_a)-\frac{dC_l}{d\alpha}\,\varphi
+\]
+
+Reversal is where this vanishes
+
+\[
+\Delta C_l(\delta_a)-\frac{dC_l}{d\alpha}\,\varphi_r=0
+\]
+
+Twist at reversal
+
+\[
+\varphi_r=\frac{\Delta C_l(\delta_a)}{dC_l/d\alpha}
+\]
+
+The twist $\varphi$ follows from equating the aileron torque with the elastic restoring torque, and it grows with dynamic pressure [P Wing \S{}5.1]. The treatment in the source ends at this point. In the following section the loop is closed for the typical section.
+
+\setcounter{subsection}{3}
+\subsection{Reversal Speed}
+
+Add a control surface to the section of Section 5.3. It produces lift $qSC_{L\delta}\delta$ and a moment about the aerodynamic center $qSc\,c_{m\delta}\delta$, with $c_{m\delta}$ negative for a trailing-edge surface. All quantities are measured as changes from the state with the ailerons neutral. This extension has been worked out for this note.
+
+Moment equilibrium: spring moment equals lift times offset plus the control couple
+
+\[
+\begin{aligned}K_\theta\theta&=qSe\,(C_{L\alpha}\theta+C_{L\delta}\delta)\\&\quad+qSc\,c_{m\delta}\,\delta\end{aligned}
+\]
+
+Collect twist on the left
+
+\[
+\begin{aligned}&(K_\theta-qSeC_{L\alpha})\,\theta\\&\quad=qS\,(eC_{L\delta}+c\,c_{m\delta})\,\delta\end{aligned}
+\]
+
+Elastic twist per aileron deflection
+
+\[
+\theta=\frac{qS\,(eC_{L\delta}+c\,c_{m\delta})}{K_\theta-qSeC_{L\alpha}}\,\delta
+\]
+
+Net lift change
+
+\[
+\Delta L=qS\,(C_{L\delta}\,\delta+C_{L\alpha}\,\theta)
+\]
+
+Insert the twist over a common denominator; the two terms in $e$ cancel
+
+\[
+\begin{aligned}\Delta L&=qS\,\delta\\&\quad\times\frac{K_\theta C_{L\delta}+qSc\,c_{m\delta}C_{L\alpha}}{K_\theta-qSeC_{L\alpha}}\end{aligned}
+\]
+
+Divide by the rigid value $qSC_{L\delta}\delta$ to get the effectiveness
+
+\[
+\frac{\Delta L}{\Delta L_{rig}}=\frac{1+\dfrac{qSc\,c_{m\delta}C_{L\alpha}}{K_\theta C_{L\delta}}}{1-\dfrac{qSeC_{L\alpha}}{K_\theta}}
+\]
+
+Define the dynamic pressure at which the numerator vanishes
+
+\[
+q_R=\frac{K_\theta\,C_{L\delta}}{S\,c\,C_{L\alpha}\,(-c_{m\delta})}
+\]
+
+Effectiveness in compact form
+
+\[
+\frac{\Delta L}{\Delta L_{rig}}=\frac{1-q/q_R}{1-q/q_D}
+\]
+
+Two checks may be applied to this result. At $q=q_R$ the twist is equal to $-C_{L\delta}\delta/C_{L\alpha}$, which is the $\varphi_r$ of Section 9.3. Furthermore, $e$ does not appear in $q_R$. The reversal speed of the typical section depends on the torsional stiffness and on the moment due to the control, but not on the position of the elastic axis. The offset does, however, influence the manner in which the effectiveness decreases before reversal, through $q_D$.
+
+Since $q_R$ is proportional to $K_\theta$, the equivalent reversal speed rises as the square root of torsional stiffness. NACA Report 799 reached the corresponding result for finite tapered wings with strip-like assumptions refined for induced lift: rolling effectiveness falls on a straight line against dynamic pressure, from the rigid value at zero to nothing at reversal, so that two points define the whole curve at a given Mach number [NACA TR-799]. That straight line is the special case $q_D\to\infty$ of the expression above.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 6.} Control effectiveness $(1-q/q_R)/(1-q/q_D)$ and rigid-incidence amplification $1/(1-q/q_D)$ of the typical section against equivalent speed. Negative $q_R/q_D$ means the elastic axis lies ahead of the aerodynamic center, so there is no divergence. Mach number effects on the coefficients are ignored.\par}
+
+\setcounter{subsection}{4}
+\subsection{Method}
+
+The reversal speed constitutes a requirement on torsional stiffness, and it should therefore be recorded before the wing box is sized. For finite wings, NACA Report 799 gives charts for the torsional stiffness needed at a reference station (taken at mid-aileron) to keep a stated fraction of rigid rolling effectiveness at a stated speed, for aspect ratios 5 to 16, various tapers and various aileron spans; it recommends a measured stiffness over a calculated one because calculation may be considerably in error [NACA TR-799]. The aerodynamic methods of the report are those of its period and do not include transonic effects.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "The airplane is safe as long as it flies below reversal speed." The effectiveness is already low well before the reversal speed is reached. With $q_D$ far removed, only $1-0.64=36$ percent of the rigid roll power remains at 80 percent of the reversal speed.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Additional stiffness is one means of recovering roll control, but less costly means are available.
+\end{quote}
+
+\setcounter{section}{9}
+\section{Roll Control}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A roll-control scheme is the set of surfaces, and the rules for using them, that give adequate rolling moment over the whole speed range. On a flexible wing the choice of scheme is governed by aeroelastic considerations as much as by aerodynamic ones.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Stiffening a swept wing enough to prevent reversal costs a very large increase in wing mass [P Wing \S{}7.4]. The alternatives are to move the control to a stiffer part of the wing, to employ a surface which causes less twisting of the wing, to remove the roll function from the wing altogether, or to leave the problem to be handled by a computer.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.299\linewidth-2\tabcolsep\relax}L{\dimexpr 0.479\linewidth-2\tabcolsep\relax}L{\dimexpr 0.211\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 5.} Ways of keeping roll control on a flexible wing.}\\
+\toprule
+Cure & How it helps & Source \\
+\midrule
+\endhead
+Lock outboard ailerons at speed & Roll comes from spoilers and small inboard surfaces; used on the Boeing 707, 727 and 747 & R \S{}16.6; RK3 Ch. 4 \\
+Two sets of ailerons & Inboard aileron works all flight; outboard only for takeoff, landing or with flaps out & P Wing \S{}7.4; R \S{}6 \\
+Inboard high-speed ailerons with spoilers & The solution on the A310 & T \S{}11.5.6 \\
+Spoilers & Cut lift on the stiffer inner wing; with or in place of ailerons; response is very nonlinear, which complicates manual control & P Wing \S{}7.4; R \S{}6 \\
+Rolling tail & Differential horizontal tail; used by several military fighters & R \S{}6 \\
+Spoilers plus differential stabiliser & Variable-sweep wings, whose reversal speed would be very low; ailerons practically unused there & P Stability chapter \\
+Tip-mounted aileron & The English Electric Lightning arrangement, avoiding aerodynamic and aeroelastic loss & RK3 Ch. 4 \\
+Computed control reversal & The flight-control system reverses the surface command above reversal speed, possibly saving hundreds or thousands of pounds of structure & R \S{}16.6 \\
+\bottomrule
+\end{longtable}
+}
+
+Pogosyan notes that the reversal problem grows with aspect ratio and sweep and with falling thickness ratio, and that using the differential stabiliser for roll brought its own trouble: the fin is loaded asymmetrically and the nose can swing opposite to the roll [P Stability chapter]. Raymer observes a related effect on the vertical tail: high-speed aircraft sometimes use a large-chord rudder extending only to about half the fin span to avoid a loss of rudder effectiveness like aileron reversal [R \S{}6].
+
+\setcounter{subsection}{2}
+\subsection{Active Aeroelastic Wing}
+
+In the active aeroelastic wing the problem is approached from the opposite direction. Since control surfaces are capable of twisting the wing to a large degree, they are used to twist it deliberately. The box is deliberately given low torsional stiffness, with normal strength otherwise, and fast actuators drive leading- and trailing-edge surfaces both up and down under computer control [R \S{}23.9]. At low speed the trailing-edge surfaces act as ailerons. At high speed they twist the wing so strongly that the net force is opposite in direction to the deflection, and the controller issues its commands accordingly. The twisting is assisted by downward deflection of the leading-edge flaps.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.380\linewidth-2\tabcolsep\relax}L{\dimexpr 0.610\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 6.} Claims and flight evidence for the active aeroelastic wing [R \S{}23.9; NASA AAW].}\\
+\toprule
+Item & Statement \\
+\midrule
+\endhead
+Wing weight & About 10 percent saving; torsional stiffness often sizes the outer third of the wing [R] \\
+Sized takeoff weight, fighter & Nearly 20 percent lower when the saving is spent on aspect ratio, from design studies [R] \\
+Sized takeoff weight, transonic transport & About 10 percent lower, from design studies [R] \\
+Flight test & An F/A-18 with a more flexible wing, designated X-53; over 50 flights, half of them supersonic [R] \\
+Roll performance & Second-phase roll rates within 15 to 20 percent of a production F/A-18, without the differential tail; program 1996 to spring 2005 [NASA AAW] \\
+Other uses & Both tips twisted nose down for gust alleviation and span-load shaping; surfaces set against each other for yaw control or speed brake [R] \\
+\bottomrule
+\end{longtable}
+}
+
+Raymer notes that application to transports and other high-aspect-ratio layouts had not been flight tested.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The weight saving of the active wing should not be credited without also accounting for its dependence on the control system. If the structure can be controlled only while the computer is operating, the computer, its sensors and its actuators become flight-critical.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} All of the phenomena treated so far are static. It is useful to review them before mass is introduced into the loop.
+\end{quote}
+
+\setcounter{section}{10}
+\section{Midpoint Review}
+
+It may be observed at this stage that all of the static results follow from one structural property and one geometrical property. The structural property is that a loaded wing twists and bends by amounts which increase with aspect ratio and decrease steeply with increasing thickness. The geometrical property is that the change of incidence of a streamwise section on a swept wing is $\varphi\cos\Lambda-\Theta\sin\Lambda$. The following results are obtained from them:
+
+\begin{itemize}
+  \item{} A forward-swept wing increases its own load and can diverge, whereas an aft-swept wing sheds load and shifts it inboard.
+  \item{} The typical section amplifies incidence by $1/(1-q/q_D)$, so that the effect of a divergence limit is experienced long before the limit is reached.
+  \item{} The jig shape is the flight shape with the predicted elastic twist subtracted, and its accuracy is no better than that of the prediction.
+  \item{} Control effectiveness varies as $(1-q/q_R)/(1-q/q_D)$; reversal speed rises as the square root of torsional stiffness.
+  \item{} Stiffness may be added, given a suitable direction, or worked around by other means. The choice of the least costly solution is a decision on configuration.
+\end{itemize}
+
+The mass of the structure and the speed of its motion did not enter into any of these results. They do enter into the limits which are treated next. The character of the analysis also changes, since a static limit is determined from stiffness and aerodynamic slopes, whereas a dynamic limit depends on the location of every pound of mass.
+
+\setcounter{section}{11}
+\section{Flutter Mechanism}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+\textbf{Flutter} is an oscillation in which a structural motion causes an air load that amplifies the same motion on each cycle until damping stops its growth or the structure fails [R \S{}8.3]. Nicolai states the energy condition: it occurs when the phasing of motion and load extracts from the airstream an amount of energy equal to what damping dissipates in the structure [N \S{}19.8]. Many modes of flutter are possible, and the classic wing mode is \textbf{bending-torsion binary flutter}.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Flutter can destroy a wing within seconds, and static strength provides no protection against it. Kundu notes that a structure that is weak enough can flutter at any speed, that resonance is catastrophic, and that at transonic speed the unsteadiness of shock and boundary-layer interaction can drive vibration over the wing [K \S{}5.2.2]. He also notes that the dive speed at high altitude may be limited by the onset of flutter [K \S{}5.7.2].
+
+\setcounter{subsection}{2}
+\subsection{Phasing}
+
+The description of binary flutter given by Raymer is precise with regard to timing: the wing bends and twists together so that its incidence is positive while it is travelling \emph{up} and negative while it is travelling \emph{down} [R \S{}8.3]. The twist is thus in phase with the velocity of bending and not with the bending displacement. The importance of this distinction is shown by the work calculation below. It uses the same small-angle idea as the gust formula, $\Delta\alpha\approx U/V$ [R Eq. 14.2], for the incidence that vertical motion itself creates. The calculation is a quasi-steady illustration worked out for this note and is not a method for the prediction of flutter.
+
+Bending displacement, up positive
+
+\[
+h=h_0\sin\omega t
+\]
+
+Twist, at a phase $\psi$ from the bending \emph{velocity}
+
+\[
+\theta=\theta_0\cos(\omega t-\psi)
+\]
+
+Bending velocity
+
+\[
+\dot h=\omega h_0\cos\omega t
+\]
+
+Effective incidence: twist, less the incidence lost because the section is moving up
+
+\[
+\alpha=\theta-\frac{\dot h}{V}
+\]
+
+Work done by the lift on the bending motion over one cycle of period $\tau=2\pi/\omega$
+
+\[
+E=\int_0^{\tau}qSC_{L\alpha}\,\alpha\,\dot h\,dt
+\]
+
+First part, using $\int_0^{\tau}\cos(\omega t-\psi)\cos\omega t\,dt=(\pi/\omega)\cos\psi$
+
+\[
+\int_0^{\tau}\theta\,\dot h\,dt=\pi h_0\theta_0\cos\psi
+\]
+
+Second part, using $\int_0^{\tau}\cos^2\omega t\,dt=\pi/\omega$
+
+\[
+\int_0^{\tau}\frac{\dot h^2}{V}\,dt=\frac{\pi\omega h_0^2}{V}
+\]
+
+Net energy fed into bending per cycle
+
+\[
+\begin{aligned}E&=\pi qSC_{L\alpha}h_0\\&\quad\times\left(\theta_0\cos\psi-\frac{\omega h_0}{V}\right)\end{aligned}
+\]
+
+Of the two terms in brackets, one is an exciting term and the other a damping term. The second represents the aerodynamic damping which is always present on a wing in pure bending, and it explains why bending alone decays. The first term has its greatest value when $\psi=0$, with the twist in phase with the velocity, and vanishes when $\psi=90$ deg, with the twist in phase with the displacement. With structural viscous damping of coefficient $d$ the structure removes $\pi d\,\omega h_0^2$ per cycle, so neutral oscillation requires $E=\pi d\,\omega h_0^2$, which is Nicolai's balance written out.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 7.} Top: one cycle of bending displacement and twist, each scaled to its own amplitude. Bottom: the bracketed term of the energy expression against phase; above zero the air feeds the bending motion. All motion amplitudes, phase and frequency are chosen inputs; in real flutter they come from solving the coupled equations with unsteady aerodynamics.\par}
+
+\setcounter{subsection}{3}
+\subsection{Method}
+
+The rules given by Raymer for the prevention of wing flutter are brief. The torsional rigidity should be increased, the chordwise centre of gravity should be kept at or ahead of the elastic axis (that is, weight aft of roughly mid-chord should be avoided), and the wing should be given a strong and rigid box [R \S{}8.3]. Both stiffness and balance act on the phase, in that they alter the manner in which the twist follows the bending. He also names panel flutter, an oil-canning oscillation of skin panels on high-speed aircraft, cured by limiting unsupported panel length or stiffening the skin and usually left until after conceptual design [R \S{}8.3].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The expression "In phase" is incomplete unless the reference quantity is stated. In the quasi-steady representation, twist in phase with the bending displacement performs no net work, whereas twist in phase with the bending velocity performs the maximum work.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The phase and amplitude are determined by the distribution of stiffness and mass in the structure. The parameters which influence the flutter speed are considered next.
+\end{quote}
+
+\setcounter{section}{12}
+\section{Flutter Parameters}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The \textbf{flutter limit} is the speed at which the oscillation becomes self-sustaining. For an untapered wing Pogosyan relates it to the main design quantities [P Wing Eq. 62]:
+
+\[
+V_{flutter}=\frac{\pi}{S}\sqrt{\frac{2\,GJ_w}{\bar r\,C_{L\alpha}\,\rho_H\cos\Lambda}}
+\]
+
+Here $GJ_w$ is the wing torsional stiffness, $\rho_H$ the density at flight altitude, and $\bar r=r/(c\cos\Lambda)$ the dimensionless distance between the aerodynamic center and the centre of mass of the section, with $c$ measured streamwise. The extracted text of this equation places a stray $\alpha$ beside $\pi$, read here as the superscript of the lift-curve slope. The placing of $S$ outside the root can be checked from units:
+
+Units of stiffness over density
+
+\[
+\frac{\mathrm{lbf\,ft^2}}{\mathrm{lbf\,s^2/ft^4}}=\frac{\mathrm{ft^6}}{\mathrm{s^2}}
+\]
+
+Square root
+
+\[
+\sqrt{\frac{\mathrm{ft^6}}{\mathrm{s^2}}}=\frac{\mathrm{ft^3}}{\mathrm{s}}
+\]
+
+Divide by area to recover a speed
+
+\[
+\frac{\mathrm{ft^3/s}}{\mathrm{ft^2}}=\frac{\mathrm{ft}}{\mathrm{s}}
+\]
+
+The expression should be regarded as a trend relation. The source gives no calibration of the leading constant against flight or tunnel data, and it states that the relation applies to an untapered wing.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The flutter speed depends strongly on the offset between the mass axis and the aerodynamic-center axis and on torsional stiffness, and very little on bending stiffness [P Wing \S{}5.2]. The addition of spar cap area as a remedy for flutter therefore increases the wrong stiffness. As the mass axis approaches the aerodynamic-center axis, $\bar r$ tends to zero and the relation predicts an infinite flutter speed. In practice, however, it is very difficult to achieve this coincidence.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.287\linewidth-2\tabcolsep\relax}L{\dimexpr 0.293\linewidth-2\tabcolsep\relax}L{\dimexpr 0.410\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 7.} Changes in flutter speed implied by Eq. 62, one input at a time with the others held. The changes of input have been chosen for purposes of display.}\\
+\toprule
+Change & Factor on speed & Speed change \\
+\midrule
+\endhead
+$GJ_w$ up 20 percent & $\sqrt{1.2}=1.095$ & +9.5 percent \\
+Offset $\bar r$ halved & $\sqrt{2}=1.414$ & +41 percent \\
+$C_{L\alpha}$ down 10 percent & $1/\sqrt{0.9}=1.054$ & +5.4 percent \\
+Sweep 0 to 30 deg, $\bar r$ held & $1/\sqrt{\cos30^\circ}=1.075$ & +7.5 percent, before any change in $C_{L\alpha}$ or $GJ_w$ \\
+Density halved & $\sqrt{2}=1.414$ on true airspeed & None in equivalent airspeed \\
+\bottomrule
+\end{longtable}
+}
+
+The algebra for the last row is given below, since it explains why flutter margins are expressed in equivalent airspeed.
+
+Collect everything except density in a constant $k$
+
+\[
+V_{flutter}=\frac{k}{\sqrt{\rho_H}}
+\]
+
+Equivalent airspeed is true airspeed times $\sqrt{\rho_H/\rho_{sl}}$
+
+\[
+\begin{aligned}V_{e,flutter}&=\frac{k}{\sqrt{\rho_H}}\sqrt{\frac{\rho_H}{\rho_{sl}}}\\&=\frac{k}{\sqrt{\rho_{sl}}}\end{aligned}
+\]
+
+This result is no more accurate than the relation from which it is derived. Since Mach number affects $C_{L\alpha}$ and the phasing of the unsteady loads, an actual flutter boundary does vary with altitude.
+
+\setcounter{subsection}{2}
+\subsection{Geometry Trends}
+
+An increase of aspect ratio raises $C_{L\alpha}$ and lowers the flutter speed, whereas an increase of sweep lowers $C_{L\alpha}$ and raises the flutter speed. An experimental curve for a model whose sweep could be varied from 0 to 50 deg shows the rise with sweep [P Wing Fig. 22]. More taper (in the root-over-tip sense) raises flutter speed and torsional stiffness together. The chapter also prints a second relation for taper [P Wing Eq. 63], which uses a symbol it does not define, so it is not reproduced.
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.345\linewidth-2\tabcolsep\relax}L{\dimexpr 0.201\linewidth-2\tabcolsep\relax}L{\dimexpr 0.222\linewidth-2\tabcolsep\relax}L{\dimexpr 0.222\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 8.} Directions of change from the wing-design parameter table [P Wing Table 1], read from its text layer. Taper is root over tip.}\\
+\toprule
+Parameter change & Wing mass & Stiffness & Flutter limit \\
+\midrule
+\endhead
+Increase aspect ratio & Up strongly & Down strongly & Down \\
+Increase taper, $\lambda_P$ & Down & Up & Up \\
+Increase sweep & Up & Down & Up \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{3}
+\subsection{Method}
+
+Flutter margin should be obtained by means of torsional stiffness and mass balance. Where balance weights are used they are placed in the leading edge, near the tips, or on streamlined brackets at the tips; a significant rise in flutter limit this way can cost an increase in wing structural mass of 10 percent or more [P Wing \S{}5.2]. Torenbeek's figure for the other route is of similar size: on some high-speed airplanes torsional requirements dominate and the extra structure against flutter may reach 20 percent of wing weight [T \S{}11.5.6]. Weight penalties become likely when high speed and high aspect ratio are combined. Older analytical criteria based on torsional strain energy were made obsolete by the non-linear transonic aerodynamics of supercritical wings, although adequate torsional rigidity remains a sound principle [T \S{}11.5.6].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Eq. 62 should not be quoted as a flutter clearance. It serves to rank design changes. A clearance requires the mode shapes, frequencies, damping and unsteady aerodynamics of the actual structure, followed by testing.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The offset $\bar r$ expresses the location of the mass, and control surfaces, engines and tip devices all contribute to that mass.
+\end{quote}
+
+\setcounter{section}{13}
+\section{Mass Placement}
+
+\setcounter{subsection}{0}
+\subsection{Control Surfaces}
+
+If the centre of mass of a control surface lies behind the hinge line, the surface lags when the hinge is accelerated by oscillatory bending of the wing or tail. This lag has the effect of a flap deflection which adds lift in the direction of the motion, so that the next half cycle is driven more strongly [R \S{}8.3, Fig. 8.15]. Elevators and rudders behave in the same way, and even a trim or servo tab can do so. Early Learjets were lost in accidents because water froze inside the elevators behind the hinge, and the evidence had melted before the investigators arrived [R \S{}8.3].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 8.} The lag mechanism. The hinge is accelerated upward together with the bending surface. A centre of mass located aft of the hinge resists this acceleration, the trailing edge moves downward, and the additional lift acts in the same direction as the motion. Original drawing after the description in [R \S{}8.3].\par}
+
+\setcounter{subsection}{1}
+\subsection{Balance Conditions}
+
+A surface is \textbf{statically balanced} when its chordwise centre of gravity lies on the hinge line. \textbf{Complete or dynamic balance} requires in addition that its product of inertia about the hinge axis be zero, so that it moves with the wing as though welded to it, which is why balance weights sit near the tips of surfaces [R \S{}8.3].
+
+Hinge accelerates upward at $a$; mass elements $m_i$ lie distances $x_i$ aft of the hinge. Inertial moment driving the trailing edge down
+
+\[
+M_h=a\sum m_i x_i
+\]
+
+It vanishes for every $a$ when the surface is statically balanced
+
+\[
+\sum m_i x_i=0
+\]
+
+If the acceleration varies along the span, $a(y)=a_0+a_1y$, as in twisting or antisymmetric motion
+
+\[
+\begin{aligned}M_h&=a_0\sum m_ix_i\\&\quad+a_1\sum m_ix_iy_i\end{aligned}
+\]
+
+Zero moment for any such motion needs both sums to vanish
+
+\[
+\begin{aligned}\sum m_ix_i&=0\\\sum m_ix_iy_i&=0\end{aligned}
+\]
+
+Static balance weight $W_b$ at distance $\ell_b$ ahead of the hinge, for a surface of weight $W_s$ with its centre of gravity $d$ aft
+
+\[
+W_b\,\ell_b=W_s\,d
+\]
+
+As an example with chosen values, an aileron weighing 20 lb, with its centre of gravity 4.0 in. aft of the hinge and balanced on an arm of 3.0 in., requires $W_b=(20)(4.0)/3.0=26.7$ lb. Raymer advises placing the weight as far forward as possible to limit the penalty; some aircraft carry it on a boom flush with the wing tip, others inside the wing on an arm from the surface [R \S{}6].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.523\linewidth-2\tabcolsep\relax}L{\dimexpr 0.467\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 9.} Rules against control-surface and related flutter [R \S{}6, \S{}8.3].}\\
+\toprule
+Rule & Reason \\
+\midrule
+\endhead
+No centre of mass behind the hinge; add weight forward & Removes the inertial coupling \\
+No play in control or tab linkages; stiff pushrods preferred to cables & Looseness invites flutter; inspect before flight \\
+Flat or concave surfaces, never convex & Convex shapes give unstable flow at the trailing edge \\
+Beveled trailing edge; thickened hinge line & Helps the flow reattach \\
+Keep aileron frequency well away from wing bending frequency & Near coincidence is bad; needs analysis or shake test \\
+Stop ailerons short of the tip & Keeps the aileron tip out of the tip vortex \\
+Do not over-balance aerodynamically & A surface with almost no restoring moment can flutter \\
+Rudder partly below the fuselage; torque tube joining elevators & Reduces fuselage torsional and elevator flutter tendencies \\
+\bottomrule
+\end{longtable}
+}
+
+Aerodynamic balance, surface area ahead of the hinge, also reduces flutter tendencies as well as control force [R \S{}6]. For radio-controlled models, Lennon's advice is that the only certain prevention is weight ahead of the hinge balancing the surface behind it [L].
+
+\setcounter{subsection}{2}
+\subsection{Wing-Mounted Items}
+
+The same reasoning applies to every item carried on the wing. Each item should be assessed according to the position of its mass relative to the elastic axis.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.244\linewidth-2\tabcolsep\relax}L{\dimexpr 0.514\linewidth-2\tabcolsep\relax}L{\dimexpr 0.232\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 10.} Mass, geometry and flutter: statements as the sources make them.}\\
+\toprule
+Item & Effect & Source \\
+\midrule
+\endhead
+Winglet & Adds mass behind the elastic axis; analyse for stiffening, whose weight reduces the winglet benefit & R \S{}4.3, \S{}7.8 \\
+Wing-tip devices generally & Move the wing centre of mass aft and lower the flutter limit; wing loading must be reduced; lateral stability also somewhat worse & P Wing \S{}8 \\
+Added wing-tip shapes & Add weight and torsional load; can cause flutter if not carefully designed & R \S{}4.3 \\
+Cut-off forward-swept tip & Reduces torsional load and can help flutter; used on F-15 wing and tail & R \S{}4.3 \\
+Wing-mounted engines & Position relative to the inertia axis has an appreciable effect on flutter speed; an outboard engine can mean either a weight saving or a penalty & T \S{}11.5.4, \S{}11.5.6 \\
+Turboprops on the wing & Whirl-mode flutter; engine and landing-gear placement need flutter analysis & RK3 \S{}6.5.4 \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A winglet's drag saving is free once the root bending is checked." The mass of a winglet is located far outboard and far aft, which is the most unfavourable position with respect to flutter. The winglet should be compared with a span extension, with the stiffening required by each included.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The stiffness limits are determined at the highest speeds of the flight envelope. This envelope, and the loads within it, are considered next.
+\end{quote}
+
+\setcounter{section}{14}
+\section{Load Factors}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The load factor is lift divided by weight, $n=L/W_G$ [T Eq. 11.4]. The \textbf{limit load} is the largest load which the airplane is expected to encounter, and it must not cause permanent deformation. The \textbf{ultimate load} is 1.5 times limit and must not cause failure [R \S{}14.2; T \S{}11.2.3; K \S{}5.6]. The factor of safety dates from the 1930s and an Air Corps specification based on the ratio of ultimate to yield strength of 24ST aluminum [R \S{}14.2].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+For most parts of the airplane the sizing case is the acceleration produced by the lift. Even the fuselage is usually sized by this case, rather than by the air pressure on its own skin [R \S{}14.3].
+
+\setcounter{subsection}{2}
+\subsection{Class Values}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.361\linewidth-2\tabcolsep\relax}L{\dimexpr 0.199\linewidth-2\tabcolsep\relax}L{\dimexpr 0.429\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 11.} Typical limit load factors [R Table 14.2].}\\
+\toprule
+Class & Positive & Negative \\
+\midrule
+\endhead
+General aviation, normal & 2.5 to 3.8 & \ensuremath{-}1 to \ensuremath{-}1.5 \\
+General aviation, utility & 4.4 & \ensuremath{-}1.8 \\
+General aviation, aerobatic & 6 & \ensuremath{-}3 \\
+Homebuilt & 5 & \ensuremath{-}2 \\
+Transport & 3 to 4 & \ensuremath{-}1 to \ensuremath{-}2 \\
+Strategic bomber & 3 & \ensuremath{-}1 \\
+Tactical bomber & 4 & \ensuremath{-}2 \\
+Fighter & 6.5 to 9 & \ensuremath{-}3 to \ensuremath{-}6 \\
+\bottomrule
+\end{longtable}
+}
+
+Kundu's round figures by class are +4 to \ensuremath{-}2 for club flying, +6 to \ensuremath{-}3 for sport aerobatics, +3.8 to \ensuremath{-}2 for transports, +9 to \ensuremath{-}4.5 for fighters and +3 to \ensuremath{-}1.5 for bombers [K Table 5.2].
+
+For transport-category airplanes the current rule sets the positive limit manoeuvring factor as [14 CFR 25.337; T Eqs. 11.5 and 11.6]
+
+\[
+n=2.1+\frac{24{,}000}{W_{MTO}+10{,}000}
+\]
+
+with weight in lbf, not less than 2.5 and not more than 3.8. The negative limit is \ensuremath{-}1.0 up to $V_C$, rising linearly to zero at $V_D$. Two checks of the formula:
+
+At 50,000 lbf
+
+\[
+n=2.1+\frac{24{,}000}{60{,}000}=2.50
+\]
+
+At 4,118 lbf the formula reaches its cap
+
+\[
+\begin{aligned}n&=2.1+\frac{24{,}000}{14{,}118}\\&=3.80\end{aligned}
+\]
+
+It follows that the value of 2.5 applies at 50,000 lbf and above, while the formula is decisive for lighter airplanes.
+
+\setcounter{subsection}{3}
+\subsection{Speeds}
+
+Loads work uses equivalent airspeed, $V_e=V\sqrt{\rho/\rho_{sl}}$, because it is constant for a given dynamic pressure at any altitude [R Eq. 14.1]. The airspeeds named in a V-n diagram are the 1-g stall speed $V_{S1}$, the manoeuvre speed $V_A$, the design speed for maximum gust intensity $V_B$, the cruise or maximum level speed $V_C$ and the dive or placard speed $V_D$ [K \S{}5.6.2]. For a subsonic airplane the dive speed is typically 40 to 50 percent above level cruise speed; for a supersonic one about Mach 0.2 above maximum level speed [R \S{}14.3].
+
+\setcounter{subsection}{4}
+\subsection{Stall Boundary}
+
+At low speed the limit factor cannot be attained, because the wing stalls before it is reached [K \S{}5.7.1].
+
+1-g stall
+
+\[
+W=\tfrac12\rho V_{S1}^2\,S\,C_{L\,max}
+\]
+
+Stall while pulling load factor $n$
+
+\[
+nW=\tfrac12\rho V_{Sn}^2\,S\,C_{L\,max}
+\]
+
+Divide the second by the first
+
+\[
+n=\frac{V_{Sn}^2}{V_{S1}^2}
+\]
+
+The boundary meets the limit factor at the manoeuvre speed
+
+\[
+V_A=V_{S1}\sqrt{n_{lim}}
+\]
+
+For a limit of 2.5
+
+\[
+V_A=V_{S1}\sqrt{2.5}=1.58\,V_{S1}
+\]
+
+Raymer describes the point at which the stall line intersects the limit factor as the lowest speed at which the maximum load can be attained. He warns that at the corresponding high angle of attack the load on the wing has a forward component in body axes, which in the past has caused wings to be shed in the forward direction [R \S{}14.3]. The other critical point is the high-speed corner, at which maximum dynamic pressure is combined with maximum load factor.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is not sufficient to take a limit factor from a class table. For a lightly loaded airplane the gust case of the next section can exceed this value.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The manoeuvre envelope is a matter of specification, whereas the gust envelope must be calculated.
+\end{quote}
+
+\setcounter{section}{15}
+\section{Gust Response}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+When an airplane flying at a speed $V$ encounters a vertical gust of velocity $U$, the angle of attack changes by approximately $U/V$, and the lift changes immediately. The \textbf{gust load factor} is one plus or minus that lift change divided by weight.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Gust loads may exceed the most severe manoeuvre loads. A transport near thunderstorms or in clear-air turbulence may see from \ensuremath{-}1.5 to +3.5 g or more [R \S{}14.3]. Torenbeek names propeller aircraft and business jets with relatively low wing loading as the usual gust-critical cases, and notes that gust-critical sizing makes wing weight more sensitive to wing area [T \S{}11.2.3].
+
+\setcounter{subsection}{2}
+\subsection{Derivation}
+
+Change in angle of attack [R Eq. 14.2]
+
+\[
+\Delta\alpha=\tan^{-1}\frac{U}{V}\approx\frac{U}{V}
+\]
+
+Lift increment [R Eq. 14.3]
+
+\[
+\Delta L=\tfrac12\rho V^2S\,C_{L\alpha}\,\Delta\alpha
+\]
+
+Substitute the angle
+
+\[
+\Delta L=\tfrac12\rho V^2S\,C_{L\alpha}\,\frac{U}{V}
+\]
+
+Cancel one power of speed
+
+\[
+\Delta L=\tfrac12\rho VS\,C_{L\alpha}\,U
+\]
+
+Divide by weight [R Eq. 14.4]
+
+\[
+\Delta n=\frac{\rho UVS\,C_{L\alpha}}{2W}
+\]
+
+Write weight and area as wing loading
+
+\[
+\Delta n=\frac{\rho UVC_{L\alpha}}{2\,W/S}
+\]
+
+This result is based on the assumption that the gust has a sharp edge and acts instantaneously on the whole airplane. Actual gusts develop gradually, and the airplane begins to move during this time, which can reduce the acceleration by as much as 40 percent [R \S{}14.3]. The correction is an alleviation factor applied to a \emph{derived} gust velocity $U_{de}$ [R Eqs. 14.5 to 14.8]:
+
+\[
+U=K\,U_{de}
+\]
+
+\[
+\text{subsonic:}\quad K=\frac{0.88\,\mu}{5.3+\mu}
+\]
+
+\[
+\text{supersonic: }K=\frac{\mu^{1.03}}{6.95+\mu^{1.03}}
+\]
+
+\[
+\mu=\frac{2\,(W/S)}{\rho\,g\,\bar c\,C_{L\alpha}}
+\]
+
+Torenbeek writes the same factor as $K_g$ with mean chord $S/b$ [T Eqs. 11.7 and 11.8]. The mass ratio accounts for the fact that a small, light airplane is carried upward by the gust more rapidly than a large, heavy one.
+
+\setcounter{subsection}{3}
+\subsection{Equivalent Speeds}
+
+Define equivalent gust and flight speeds
+
+\[
+\begin{aligned}U_{de}'&=U\sqrt{\rho/\rho_{sl}}\\V_e&=V\sqrt{\rho/\rho_{sl}}\end{aligned}
+\]
+
+Their product
+
+\[
+U_{de}'\,V_e=UV\,\frac{\rho}{\rho_{sl}}
+\]
+
+so that
+
+\[
+\rho\,UV=\rho_{sl}\,U_{de}'\,V_e
+\]
+
+The load factor in the usual form [T Eq. 11.7]
+
+\[
+n=1+\frac{K_g\,\rho_{sl}\,U_{de}\,V_e\,C_{L\alpha}}{2\,W/S}
+\]
+
+With $V_e$ in knots, $\rho_{sl}=0.002377$ and 1 kt = 1.688 ft/s, the constants combine
+
+\[
+\frac{2}{(0.002377)(1.688)}=498
+\]
+
+giving Nicolai's handbook form [N Eq. 19.1]
+
+\[
+n=1\pm\frac{K_g\,C_{L\alpha}\,U_e\,V_e}{498\,W/S}
+\]
+
+\setcounter{subsection}{4}
+\subsection{Revised Formula}
+
+The origin of the alleviation factor is well documented. Pratt and Walker computed the response of a rigid airplane, at constant speed, free to rise but not to pitch, flying into a gust of one-minus-cosine shape whose peak lies 12.5 chords in. The resulting factor depends on the mass ratio alone, and $0.88\mu/(5.3+\mu)$ fits their computed curve within 0.01 [NACA Report 1206]. It should be noted that wing flexibility is omitted by the assumption of a rigid airplane. According to Raymer, flexibility gives an aft-swept wing a gust load factor which is roughly 15 percent less than that of an unswept wing, because the wing washes out as it bends [R \S{}14.3]. They also caution that unusual configurations require special analysis.
+
+\setcounter{subsection}{5}
+\subsection{Gust Velocities}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.146\linewidth-2\tabcolsep\relax}L{\dimexpr 0.465\linewidth-2\tabcolsep\relax}L{\dimexpr 0.379\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 12.} Gust velocities from different sources and eras. These values belong to different methods and must not be combined.}\\
+\toprule
+Source & Velocities & Conditions \\
+\midrule
+\endhead
+K Table 5.3 & 66 ft/s at $V_B$, 50 at $V_C$, 25 at $V_D$ & 20,000 ft and below \\
+K Table 5.3 & 38 ft/s, 25 and 12.5 & 50,000 ft and above; linear between the two altitudes \\
+R \S{}14.3 & 30 ft/s, falling linearly to 15 at dive speed & Normal, utility and aerobatic civil aircraft, up to cruise speed \\
+T \S{}11.2.3 & 49 ft/s (converted from 15 m/s) & Suggested first critical point: $V_C$ at 20,000 ft \\
+14 CFR 25.341 & Reference 56.0 ft/s EAS at sea level, 44.0 at 15,000 ft, 20.86 at 60,000 ft; half these at $V_D$ & Between $V_B$ and $V_C$, for the current discrete gust method \\
+\bottomrule
+\end{longtable}
+}
+
+The current rule for transport airplanes no longer uses the quasi-steady formula. It specifies a one-minus-cosine gust $U=(U_{ds}/2)[1-\cos(\pi s/H)]$ over $0\le s\le 2H$, with gust gradient $H$ from 30 to 350 ft, design velocity $U_{ds}=U_{ref}F_g(H/350)^{1/6}$, a flight-profile alleviation factor $F_g$, and loads from a dynamic analysis including unsteady aerodynamics and structural degrees of freedom [14 CFR 25.341(a)]. The formula given above may still be used for an initial estimate [R \S{}14.3; T \S{}11.2.3].
+
+\setcounter{subsection}{6}
+\subsection{Worked Cases}
+
+First, a light wing with chosen inputs: $W/S=20$ lbf/ft\ensuremath{^{2}}, mean chord 10 ft, $C_{L\alpha}=5.0$, $U_{de}=50$ ft/s, $V_e=300$ ft/s, sea level.
+
+Mass ratio
+
+\[
+\begin{aligned}\rho g\bar c\,C_{L\alpha}&=(0.002377)(32.174)\\&\quad\times(10)(5.0)=3.824\\\mu&=\frac{2(20)}{3.824}=10.46\end{aligned}
+\]
+
+Alleviation
+
+\[
+K=\frac{0.88(10.46)}{5.3+10.46}=0.584
+\]
+
+Increment, with $X=\rho U_{de}VC_{L\alpha}$
+
+\[
+\begin{aligned}X&=(0.002377)(50)\\&\quad\times(300)(5.0)\\&=178.3\\\Delta n&=\frac{(0.584)X}{2(20)}\\&=2.60\end{aligned}
+\]
+
+The gust therefore produces $n=3.60$, which is far above a manoeuvre limit of 2.5. Second, Nicolai's example of a very light, high-altitude airplane: $W=15{,}700$ lbf, $S=2{,}884$ ft\ensuremath{^{2}}, $b=269$ ft, 20,000 ft, $\rho=12.67\times10^{-4}$, $C_{L\alpha}=5.73$ per rad, 55 KEAS and a 66 ft/s equivalent gust [N Ex. 19.2].
+
+Wing loading and mean chord
+
+\[
+\begin{aligned}W/S&=15{,}700/2{,}884=5.44\\\bar c&=2{,}884/269=10.72\ \text{ft}\end{aligned}
+\]
+
+Mass ratio and alleviation
+
+\[
+\begin{aligned}\mu&=4.34\\K_g&=\frac{0.88(4.34)}{5.3+4.34}=0.396\end{aligned}
+\]
+
+Gust increment
+
+\[
+\begin{aligned}\Delta n&=\frac{(0.396)(5.73)(66)(55)}{498\,(5.44)}\\&=3.04\end{aligned}
+\]
+
+Load factors
+
+\[
+n=+4.04,\quad -2.04
+\]
+
+In the book $K_g$ is rounded to 0.40 and values of +4.1 and \ensuremath{-}2.1 are reported, the difference being explained by this rounding.
+
+\setcounter{subsection}{7}
+\subsection{Weight and Gusts}
+
+The lift increment $\Delta L$ is independent of weight. In a given gust, a lighter airplane experiences the same additional wing lift and consequently a larger load factor. Engines, payload and all other items of mass are therefore subjected to a larger acceleration, although the additional load on the wing is unchanged [R \S{}14.3]. In the case of gusts it is therefore incorrect to suppose that the heavily loaded airplane is the one at risk.
+
+\setcounter{subsection}{8}
+\subsection{Crossover Loading}
+
+Torenbeek gives the wing loading at which gust and manoeuvre factors are equal [T Eq. 11.9]. With $c=S/b$:
+
+Set the gust factor equal to the manoeuvre factor
+
+\[
+n_{man}-1=\frac{K_g\rho_{sl}U_{de}V_eC_{L\alpha}}{2\,W/S}
+\]
+
+Express wing loading through the mass ratio
+
+\[
+\frac WS=\tfrac12\,\mu\,\rho gc\,C_{L\alpha}
+\]
+
+Insert it with $K_g$; one $\mu$ and $C_{L\alpha}$ cancel
+
+\[
+n_{man}-1=\frac{0.88\,\rho_{sl}U_{de}V_e}{(5.3+\mu)\,\rho gc}
+\]
+
+Solve for the bracket
+
+\[
+5.3+\mu=\frac{0.88\,\rho_{sl}U_{de}V_e}{(n_{man}-1)\,\rho gc}
+\]
+
+Isolate the mass ratio
+
+\[
+\mu=\frac{0.88\,\rho_{sl}U_{de}V_e}{(n_{man}-1)\,\rho gc}-5.3
+\]
+
+Return to wing loading
+
+\[
+\begin{aligned}\frac WS&=C_{L\alpha}\bigg[\frac{0.44\,\rho_{sl}U_{de}V_e}{n_{man}-1}\\&\qquad\quad-2.65\,\rho g\,\frac{S}{b}\bigg]\end{aligned}
+\]
+
+At wing loadings below this value the gust case is more severe than the manoeuvre case. For the first set of inputs above and $n_{man}=2.5$:
+
+The two terms
+
+\[
+\begin{aligned}\rho_{sl}U_{de}V_e&=35.66\\\frac{0.44\,(35.66)}{1.5}&=10.46\\2.65\,(0.07648)(10)&=2.03\end{aligned}
+\]
+
+Crossover
+
+\[
+\begin{aligned}\frac WS&=5.0\,(10.46-2.03)\\&=42.2\ \text{lbf/ft}^2\end{aligned}
+\]
+
+For optimisation work Torenbeek also uses a shortcut with $K_g$ fixed at 0.8, under which the manoeuvre case is critical when $W/S\ge 0.4\,\rho_{sl}U_{de}V_CC_{L\alpha}/(n_{man}-1)$, and the gust-governed ultimate factor is $n_{ult}=1.5+0.6\,\rho_{sl}U_{de}V_CC_{L\alpha}/(W/S)$ [T Eqs. 10.54 and 10.55]. The same inputs give 47.5 lbf/ft\ensuremath{^{2}}. He warns that this boundary indicates only the point at which the simple objective function ceases to be valid. Lower wing loadings are not infeasible, but they require the use of the gust factor.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 9.} Manoeuvre and gust envelope at sea level. Stall line and manoeuvre speed from K Eq. 5.5, gust lines from R Eqs. 14.4 to 14.8, negative manoeuvre limit of \ensuremath{-}1 falling to zero at dive speed per 14 CFR 25.337. Dive speed is taken as 1.4 times cruise [R \S{}14.3], the dive gust as half the cruise gust, and the lines between cruise and dive as straight [R \S{}14.3]. For the negative stall line the positive maximum lift coefficient is used again, in order to indicate the shape only. All other inputs are chosen.\par}
+
+\setcounter{subsection}{9}
+\subsection{Buffet}
+
+Buffet is a problem of the flow which imposes loads on the structure, and it is not an instability associated with stiffness. Near the onset of stall, or in extreme manoeuvres, the separation line fluctuates and the airplane shudders; Kundu describes it as a warning to the pilot, with the structure not necessarily at maximum load [K \S{}5.2.1]. At transonic speed a manoeuvre or gust can bring shock waves, shock and boundary-layer interaction and a turbulent wake onto the horizontal tail. Freedom from buffet is normally required up to a load factor of at least 1.30, or a 41 ft/s vertical gust (converted from 12.5 m/s) from trimmed flight [T \S{}10.7.2]. Since the onset of buffet is difficult to predict at an early stage, it is determined from wind-tunnel and flight data. For Torenbeek's study airplane onset is assumed to occur at $C_L=0.80$ for a 12 percent supercritical wing at Mach 0.81 [T \S{}10.7.2]. The \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall} note treats the boundary itself.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} When the wing loading is reduced to improve field performance, the manoeuvre factor should not be carried over without examination. The change may have caused the sizing of the wing to become gust-critical.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The load factor determines the total lift. For the design of the structure the spanwise distribution of this lift must also be known.
+\end{quote}
+
+\setcounter{section}{16}
+\section{Spanwise Loading}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+\textbf{Schrenk's approximation} takes the load on an untwisted wing to have the shape of the average of the actual planform and an ellipse of the same span and area, scaled so that its total equals the required lift [R \S{}14.3, Fig. 14.10; N Ex. 19.2].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+It provides a first estimate of the load distribution by a very short calculation, long before a lifting-surface model is available, and the resulting load determines the size of the first wing box. The load is assumed to continue to the aircraft centreline, which has proved a good assumption in subsonic flight; with substantial dihedral, divide the lift by the cosine of the dihedral angle to get the load normal to the wing [R \S{}14.3].
+
+\setcounter{subsection}{2}
+\subsection{Derivation}
+
+Trapezoidal chord [R Eq. 14.9]
+
+\[
+c(\eta)=c_r\,\big[1-\eta(1-\lambda)\big]
+\]
+
+Root chord [R Eq. 14.10]
+
+\[
+c_r=\frac{2S}{b(1+\lambda)}
+\]
+
+Elliptic chord of the same span and area [R Eq. 14.11]
+
+\[
+c_{ell}(\eta)=\frac{4S}{\pi b}\sqrt{1-\eta^2}
+\]
+
+Load per unit span, made dimensionless as $\ell b/L$, is the mean of $cb/S$ for the two shapes
+
+\[
+\begin{aligned}\frac{\ell b}{L}&=\frac12\bigg\{\frac{2\,[1-\eta(1-\lambda)]}{1+\lambda}\\&\qquad+\frac4\pi\sqrt{1-\eta^2}\bigg\}\end{aligned}
+\]
+
+Check the area of the trapezoidal part
+
+\[
+\begin{aligned}&\int_0^1\frac{2[1-\eta(1-\lambda)]}{1+\lambda}d\eta\\&\quad=\frac{2}{1+\lambda}\left[1-\frac{1-\lambda}{2}\right]\\&\quad=1\end{aligned}
+\]
+
+and of the elliptic part, using $\int_0^1\sqrt{1-\eta^2}\,d\eta=\pi/4$
+
+\[
+\frac4\pi\cdot\frac\pi4=1
+\]
+
+so the mean also has unit area, and over both semispans the total is $L$
+
+\[
+b\int_0^1\ell\,d\eta=L
+\]
+
+Nicolai's worked wing (aspect ratio 25, taper 0.35, +4.1 g) is built the same way panel by panel; the panel sum comes to 32,215 lb per side against an exact 32,185 [N Ex. 19.2].
+
+\setcounter{subsection}{3}
+\subsection{Twist and Limits}
+
+For a twisted wing, find the \emph{basic load}, the distribution when net lift is zero (upload on part of the span, download elsewhere, estimated from local chord and section lift due to local twist), and add it to the \emph{additional load} found as above [R \S{}14.3]. The method does not apply to highly swept planforms with vortex flow, which greatly raises tip loads. Interference effects are also of importance. The downwash from a canard reduces the load on the inner wing, shifts the lift outboard and increases the bending stress, while vortices from strakes and propeller slipstreams cause vibratory loads [R \S{}14.3].
+
+\setcounter{subsection}{4}
+\subsection{Torsion and Drag Loads}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.314\linewidth-2\tabcolsep\relax}L{\dimexpr 0.676\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 13.} Loads other than lift bending that the wing box must carry [T \S{}11.3.4; R \S{}14.3].}\\
+\toprule
+Load & Statement \\
+\midrule
+\endhead
+In-plane force & Leading-edge suction component less drag; roughly 20 percent of lift at 15 deg angle of attack; adds shear and puts compression ahead of the elastic axis [T] \\
+Torsion, straight wing & Nose up because the centre of pressure is ahead of the elastic axis; roughly the lift bending moment divided by aspect ratio [T] \\
+Torsion, camber and twist & Generally nose down; largest at design dive speed [T] \\
+Torsion, sweepback & Moves the centre of pressure aft at the root, giving negative inboard torsion; net zero near 10 deg of sweep; at usual sweeps the inboard rear spar needs reinforcing [T] \\
+Torsion by strips & Apply the airfoil moment coefficient strip by strip and sum from tip to root, or use tunnel chordwise pressures [R] \\
+Drag load, first estimate & 95 percent of the average loading from root to 80 percent span, 120 percent from there to the tip [R] \\
+\bottomrule
+\end{longtable}
+}
+
+Torenbeek's weight method covers the in-plane and torsion items by raising root cover panel loads 5 percent [T \S{}11.3.4].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 10.} Schrenk's load for an untwisted wing [R Eqs. 14.9 to 14.11], unit area over the semispan, with the centre of pressure at the chosen load factor from T Eq. 11.29 plus his sweep correction (Section 18.4). Readouts compare it with Schrenk's own centroid.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Schrenk's approximation should not be used on a strongly swept or vortex-flow planform, and the basic load of a twisted wing should not be forgotten. The approximation should be replaced by a vortex-lattice or panel solution once the twist has been established.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} For the purpose of estimating bending, the whole distribution can be represented by one lever arm and one shape function.
+\end{quote}
+
+\setcounter{section}{17}
+\section{Bending Moment}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Torenbeek describes the lift distribution by the circulation function $\gamma=c_l\,c\,b/(C_LS)$ and measures bending along the elastic axis, whose length is the structural span $b_{st}=b/\cos\Lambda_{ea}$ [T Eqs. 11.12 and 11.15]. With lift $L$ on the whole wing, the bending moment due to lift is [T Eqs. 11.14 to 11.19]
+
+\[
+M_{BL}(\eta)=\frac L4\,\eta_{cp}\,b_{st}\,I_1(\eta)
+\]
+
+\[
+\eta_{cp}=\int_0^1\gamma\,\eta\,d\eta
+\]
+
+\[
+I_1(\eta)=\frac{\int_\eta^1\gamma(\eta')\,(\eta'-\eta)\,d\eta'}{\int_0^1\gamma\,\eta\,d\eta}
+\]
+
+By construction $I_1=1$ at the root. The factor $L/4$ is half the lift on each side times half the structural span.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+$I_1$ is found to be insensitive to taper and to the shape of the load. The estimation of wing bending is therefore reduced to the estimation of a single quantity, namely the lateral position of the centre of pressure [T \S{}11.3.1]. Taper shifts the centre of pressure inboard, and for this reason a load distribution which is more nearly triangular than the optimum for induced drag is often chosen. Aerodynamic washout reduces the root bending moment in proportion to its magnitude.
+
+\setcounter{subsection}{2}
+\subsection{Shape Functions}
+
+For constant section lift coefficient the circulation function is the relative chord [T Eq. 11.20].
+
+Circulation function, written as $g_0-g_1\eta$
+
+\[
+\begin{aligned}\gamma&=\frac{2}{1+\lambda}\,[1-\eta(1-\lambda)]\\g_0&=\frac{2}{1+\lambda},\quad g_1=\frac{2(1-\lambda)}{1+\lambda}\end{aligned}
+\]
+
+Centre of pressure
+
+\[
+\begin{aligned}\eta_{cp}&=\frac{g_0}{2}-\frac{g_1}{3}\\&=\frac{1+2\lambda}{3(1+\lambda)}\end{aligned}
+\]
+
+Numerator of $I_1$ with $s=\eta'-\eta$ and $m=1-\eta$
+
+\[
+N=\int_0^m(g_0-g_1\eta-g_1s)\,s\,ds
+\]
+
+Integrate
+
+\[
+N=(g_0-g_1\eta)\frac{m^2}{2}-g_1\frac{m^3}{3}
+\]
+
+Substitute $g_0$ and $g_1$
+
+\[
+\begin{aligned}N=\frac{1}{1+\lambda}\Big[&(1-\eta(1-\lambda))\,m^2\\&-\tfrac23(1-\lambda)\,m^3\Big]\end{aligned}
+\]
+
+Divide by $\eta_{cp}$
+
+\[
+\begin{aligned}P&=3(1-\eta(1-\lambda))\,m^2\\Q&=2(1-\lambda)\,m^3\\I_1&=\frac{P-Q}{1+2\lambda}\end{aligned}
+\]
+
+Gather the terms in $(1-\lambda)$
+
+\[
+\begin{aligned}B&=3-(1-\lambda)(3\eta+2m)\\&=3-(1-\lambda)(2+\eta)\\I_1&=\frac{(1-\eta)^2\,B}{1+2\lambda}\end{aligned}
+\]
+
+Since $(1-\eta)^2(2+\eta)=2-3\eta+\eta^3$, this is the printed form [T Eq. 11.22]
+
+\[
+\begin{aligned}P&=3(1-\eta)^2\\Q&=(1-\lambda)(2-3\eta+\eta^3)\\I_1&=\frac{P-Q}{1+2\lambda}\end{aligned}
+\]
+
+Torenbeek's fit is $I_1\approx(1-\eta)^{3-2\lambda+\lambda^2}$ [T Eq. 11.23]. It is exact at $\lambda=0$ and $\lambda=1$. For the elliptic load $\gamma=(4/\pi)\sqrt{1-\eta^2}$ [T Eq. 11.24]:
+
+Centre of pressure, using $\int_0^1\eta\sqrt{1-\eta^2}\,d\eta=1/3$
+
+\[
+\eta_{cp}=\frac{4}{3\pi}=0.4244
+\]
+
+Numerator
+
+\[
+\begin{aligned}N=\frac4\pi\Big[&\int_\eta^1 t\sqrt{1-t^2}\,dt\\&-\eta\int_\eta^1\sqrt{1-t^2}\,dt\Big]\end{aligned}
+\]
+
+First integral
+
+\[
+\int_\eta^1 t\sqrt{1-t^2}\,dt=\frac{(1-\eta^2)^{3/2}}{3}
+\]
+
+Second integral
+
+\[
+\begin{aligned}&\int_\eta^1\sqrt{1-t^2}\,dt\\&\quad=\tfrac12\big[\arccos\eta-\eta\sqrt{1-\eta^2}\big]\end{aligned}
+\]
+
+Divide the numerator by $4/(3\pi)$
+
+\[
+\begin{aligned}I_1&=(1-\eta^2)^{3/2}-\tfrac32\,\eta\arccos\eta\\&\quad+\tfrac32\,\eta^2\sqrt{1-\eta^2}\end{aligned}
+\]
+
+Combine the first and third terms
+
+\[
+\begin{aligned}I_1&=\sqrt{1-\eta^2}\,\big(1+\tfrac12\eta^2\big)\\&\quad-\tfrac32\,\eta\arccos\eta\end{aligned}
+\]
+
+The book prints this with $(1-0.5\eta^2)$ in the first factor [T Eq. 11.26]. This is a misprint, since at $\eta=0.5$ the printed form gives a negative value, whereas the derived form gives 0.1889, which is close to the value of the fit $(1-\eta)^{2.39}=0.1908$ [T Eq. 11.27]. The fit equals Eq. 11.23 at $\lambda=0.376$, the straight taper of least induced drag.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 11.} Bending moment function for the elliptic load (derived form above) and for constant section lift coefficient at three tapers [T Eq. 11.22]. The same family is plotted in T Fig. 11.5.\par}
+
+\setcounter{subsection}{3}
+\subsection{Pressure Centre}
+
+For a straight wing a common approximation averages the two elementary cases [T Eq. 11.28]:
+
+\[
+\eta_{cp}=\frac{2}{3\pi}+\frac{1+2\lambda}{6(1+\lambda)}
+\]
+
+This is precisely the centroid of Schrenk's load, since that load is the mean of the same two shapes. Sweepback adds $\Delta\eta_{cp}=0.02\sin\Lambda_{c/4}$. Bending washout moves the centre of pressure inboard again, by an amount that depends on flexibility and that Torenbeek ignores at conceptual level.
+
+The position of the centre of pressure also depends on the load factor. An optimised wing has a nearly elliptic \emph{basic} load at 1 g, which is obtained by means of washout, whereas the \emph{additional} load at higher incidence follows the chord distribution. Treating the basic part as the 1 g load and the other $n-1$ as chord-following [T Eq. 11.29]:
+
+Weight the two centres by their shares of the total lift $nW$
+
+\[
+\begin{aligned}\eta_{cp}&=\frac1n\cdot\frac{4}{3\pi}\\&\quad+\frac{n-1}{n}\cdot\frac{1+2\lambda}{3(1+\lambda)}\end{aligned}
+\]
+
+Take out $1/3n$
+
+\[
+\begin{aligned}\eta_{cp}&=\frac{1}{3n}\bigg[\frac4\pi\\&\quad+(n-1)\frac{1+2\lambda}{1+\lambda}\bigg]\end{aligned}
+\]
+
+At $n=1$
+
+\[
+\eta_{cp}=\frac{4}{3\pi}=0.4244
+\]
+
+At $n=2$ it reduces to the straight-wing average of Eq. 11.28
+
+\[
+\eta_{cp}=\frac{2}{3\pi}+\frac{1+2\lambda}{6(1+\lambda)}
+\]
+
+It moves inboard of the elliptic value when the chord centroid does
+
+\[
+\frac{1+2\lambda}{1+\lambda}<\frac4\pi\ \Rightarrow\ \lambda<0.376
+\]
+
+For $\lambda=0.2$, $n=3.75$
+
+\[
+\begin{aligned}\eta_{cp}&=\frac{1.273+(2.75)(1.167)}{11.25}\\&=0.398\end{aligned}
+\]
+
+That is 6 percent less root bending moment than an elliptic load would give, as Torenbeek states.
+
+\setcounter{subsection}{4}
+\subsection{Inertia Relief}
+
+The weight of the mass within the wing acts downward, in opposition to the lift. Inertia relief from the wing group and its contents reduces wing structural weight by not more than a fifth; wing-mounted engines typically give relief factors on root bending of about 0.03 for a twin and 0.08 for four engines; fuel relief mostly saves less than 15 percent of the lift-bending material [T \S{}11.4]. The heaviest root bending usually occurs with maximum payload at maximum takeoff weight, and fuel relief matters only when manoeuvre loads are critical.
+
+\setcounter{subsection}{5}
+\subsection{Load Alleviation}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.268\linewidth-2\tabcolsep\relax}L{\dimexpr 0.518\linewidth-2\tabcolsep\relax}L{\dimexpr 0.204\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 14.} Ways of reducing bending or gust load.}\\
+\toprule
+Means & What it does & Source \\
+\midrule
+\endhead
+Aft sweep with a flexible wing & Bends and unloads the tip; about 15 percent less gust load factor than unswept & R \S{}14.3 \\
+Aerodynamic washout & Moves lift inboard; root bending falls with the washout & T \S{}11.3.1 \\
+Active surfaces & Cut tip lift in a gust or manoeuvre, saving weight and improving ride & R \S{}23.9; T \S{}1 \\
+Strut or truss bracing & Relieves bending; allows more span or less thickness and sweep at equal wing weight & T \S{}6.2.4 \\
+Span loading & Matches mass to lift along the span, reducing net bending and shear from manoeuvre and gust & T \S{}5.5.5 \\
+Variable sweep, swept back & Lower lift-curve slope reduces gust load factor in low-level flight, with fatigue benefit & P Wing \S{}6 \\
+\bottomrule
+\end{longtable}
+}
+
+Large jet transport wings are mostly sized by manoeuvre load, which builds gradually. Where gusts are critical, the elastic wing can overshoot the static deflection, and that over-swing needs a dynamic analysis after conceptual design; a factor on the static gust load from experience can stand in meanwhile, and the outboard wing where it concentrates already has extra stiffness for aeroelastic reasons [T \S{}11.5.5].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The wing root should not be sized for the shape of the load in cruise. At the limit and ultimate load factors the centre of pressure of a tapered wing has shifted, and it should be computed for these conditions.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The weight is determined by the combination of bending moment, load factor and box depth.
+\end{quote}
+
+\setcounter{section}{18}
+\section{Weight Trade}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The \textbf{cantilever ratio} is the structural semispan divided by the maximum box thickness at the root [T Eq. 11.39]. It combines span, taper, sweep and thickness in a single measure of the slenderness of the beam.
+
+Definition
+
+\[
+R_{cant}=\frac{b_{st}}{2\,t_r}
+\]
+
+Structural span and root thickness
+
+\[
+b_{st}=\frac{b}{\cos\Lambda_{ea}},\quad t_r=(t/c)_r\,c_r
+\]
+
+Root chord
+
+\[
+c_r=\frac{2S}{b(1+\lambda)}
+\]
+
+Substitute
+
+\[
+R_{cant}=\frac{b\cdot b(1+\lambda)}{2\cos\Lambda_{ea}\,(t/c)_r\,2S}
+\]
+
+Use $A=b^2/S$
+
+\[
+R_{cant}=\frac{A(1+\lambda)}{4\,(t/c)_r\cos\Lambda_{ea}}
+\]
+
+Compare Section 3.3: the group $A(1+\lambda)/(t/c)_r$ that set the tip deflection ratio also sets the cantilever ratio.
+
+\setcounter{subsection}{1}
+\subsection{Bending Material}
+
+For covers sized by lift bending, the weight is [T Eq. 11.40]
+
+\[
+\begin{aligned}W_{BL}&=(I_2)_t\,\rho g\,\frac{n_{ULT}W_G}{\bar\sigma_r}\\&\quad\times R_{cant}\,\frac{\eta_{cp}\,b_{st}}{\eta_t}\end{aligned}
+\]
+
+with $\bar\sigma_r$ a mean root working stress defined by $1/\bar\sigma_r=0.5\,(1/\sigma_t+1.25/\sigma_c)$, $\eta_t$ a section efficiency (about 0.81 for subsonic and 0.84 for supercritical sections if spar depths are unknown) and $\rho$ the material density. The spanwise integral is about 0.36 for the tension panels at most practical tapers and about 0.45 for compression panels [T \S{}11.3.2]. For given stresses, load factor and cantilever ratio, the bending material fraction $W_{BL}/W_G$ grows in proportion to span. This is a manifestation of the square-cube law.
+
+\setcounter{subsection}{2}
+\subsection{Primary Structure}
+
+For early trade studies Torenbeek uses a two-term fit [T Eq. 8.1], calibrated for predominantly metal wings:
+
+\[
+W_w=W_{prim}+\varepsilon_S\,S_w
+\]
+
+\[
+\begin{aligned}W_{prim}&=0.0013\,n_{ult}\,W^*F\\W^*&=\sqrt{W_{MZF}W_{MTO}}\\F&=\frac{\eta_{cp}b_w}{b_{ref}}\\&\quad\times\frac{A_w}{(t/c)_w\cos^2\Lambda_w}\end{aligned}
+\]
+
+with $b_{ref}=328$ ft (converted from 100 m), $\varepsilon_S=4.4$ lbf/ft\ensuremath{^{2}} (converted from 210 N/m\ensuremath{^{2}}), $n_{ult}=3.75$ for a manoeuvre-critical transport, $(t/c)_w$ a chord-weighted mean, and $\eta_{cp}\approx0.36\,(1+\lambda_w)^{0.5}$ [T \S{}8.3.2]. The first term is bending, shear and torsion; the second is secondary structure, high-lift devices and controls, which depends on area and not on aspect ratio. Using $\sqrt{W_{MZF}W_{MTO}}$ accounts for fuel relief.
+
+At fixed area the span is
+
+\[
+b_w=\sqrt{A_wS_w}
+\]
+
+so the geometry group in the first term is
+
+\[
+b_wA_w=\sqrt{S_w}\,A_w^{3/2}
+\]
+
+and sweep enters once through structural length and once through box depth normal to the axis
+
+\[
+W_{prim}\propto\frac{A_w^{3/2}}{(t/c)_w\cos^2\Lambda_w}
+\]
+
+Raising aspect ratio from 8 to 12 at fixed everything else
+
+\[
+\left(\frac{12}{8}\right)^{3/2}=1.84
+\]
+
+Sweeping from 0 to 30 deg
+
+\[
+\frac{1}{\cos^2 30^\circ}=1.33
+\]
+
+An illustration with chosen inputs for a transport: $S=1{,}300$ ft\ensuremath{^{2}}, $A=9.5$, $\lambda=0.30$, sweep 25 deg, $(t/c)=0.115$, $W_{MTO}=175{,}000$ lbf, $W_{MZF}=140{,}000$ lbf, $n_{ult}=3.75$.
+
+Span and centre of pressure
+
+\[
+\begin{aligned}b&=\sqrt{(9.5)(1{,}300)}=111.1\ \text{ft}\\\eta_{cp}&=0.36\sqrt{1.30}\\&=0.410\end{aligned}
+\]
+
+Geometry factor
+
+\[
+\begin{aligned}F&=\frac{(0.410)(111.1)}{328}\\&\quad\times\frac{9.5}{(0.115)(0.8214)}\\&=13.99\end{aligned}
+\]
+
+Primary structure
+
+\[
+\begin{aligned}W^*&=156{,}500\ \text{lbf}\\W_{prim}&=(0.0013)(3.75)\\&\quad\times(156{,}500)(13.99)\\&=10{,}700\ \text{lbf}\end{aligned}
+\]
+
+Secondary structure and total
+
+\[
+\begin{aligned}\varepsilon_SS&=(4.4)(1{,}300)=5{,}700\\W_w&=16{,}400\ \text{lbf}\end{aligned}
+\]
+
+\setcounter{subsection}{3}
+\subsection{Stiffness Penalty}
+
+Equation 8.1 contains no flutter or divergence stiffening. Torenbeek treats such stiffening as an additional item. The requirement of bending alone leads to a skin-and-stringer thickness which decreases toward the tip. Over the outer wing the requirement of torsion may exceed the thickness provided for bending, and the deficiency constitutes the penalty. The stiffness is usually assessed at a reference station at 70 percent semispan, and the minimum weight is obtained by a local increase of the skin gauge outboard [T \S{}11.5.6, Fig. 11.10]. His empirical penalty for an aluminum box [T Eq. 11.62] grows with design dive dynamic pressure and is most sensitive to span and thickness ratio. With the typical calibration weight of 45 lbf (converted from 200 N) it comes to about 2 percent of wing weight for regional jets up to 5 percent for wide-body airliners, far below the 20 percent that the flutter-dominated high-speed designs of Section 13.4 can reach.
+
+\setcounter{subsection}{4}
+\subsection{Span and Thickness}
+
+An increase of span affects weight in more than one way: it increases the cantilever ratio, it lengthens the lever arm, and it reduces the flutter speed and torsional stiffness. Thickness appears once in the bending weight but squared in the twist of Eq. 58. Both effects act in the same direction, in opposition to the aerodynamic preference for long, thin wings. A compromise is reached in the planform optimisation treated in the \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} note, where the benefits in drag are compared with this cost.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 12.} Wing weight from T Eq. 8.1 against aspect ratio for the chosen transport of Section 19.3 (area and design weights held). Stiffening penalties are not included. Cantilever ratio from T Eq. 11.39 with the elastic-axis sweep taken equal to the chosen sweep.\par}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} If the aspect ratio is optimised with a weight equation which contains no stiffness term, a reversal problem may be discovered subsequently. The equation accounts for the weight required for strength, whereas the weight required for stiffness must be assessed separately.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Sweep and configuration affect several of these limits simultaneously, and they should therefore be compared together.
+\end{quote}
+
+\setcounter{section}{19}
+\section{Configuration Choice}
+
+\setcounter{subsection}{0}
+\subsection{Sweep}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.491\linewidth-2\tabcolsep\relax}L{\dimexpr 0.499\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 15.} Effects of increased aft sweep on aeroelastic and structural characteristics, with a brief indication of the aerodynamic effects.}\\
+\toprule
+Effect of more sweep & Direction \\
+\midrule
+\endhead
+Structural span and bending material & Up [T \S{}8.3.2, \S{}11.3.2] \\
+Wing mass; stiffness & Up; down [P Wing Table 1] \\
+Flutter limit & Up [P Wing Table 1; T \S{}11.5.6] \\
+Divergence & Relieved [T \S{}11.5.6] \\
+Aileron reversal & Usually critical [T \S{}11.5.6] \\
+Gust load factor & Down for a flexible wing [R \S{}14.3] \\
+Wave drag; maximum lift & Down; down [P Wing Table 1] \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{1}
+\subsection{Layouts}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.211\linewidth-2\tabcolsep\relax}L{\dimexpr 0.536\linewidth-2\tabcolsep\relax}L{\dimexpr 0.243\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 16.} Which configurations bring which aeroelastic concern. Each entry is the cited source's statement, not a computed result.}\\
+\toprule
+Configuration & Statement & Source \\
+\midrule
+\endhead
+Swept transport & Aileron reversal critical; inboard aileron and spoilers, or outboard ailerons locked at speed & T \S{}11.5.6; RK3 Ch. 4 \\
+Forward-swept wing & Divergence; tailored composite skins & R \S{}23.4; T \S{}10.8.3 \\
+Variable sweep & Inboard pivots give the highest wing weight and severe aeroelastic effects; outboard pivots moderate. Ailerons practically unused & RK3 Table 4.5; P \\
+Turboprop on wing & Whirl-mode flutter & RK3 \S{}6.5.4 \\
+Strut-braced wing & Strut relieves bending; best aspect ratios 9.7 to 12.2 in the cited study; aeroelastic problems not foreseen for a composite wing & T \S{}6.2.4 \\
+Joined wing & High torsional stiffness because twisting one wing bends the other; higher aileron effectiveness and flutter speed than a cantilever of similar weight; rear-wing buckling to be checked & T \S{}6.6 \\
+Transonic boxplane & Flutter analysis found instabilities well below the required speed that could not be adequately suppressed; Lockheed dropped the work & T \S{}6.5.1 \\
+Blended or all-wing & Greater volume gives more stiffness and less aeroelastic effect & T \S{}5 \\
+Span loader & Net bending and shear much reduced by distributing cargo along the span & T \S{}5.5.5 \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The critical aeroelastic case should be identified for each candidate configuration when it is first sketched, because this case determines the location of the weight added for stiffness. For a swept transport the critical case is reversal, together with the choice of roll-control scheme. For forward sweep it is divergence, together with the choice of laminate. For a long, lightly loaded wing it may be a combination of gust loads and flutter.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} An unconventional layout should not be judged on drag and strength weight alone. In the case of the boxplane the induced drag was verified, but the project was ended by flutter.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Finally, it is necessary to establish the margin by which each instability must lie beyond the flight envelope.
+\end{quote}
+
+\setcounter{section}{20}
+\section{Clearance Margins}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A clearance margin is the distance required between the design speed envelope and the nearest aeroelastic instability.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.314\linewidth-2\tabcolsep\relax}L{\dimexpr 0.676\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 17.} Requirements as read. The current text should be checked before reliance is placed on any of them.}\\
+\toprule
+Rule & Requirement \\
+\midrule
+\endhead
+14 CFR 25.629, scope & Flutter, divergence, control reversal and undue loss of stability and control from structural deformation, including propeller or rotor whirl modes \\
+25.629, normal conditions & Free of instability within the $V_D/M_D$ envelope enlarged by 15 percent in equivalent airspeed at constant Mach and constant altitude; the enlarged envelope may be limited to Mach 1.0 when $M_D$ is below 1.0 at all design altitudes. A proper stability margin up to $V_D/M_D$, with no rapid loss of stability approaching it \\
+25.629, failures & For listed failures and adverse conditions, free of instability up to the greater of the $V_D/M_D$ envelope or an envelope reaching 15 percent above $V_C$, blending to $M_C+0.05$ \\
+14 CFR 23.2245 & Free from flutter, control reversal and divergence at all speeds within and sufficiently beyond the structural design envelope, for any configuration, accounting for critical degrees of freedom and critical failures, with tolerances set on quantities affecting flutter \\
+Army practice, 1940s & Computed reversal and divergence speeds at least 1.15 times terminal velocity [NACA TR-799] \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+A margin of 15 percent in equivalent airspeed is more substantial than it appears when it is expressed in terms of dynamic pressure or stiffness.
+
+Dynamic pressure goes as speed squared
+
+\[
+\frac{q_{clear}}{q_D'}=(1.15)^2=1.32
+\]
+
+A static instability speed varies as the square root of stiffness
+
+\[
+V\propto\sqrt{K_\theta}
+\]
+
+so raising it 15 percent needs stiffness raised by
+
+\[
+(1.15)^2-1=0.32
+\]
+
+Here $q_D'$ denotes dynamic pressure at the design dive speed. For the static cases treated in this note, compliance with the enlarged envelope therefore requires about a third more stiffness than would be needed merely to reach $V_D$.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+At the conceptual level the following procedure should be adopted: the design speeds are established from the V-n diagram; the sweep and the roll-control scheme are chosen with knowledge of the instability which each makes critical; the stiffness requirements are estimated from comparable aircraft, from charts such as those of Report 799 or from a beam model; the corresponding weight is entered in the weight statement; the control surfaces are balanced on the drawing from the first mass estimate; and the programme of analysis and testing which will replace all of these estimates is planned.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The figure of "15 percent" should not be read as a factor on true airspeed at every altitude with no other change. The rule is expressed in equivalent airspeed at constant Mach and constant altitude, and it includes its own Mach limit and failure cases.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The individual results may now be brought together.
+\end{quote}
+
+\setcounter{section}{21}
+\section{Summary}
+
+\begin{itemize}
+  \item{} Aeroelasticity is concerned with the interaction between load and deflection. It should first be established whether inertia is involved.
+  \item{} Tip deflection ratio follows $A(1+\lambda)/(t/c)_r$ at fixed working stress, and the twist increases as $1/(t/c)^2$.
+  \item{} The streamwise incidence of a swept wing changes by $\varphi\cos\Lambda-\Theta\sin\Lambda$.
+  \item{} Typical-section divergence is $q_D=K_\theta/(SeC_{L\alpha})$; incidence is amplified by $1/(1-q/q_D)$.
+  \item{} Control effectiveness is $(1-q/q_R)/(1-q/q_D)$; reversal usually sizes swept transport wings.
+  \item{} The jig shape is the cruise shape minus the predicted elastic twist.
+  \item{} Flutter requires a twist which is phased with the velocity of bending. It depends on torsional stiffness and on the position of the mass, and hardly at all on bending stiffness.
+  \item{} Gust increments scale as $K\rho U_{de}VC_{L\alpha}/(2W/S)$; at low wing loading the gust case becomes critical.
+  \item{} The bending moment is determined by the lift, the station of the centre of pressure and the structural span, and primary weight rises about as $A^{3/2}/[(t/c)\cos^2\Lambda]$.
+  \item{} Transport rules require freedom from aeroelastic instability to 15 percent beyond the dive-speed envelope.
+\end{itemize}
+
+\subsection*{Open Items}
+
+\begin{itemize}
+  \item{} No method for the divergence, reversal or flutter of a finite wing is worked out here, and the relations given are either for a typical section or are trend relations.
+  \item{} The leading constant of Pogosyan's flutter relation is unvalidated against data, and his relation for the effect of taper on flutter could not be used.
+  \item{} The Pogosyan, Torenbeek and sweep-speed charts are used only for their directions; no values are read except where labelled.
+  \item{} Balance weight for a real control surface needs its mass properties and hinge position.
+  \item{} The Roskam Part III items could not be checked against searchable text.
+  \item{} No aeroelastic design rules specific to eVTOL, UAV or model aircraft were found beyond Lennon's control-surface balance advice.
+\end{itemize}
+
+\setcounter{section}{22}
+\section{Source Conflicts}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.206\linewidth-2\tabcolsep\relax}L{\dimexpr 0.361\linewidth-2\tabcolsep\relax}L{\dimexpr 0.423\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 18.} Disagreements, misprints and conventions that need care.}\\
+\toprule
+Topic & One says & Check or other view \\
+\midrule
+\endhead
+Elliptic bending function & T Eq. 11.26 prints $(1-0.5\eta^2)$ & Integration gives $(1+0.5\eta^2)$; the printed form goes negative \\
+Sea-level density & T Eq. 11.7 text: 1.275 kg/m\ensuremath{^{3}} & 0.002377 slug/ft\ensuremath{^{3}} corresponds to 1.225 kg/m\ensuremath{^{3}}, used here \\
+Gust increment & K \S{}5.8: $C_{L\alpha}(U_g/V)/(W/S)$ & R Eq. 14.4 and T Eq. 11.7 include $\tfrac12\rho V^2$; without it the expression is not dimensionless \\
+Manoeuvre factor and weight & K \S{}5.8 and Table 5.1: weight classes appear interchanged & 14 CFR 25.337: formula for light airplanes, 2.5 floor reached at 50,000 lbf \\
+Transport load factor & R Table 14.2: 3 to 4 & 25.337: 2.5 for heavy transports; use the rule for certification \\
+Gust velocities & K: 66, 50, 25 ft/s; R: 30 ft/s for light civil types & 25.341: one-minus-cosine, 56 ft/s reference, dynamic analysis. Different methods and eras \\
+Taper ratio & P Eq. 57 and Table 1: root over tip & Western usage and other sections of the same book: tip over root \\
+Twist and aspect ratio & P Eq. 58: linear in $A$ & The thin-wall box formula gives $A^{1.5}$ or $A^2$ under simple assumptions \\
+Thickness and stiffness & P Table 1: thinner wing, stiffness up & P Eqs. 57 and 58: deflection and twist grow as thickness falls \\
+Elastic moment & P Eq. 61 prints a lift coefficient on the left & The integrand carries a moment arm, so it is a moment relation \\
+Flutter relation & P Eq. 63 uses an undefined $p_{11}$ & Not used \\
+Stiffening cost & T \S{}11.5.6: stiffness penalty 2 to 5 percent of wing weight typical & T and P: 10 to 20 percent where flutter dominates. Different designs, not a contradiction \\
+\bottomrule
+\end{longtable}
+}
+
+Related notes in this series: \href{https://bennygodwinm.github.io/machnotes/articles/requirements/}{Requirements} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/analysis-theory/}{Analysis Theory} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/airfoils/}{Airfoils} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-lift/}{High Lift} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/tips-and-laminar-flow/}{Tips and Laminar Flow} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/empennage-and-controls/}{Empennage and Controls} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/propulsion-integration/}{Propulsion Integration} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-speed-design/}{High-Speed Design} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/vehicle-classes-and-airships/}{Vehicle Classes and Airships} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/geometry-and-optimization/}{Geometry and Optimization} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/test-and-certification/}{Test and Certification}
+
+\section*{Sources}
+
+\begin{enumerate}
+  \item{} [R] Raymer, D. P., \emph{Aircraft Design: A Conceptual Approach}, 6th ed., AIAA. Ch. 6; \S{}\S{}4.3, 7.8, 8.3, 14.2, 14.3, 16.6, 23.4, 23.9; Table 14.2; Eqs. 14.1 to 14.11.
+  \item{} [N] Nicolai, L. M. and Carichner, G. E., \emph{Fundamentals of Aircraft and Airship Design}, Vol. 1, AIAA. \S{}\S{}7.7, 19.8; Example 19.2; Eqs. 19.1 to 19.3.
+  \item{} [T] Torenbeek, E., \emph{Advanced Aircraft Design}, Wiley, 2013. \S{}\S{}5.5.5, 6.2.4, 6.5.1, 6.6, 8.3.2, 10.7.2, 10.8.3, 11.2 to 11.5; Eqs. 8.1, 10.53 to 10.55, 11.4 to 11.40, 11.62.
+  \item{} [K] Kundu, A. K., \emph{Aircraft Design}, Cambridge University Press. \S{}\S{}5.2, 5.6 to 5.8; Tables 5.1 to 5.3; Eq. 5.5.
+  \item{} [P] Pogosyan, M. A. (ed.): chapters on aircraft wing design (\S{}\S{}5.1, 5.2, 6, 7.4, 8; Eqs. 57 to 63; Table 1), on combat manoeuvring aircraft, and on stability and control.
+  \item{} [L] Lennon, A., \emph{Basics of R/C Model Aircraft Design}, flutter prevention advice.
+  \item{} [RK3] Roskam, J., \emph{Airplane Design}, Part III, Ch. 4 and \S{}6.5.4.
+  \item{} [Heeg] Heeg, J., \href{https://ntrs.nasa.gov/api/citations/20010007233/downloads/20010007233.pdf}{NASA/TP-2000-210310}, study of torsional divergence with a typical section, 2000.
+  \item{} Pearson, H. A. and Aiken, W. S., \href{https://ntrs.nasa.gov/api/citations/19930092723/downloads/19930092723.pdf}{NACA Report 799}, charts of wing torsional stiffness for rolling effectiveness and aileron reversal speed.
+  \item{} Pratt, K. G. and Walker, W. G., \href{https://ntrs.nasa.gov/api/citations/19930090988/downloads/19930090988.pdf}{NACA Report 1206}, revised gust-load formula, 1954.
+  \item{} Diederich, F. W., \href{https://ntrs.nasa.gov/citations/19930090954}{NACA Report 1000}, aerodynamic loading of flexible wings, 1950 (catalogue entry only).
+  \item{} [NASA AAW] NASA, \href{https://www.nasa.gov/reference/active-aeroelastic-wing/}{Active Aeroelastic Wing}.
+  \item{} 14 CFR \href{https://www.law.cornell.edu/cfr/text/14/25.629}{25.629}, \href{https://www.law.cornell.edu/cfr/text/14/23.2245}{23.2245}, \href{https://www.law.cornell.edu/cfr/text/14/25.341}{25.341}, \href{https://www.law.cornell.edu/cfr/text/14/25.337}{25.337} (Legal Information Institute).
+\end{enumerate}
+
+\end{document}

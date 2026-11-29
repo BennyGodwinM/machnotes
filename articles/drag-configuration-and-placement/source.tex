@@ -1,0 +1,447 @@
+% !TeX program = xelatex
+% Source for the MachNotes article "drag-configuration-and-placement".
+% Generated from index.html: text and equations are carried over verbatim.
+% Brand: light mode. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Wordmark font: fonts/InstrumentSans-Bold.ttf in the repo (in Overleaf, upload it beside this file).
+\documentclass[11pt,fleqn]{article}
+\usepackage[letterpaper,margin=1.2in,bottom=1.1in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage{array,booktabs,longtable,caption,colortbl}
+\usepackage[normalem]{ulem}
+\usepackage{url,titlesec,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0C0E}
+\definecolor{muted}{HTML}{5B6068}
+\definecolor{hair}{HTML}{E3E5E9}
+\definecolor{accent}{HTML}{1F5FD0}
+\definecolor{amber}{HTML}{A85F00}
+
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\seriffont{IBMPlexSerif-Medium.otf}
+\setmonofont{IBMPlexMono-Regular.otf}[Scale=0.92]
+\IfFileExists{InstrumentSans-Bold.ttf}
+  {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[LetterSpace=-2.5]}
+  {\IfFileExists{../../fonts/InstrumentSans-Bold.ttf}
+    {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[Path=../../fonts/,LetterSpace=-2.5]}
+    {\newfontfamily\wordmarkfont{IBMPlexSans-Bold.otf}[LetterSpace=-2.5]}}
+% Math in IBM Plex Sans; Latin Modern Math supplies only the operators Plex lacks.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{IBMPlexSans-Italic.otf}[range={it/{Latin,latin,Greek,greek}}]
+\setmathfont{IBMPlexSans-Regular.otf}[range={up/{Latin,latin,Greek,greek,num}}]
+\setmathfont{latinmodern-math.otf}[range={"03D1,"1D717}] % vartheta, absent from Plex
+\setmathfont{IBMPlexSans-Regular.otf}[range={"002B,"003D,"00D7,"2212,"00B1,"2248,"2264,"2265}]
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}%
+  \setlength{\belowdisplayskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\AtBeginDocument{\renewcommand{\phi}{\varphi}\renewcommand{\epsilon}{\varepsilon}%
+  \renewcommand{\boldsymbol}[1]{\symbf{#1}}}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+\providecommand{\checkmark}{\ensuremath{\surd}}
+
+\color{ink}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+\setlength{\mathindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\newcommand{\labeltag}[1]{{\addfontfeatures{LetterSpace=8}\ttfamily\scriptsize\color{accent}\MakeUppercase{#1}}}
+\titleformat{\section}[display]{\seriffont\fontsize{16}{20}\selectfont\raggedright}
+  {{\ttfamily\scriptsize\color{accent}SECTION \thesection}}{2pt}{}
+  [\vspace{3pt}{\color{hair}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\bfseries\normalsize\raggedright}{\color{accent}\ttfamily\small\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{hair}\hrule height 0.5pt}\vskip 6pt}
+\fancyfoot[L]{{\wordmarkfont\small Benny}\quad{\ttfamily\scriptsize\color{muted}2026-11-28}}
+\fancyfoot[R]{\ttfamily\scriptsize\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+\captionsetup{font={small,color=muted},justification=raggedright,singlelinecheck=false}
+\arrayrulecolor{hair}
+\setlength{\heavyrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% operation caption above an equation step
+\newcommand{\step}[1]{\par\addvspace{4pt}{\small\color{muted}#1\par}\nopagebreak\vspace{-8pt}}
+\newcommand{\figlabel}[1]{{\ttfamily\small\color{accent}#1}}
+\newcommand{\placeholder}[1]{\par\addvspace{8pt}{\color{hair}\hrule height 0.5pt}\vspace{6pt}%
+  {\small\color{muted}#1\par}\vspace{6pt}{\color{hair}\hrule height 0.5pt}\addvspace{8pt}}
+
+\hypersetup{pdftitle={Configuration},pdfauthor={Benny Godwin M}}
+\begin{document}
+
+{\ttfamily\scriptsize\color{accent}MACHNOTES\par}
+\vspace{6pt}
+{\raggedright\seriffont\fontsize{24}{29}\selectfont Configuration\par}
+\vspace{14pt}
+{\wordmarkfont\fontsize{22}{24}\selectfont Benny\par}
+\vspace{3pt}
+{\color{accent}\rule{54pt}{1.2pt}\par}
+\vspace{6pt}
+{\ttfamily\scriptsize\color{muted}2026-11-28\par}
+\vspace{16pt}
+
+Drag, part 4 of 4. The preceding parts assumed an airplane with a fuselage, a wing and a tail. This note examines alternative arrangements, considers the location of each major component, and concludes with the management of a drag estimate and its uncertainty during a development program.
+
+Within a given configuration the designer can make many refinements, such as a thinner section or an improved fairing. A change of configuration is a decision of a different order. It can change the wetted area by tens of percent, and it is made early in the design, often for reasons of loading, structure or operations, but it determines the drag consequences as well.
+
+A word of caution applies to this entire note. Claims made for unconventional configurations are easily put forward but difficult to verify, because the basis of comparison can be chosen favourably. An attempt is therefore made throughout to state which quantities are held constant.
+
+\setcounter{section}{0}
+\section{Configuration as a Lever}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+From the point of view of drag, the configuration is first of all a decision on the location of the useful volume. Torenbeek (\S{}5.2) characterizes this by the \textbf{volume ratio} $X$, defined as the useful volume contained in the wing divided by the total useful volume. A discrete wing and body configuration has $X$ up to 0.2, an integrated wing body from 0.2 to 0.9, and an all-wing airplane above 0.9.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+From the results of Part 2, the minimum drag can be written as (Torenbeek Eq. 4.37)
+
+\[
+D_{min} = \frac{2W}{b}\sqrt{\frac{C_{f_{eq}}\,S_{wet}}{\pi e}}
+\]
+
+Weight and span appear through the span loading, the geometry through the wetted area, and the quality of the design through $C_{f_{eq}}$ and $e$. A claim made for a configuration is meaningful only if it is stated which of these quantities is changed.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+A body of revolution encloses a given volume with less surface area than a wing, and has less drag. Torenbeek represents this by a drag parameter $k_{bw}$, which is essentially the ratio of body to wing parasite drag at equal volume, with a typical value of 0.30. The zero-lift drag coefficient then varies with the volume ratio as (Eq. 5.5)
+
+\[
+C_{D_0} = (C_{D_p})_w\left[k_{bw}\left(\frac{1}{X} - 1\right)^{2/3} + 1\right]
+\]
+
+and the maximum aerodynamic efficiency, relative to that of an all-wing airplane with the same useful volume, as (Eq. 5.16)
+
+\[
+\frac{(C_L/C_D)_{max}}{(C_L/C_D)_{ref}} = \left[k_{bw}\left(\frac{1}{X} - 1\right)^{2/3} + 1\right]^{-1/2}
+\]
+
+\subsubsection*{Worked Example}
+
+Consider a conventional layout with $X = 0.18$ and $k_{bw} = 0.30$.
+
+\step{Volume ratio term}
+
+\[
+\left(\frac{1}{0.18} - 1\right)^{2/3} = (4.556)^{2/3} = 2.748
+\]
+
+\step{Bracket}
+
+\[
+0.30 \times 2.748 + 1 = 1.824
+\]
+
+\step{Efficiency relative to the all-wing reference}
+
+\[
+1.824^{-1/2} = 0.740
+\]
+
+In the survey case presented by Torenbeek, the all-wing reference has a value of 27.5 and the conventional baseline a maximum of 20.6, a ratio of 0.749. The simple expression is therefore in close agreement.
+
+It should be noted, however, that these are maximum values relative to an ideal reference. The all-wing airplane attains its full efficiency only at its own optimum flight condition. Because of its large wing area, at a cruise altitude of 35,000 ft it flies far below its optimum lift coefficient, and in the survey its efficiency is then no better than that of the conventional baseline. To attain the value of 27.5 it requires engines with 45\% more thrust and a higher cruise altitude.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{A flying wing wets half the area, so it has 40\% more L/D.} The comparison should be made at equal useful volume and span limit, with each concept at the flight condition and engine thrust which it would actually have.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The survey is based on idealized shapes. Torenbeek also compares five configurations which have been laid out in more detail.
+\end{quote}
+
+\setcounter{section}{1}
+\section{Integrated Concepts}
+
+\placeholder{Web figure: Conventional wing and body plan view}
+
+{\small\color{muted}\figlabel{FIG 4.1} Five arrangements in plan view with their estimated maximum L/D. Schematic outlines drawn for this note, not to scale and not traced.\par}
+
+\subsubsection*{Conventional}
+
+Maximum L/D \textbf{20.6}\newline Cruise L/D \textbf{19.7}
+
+\subsubsection*{All-wing}
+
+Maximum L/D \textbf{25.7}\newline Cruise L/D \textbf{23.2}
+
+\subsubsection*{Blended wing body}
+
+Maximum L/D \textbf{26.1}\newline Cruise L/D \textbf{24.4}
+
+\subsubsection*{Hybrid flying wing}
+
+Maximum L/D \textbf{24.5}\newline Cruise L/D \textbf{22.7}
+
+\subsubsection*{Span loader}
+
+Maximum L/D \textbf{24.0}\newline Cruise L/D \textbf{22.1}
+
+{\small\color{muted}\figlabel{TBL 4.1} Torenbeek Table 5.2, converted from SI. Mach 0.85 at 35,000 ft, except the span loader at Mach 0.80 and 40,000 ft.\par}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.198\linewidth-2\tabcolsep\relax}L{\dimexpr 0.215\linewidth-2\tabcolsep\relax}L{\dimexpr 0.224\linewidth-2\tabcolsep\relax}L{\dimexpr 0.118\linewidth-2\tabcolsep\relax}L{\dimexpr 0.124\linewidth-2\tabcolsep\relax}L{\dimexpr 0.111\linewidth-2\tabcolsep\relax}}
+\toprule
+Concept & Wing area, ft\ensuremath{^{2}} & Wetted area, ft\ensuremath{^{2}} & Maximum L/D & Cruise $C_L$ & Cruise L/D \\
+\midrule
+\endhead
+Conventional wing and body & 8,610 & 41,460 & 20.6 & 0.47 & 19.7 \\
+All-wing & 17,010 & 38,340 & 25.7 & 0.24 & 23.2 \\
+Blended wing body & 14,210 & 32,720 & 26.1 & 0.28 & 24.4 \\
+Hybrid flying wing & 11,300 & 37,080 & 24.5 & 0.36 & 22.7 \\
+Span loader (freighter) & 21,470 & 51,670 & 24.0 & 0.26 & 22.1 \\
+\bottomrule
+\end{longtable}
+}
+
+The span loader is a freighter with twice the useful volume of the other concepts, so that its areas cannot be compared directly with theirs.
+
+\placeholder{Image: X-48B blended wing body research aircraft seen from below in flight \\ \url{https://images-assets.nasa.gov/image/ED07-0164-04/ED07-0164-04~medium.jpg}}
+
+{\small\color{muted}\figlabel{PHOTO 4.1} The X-48B blended wing body on its first test flight over Edwards. NASA/Carla Thomas, 2007, ED07-0164-04.\par}
+
+\subsubsection*{Blended Wing Body}
+
+The gain is mainly due to a favourable ratio of wetted area to cabin volume, obtained by eliminating the horizontal tail. The wetted area is 21\% less than that of the conventional design, and at the conventional cruise condition the airplane attains 93.5\% of its own maximum aerodynamic efficiency. The disadvantages are a much more complex design process and a longitudinal instability which must be controlled artificially.
+
+\subsubsection*{All-Wing}
+
+The all-wing concept shown has a negative stability margin of 15\% of the mean aerodynamic chord, which Torenbeek considers unacceptable. He therefore describes its estimated efficiency as unrealistic.
+
+\subsubsection*{Hybrid Flying Wing}
+
+The hybrid flying wing retains a smaller body, which preserves the possibility of stretching the fuselage and facilitates emergency evacuation. Its maximum aerodynamic efficiency is 19\% higher than that of the conventional baseline, but Torenbeek adds that the gain would largely disappear if the baseline were given the same span of 295 ft.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{Credit the whole gain to the shape.} Part of the gain is due to span, and the span of a conventional airplane can also be increased.
+\end{quote}
+
+\setcounter{section}{2}
+\section{Lifting Systems}
+
+The concepts of Section 2 are aimed at reducing the wetted area. The arrangements considered here are aimed at the other factors: span efficiency, trim drag and structural weight.
+
+\placeholder{Web figure: Monoplane front view}
+
+{\small\color{muted}\figlabel{FIG 4.2} Lifting systems in front view. Schematics drawn for this note.\par}
+
+\subsubsection*{Monoplane}
+
+The reference: span efficiency at most 1.0 when planar.
+
+\subsubsection*{Boxplane}
+
+Low vortex drag. Lockheed's transonic study encountered flutter and found no weight saving.
+
+\subsubsection*{Joined wing}
+
+Span efficiency \textbf{1.05 to 1.10}.
+
+\subsubsection*{C-wing}
+
+Satisfies a span limit; the structural dynamic problems are severe.
+
+\subsubsection*{Strut-braced}
+
+Strut drag is accepted in exchange for more span or a thinner wing at equal wing weight.
+
+\subsubsection*{Twin fuselage}
+
+Distributes the load along the span, which relieves wing bending.
+
+\subsubsection*{Joined Wing}
+
+The joined wing is a closed lifting system, but because the tip vorticity is released over a small region its span efficiency is only slightly higher than that of a monoplane, giving 5 to 10\% less minimum vortex drag at equal span. Some studies report primary structure weight savings of 20 to 35\%, whereas others find buckling of the rear wing to be critical. A joined wing is therefore not necessarily lighter.
+
+\subsubsection*{Foreplanes}
+
+The reason why a foreplane tends to increase induced drag was explained in Part 2. Torenbeek concludes that the pure canard configuration will not lead to a viable airliner, although the Beechcraft Starship demonstrated that a business airplane of canard layout could be certificated. In the three-surface Piaggio P.180, the wing is located behind the cabin, which minimizes frontal area, wetted area and interference, and the pusher arrangement keeps all lifting surfaces out of the propeller slipstream.
+
+\subsubsection*{C-Wing, Boxplane and Truss}
+
+The comparison made in the C-wing study itself shows a weight and performance inferior to those of a conventional airplane, a conclusion which may apply only up to about 600 passengers. For a strut-braced wide-body airplane, Virginia Tech studies quoted by Torenbeek give up to 9\% lower take-off weight, 11 to 16\% less fuel and more than 20\% less installed thrust than a cantilever design, with optimum aspect ratios of 9.7 to 12.2.
+
+\subsubsection*{Twin Fuselage}
+
+Two narrow fuselages have 15 to 20\% less wetted area than a single wide fuselage with the same number of seats, and the bending relief which they provide permits a larger optimum span. Since the skin weight of a pressure cabin is proportional to its volume, this layout can also save structure weight where it eliminates unused space.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Few designers choose among these arrangements, whereas every designer must decide on the location of the wing, tail and engines.
+\end{quote}
+
+\setcounter{section}{3}
+\section{Wing Position}
+
+\placeholder{Web figure: High wing}
+
+{\small\color{muted}\figlabel{FIG 4.3} Wing vertical position, front view. Schematics drawn for this note.\par}
+
+\subsubsection*{High wing}
+
+Requires a fairing for low interference. A wing box passing over the fuselage adds frontal area.
+
+\subsubsection*{Mid wing}
+
+Lowest drag on a circular fuselage without fairings. The carry-through structure is the main difficulty.
+
+\subsubsection*{Low wing}
+
+Requires fillets; without them the interference factor is \textbf{1.1 to 1.4}. Permits less aft upsweep.
+
+According to Raymer, the interference factor is about 1.0 for a high wing, a mid wing or a well-filleted low wing. External struts reduce the wing weight considerably but add substantially to drag. Since the upper surface contributes about two thirds of the lift, a strut located below the wing is less harmful than one above it. A less obvious drag advantage of the low wing is that it raises the fuselage, which reduces the upsweep required for take-off rotation.
+
+\setcounter{section}{4}
+\section{Tail Arrangement}
+
+\placeholder{Web figure: Conventional tail}
+
+{\small\color{muted}\figlabel{FIG 4.4} Aft tail arrangements seen from behind. Schematics drawn for this note.\par}
+
+\subsubsection*{Conventional}
+
+Usually the lightest. Interference \textbf{4 to 5\%}.
+
+\subsubsection*{T-tail}
+
+Endplate effect allows a smaller fin; the fin is heavier.
+
+\subsubsection*{H-tail}
+
+Permits a smaller horizontal surface but is heavier. Interference about \textbf{8\%}.
+
+\subsubsection*{V-tail}
+
+Interference about \textbf{3\%}. Little real wetted area saving.
+
+\subsubsection*{Y-tail}
+
+Less interference than conventional, without mixed controls.
+
+The V-tail merits particular attention, since its apparent advantage is so plausible. In theory the two surfaces require less area than a separate fin and tailplane. Raymer reports, however, that NACA research showed otherwise: to obtain satisfactory stability and control, the surfaces must be enlarged to about the same total area. The remaining advantage is a reduction of interference drag.
+
+Trim drag must also be considered here. A tail in the plane of the wing increases the induced drag when it carries any load, and the size of the tail is determined by the range of centre of gravity positions. The balance of the airplane therefore affects its drag.
+
+\setcounter{section}{5}
+\section{Fuselage and Propulsion}
+
+\subsection*{Fineness Ratio}
+
+Raymer describes the total wetted area as the most powerful aerodynamic consideration for virtually all aircraft. For a given volume a short body has less wetted area, but a short and thick body suffers from flow separation at the rear. If the cross-section is fixed by the layout, as in the case of side-by-side seating of two occupants, a fineness ratio of about 3 is best. If the contents can be rearranged, the optimum fineness ratio in subsonic flight lies between 6 and 8.
+
+\subsection*{Aft Body}
+
+\placeholder{Web figure: Side view of an aft fuselage showing 10 to 12 degree upper and 15 degree lower limits}
+
+{\small\color{muted}\figlabel{FIG 4.5} Aft fuselage closure limits from Raymer \S{}8.2, side view drawn for this note.\par}
+
+The higher pressure on the lower side assists the flow around the lower corner, so that a larger angle is permissible there. An operating pusher propeller draws the flow inward and can prevent separation at angles of 30\textdegree{} or more. If the engine stops, the flow separates and the resulting drag rise aggravates the loss of thrust. Where a transport airplane requires rear loading, an upsweep of about 25\textdegree{} is acceptable if the lower corners are fairly sharp, because they generate vortices which limit the penalty. A square cross-section increases the fuselage drag by 30 to 40\%, and any unfaired rearward-facing area is very costly.
+
+Discontinuities are as important as angles. Breaks in the slope of the body contour are very harmful, and even a discontinuity in curvature may cause separation.
+
+\subsection*{Engines and Propellers}
+
+For a nacelle or store mounted directly on the wing or fuselage, the interference factor is about 1.5; if it is mounted within one diameter, about 1.3; and if much farther away, about 1.0. The slipstream of a tractor propeller increases the dynamic pressure over the wing, and hence its parasite drag, and for propeller transports the Oswald factor is typically about 4\% lower.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{Choose a pusher for the airframe drag and size the aft body around it.} Attached flow depends on the engine being in operation. The engine-out case should be checked with the drag of the separated flow.
+\end{quote}
+
+\setcounter{section}{6}
+\section{Unmanned Aircraft}
+
+Statistical data for classes of piloted airplanes should not be applied to unmanned aircraft without verification. G\"otten and co-authors derived a new equivalent skin friction coefficient from simulations of ten short-to-medium range surveillance, reconnaissance and search-and-rescue aircraft. According to their abstract, it is notably higher than for other categories, fixed landing gear and sensor turrets account for almost half of the total parasite drag, and sizing based on data for piloted aircraft yields a much lighter, and therefore optimistic, design.
+
+At the other extreme, high-altitude aircraft fly at low dynamic pressure. As shown in Part 2, induced drag is proportional to the square of the span loading divided by the dynamic pressure, so that flight at low air density requires a very low span loading.
+
+\placeholder{Image: Helios solar-powered flying wing with very long span over the Pacific \\ \url{https://images-assets.nasa.gov/image/ED01-0209-5/ED01-0209-5~medium.jpg}}
+
+{\small\color{muted}\figlabel{PHOTO 4.2} The Helios solar-powered aircraft on a checkout flight over the Pacific. NASA/Nick Galante/PMRF, 2001, ED01-0209-5.\par}
+
+\setcounter{section}{7}
+\section{Drag in Reviews}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A drag or lift-to-drag target is a natural \textbf{technical measure}, that is, a quantity which is tracked to show the performance of a program. According to the NASA Systems Engineering Handbook, such measures are assessed mainly at technical reviews, including the preliminary and critical design reviews, and their trends are monitored between reviews.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+A drag value quoted without definition, method or margin does not give a review board a basis for judgement. Torenbeek describes how prediction methods develop from semi-empirical to quasi-analytical and numerical methods as the design becomes better defined. The evidence presented should develop accordingly.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+{\small\color{muted}\figlabel{TBL 4.2} Purposes of reviews according to the NASA handbook, with the drag evidence suggested in this note. The last column is a suggestion, not a NASA requirement.\par}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.235\linewidth-2\tabcolsep\relax}L{\dimexpr 0.369\linewidth-2\tabcolsep\relax}L{\dimexpr 0.386\linewidth-2\tabcolsep\relax}}
+\toprule
+Review & Purpose & Drag evidence to bring \\
+\midrule
+\endhead
+System requirements (SRR) & Are the requirements and architecture credible? & Class estimate from $C_{fe}$ and span, with its spread \\
+System definition (SDR) & Is the architecture and its flowdown sound? & A named $L/D$ or drag area measure with margin \\
+Preliminary design (PDR) & Does the design meet requirements at acceptable risk? & Component build-up, trim, sensitivities to area and span \\
+Critical design (CDR) & Is it mature enough to build? & Computed and tunnel polars corrected to flight conditions \\
+\bottomrule
+\end{longtable}
+}
+
+Even accurate wind tunnel data do not represent the flight polar directly. A NASA correlation for the Boeing 737-100 showed close agreement of trimmed drag polars below Mach 0.67; above this speed the tunnel tests predicted larger compressibility drag increments than were found in flight.
+
+For the Skyhawk considered in this series, a technical measure might be formulated as follows: maximum lift-to-drag ratio at least 11.6 and minimum drag no more than 198 lb at 2,300 lb, with the method and margin stated.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} \sout{Report the coefficient alone.} The reference area, flight condition, drag bookkeeping and method should be stated, as emphasized at the beginning of Part 1. Without this information, two correct values may disagree.
+\end{quote}
+
+\begin{quote}
+\textbf{Step back, over the series.} Zero-lift drag consists of friction on the wetted area, with corrections. Drag due to lift is determined chiefly by the span. Their sum fixes the maximum aerodynamic efficiency and the speeds at which it occurs. Mach number imposes constraints on sweep and thickness, drag reductions are obtained at the expense of weight and cost, and the configuration determines the magnitude which each contribution can attain.
+\end{quote}
+
+\section*{Source Differences}
+
+{\small\color{muted}\figlabel{TBL 4.3} Differences between sources found in preparing this note.\par}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.279\linewidth-2\tabcolsep\relax}L{\dimexpr 0.711\linewidth-2\tabcolsep\relax}}
+\toprule
+Topic & Difference \\
+\midrule
+\endhead
+Flying wing benefit & An ideal maximum of 27.5 in the parametric survey, 25.7 for the laid-out concept, and no gain over the baseline at the baseline's altitude and thrust. \\
+V-tail & Theory promises less wetted area; the NACA work Raymer cites finds about the same total area is needed. \\
+Joined wing weight & Savings of 20 to 35\% in some studies; rear wing buckling critical in another. \\
+\bottomrule
+\end{longtable}
+}
+
+\section*{Sources}
+
+\begin{enumerate}
+  \item{} Torenbeek, E., \emph{Advanced Aircraft Design}, Wiley, 2013. \S{}4.1, \S{}4.3, \S{}4.5, Chapters 5 and 6; Eqs. 4.37, 5.5, 5.16; Table 5.2.
+  \item{} Raymer, D. P., \emph{Aircraft Design: A Conceptual Approach}, 6th ed., AIAA, 2018. \S{}4.3, \S{}4.5, \S{}8.2, \S{}12.5.
+  \item{} G\"otten, F., Finger, D. F., Havermann, M., Braun, C., Marino, M. and Bil, C., \href{https://link.springer.com/article/10.1007/s13272-021-00522-w}{Full configuration drag estimation of short-to-medium range fixed-wing UAVs}, CEAS Aeronautical Journal 12, 589--603, 2021 (abstract).
+  \item{} NASA, \href{https://www.nasa.gov/reference/system-engineering-handbook-appendix/}{Systems Engineering Handbook, appendix} and \href{https://nasa.gov/seh/6-7-technical-assessment}{technical assessment}.
+  \item{} Capone, F. J., \href{https://ntrs.nasa.gov/citations/19750022978}{Wind tunnel/flight data correlation for the Boeing 737-100}, NASA, 1975.
+  \item{} NASA photographs ED07-0164-04 and ED01-0209-5; \href{https://www.nasa.gov/nasa-brand-center/images-and-media/}{usage guidelines}.
+\end{enumerate}
+
+\end{document}

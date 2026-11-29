@@ -1,0 +1,2059 @@
+% !TeX program = xelatex
+% Source for the MachNotes article "propulsion-integration".
+% Generated from index.html: text and equations are carried over verbatim.
+% Brand: light mode. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Wordmark font: fonts/InstrumentSans-Bold.ttf in the repo (in Overleaf, upload it beside this file).
+\documentclass[11pt,fleqn]{article}
+\usepackage[letterpaper,margin=1.2in,bottom=1.1in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage{array,booktabs,longtable,caption,colortbl}
+\usepackage[normalem]{ulem}
+\usepackage{url,titlesec,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0C0E}
+\definecolor{muted}{HTML}{5B6068}
+\definecolor{hair}{HTML}{E3E5E9}
+\definecolor{accent}{HTML}{1F5FD0}
+\definecolor{amber}{HTML}{A85F00}
+
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\seriffont{IBMPlexSerif-Medium.otf}
+\setmonofont{IBMPlexMono-Regular.otf}[Scale=0.92]
+\IfFileExists{InstrumentSans-Bold.ttf}
+  {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[LetterSpace=-2.5]}
+  {\IfFileExists{../../fonts/InstrumentSans-Bold.ttf}
+    {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[Path=../../fonts/,LetterSpace=-2.5]}
+    {\newfontfamily\wordmarkfont{IBMPlexSans-Bold.otf}[LetterSpace=-2.5]}}
+% Math in IBM Plex Sans; Latin Modern Math supplies only the operators Plex lacks.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{IBMPlexSans-Italic.otf}[range={it/{Latin,latin,Greek,greek}}]
+\setmathfont{IBMPlexSans-Regular.otf}[range={up/{Latin,latin,Greek,greek,num}}]
+\setmathfont{latinmodern-math.otf}[range={"03D1,"1D717}] % vartheta, absent from Plex
+\setmathfont{IBMPlexSans-Regular.otf}[range={"002B,"003D,"00D7,"2212,"00B1,"2248,"2264,"2265}]
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}%
+  \setlength{\belowdisplayskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\AtBeginDocument{\renewcommand{\phi}{\varphi}\renewcommand{\epsilon}{\varepsilon}%
+  \renewcommand{\boldsymbol}[1]{\symbf{#1}}}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+\providecommand{\checkmark}{\ensuremath{\surd}}
+
+\color{ink}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+\setlength{\mathindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\newcommand{\labeltag}[1]{{\addfontfeatures{LetterSpace=8}\ttfamily\scriptsize\color{accent}\MakeUppercase{#1}}}
+\titleformat{\section}[display]{\seriffont\fontsize{16}{20}\selectfont\raggedright}
+  {{\ttfamily\scriptsize\color{accent}SECTION \thesection}}{2pt}{}
+  [\vspace{3pt}{\color{hair}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\bfseries\normalsize\raggedright}{\color{accent}\ttfamily\small\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{hair}\hrule height 0.5pt}\vskip 6pt}
+\fancyfoot[L]{{\wordmarkfont\small Benny}\quad{\ttfamily\scriptsize\color{muted}2026-11-28}}
+\fancyfoot[R]{\ttfamily\scriptsize\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+\captionsetup{font={small,color=muted},justification=raggedright,singlelinecheck=false}
+\arrayrulecolor{hair}
+\setlength{\heavyrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% operation caption above an equation step
+\newcommand{\step}[1]{\par\addvspace{4pt}{\small\color{muted}#1\par}\nopagebreak\vspace{-8pt}}
+\newcommand{\figlabel}[1]{{\ttfamily\small\color{accent}#1}}
+\newcommand{\placeholder}[1]{\par\addvspace{8pt}{\color{hair}\hrule height 0.5pt}\vspace{6pt}%
+  {\small\color{muted}#1\par}\vspace{6pt}{\color{hair}\hrule height 0.5pt}\addvspace{8pt}}
+
+\hypersetup{pdftitle={Propulsion Integration},pdfauthor={Benny Godwin M}}
+\begin{document}
+
+{\ttfamily\scriptsize\color{accent}MACHNOTES\par}
+\vspace{6pt}
+{\raggedright\seriffont\fontsize{24}{29}\selectfont Propulsion Integration\par}
+\vspace{14pt}
+{\wordmarkfont\fontsize{22}{24}\selectfont Benny\par}
+\vspace{3pt}
+{\color{accent}\rule{54pt}{1.2pt}\par}
+\vspace{6pt}
+{\ttfamily\scriptsize\color{muted}2026-11-28\par}
+\vspace{16pt}
+
+The thrust quoted by an engine manufacturer is measured under conditions chosen by the manufacturer. In the installed condition the engine is supplied with air through an inlet, it is mounted in the flow field of the airframe, its jet or slipstream passes over other surfaces, and the airplane must remain controllable when it fails. Each of these circumstances reduces the thrust that is effectively available, although a few of them return a part of the loss. This note traces the thrust from the engine data sheet to the complete airplane, gives the associated algebra, and provides interactive figures in which the inputs may be varied.
+
+\setcounter{section}{0}
+\section{Overview}
+
+The thrust of an airplane is commonly taken to be the value given on the engine data sheet. That value, however, assumes a particular inlet recovery and a particular nozzle, and often assumes that no air is bled from the compressor and that no shaft power is taken off [R \S{}13.3]. None of these assumptions is satisfied exactly by the airplane. Kundu puts the total installation loss for a turbofan as high as 8 to 10 percent of bare-engine thrust at takeoff, falling below 5 percent in cruise [K \S{}10.7]. It should be noted that other penalties do not appear as a thrust correction at all. They appear instead as drag on the nacelle, the afterbody or the wing, or in the form of a larger fin.
+
+The subject therefore lies on the boundary between disciplines. The propulsion group has knowledge of the engine and the aerodynamics group of the airframe, but the quantities of greatest importance involve both. Examples are the manner in which air is slowed ahead of the inlet, the effect of a pylon on the wing lift distribution, the location at which a jet separates the flow on a boattail, and the change in dynamic pressure at the tail caused by a propeller. If each group assumes that the other has accounted for an item, the item is omitted altogether.
+
+\subsection*{Nomenclature}
+
+\begin{description}
+  \item[{$A$}] wing aspect ratio; elsewhere a flow area, ft\ensuremath{^{2}}
+  \item[{$A^*$}] area at which the same flow would be sonic, ft\ensuremath{^{2}}
+  \item[{$A_c$}] inlet capture area, ft\ensuremath{^{2}}
+  \item[{$A_\infty$}] freestream area of the air actually taken in, ft\ensuremath{^{2}}
+  \item[{$A_p$}] propeller disk area, ft\ensuremath{^{2}}
+  \item[{$C_L$}] wing lift coefficient
+  \item[{$C_{ram}$}] ram recovery correction factor
+  \item[{$D$}] drag, lb; in chapter 4, engine diameter, ft
+  \item[{$D_p$}] propeller diameter, ft
+  \item[{$d$}] inlet diameter, ft
+  \item[{$M$}] Mach number
+  \item[{$\dot m$}] mass flow: slug/s in momentum relations, lb/s where marked
+  \item[{$P$}] power, hp
+  \item[{$p_t$}] total pressure, lb/ft\ensuremath{^{2}}
+  \item[{$q$}] freestream dynamic pressure, lb/ft\ensuremath{^{2}}
+  \item[{$S$}] wing reference area, ft\ensuremath{^{2}}
+  \item[{$T$}] thrust, lbf
+  \item[{$V$}] flight speed, ft/s
+  \item[{$v$}] induced velocity at a propeller disk, ft/s
+  \item[{$Y_p$}] spanwise arm of an engine from the centreline, ft
+  \item[{$\beta$}] shock angle in chapter 7; boattail chord angle in chapter 13
+  \item[{$\gamma$}] ratio of specific heats, 1.4 for air here
+  \item[{$\theta$}] compression wedge angle
+\end{description}
+
+Units are US customary; SI values in a source are converted and marked.
+
+Bracketed keys point to the sources: R Raymer, N Nicolai and Carichner, K Kundu, T Torenbeek 2013, RK Roskam (RK2 and RK6 are Parts II and VI), L Lennon, and NACA and NASA reports by number.
+
+\setcounter{section}{1}
+\section{Integration Map}
+
+Propulsion integration involves configuration layout, drag estimation, stability and structure together. The \href{https://bennygodwinm.github.io/machnotes/articles/requirements/}{Requirements} note supplies the thrust-to-weight ratio. The \href{https://bennygodwinm.github.io/machnotes/articles/drag-bookkeeping-and-zero-lift/}{Zero-Lift Drag} note builds up component drag, and the \href{https://bennygodwinm.github.io/machnotes/articles/drag-configuration-and-placement/}{Configuration} note has already set out interference factors, the pusher-propeller aft body and the propeller penalty on the Oswald factor. These results are taken as the starting point of the present note, which examines in more detail the mechanisms that underlie them.
+
+\placeholder{Diagram (Penrose source: diagrams/sequence.trio.json)}
+
+\begin{enumerate}
+  \item{} Bookkeeping
+  \item{} Placement
+  \item{} Inlet
+  \item{} Nozzle
+  \item{} Propeller
+  \item{} Engine-out
+\end{enumerate}
+
+An engine-out failure sends the design back to placement.
+
+{\small\color{muted}\figlabel{Figure 1.} The order in which the questions are treated in this note. The dashed return path is significant, because the engine-out case often requires the engines to be moved.\par}
+
+Chapter 3 defines the division between thrust and drag. Chapters 4 to 6 deal with the installation of a podded engine on the airplane. The path of the air through the inlet is treated in chapters 7 to 11, after which chapter 12 reviews the results obtained so far. Chapter 13 completes the account for the jet engine at the nozzle. Chapters 14 to 16 are concerned with propellers and with the effect of power on trim. Finally, chapters 17 to 19 consider engine failure, powered lift and the less common installations.
+
+\setcounter{section}{2}
+\section{Thrust Bookkeeping}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Three thrust figures are distinguished by Raymer [R \S{}13.3, Fig. 13.5]. The \textbf{uninstalled thrust} comes from the engine company, by cycle analysis for a proposed engine or by test for an existing one. It contains the manufacturer's assumptions regarding inlet recovery, distortion, bleed, power extraction and nozzle performance. These assumptions are usually optimistic, and in some cases no loss at all is assumed. When the assumptions are corrected to the conditions of the actual airplane, the result is the \textbf{installed engine thrust}. The drags that the bookkeeping system assigns to propulsion are then subtracted, which gives the \textbf{installed net propulsive force}. This is the figure used in performance calculations.
+
+\placeholder{Diagram (Penrose source: diagrams/bookkeeping.trio.json)}
+
+\begin{enumerate}
+  \item{} Uninstalled thrust
+  \item{} Correct engine
+  \item{} Installed thrust
+  \item{} Subtract drags
+  \item{} Net force
+\end{enumerate}
+
+{\small\color{muted}\figlabel{Figure 2.} The installed thrust procedure, after the idea of [R Fig. 13.5]. Original diagram.\par}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.364\linewidth-2\tabcolsep\relax}L{\dimexpr 0.626\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 1.} Items treated at each stage [R \S{}13.3; N \S{}\S{}16.1, 16.5].}\\
+\toprule
+Stage & Items \\
+\midrule
+\endhead
+Assumed by the manufacturer & Inlet recovery; bleed and power extraction; no distortion; the manufacturer's nozzle \\
+Corrected to give installed thrust & Actual recovery, bleed, power extraction, distortion and nozzle performance \\
+Subtracted to give net force & Inlet drag; nozzle and scrubbing drag; throttle-dependent trim drag \\
+\bottomrule
+\end{longtable}
+}
+
+Nicolai arranges the same corrections in three groups, namely thrust corrections (recovery, distortion, internal nozzle performance, bleed, power extraction), inlet drag (additive, cowl, boundary-layer bleed, bypass and diverter), and nozzle-afterbody interference drag [N \S{}16.1]. Inlet drag is assigned by him to the propulsion group, whereas skin friction on the outside of the nacelle remains with the airframe. He asks the chief designer to check that the two together account for every item exactly once [N \S{}16.5].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+It should be noted that the allocation is a matter of convention. Raymer notes that a drag item which has been counted twice, or by neither department, is often not discovered until a project is halfway through. He also notes that items which he treats as thrust reductions appear as drag in other systems [R \S{}13.3]. One possible division of the nozzle drag is suggested by him. The drag at a fixed setting, usually fully open, is carried in the airframe polar, and only the change with setting is charged to propulsion. A convenient datum is the condition of maximum throttle, open nozzle and maximum inlet mass flow. Any change that occurs as the throttle is retarded, including a change in trim drag, is then charged to thrust [R \S{}13.3]. Torenbeek notes that the interaction between the throttle-dependent internal flow and the external flow can itself be debated between airframe and engine makers [T \S{}4.1.2]. In wind-tunnel work the aerodynamic model is usually unpowered, and the effects of propulsion are measured on a separate powered model. Consequently, the bookkeeping system also determines the manner in which the results of the two test campaigns are added [R \S{}13.3].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The net force is written as the installed thrust less the three drag increments. A single table should be maintained that shows which group is responsible for every term.
+
+Net propulsive force, in the order of [R \S{}13.3]
+
+\[
+\begin{aligned}T_{net}&=T_{inst}-\Delta D_{inlet}\\&\quad-\Delta D_{noz}-\Delta D_{trim}\end{aligned}
+\]
+
+Installed thrust from uninstalled thrust with fractional losses $\lambda_i$; adding small losses is a first-order simplification made here
+
+\[
+T_{inst}\approx T_{un}\left(1-\sum_i\lambda_i\right)
+\]
+
+One consequence of these definitions is easily overlooked. The specific fuel consumption supplied with the engine refers to the uninstalled thrust. Raymer suggests that it first be converted into a fuel flow, which is then divided by the net force [R \S{}13.3].
+
+Fuel flow implied by the engine data
+
+\[
+\dot W_f=c_{un}\,T_{un}
+\]
+
+Installed specific fuel consumption is that same fuel flow per unit of net force
+
+\[
+c_{inst}=\frac{\dot W_f}{T_{net}}
+\]
+
+Substitute the first into the second
+
+\[
+c_{inst}=c_{un}\,\frac{T_{un}}{T_{net}}
+\]
+
+\subsubsection*{Bleed, Power and Distortion}
+
+The extraction of bleed air from the compressor for cabin air and anti-icing results in a loss of thrust which is greater than the proportion of the mass flow extracted [R Eq. 13.8; N Eq. 16.2]:
+
+\[
+\begin{aligned}\text{loss \%}&=C_{bleed}\,\frac{\dot m_{bleed}}{\dot m_{eng}}\times100\end{aligned}
+\]
+
+With $C_{bleed}\approx2.0$ and a chosen bleed of 3 percent of engine flow, the loss is $2.0\times0.03\times100=6$ percent. This engine bleed should be distinguished from inlet boundary-layer bleed and from secondary airflow, both of which are treated in chapter 9.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.251\linewidth-2\tabcolsep\relax}L{\dimexpr 0.517\linewidth-2\tabcolsep\relax}L{\dimexpr 0.222\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 2.} Further installed-thrust corrections.}\\
+\toprule
+Item & Stated rule or value & Source \\
+\midrule
+\endhead
+Compressor bleed & Factor about 2.0; bleed 1 to 5 percent of engine flow, seldom above 5 & R \S{}13.3; N \S{}16.3 \\
+Shaft power extraction & Typically under 200 hp for a 30,000 lbf engine; usually ignored in initial analysis. Thrust loss and fuel consumption rise are each a little less than the percentage of power taken & R \S{}13.3 \\
+Inlet distortion & A velocity distortion, usually expressed as total-pressure variation. It lowers the surge line and may force a derate; turbulence lowers the margin further & N \S{}16.4 \\
+Distortion at concept stage & Moderate distortion has little effect on thrust but can restrict the operating envelope; follow the location guidance of chapter 11 & R \S{}13.3 \\
+Nozzle efficiency & Direct effect on thrust; a substitute nozzle can usually be designed to match the manufacturer's & R \S{}13.3 \\
+Total installation loss & Up to 8 to 10 percent of bare-engine thrust at takeoff; under 5 percent in cruise & K \S{}10.7 \\
+\bottomrule
+\end{longtable}
+}
+
+For propeller airplanes with piston engines Kundu introduces two further factors. They are applied to the thrust, so that the drag polar can remain unchanged. They consist of a blockage factor for a tractor propeller blowing onto its nacelle, 0.96 to 0.98 (1.0 for a pusher), and a factor of 0.96 to 0.98 for added nacelle profile drag in the slipstream [K \S{}9.15].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is incorrect to multiply the data-sheet specific fuel consumption by the installed thrust. The fuel burned by the engine corresponds to its uninstalled thrust, irrespective of whether the whole of that thrust is received by the airplane.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} In the case of a podded engine, the first item to be positioned is the nacelle, and its size must therefore be determined first.
+\end{quote}
+
+\setcounter{section}{3}
+\section{Nacelle Sizing}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The nacelle is the housing of a podded engine. Kundu describes it as an inlet, an exhaust nozzle, a thrust reverser where required and a noise suppression system, shaped for low drag and smooth flow to the engine [K \S{}10.7.1]. The nacelle section resembles an airfoil wrapped around the engine. It is thicker along the keel than along the crown, since the fuller lip at the keel resists separation at high angle of attack and the accessories are housed there. In a long-duct nacelle the fan and core streams are mixed internally, which gives more thrust and less noise. A short duct, on the other hand, saves weight, interference drag and cost [K \S{}10.7.1].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The nacelle diameter determines the wetted area, the ground clearance, the length of the landing gear and the moment arm available in the engine-out condition. Furthermore, the placement rules of the next chapter are expressed in diameters, so that an error in size results in an error in position.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The preferred source of dimensions is the envelope supplied by the manufacturer. When this is not available, two procedures are offered by Raymer. In the first, a known engine is scaled by the thrust ratio $SF$ [R Eqs. 10.1 to 10.3]:
+
+\[
+\begin{aligned}L&=L_{ref}\,SF^{0.4}\\ D&=D_{ref}\,SF^{0.5}\\ W&=W_{ref}\,SF^{1.1}\end{aligned}
+\]
+
+The square root follows from a simple argument. Thrust is roughly proportional to mass flow, mass flow is proportional to flow area, and area is proportional to the square of the diameter.
+
+Thrust proportional to flow area
+
+\[
+\frac{T}{T_{ref}}=\frac{\dot m}{\dot m_{ref}}=\frac{D^2}{D_{ref}^2}
+\]
+
+Write the thrust ratio as $SF$ and take the root
+
+\[
+D=D_{ref}\,SF^{1/2}
+\]
+
+The second procedure is statistical. It applies to subsonic engines without afterburner and with a bypass ratio (BPR) from zero to about 6, with $T$ the takeoff thrust in lbf [R Eq. 10.6]:
+
+\[
+D=0.033\,T^{0.5}e^{0.04\,BPR}\ \text{ft}
+\]
+
+Accessories below the engine may reach a radius 20 to 40 percent greater than the engine radius, and the engine front face is about 80 percent of the maximum diameter [R \S{}\S{}10.3.1, 10.3.4]. It should be noted that these fits are not to be used beyond their stated bypass ratios and speeds [R \S{}10.3.1].
+
+Kundu derives the nacelle from the engine by means of proportions expressed in terms of the engine-face diameter $d_f$ [K \S{}6.7, Eqs. 6.6, 6.7]:
+
+{\small
+\begin{longtable}{L{\dimexpr 0.397\linewidth-2\tabcolsep\relax}L{\dimexpr 0.593\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 3.} Nacelle and pylon proportions [K \S{}6.7].}\\
+\toprule
+Quantity & Stated value \\
+\midrule
+\endhead
+Maximum nacelle diameter & About $1.5\,d_f$ or less \\
+Intake length ahead of engine face & About $1.0\,d_f$ or less \\
+Jet pipe aft of last turbine disk & About $1.5\,d_f$ or less \\
+Total nacelle length & Engine length plus $k\,d_f$, with $k$ from 1.5 to 2.5, lower for small engines \\
+Long-duct fineness ratio, length over diameter & 2 to 3 \\
+Pylon depth & About half of $d_f$; length depends on engine position \\
+Pylon thickness ratio & 8 to 10 percent \\
+Pylon orientation & Vertical under a wing; generally horizontal on an aft fuselage, inclined if the inlet must be raised \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection*{Worked Example}
+
+As an example, Kundu sizes an aft-mounted nacelle for a business jet engine with a takeoff thrust of 3,800 lbf, a bypass ratio of 5, a fan diameter of 28.2 in and a bare length of 60.9 in [K \S{}6.7.1]. The value used is $k=1.5$.
+
+Maximum nacelle diameter
+
+\[
+\begin{aligned}D_{nac}&=1.5\times28.2\\&=42.3\ \text{in}=3.52\ \text{ft}\end{aligned}
+\]
+
+Nacelle length
+
+\[
+\begin{aligned}L_{nac}&=60.9+1.5\times28.2\\&=103.2\ \text{in}=8.60\ \text{ft}\end{aligned}
+\]
+
+Fineness ratio, inside the 2 to 3 range
+
+\[
+\frac{L_{nac}}{D_{nac}}=\frac{103.2}{42.3}=2.44
+\]
+
+For comparison, the statistical engine diameter of [R Eq. 10.6]
+
+\[
+\begin{aligned}D&=0.033\,(3800)^{0.5}e^{0.2}\\&=0.033\times61.64\times1.221\\&=2.48\ \text{ft}\end{aligned}
+\]
+
+The statistical value of 29.8 in is close to the 28.2 in fan diameter of the actual engine. It should be noted that Kundu's text prints the maximum nacelle diameter of this example in one place as 5.52 ft. However, 1.074 m converts to 3.52 ft, and this value is also given in the summary of the book.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The bare engine should not be treated as the installed envelope. Accessories, cooling space and the nacelle contour all add to it, and Raymer warns against shrink-wrapping the skin around an engine [R \S{}10.3].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Once the size is known, the position of the nacelle can be expressed in terms of its own diameter.
+\end{quote}
+
+\setcounter{section}{4}
+\section{Engine Placement}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+For jet transports the practical choices are pods under the wing, pods on the aft fuselage and, rarely, pods over the wing [R \S{}10.3.3]. Placement determines the distances of the engine ahead of, below or beside the neighbouring surfaces, together with the small angles by which the nacelle is aligned with the local flow.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+A wing-mounted engine relieves the wing bending moment because its weight is distributed along the span. It is easy to reach, its noise is kept away from the cabin, and its exhaust can be deflected downward by the flaps for short takeoff. On the other hand, the pod and pylon disturb the flow over the wing, which increases drag and reduces lift, and the landing gear must be tall enough to provide clearance for the pod [R \S{}10.3.3; K \S{}10.7.1]. Mounting the engines on the aft fuselage removes the interference with the wing and permits a short landing gear. However, it increases cabin noise at the rear and moves the center of gravity aft. The fuselage must then be shifted forward relative to the wing, with the result that the tail arm is shortened and both tail surfaces must be enlarged [R \S{}10.3.3].
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.170\linewidth-2\tabcolsep\relax}L{\dimexpr 0.314\linewidth-2\tabcolsep\relax}L{\dimexpr 0.246\linewidth-2\tabcolsep\relax}L{\dimexpr 0.260\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 4.} Three podded installations and their stated rules [R \S{}10.3.3, Figs. 10.14, 10.15; K \S{}\S{}6.3, 10.7.1].}\\
+\toprule
+Installation & Position and angles & Gain & Cost \\
+\midrule
+\endhead
+Under wing & Inlet about two inlet diameters ahead of and one below the leading edge (classical rule); nose down 2 to 4 deg, nose inward about 2 deg [R] & Span loading; access; flap-deflected exhaust & Interference with the wing; long gear \\
+Aft fuselage & Nose up 2 to 4 deg, nose outward 2 deg [R]. Gap of at least half a nacelle diameter to the fuselage; clear of the wing wake; exhaust clear of the empennage [K] & Clean wing; short gear & Aft center of gravity, larger tails, cabin noise; usually a T-tail \\
+Over wing & Inlet ahead of the wing to limit distortion, or above it [R] & Short gear; less ground noise; Coanda flap lift if conformal & Difficult to maintain \\
+\bottomrule
+\end{longtable}
+}
+
+It is recommended that pylons should not run up and around the wing leading edge [R \S{}10.3.3]. Kundu asks that the thrust line pass close to the center of gravity to keep pitching moments small, that an underwing nacelle stay clear of the ground if the nose gear collapses, and that the inboard engine be at least 30 deg from the nose-wheel spray [K \S{}\S{}6.3, 10.7.1].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.249\linewidth-2\tabcolsep\relax}L{\dimexpr 0.741\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 5.} Spanwise station of wing nacelles, as a fraction of semispan from the centreline [K Table 10.4].}\\
+\toprule
+Engines & Station \\
+\midrule
+\endhead
+Two & 0.30 to 0.32 \\
+Three & As for two; third engine on the centreline \\
+Four & Inboard 0.29 to 0.32; outboard 0.62 to 0.66 \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The classical rule should be taken as the starting point. The ground clearance should then be checked, and the position of the pod may later be refined by analysis. Raymer states that CFD now allows nacelles much closer to the wing, even conformal, without a large interference penalty [R \S{}10.3.3]. In order to limit the ingestion of material from the ground by suction, he asks that the inlet of a high-bypass engine be about half a diameter above the ground [R \S{}10.3.3].
+
+Let $h$ be the height of the wing leading edge and $d$ the inlet diameter. The rule puts the inlet one diameter below the leading edge; measuring to the inlet centre is an assumption made here
+
+\[
+h_{centre}=h-d
+\]
+
+Subtract the nacelle radius to find the clearance under the pod
+
+\[
+h_{clear}=h-d-\tfrac12D_{nac}
+\]
+
+Require at least half a diameter and solve for the wing height
+
+\[
+h\ge d+\tfrac12D_{nac}+\tfrac12 d
+\]
+
+With $d=d_f$ and $D_{nac}=1.5\,d_f$ from Table 3
+
+\[
+\begin{aligned}h&\ge(1+0.75+0.5)\,d_f\\&=2.25\,d_f\end{aligned}
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 3.} The two-diameter rule, drawn to scale. Engine diameter from [R Eq. 10.6]; face diameter 0.8 of it [R \S{}10.3.4]; nacelle diameter 1.5 face diameters, the upper figure of [K Eq. 6.6]; length 2.5 nacelle diameters (inside K's 2 to 3). Using the face diameter as the inlet diameter, measuring to the inlet centre and drawing 3 deg of nose-down pitch are choices made here. The wing outline is schematic. It should be noted that the combination of statistics from two books yields a layout sketch and not a nacelle design.\par}
+
+The sources consulted here do not state whether the two-diameter and one-diameter distances are measured to the lip or to the inlet centre.
+
+\subsubsection*{Other Positions}
+
+Several variants are listed by Raymer. The DC-10 combines wing pods with a third pod on the tail. This arrangement avoids the curved S-duct of the L-1011, but it adds tail weight and loses the benefit to the aft body of a rear exhaust, and he judges the two solutions to be about equal. In the B-727 and the Trident, aft pods are combined with a buried engine which is fed from above. An over-fuselage pod is rare, on account of poor access and noise. The disadvantage of a wingtip engine in the engine-out condition is evident [R \S{}10.3.3]. Kundu observes that the engines of very small jets are often mounted aft because of insufficient ground clearance, and he mentions the over-wing installation of the HondaJet as another solution [K \S{}6.3].
+
+\subsubsection*{Turboprop Nacelles}
+
+The position of a wing-mounted turboprop is determined by its propeller. According to Kundu, the gap between the tip and the fuselage, and between neighbouring tips on four-engine airplanes, should be about a quarter of the propeller diameter. The forward overhang should be as large as the design allows, from at least a quarter to nearly one wing chord, and the angle between the wing chord line and the thrust line is typically 2 to 5 deg [K \S{}10.7.2]. High-wing nacelles generally hang below the wing, while low-wing nacelles sit above it for propeller clearance. A fuselage-mounted propeller axis may be tilted down about 1 deg, and 1 or 2 deg of yaw can counter the slipstream [K \S{}10.7.2].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The pod position should not be optimised for drag before the ground clearance has been examined. When a larger replacement engine is installed, it is often the ground line, rather than the flow over the wing, that determines how low the pod can be placed.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The purpose of these placement rules is to limit interference. The nature of that interference will therefore now be considered.
+\end{quote}
+
+\setcounter{section}{5}
+\section{Nacelle Interference}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Interference drag is the difference between the drag of the assembled airplane and the sum of its parts. In the case of a nacelle it has two parts. The first is additional parasite drag at locations where boundary layers and accelerated flows meet, and the second is additional induced drag caused by the change that the nacelle produces in the spanwise lift distribution of the wing [T \S{}\S{}4.3.2, 4.5.1].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The second part is easily overlooked, because it cannot be detected by a build-up based on friction areas. Torenbeek treats wing nacelles through the span efficiency $e_v$ of the induced drag [T Eq. 4.12, Fig. 4.4]:
+
+\[
+C_{Di}=\frac{C_L^2}{\pi A\,e_v}
+\]
+
+Induced drag with elliptical loading is the case $e_v=1$
+
+\[
+C_{Di,ell}=\frac{C_L^2}{\pi A}
+\]
+
+Divide the actual value by it
+
+\[
+\frac{C_{Di}}{C_{Di,ell}}=\frac{1}{e_v}
+\]
+
+The fractional excess over elliptical loading is therefore
+
+\[
+\frac{C_{Di}}{C_{Di,ell}}-1=\frac{1}{e_v}-1
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 4.} Induced drag above elliptical loading, $1/e_v-1$, computed from the five values of $e_v$ printed in [T Fig. 4.4]: 1.000, 0.976, 0.948, 0.884 and 0.925. The fourth case is labelled there as fuselage plus engine interference and is read here as wing engines, since the fifth names fuselage-mounted engines separately.\par}
+
+The figure should be read as a comparison of cases and not as a universal increment, since the values apply to the particular lift distributions plotted by Torenbeek.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+In conceptual design the parasite part is estimated by applying a factor $Q$ to the component drag [R \S{}12.5.5]. The same values appear in the \href{https://bennygodwinm.github.io/machnotes/articles/drag-configuration-and-placement/}{Configuration} note.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.683\linewidth-2\tabcolsep\relax}L{\dimexpr 0.307\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 6.} Interference factors relevant to propulsion [R \S{}12.5.5].}\\
+\toprule
+Item & $Q$ \\
+\midrule
+\endhead
+Nacelle or store mounted directly on wing or fuselage & About 1.5 \\
+Mounted less than about one diameter away & About 1.3 \\
+Mounted much beyond one diameter & Approaches 1.0 \\
+Boundary-layer diverter & 1.0 \\
+\bottomrule
+\end{longtable}
+}
+
+The nacelle form factor in the same method is [R Eqs. 12.32, 12.33]
+
+\[
+FF=1+\frac{0.35}{f}
+\]
+
+where $f$ is the length over the equivalent diameter. For the 2.44 fineness ratio of chapter 4, $FF=1+0.35/2.44=1.14$.
+
+Kundu uses a different procedure, in which an increment is added for each nacelle, expressed as a percentage of the nacelle friction drag [K Table 9.3].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.393\linewidth-2\tabcolsep\relax}L{\dimexpr 0.373\linewidth-2\tabcolsep\relax}L{\dimexpr 0.224\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 7.} Nacelle interference drag per nacelle, percent of nacelle friction drag [K Table 9.3].}\\
+\toprule
+Mounting & Case & Increment \\
+\midrule
+\endhead
+Wing & High (long) overhang & 0 \\
+Wing & Medium overhang & 4\% \\
+Wing & Low (short) overhang & 7\% \\
+Fuselage & Raised, medium or low & 5\% each \\
+Fuselage, centre engine & S-duct & 6.5\% \\
+Fuselage, centre engine & Straight duct & 5.8\% \\
+\bottomrule
+\end{longtable}
+}
+
+Other nacelle increments are also itemised by Kundu relative to the same friction drag. Intake drag at long-range cruise amounts to about 40 to 60 percent, the higher values applying to higher bypass ratios; boattail and base drag to 10 to 12 percent; and excrescences to 20 to 25 percent. If an aft nacelle is within one diameter of neighbouring bodies, interference may rise by a further 0.5 percent [K \S{}9.8]. He adds that CFD is important in this connection because the flow around nacelles is very complex.
+
+\subsubsection*{The 737 Nacelle}
+
+An example given by Raymer, after Bengelink, illustrates what is not revealed by the placement rules [R \S{}12.7, Fig. 12.41].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.279\linewidth-2\tabcolsep\relax}L{\dimexpr 0.711\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 8.} Re-engining the Boeing 737, as recounted in [R \S{}12.7].}\\
+\toprule
+Step & Account \\
+\midrule
+\endhead
+Starting point & Low-bypass JT8D in a wing-conformal nacelle that barely cleared the ground \\
+New engine & CFM-56, diameter some 20 percent greater, fan air leaving at the front, so a conformal nacelle was impossible \\
+Rule-based position & The closest spacing allowed by empirical methods created a ground clearance problem \\
+Suspects & Supervelocity skin friction, separation, shocks, or a changed spanwise lift distribution \\
+Cause found & A nonlinear potential-flow panel code showed the penalty was induced drag from the changed lift distribution \\
+Fix & Nacelle contoured to leave the wing's spanwise loading unchanged, giving a very close position with acceptable drag \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection*{Test and Computation}
+
+Measurements on the NASA Common Research Model indicate the direction of the effects. Tests in two tunnels at a chord Reynolds number of 5 million compared wing-body (WB) with wing-body plus nacelle and pylon (WBPN), using simple flow-through nacelles with trip dots 0.43 in aft of the leading edge [Rivers and Dittberner, AIAA 2011-1126]. At a lift coefficient of 0.5 and Mach 0.7, 0.85 and 0.87, adding nacelle and pylon raised drag, lowered lift and made the pitching moment less nose-down. The WBPN drag differed between the two tunnels by about 5, 7 and 10 counts at those Mach numbers (one count is 0.0001 in $C_D$). The nacelle increment itself is not printed in the text, and it must therefore be obtained from the data before the case can be used for validation.
+
+The magnitude that the penalty can attain is illustrated by pods mounted over the wing. In a Langley 16-foot transonic tunnel study of a high-wing transport at Mach 0.70 to 0.82, symmetrical over-wing nacelles and pylons lowered lift, raised drag and gave a nose-up moment; contouring of the nacelles and pylons reduced the interference substantially, although it remained high [TP-2497]. A later set of nearly 200 powered Euler computations for a 150-seat transport at Mach 0.8 and 35,000 ft, with a baseline near 340 counts and no pylons modelled, found increases above 150 counts with the engine directly over the wing. For positions ahead of and behind the wing the interference decreased sharply and could be favourable. A position above and just aft of the wing was on a par with the conventional one, although inlet distortion at that position was not assessed [Blaesser, Schetz and Kapania].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is not sufficient to charge a wing nacelle with its friction drag and a $Q$ factor only. The change in span loading is a separate item, and in the 737 account it was the item of importance.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Outside the nacelle the air must be disturbed as little as possible. Inside the nacelle the air must be delivered to the engine at a low velocity and with little loss of total pressure.
+\end{quote}
+
+\setcounter{section}{6}
+\section{Inlet Types}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Turbojets and turbofans need the air at the engine face at about Mach 0.4 to 0.5 so that compressor blade tips stay subsonic [R \S{}10.3.2]. This deceleration is performed by the inlet and its diffuser. Raymer's four basic forms are the NACA flush inlet, the pitot or normal-shock inlet, the conical or spike inlet and the two-dimensional ramp inlet [R Fig. 10.5].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+When air is decelerated by enlarging a duct, the static pressure rises and the total pressure is retained. When it is decelerated by wall friction or by a strong shock, total pressure is lost, and the engine must expend work to recover it [R \S{}10.3.2]. The inlet also influences the distortion experienced by the engine and the external drag of the airplane.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.179\linewidth-2\tabcolsep\relax}L{\dimexpr 0.406\linewidth-2\tabcolsep\relax}L{\dimexpr 0.406\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 9.} Inlet types, operating range and trade [R \S{}10.3.2, Figs. 10.5, 10.13; N \S{}\S{}15.2, 15.6].}\\
+\toprule
+Type & Range as stated & Trade \\
+\midrule
+\endhead
+NACA flush & Subsonic. About 90 percent recovery against nearly 100 for a pitot inlet; up to 92 percent at a mass flow ratio of 0.5 [R] & Less wetted area and weight for a buried engine; used for cooling air and auxiliary power units \\
+Pitot, normal shock & Virtually 100 percent recovery subsonic. Rarely used for prolonged flight above Mach 1.4 [R]; about 0.9 recovery at Mach 1.6, the class of the F-16 [N] & Simple, short, light, cheap \\
+External compression & One or more oblique shocks, then a normal shock. Limited near Mach 3 by flow turning of about 40 deg at the cowl [R] & Wedge angle can be varied; cone angle effectively cannot \\
+Mixed compression & External and internal oblique shocks, then a normal shock. Most designs above Mach 2.5, such as the B-70 (two-dimensional) and SR-71 (axisymmetric) [R] & Efficient, but must be started, and an unstart can stall the engine \\
+Isentropic ramp or cone & Ideally 100 percent recovery, friction aside, at one design Mach number only; D-21 cone, and combined with flat ramps on Concorde [R] & Single-speed optimum \\
+\bottomrule
+\end{longtable}
+}
+
+Axisymmetric inlets are slightly more efficient and lighter than two-dimensional inlets. They are structurally efficient and have the smallest wetted area per unit of flow area. However, if a large amount of variable geometry is required, the two-dimensional inlet may be the simpler and lighter solution. Above about Mach 2.3 high recovery needs several shocks [N \S{}15.7]. Raymer quotes the conical inlet as lighter with about 1.5 percent better recovery [R \S{}10.3.2]. Nicolai cites a nacelle weight study: a subsonic normal-shock inlet at 13 percent of bare engine weight, a Mach 2.7 mixed-compression inlet at 43 percent [N \S{}15.6].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The choice of inlet type is made in the first place on the basis of the design Mach number. Behind an oblique shock the flow remains supersonic and the loss is small. The final normal shock then occurs at a lower Mach number and causes a much smaller loss than a single strong shock. The relations are the standard ones tabulated in NACA Report 1135 [TR-1135; NASA Glenn]. For upstream Mach $M$, wedge angle $\theta$ and shock angle $\beta$:
+
+Shock angle for a given wedge (take the smaller root)
+
+\[
+\begin{aligned}\tan\theta&=2\cot\beta\\&\quad\times\frac{M^2\sin^2\beta-1}{M^2(\gamma+\cos2\beta)+2}\end{aligned}
+\]
+
+Only the velocity normal to a shock is processed by it
+
+\[
+M_n=M\sin\beta
+\]
+
+Normal-shock relation applied to that component
+
+\[
+M_{n2}^2=\frac{(\gamma-1)M_n^2+2}{2\gamma M_n^2-(\gamma-1)}
+\]
+
+Recover the full downstream Mach number, whose flow now lies parallel to the wedge
+
+\[
+M_2=\frac{M_{n2}}{\sin(\beta-\theta)}
+\]
+
+Total-pressure ratio, first factor
+
+\[
+a=\left[\frac{(\gamma+1)M_n^2}{(\gamma-1)M_n^2+2}\right]^{\frac{\gamma}{\gamma-1}}
+\]
+
+Second factor
+
+\[
+b=\left[\frac{\gamma+1}{2\gamma M_n^2-(\gamma-1)}\right]^{\frac{1}{\gamma-1}}
+\]
+
+Recovery across the shock
+
+\[
+p_{t2}/p_{t1}=a\,b
+\]
+
+\subsubsection*{Worked Example}
+
+In Raymer's example, air at Mach 2 passes over a 10 deg wedge and subsequently through a normal shock [R \S{}10.3.2].
+
+Oblique shock angle and normal component
+
+\[
+\begin{aligned}\beta&=39.3^\circ\\M_n&=2\sin39.3^\circ=1.267\end{aligned}
+\]
+
+Recovery through the oblique shock
+
+\[
+p_{t2}/p_{t1}=0.985
+\]
+
+Downstream Mach number
+
+\[
+M_2=1.64
+\]
+
+Normal shock at that Mach number
+
+\[
+\begin{aligned}p_{t3}/p_{t2}&=0.880\\M_3&=0.657\end{aligned}
+\]
+
+Overall recovery is the product
+
+\[
+0.985\times0.880=0.866
+\]
+
+{\small
+\begin{longtable}{L{\dimexpr 0.458\linewidth-2\tabcolsep\relax}L{\dimexpr 0.273\linewidth-2\tabcolsep\relax}L{\dimexpr 0.258\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 10.} The Mach 2 example as printed and as recomputed from the relations above.}\\
+\toprule
+Quantity & Printed [R] & Recomputed \\
+\midrule
+\endhead
+Oblique shock angle & 39 deg & 39.3 deg \\
+Mach behind it & 1.66 & 1.64 \\
+Oblique recovery & 98.6\% & 98.5\% \\
+Normal-shock recovery & 87.2\% & 88.0\% \\
+Overall & 86\% & 86.6\% \\
+One normal shock at Mach 2 & 72\% & 72.1\% \\
+\bottomrule
+\end{longtable}
+}
+
+The printed figure of 87.2 percent is the normal-shock value at Mach 1.66, and the small difference can be traced to the intermediate Mach number. The conclusion is unaffected: the addition of one shock raises the recovery from 72 to about 86 percent. Raymer further notes that the recovery of a well-designed Mach 2 inlet with one oblique shock approaches 95 percent.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 5.} Total-pressure recovery of one normal shock, of one wedge shock followed by a normal shock, and the MIL-E-5008B reference of chapter 8. Perfect gas, $\gamma=1.4$, weak oblique shock, no friction, bleed or shock interaction losses. Where the wedge shock would detach, the two-shock curve is omitted. Computed from the [TR-1135] relations and [R Eq. 13.5].\par}
+
+\subsubsection*{Layout Rules}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.324\linewidth-2\tabcolsep\relax}L{\dimexpr 0.666\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 11.} Inlet and diffuser geometry for initial layout [R \S{}10.3.2; N \S{}\S{}15.5, 15.7].}\\
+\toprule
+Item & Rule \\
+\midrule
+\endhead
+Subsonic lip radius & 6 to 10 percent of inlet radius; often larger inside (8 percent) than outside (4 percent); lower lip up to 50 percent larger than upper \\
+Supersonic lip radius & Nearly sharp, about 3 to 5 percent of front-face radius \\
+Face orientation & Normal to the local cruise flow; may be drooped for high angle of attack \\
+External ramp, first layout & Initial ramp angle 10 to 20 deg; cowl lip just aft of the shock; boundary-layer bleed on the ramp \\
+Throat area & About 70 to 80 percent of engine front-face area \\
+Subsonic diffuser & As short as possible with internal angle within about 10 deg; pitot length about one front-face diameter [R]. Included angle under 10 deg, with one to three throat radii of zero slope before the compressor [N] \\
+Supersonic diffuser & About eight diameters ideal; below about four may separate, though the weight saved can repay it; as short as two used with spike inlets [R] \\
+Distortion remedy & Oversize the diffuser about 5 percent and contract just ahead of the engine; keep the area distribution smooth [R] \\
+Duct bends & Not above 15 deg where the throat Mach number is high [N] \\
+\bottomrule
+\end{longtable}
+}
+
+A large lip radius reduces distortion at high angle of attack and sideslip and assists in taking in the air required at takeoff. The penalty is a blunter cowl with a higher drag, which becomes more serious near the speed of sound [R \S{}10.3.2]. In many designs suck-in doors are added for takeoff, together with bypass doors by which excess air is discharged at high speed.
+
+\subsubsection*{Starting and Matching}
+
+When a mixed-compression inlet is placed in supersonic flow, a normal shock stands across its face until the inlet is started, which is done by drawing the shock to the throat. The started state is unstable: a change in temperature, pressure or angle of attack can expel the shock [R \S{}10.3.2]. The account of the SR-71 given by Nicolai is instructive. At Mach 3.2 the spike had moved 26 in aft, the captured stream tube had grown from 8.7 to 18.5 ft\ensuremath{^{2}}, and the throat had closed from 7.7 to 4.16 ft\ensuremath{^{2}}. An unstart causes a sharp reduction of the thrust of the affected engine and a violent yawing motion of the airplane. The automatic restart system drives the spike forward and opens bypass doors in about 3 s, after which they are returned over about 10 s. Above Mach 2.3 both inlets are restarted together [N \S{}15.2].
+
+Three states of operation of a fixed inlet are also distinguished by Nicolai. At \emph{critical} operation the normal shock sits at the throat. If the engine requires less air, the shock is pushed out of the inlet and the excess air is spilled; this condition is termed \emph{subcritical}. If the engine requires more air than the inlet can pass, the shock moves into the diffuser and becomes stronger, the recovery decreases and the engine receives insufficient air. This condition is termed \emph{supercritical} [N \S{}15.3, Fig. 15.8].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The inlet with the highest recovery is not necessarily the best choice. Additional shocks and movable ramps involve penalties in weight, bleed, complexity and off-design behaviour. Nicolai regards the choice at Mach 1.6, between recoveries of 0.9 and about 0.97, as open until the trade data are available [N \S{}15.6].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The significance of a recovery figure becomes clear only when it is expressed in terms of thrust.
+\end{quote}
+
+\setcounter{section}{7}
+\section{Pressure Recovery}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Pressure recovery is the total pressure at the engine face divided by the freestream total pressure. Engine data for subsonic engines usually assume 1.0. Military supersonic data usually assume 1.0 subsonically and the MIL-E-5008B schedule above Mach 1 [R \S{}13.3, Eq. 13.5; NASA Glenn]:
+
+\[
+\begin{aligned}\left(\frac{p_1}{p_0}\right)_{ref}&=1\\&\quad-0.075\,(M-1)^{1.35}\end{aligned}
+\]
+
+Here station 0 is the freestream and station 1 the engine face. It should be noted that this schedule is a reference for bookkeeping purposes and does not represent any particular shock system [R \S{}13.3].
+
+At Mach 2
+
+\[
+1-0.075\,(1)^{1.35}=0.925
+\]
+
+At Mach 3, with $2^{1.35}=2.549$
+
+\[
+1-0.075\times2.549=0.809
+\]
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The percentage loss of thrust is greater than the percentage loss of recovery that causes it. As a rapid estimate, Raymer states that a reduction of 10 percent in recovery causes a loss of about 13 percent of the thrust [R \S{}10.3.2].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The correction is obtained by multiplying the shortfall from the reference recovery by a ram recovery factor [R Eqs. 13.6, 13.7; N Eq. 16.1]. Writing $\eta_{ref}$ and $\eta_{act}$ for the reference and actual recoveries:
+
+\[
+\begin{aligned}\text{loss \%}&=C_{ram}\\&\quad\times(\eta_{ref}-\eta_{act})\times100\end{aligned}
+\]
+
+\[
+C_{ram}\approx1.35-0.15\,(M-1)
+\]
+
+The second expression is the approximation given by Raymer for supersonic speeds. For subsonic speeds he suggests a value of 1.35 when no data are available. Values supplied by manufacturers typically lie between 1.2 and 1.5 and depend on altitude, Mach number, temperature and throttle setting. Nicolai plots values by engine type [N Fig. 16.1]. For the internal duct alone, Raymer gives a value of 0.96 for a straight duct, 0.94 for an S-duct, and 0.98 or better for the short duct of a subsonic podded nacelle.
+
+\subsubsection*{Worked Example}
+
+Subsonic: an S-duct at 0.94 against a podded duct at 0.98
+
+\[
+1.35\,(0.98-0.94)\times100=5.4\%
+\]
+
+Mach 2: reference 0.925, correction factor
+
+\[
+C_{ram}=1.35-0.15\,(1)=1.20
+\]
+
+A chosen actual recovery of 0.86
+
+\[
+1.20\,(0.925-0.86)\times100=7.8\%
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 6.} Percent thrust loss against actual recovery from [R Eqs. 13.5 to 13.7], with $C_{ram}=1.35$ up to Mach 1. The recovery is a chosen input. Curves stop where actual recovery equals the reference. A negative readout indicates that the recovery of the inlet exceeds that of the reference.\par}
+
+The recovery also depends on the quantity of air demanded by the engine. Raymer reports that in static conditions at maximum thrust the recovery of the F-16 decreases to about 0.86, because the opening is too small and the air has to be drawn in by suction, but exceeds 0.96 at half the maximum mass flow. At Mach 0.6 the difference between full and half flow is only about 2 percent. He permits this effect to be neglected in conceptual studies, but not in performance calculations [R \S{}13.3]. Measured recoveries of several aircraft are plotted in [R Fig. 13.7]; the values were not read from the figure here.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} When the engine data already assume the military schedule, it is incorrect to subtract the whole shortfall from 1.0. The correction is measured from the reference used by the manufacturer, which should be reported together with the data [N \S{}16.2].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Recovery is a measure of the quality of the air supplied to the engine. The quantity supplied is determined by the capture area.
+\end{quote}
+
+\setcounter{section}{8}
+\section{Capture Area}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The \textbf{capture area} is a purely geometrical quantity. It is the cross-sectional area of the front face of the inlet, measured in the flow direction out to the front of the lip. The area of the freestream tube that actually enters is a different quantity, because in subsonic flight the streamlines widen as they approach [R \S{}10.3.4, Fig. 10.16]. The quantity of air taken in is determined by the engine. Any excess offered by the inlet must be spilled, and if the inlet cannot supply the quantity required, the thrust collapses.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+If the capture area is too small, the engine receives insufficient air, particularly at low speed. If it is too large, spillage drag results. In supersonic design there is a less obvious risk. Air which enters the opening is not pushed aside, and a modest oversize of the inlet can therefore give an estimated wave drag that is 20 percent lower than the corrected value. The airplane then fails to meet its performance when the area is fixed by the propulsion group [R \S{}10.3.4].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+For a subsonic inlet Raymer assumes isentropic flow. The Mach number at the engine face is about 0.4 for a turbofan whose inlet is sized for cruise at Mach 0.8 to 0.9. The Mach number at the inlet face is set about halfway between the flight and engine-face values, and this choice determines how much of the deceleration takes place externally [R \S{}10.3.4, Eqs. 10.16, 10.17]. The relation may be derived in a few lines for $\gamma=1.4$, with $\Theta$ the static temperature, $a$ the speed of sound and an asterisk for the sonic station.
+
+Mass flow is the same at area $A$ and at the sonic area $A^*$
+
+\[
+\rho V A=\rho^* V^* A^*
+\]
+
+Solve for the area ratio
+
+\[
+\frac{A}{A^*}=\frac{\rho^*}{\rho}\,\frac{V^*}{V}
+\]
+
+Sonic speed is $a^*$, local speed is $Ma$, and $a$ goes as $\sqrt{\Theta}$
+
+\[
+\frac{V^*}{V}=\frac{a^*}{M a}=\frac1M\sqrt{\frac{\Theta^*}{\Theta}}
+\]
+
+Isentropic density goes as temperature to the power $1/(\gamma-1)=2.5$
+
+\[
+\frac{\rho^*}{\rho}=\left(\frac{\Theta^*}{\Theta}\right)^{2.5}
+\]
+
+Temperature ratio from the energy equation, with the same total temperature $\Theta_t$ at both stations
+
+\[
+\frac{\Theta_t}{\Theta}=1+0.2M^2
+\]
+
+At Mach 1 the same expression gives
+
+\[
+\frac{\Theta_t}{\Theta^*}=1.2
+\]
+
+Divide the second into the first
+
+\[
+\frac{\Theta^*}{\Theta}=\frac{1+0.2M^2}{1.2}
+\]
+
+Substitute both ratios and add the exponents $2.5+0.5=3$ [R Eq. 10.17]
+
+\[
+\frac{A}{A^*}=\frac1M\left(\frac{1+0.2M^2}{1.2}\right)^{3}
+\]
+
+The area between two stations is the quotient, so $A^*$ cancels [R Eq. 10.16]
+
+\[
+\frac{A_{th}}{A_{eng}}=\frac{(A/A^*)_{th}}{(A/A^*)_{eng}}
+\]
+
+\subsubsection*{Worked Example}
+
+The cruise Mach number is 0.8 and the engine-face Mach number is 0.4, so that the Mach number at the inlet face is 0.6 [R \S{}10.3.4].
+
+Engine face, Mach 0.4
+
+\[
+\frac{(1.032/1.2)^3}{0.4}=1.590
+\]
+
+Inlet face, Mach 0.6
+
+\[
+\frac{(1.072/1.2)^3}{0.6}=1.188
+\]
+
+Area ratio, inlet to engine face
+
+\[
+\frac{1.188}{1.590}=0.747
+\]
+
+Diameter ratio
+
+\[
+\sqrt{0.747}=0.864
+\]
+
+Raymer prints the diameter ratio as about 0.88, whereas the square root of his own value of 0.75 is 0.87.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 7.} Stream tube from far upstream to the engine face, with the inlet face at the mean of the two Mach numbers [R \S{}10.3.4, Eqs. 10.16, 10.17]. Diameters are to a common scale; axial lengths are schematic. Loss-free flow, no secondary or bleed air, circular sections.\par}
+
+The same relation is applied to a supersonic pitot inlet downstream of the shock. The subsonic Mach number behind the shock is determined first, followed by the area ratio from the throat to the engine face [R \S{}10.3.4]. Nicolai sizes the subsonic diffuser the same way, aiming at about Mach 0.4 at the compressor [N \S{}15.7, Eq. 15.3].
+
+\subsubsection*{Supersonic Sizing}
+
+The size of a supersonic inlet is determined from the mass flow. The design condition is that of shock-on-cowl, usually chosen at 0.1 to 0.2 Mach above the maximum speed to provide a margin, and at this condition the capture area is equal to the freestream area of the air used. The engine mass flow quoted by the manufacturer is increased by 3 percent to allow for tolerance, after which secondary and bleed air are added [R Eqs. 10.18, 10.19]:
+
+\[
+\begin{aligned}A_c&=\frac{\dot m_e\,(1+\dot m_s/\dot m_e)}{g\,\rho_\infty V_\infty}\\&\quad\times\left(1+\frac{A_B}{A_c}\right)\end{aligned}
+\]
+
+In this expression the mass flows are expressed in lb/s, which explains the presence of $g=32.17$ ft/s\ensuremath{^{2}}. The quantity $A_B/A_c$ is the bleed allowance read from [R Fig. 10.19], rising with Mach number and largest for mixed compression.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.604\linewidth-2\tabcolsep\relax}L{\dimexpr 0.386\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 12.} Secondary airflow as a fraction of engine mass flow [R Table 10.2; N Table 15.1].}\\
+\toprule
+Use & $\dot m_s/\dot m_e$ \\
+\midrule
+\endhead
+Engine nacelle cooling & 0 to 0.04 \\
+Oil cooling & 0 to 0.01 \\
+Ejector nozzle air & 0.04 to 0.20 \\
+Hydraulic system cooling & 0 to 0.01 \\
+Environmental control, if from the inlet & 0.02 to 0.05 \\
+Typical total, fighter [R] & 0.20 \\
+Typical total, transport [R] & 0.03 \\
+\bottomrule
+\end{longtable}
+}
+
+If the mass flow is unknown, it may be estimated according to Raymer as $26\,d_f^2$ lb/s, with the front-face diameter $d_f$ in ft. He also presents a statistical chart of capture area per unit mass flow against design Mach number [R Fig. 10.17]; its values were not read here. A subsonic inlet generally requires no bleed, since the secondary air is obtained through small flush inlets.
+
+The boundary layer inside the inlet is removed by bleed in the throat and at sharp bends. External-compression inlets need less than mixed ones, and two-dimensional inlets usually more than axisymmetric ones [N \S{}15.5, Fig. 15.11].
+
+\subsubsection*{Demand Schedule}
+
+Nicolai presents a worked example of an inlet for a Mach 2.3 fighter with the F100 engine. The demand area is given by [N Eq. 15.2]
+
+\[
+A_{\infty E}=\frac{\dot m_E+\dot m_S}{32.17\,\rho_\infty V_\infty}
+\]
+
+The capture area selected is 6.2 ft\ensuremath{^{2}}, and auxiliary doors are provided for takeoff.
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.098\linewidth-2\tabcolsep\relax}L{\dimexpr 0.235\linewidth-2\tabcolsep\relax}L{\dimexpr 0.171\linewidth-2\tabcolsep\relax}L{\dimexpr 0.296\linewidth-2\tabcolsep\relax}L{\dimexpr 0.190\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 13.} Demand capture area at maximum power [N Table 15.3]; selected $A_c=6.2$ ft\ensuremath{^{2}}.}\\
+\toprule
+Mach & Altitude, 1000 ft & Flow, lb/s & Area, ft\ensuremath{^{2}} & Area / $A_c$ \\
+\midrule
+\endhead
+0.25 & 2 & 205 & 10.9 & 1.76 \\
+0.50 & 4 & 220 & 5.9 & 0.95 \\
+0.75 & 5 & 245 & 4.53 & 0.73 \\
+1.0 & 30 & 130 & 4.56 & 0.74 \\
+1.2 & 30 & 154 & 4.53 & 0.734 \\
+1.4 & 30 & 183 & 4.62 & 0.749 \\
+1.6 & 30 & 217 & 4.76 & 0.77 \\
+1.8 & 30 & 257 & 5.01 & 0.81 \\
+2.0 & 30 & 300 & 5.26 & 0.853 \\
+2.3 & 30 & 388 & 5.92 & 0.96 \\
+\bottomrule
+\end{longtable}
+}
+
+Check the last row. Density at 30,000 ft, about 0.00089 slug/ft\ensuremath{^{3}} from the NASA Glenn atmosphere model; a speed of sound of 995 ft/s is an input chosen here
+
+\[
+V_\infty=2.3\times995=2289\ \text{ft/s}
+\]
+
+Denominator
+
+\[
+32.17\times0.00089\times2289=65.5
+\]
+
+Area
+
+\[
+A_{\infty E}=\frac{388}{65.5}=5.92\ \text{ft}^2
+\]
+
+Ratio to capture area
+
+\[
+\frac{5.92}{6.2}=0.955
+\]
+
+Similar calculations reproduce the other rows closely, with the exception of the first, for which a value near 10.3 ft\ensuremath{^{2}} is obtained against the printed 10.9. In that design the cruise point at Mach 0.9 and 70 percent thrust spills about 27 percent of the supplied air, bypass needs above Mach 1.1 reach only 4 percent at maximum power, the diffuser has an 8 deg included angle, and recovery at Mach 2.3 is 75 percent, which Nicolai sets beside 78 percent for the SR-71 at Mach 3.2 [N \S{}15.7].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Wave drag should not be quoted before the capture area has been agreed. An optimistic assumption for the inlet leads to an optimistic estimate for the airplane.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The capture area is fixed by the most demanding case. Consequently, during much of the flight the inlet offers more air than the engine requires.
+\end{quote}
+
+\setcounter{section}{9}
+\section{Spillage Drag}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The \textbf{capture-area ratio}, or inlet mass flow ratio, is the flow entering the inlet divided by the flow that the capture area would pass far upstream [R Eq. 10.20; N Eqs. 15.1, 16.4]. The numerator counts engine, secondary, bleed and bypass air:
+
+\[
+\frac{A_\infty}{A_c}=\frac{\dot m_e+\dot m_s+\dot m_{bl}+\dot m_{by}}{g\,\rho_\infty V_\infty A_c}
+\]
+
+The ratio may be above, equal to or below one subsonically, but cannot exceed one in supersonic flight [R \S{}10.3.4]. When the ratio is below one, the rejected air has lost momentum in the compression ahead of the inlet. The resulting \textbf{additive} or \textbf{spillage} drag is equal to the sum of the pressure forces along the surface of the diverted stream tube [R \S{}13.4; N \S{}16.6].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 8.} A capture tube (dashed) smaller than the capture area. Idea of [R Figs. 10.16, 13.8] and [N Figs. 16.3, 16.5]. Original schematic.\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Since the inlet is sized for the greatest demand, the ratio is below one during much of the time. When the ratio is equal to one, the inlet drag is negligible [R \S{}13.4]. Uncorrected additive drag can exceed 20 percent of the airplane drag. A penalty of this size is seldom encountered, because designers bypass the air instead [R \S{}13.4; N \S{}16.6]. Torenbeek notes that turbofan nacelles are generally designed so that spillage drag is negligible in cruise [T \S{}4.5.1].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The spilled air accelerates around a rounded lip and thereby lowers the pressure on the forward face of the cowl, which produces a force in the forward direction. Nicolai writes the corrected drag as the theoretical value times a factor read from test data [N Eq. 16.3, Fig. 16.4]:
+
+\[
+C_{DA}=C_{D,Add}\,K_{Add}
+\]
+
+with $K_{Add}$ less than one. The values of the chart are not reproduced here. The magnitude of this recovery differs between the sources, which give up to 80 percent of additive drag at subsonic and transonic speeds for subsonic inlets and up to 50 percent for supersonic inlets [N \S{}16.6]; as much as 30 to 40 percent in the low supersonic regime, and virtual elimination for a subsonic jet with well-rounded lips [R \S{}13.4].
+
+Spillage is divided by Nicolai into two kinds. \emph{Critical} spill is caused by a compression surface which turns the flow past the lip when the flight Mach number is below the design value. \emph{Subcritical} spill is the excess air which backs up and passes around the lip with some loss of recovery [N \S{}\S{}15.4, 16.6]. His theoretical coefficient, referred to $A_c$, is built from [N Eq. 16.6]
+
+\[
+\begin{aligned}K_1&=\frac{P_1}{P_\infty}(1+\gamma M_1^2)-1\\C_{DAdd}&=\frac{P_\infty}{q}\frac{A_1}{A_c}\cos\lambda\;K_1\\&\quad-2\,\frac{A_\infty}{A_c}+C_{PS}\,\frac{A_S}{A_c}\end{aligned}
+\]
+
+with $P$ the static pressure, station 1 the inlet entry, $\lambda$ the local flow angle there, and the last term the mean pressure on the ramp or centerbody of projected area $A_S$ (zero for a pitot inlet). When the inlet axis is at an angle to the freestream, he multiplies the drag by the cosine of that angle.
+
+\subsubsection*{Matching Devices}
+
+\begin{itemize}
+  \item{} \textbf{Bypass doors} in the diffuser admit the excess air and discharge it overboard or into an ejector nozzle. The bypass drag, which arises from the momentum lost by this air and from the pressure on the exit doors, is much less than the spillage drag that it replaces [R \S{}13.4; N \S{}16.5]. Inlet bypass air produces no thrust and should not be confused with the bypass stream of the engine.
+  \item{} \textbf{Hinged cowl lip}: reduces the capture area, and can also increase it for takeoff. It is heavy and complex, and is virtually impossible to apply to an axisymmetric inlet [R \S{}10.3.4].
+  \item{} \textbf{Variable ramp or centerbody}: serves to keep the shock on the lip and to set the throat area [N \S{}15.4].
+  \item{} \textbf{Which to use}: below about Mach 1.1 spillage is less costly than bypass, whereas above this Mach number the two should be traded [N \S{}15.7].
+\end{itemize}
+
+Boundary-layer bleed contributes a momentum drag of its own. The methods for estimating bleed, bypass and additive drag are lengthy, to such an extent that large companies leave them to propulsion specialists [R \S{}13.4]. For preliminary work Raymer presents a rough trend of inlet drag for a typical supersonic airplane at maximum power [R Fig. 13.9], which is to be used with great caution.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Spillage drag should not be evaluated at full throttle only. It increases as the throttle is retarded, and for this reason the usual convention charges the change to the propulsion installation data.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The preceding treatment of quantity and recovery assumes that undisturbed air reaches the lip. Whether this is so depends on the location of the inlet.
+\end{quote}
+
+\setcounter{section}{10}
+\section{Inlet Location}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+For an engine buried in the airframe the inlet can sit on the nose, chin, side, armpit, above the fuselage or wing, or in a wing root or leading edge [R \S{}10.3.3, Fig. 10.14].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The location of the inlet can be almost as important as its geometry. The engine can be stalled if a fuselage vortex or a separated wing wake enters the duct. Raymer cites the F-111, whose inlets were placed under the junction of wing and fuselage, and the A-10, which required a fixed slot on the inboard leading edge [R \S{}10.3.3]. Nicolai lists the sources of distortion and turbulence as nonuniform flow field, ingested low-energy air, shock pressure gradients, shock and boundary-layer interaction, cowl lip separation, duct losses and separation, and secondary duct flows [N \S{}15.5].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.200\linewidth-2\tabcolsep\relax}L{\dimexpr 0.395\linewidth-2\tabcolsep\relax}L{\dimexpr 0.395\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 14.} Buried-engine inlet locations [R \S{}10.3.3].}\\
+\toprule
+Location & Advantage & Problem \\
+\midrule
+\endhead
+Nose & Completely clean air (F-86, MiG-21) & Very long, heavy, lossy duct that fills the fuselage \\
+Chin & Most nose-inlet merits with a shorter duct; forebody turns flow in at high angle of attack (F-16) & Nose gear placement; water, rocks and foreign objects. Twin chin inlets can straddle the nose wheel \\
+Side & Short duct and fairly clean air; common for twins & Forebody corner vortex at high angle of attack; a single engine needs a split duct, prone to pressure instability \\
+Armpit (side, at a high wing) & Often a very short duct & Forebody and wing boundary layers merge in the corner; distortion at angle of attack and sideslip \\
+Over fuselage & Short duct, no nose-wheel conflict (F-107) & Forebody blanks it at high angle of attack; ejection concern \\
+Over wing & Short duct & Like an inverted armpit; suffers at angle of attack \\
+Above aft fuselage, fin root & Rear exhaust reduces fuselage separation and drag (L-1011, B-727) & S-duct needs care; inlet must clear the thick fuselage boundary layer \\
+Wing leading edge or root & No separate cowl, less wetted area & Disturbs the wing and adds weight; root position may ingest fuselage flow \\
+\bottomrule
+\end{longtable}
+}
+
+A podded engine has a larger wetted area than a buried engine. Its inlet, however, receives undisturbed air through a very short duct, and the installation offers less cabin noise and easier maintenance [R \S{}10.3.3; N \S{}15.5]. A wing above the inlet can precompress and straighten the flow, permitting a smaller capture area, as on the F-15 and Concorde; the SR-71 inlets are canted inboard and pointed down to meet the local cruise flow [N \S{}15.7].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+With regard to ground clearance, Raymer asks that the height of an inlet above the runway be at least 80 percent of the inlet height for a low-bypass engine and 50 percent for a high-bypass engine [R \S{}10.3.3]. Nicolai is concerned with the strong ground vortex of inlets mounted close to the ground. He prefers the lip to be more than two inlet diameters above the ground where this is possible, and warns against placing inlets behind the landing gear [N \S{}15.5].
+
+\subsubsection*{Diverters}
+
+Unless the inlet is located within two to four inlet diameters of the nose, the boundary layer of the forebody should be removed just ahead of it [R \S{}10.3.4].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.324\linewidth-2\tabcolsep\relax}L{\dimexpr 0.666\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 15.} Boundary-layer removal ahead of the inlet [R \S{}10.3.4, Figs. 10.21, 10.22].}\\
+\toprule
+Type or item & Rule \\
+\midrule
+\endhead
+Step & Subsonic only. Airfoil-like, faired to the nacelle, about one inlet diameter ahead, depth roughly 2 to 4 percent of forebody length ahead of the inlet \\
+Bypass duct & Separate duct to an aft exit, expanding roughly 30 percent to offset friction \\
+Suction & Holes or slots and an aft exit; no ram assistance, so less effective \\
+Channel with splitter plate & Most common for supersonic airplanes; usually best and lightest; ramps no steeper than about 30 deg \\
+Depth in general & 1 to 3 percent of fuselage length ahead of the inlet, the larger for high-angle-of-attack fighters \\
+\bottomrule
+\end{longtable}
+}
+
+The diverter depth required depends on the boundary-layer thickness, which is difficult to compute for an actual forebody. Nicolai uses the estimate for a turbulent flat plate [N Eqs. 16.19, 16.20]
+
+\[
+\delta=\frac{0.37\,x}{Re_x^{0.2}}
+\]
+
+Raymer, however, cautions that the three-dimensional effects on a forebody tend to give less growth than on a flat plate. Since diverter drag is proportional to frontal area, the fuselage and inlet should be shaped so as to reduce this area. For a rough subsonic estimate Raymer gives form factors with diverter height $d_d$ and length $\ell$ [R Eqs. 12.34, 12.35, Fig. 12.23]:
+
+\[
+\begin{aligned}FF_{double}&=1+d_d/\ell\\ FF_{single}&=1+2d_d/\ell\end{aligned}
+\]
+
+for double and single wedges. A value of $Q=1.0$ should be used, and the drag should be doubled when there are two inlets. Nicolai gives a separate chart method for the supersonic diverter ramp [N Eq. 16.21, Fig. 16.8] and notes that the F-35 has a diverterless inlet [N \S{}15.5].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Little is gained by refining the lip radius and duct length of an inlet which is located in a vortex. The location of the inlet should be changed first.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The capture, deceleration and delivery of the air have now been treated. Before the flow through the nozzle is considered, it is useful to review these results.
+\end{quote}
+
+\setcounter{section}{11}
+\section{Midpoint Review}
+
+At this stage it may be observed that every item treated so far belongs to one of three categories. The first category reduces the output of the engine, and includes recovery, bleed, power extraction and distortion. The second consists of forces on the airframe which exist only because an engine is installed, such as nacelle friction and interference, the induced drag due to a disturbed span loading, and spillage, bypass, bleed and diverter drag. The third category does not consist of forces at all, but of constraints which determine where the engine can be placed, namely ground clearance, ingestion, access, noise, balance.
+
+The second half of this note is concerned in addition with the flow leaving the engine. A jet interacts with the afterbody, a propeller slipstream interacts with the wing and tail, and the failure of an engine affects the whole directional design. The couplings associated with the slipstream and with engine failure increase with the ratio of thrust to dynamic pressure, and they are therefore strongest at takeoff and go-around.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The discussion continues at the rear of the jet engine, where the account of thrust and drag is completed.
+\end{quote}
+
+\setcounter{section}{12}
+\section{Nozzles and Afterbodies}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The nozzle accelerates the engine gas to its exit velocity, which is determined by the exit area. A converging nozzle is suitable for a high subsonic exit velocity, whereas a supersonic exit velocity requires a converging-diverging nozzle. The exit area wanted for supersonic afterburning can be three times that for subsonic part throttle [R \S{}10.3.5]. Nicolai shows the required exit-to-throat area ratio rising to about 2.6 at nozzle pressure ratios of 14, and throat area roughly doubling for full afterburning [N \S{}16.10.1]. \textbf{Boattail drag} is the pressure and friction drag on the narrowing afterbody around the nozzle.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The jet behaves partly as a solid body, which displaces the external flow, and partly as a pump, which entrains it. Both effects alter the pressures on the afterbody, and in subsonic flow their influence extends a considerable distance upstream. According to Nicolai, the computational methods available to him could not predict these effects adequately, and development therefore relies on wind-tunnel tests with simulated jets [N \S{}16.10].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.366\linewidth-2\tabcolsep\relax}L{\dimexpr 0.624\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 16.} Nozzle concepts [R \S{}10.3.5, Fig. 10.23; N \S{}16.10.1].}\\
+\toprule
+Nozzle & Character \\
+\midrule
+\endhead
+Fixed convergent & Almost universal on subsonic commercial engines; exit area chosen for cruise; simple and light, with some loss at low speed \\
+Short convergent, fixed outer surface & Simple and light, but leaves a large base when closed \\
+Convergent iris & Varies area with no annular base in any position; more complex; no divergence at high pressure ratio \\
+Translating plug & Plug motion sets throat area behind a fixed shroud; much cooling air with reheat (used on the Me-262) \\
+Ejector, variable ejector & Secondary air cools the nozzle; variable forms common on supersonic aircraft; the fully variable is near ideal aerodynamically but heavy \\
+Blow-in-door ejector & Tertiary air fills the annular base when closed; sensitive to nonuniform external flow, as with close twin jets \\
+2-D, ramp, single expansion ramp & Used for vectoring and integration; an isentropic ramp adapts poorly and changes pitching moment \\
+\bottomrule
+\end{longtable}
+}
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.251\linewidth-2\tabcolsep\relax}L{\dimexpr 0.223\linewidth-2\tabcolsep\relax}L{\dimexpr 0.293\linewidth-2\tabcolsep\relax}L{\dimexpr 0.223\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 17.} Subsonic incremental nozzle drag, $D/(qA_{fus})$, on maximum fuselage cross-section. Nicolai's values are at Mach 0.8 to 0.9 and nozzle pressure ratio 2.5 to 3.0.}\\
+\toprule
+Raymer Table 13.1 & Increment & Nicolai Table 16.1 & Increment \\
+\midrule
+\endhead
+Convergent & 0.036 to 0.042 & Short convergent & 0.036 to 0.042 \\
+Ejector & 0.025 to 0.035 & Blow-in-door ejector & 0.025 to 0.035 \\
+Translating plug & 0.015 to 0.020 & Plug & 0.015 to 0.020 \\
+Variable ejector & 0.010 to 0.020 & Fully variable ejector & 0.010 to 0.020 \\
+Convergent iris & 0.001 to 0.020 & Iris & 0.010 to 0.020 \\
+2-D nozzle & 0.005 to 0.015 & Ramp & 0.010 \\
+\bottomrule
+\end{longtable}
+}
+
+In an initial analysis Raymer permits the subsonic value to be used at all speeds, although nozzle drag increases in the transonic range and decreases again at supersonic speeds. For a subsonic podded nacelle the nozzle drag is taken by him to be negligible [R \S{}13.4]. As an illustration with chosen inputs, consider a fuselage section of 30 ft\ensuremath{^{2}} at a dynamic pressure of 300 lb/ft\ensuremath{^{2}}. The drag is $0.039\times30\times300=351$ lbf for a convergent nozzle at the middle of its range, and $0.015\times30\times300=135$ lbf for an increment of 0.015.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+For a first layout, the exit area is about 0.5 to 0.7 of the capture area for a subsonic or closed nozzle, and 1.2 to 1.6 of the capture area for maximum afterburning [R \S{}10.3.5]. The closure angle of the aft fuselage should be kept below 15 deg, and the external angles of the closed nozzle below 20 deg [R \S{}10.3.5]. For supersonic freestream, Nicolai prints [N Fig. 16.11], valid from Mach 1.0 up to 3.0:
+
+\[
+\begin{aligned}K_g&=1-\left(\frac{D_g}{D_{max}}\right)^2\\C_{D\beta}&=\frac{1.4\tan\beta}{M^{1.53}}\,K_g\end{aligned}
+\]
+
+referred to maximum cross-section area, with $D_g$ the nozzle exit diameter, $D_{max}$ the maximum diameter and $\beta$ the boattail chord angle. For subsonic speeds the values are given in the form of curves only.
+
+Chosen case: $\beta=15^\circ$, $D_g/D_{max}=0.6$, Mach 1.2. Angle term
+
+\[
+1.4\tan15^\circ=0.3751
+\]
+
+Annular area factor
+
+\[
+1-0.6^2=0.64
+\]
+
+Mach factor
+
+\[
+1.2^{1.53}=1.322
+\]
+
+Coefficient
+
+\[
+\frac{0.3751\times0.64}{1.322}=0.182
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 9.} Supersonic boattail drag coefficient from the relation printed in [N Fig. 16.11]. All inputs are chosen. The drag area readout multiplies the coefficient by a 10 ft\ensuremath{^{2}} maximum section for illustration.\par}
+
+\subsubsection*{Bases and Twin Nozzles}
+
+Blunt bases should be avoided. A base located upstream of the nozzle exit plane is less favourable than one located downstream of it, and twin installations in a fuselage should have a tapered interfairing between the nozzles [N \S{}16.10.3, Figs. 16.12, 16.13]. Adjacent jets interfere with one another, which results in a loss of net thrust. Raymer suggests that the nozzles be separated by about one to two times their maximum exit diameter, with an intermediate fairing which tapers in the manner of the rear of an airfoil. He notes, however, that on account of weight and wetted area many fighters nevertheless have their engines placed side by side [R \S{}10.3.5]. The data presented by Nicolai show an optimum ratio of spacing to exit diameter $s/d_e$ of about 2.5 at high subsonic speed, although other requirements may take precedence [N \S{}16.10.3, Fig. 16.14]. It should be noted that Raymer's wording does not indicate whether his separation is a gap or a distance between centres, so that the two values are not directly comparable.
+
+Cooling must also be provided in this part of the airframe. Engine compartments require air, a shroud and structural depth, and some aft structure is titanium where temperatures are too high for aluminum or most composites [R \S{}10.3.6].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} A nozzle should not be selected on the basis of its drag increment alone. The comparison must also include weight, cooling flow, thrust at high pressure ratio and the interfairing that is required.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} A propeller has no inlet or nozzle of this type. Its wake, however, is much larger than that of a jet, and parts of the airframe are immersed in it.
+\end{quote}
+
+\setcounter{section}{13}
+\section{Propeller Installation}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A \textbf{tractor} propeller is located ahead of the part that it pulls, whereas a \textbf{pusher} propeller is located behind it. Either may sit on the fuselage, wing or a pod, and the two can be combined [R \S{}10.4.2, Fig. 10.25].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The choice between them affects the design of the whole airplane, and Raymer advises that both be tried and the two resulting designs compared. The tractor arrangement has been the standard during most of the history of aviation.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.171\linewidth-2\tabcolsep\relax}L{\dimexpr 0.409\linewidth-2\tabcolsep\relax}L{\dimexpr 0.409\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 18.} Propeller layouts [R \S{}10.4.2].}\\
+\toprule
+Layout & Gain & Cost \\
+\midrule
+\endhead
+Fuselage tractor & Heavy engine forward shortens the forebody, allowing smaller tails; cooling air; undisturbed inflow; crash protection & Airframe is immersed in the propeller wake, with more skin friction \\
+Fuselage pusher & Airframe in undisturbed air; shorter, steeper aft body without separation; quieter cabin; better view; suits a canard & Propeller works in disturbed air; aft center of gravity and larger tails; longer gear; stone damage; turboprop exhaust may strike the blades \\
+Push-pull & No engine-out yawing moment (Skymaster, Defiant, several uncrewed aircraft) & Fuselage in propwash, rear propeller in fuselage wake; noise from both ends \\
+Wing tractor & Span loading cuts wing weight; fuselage out of the wake & Engine-out yaw needs more fin and rudder; long gear \\
+Wing pusher & Used on the Beech Starship and B-36 & Longer forebody; very long gear; propeller half in each of the lower and upper wing wakes, losing efficiency and vibrating \\
+Upper pod or tail pod & Water clearance for seaplanes & High thrust line; nose-down moment with power \\
+\bottomrule
+\end{longtable}
+}
+
+The account given by Torenbeek of the three-surface Piaggio P.180 shows the pusher arrangement to its best advantage. All lifting surfaces lie outside the slipstream, and parasite drag, vibration and cabin noise are low [T \S{}6.4]. A pusher propeller on the fuselage permits a much steeper closure of the aft body. The angles concerned and the penalty with the engine stopped are given in the \href{https://bennygodwinm.github.io/machnotes/articles/drag-configuration-and-placement/}{Configuration} note. With respect to the form factor, Raymer offers what he calls a wild guess: halve the pressure part of the fuselage form factor increment with the pusher turning, and double it with the engine stopped [R \S{}12.5.4].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.463\linewidth-2\tabcolsep\relax}L{\dimexpr 0.527\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 19.} Clearances and limits [R \S{}\S{}10.4.1, 10.4.2; K \S{}10.7.2].}\\
+\toprule
+Item & Value \\
+\midrule
+\endhead
+Pusher ground clearance, all attitudes & At least 9 in \\
+Seaplane water clearance & At least 18 in, preferably one propeller diameter or more \\
+Crew and passengers relative to the disk plane & Outside \ensuremath{\pm}5 deg \\
+Tip to fuselage, and tip to tip (turboprop) & About a quarter of a diameter [K] \\
+Helical tip speed, metal, sea level & Not above 950 ft/s \\
+Helical tip speed, wood & Below 850 ft/s \\
+Where noise matters, at takeoff & About 700 ft/s \\
+Spinner, ideal coverage & To about 25 percent of radius \\
+\bottomrule
+\end{longtable}
+}
+
+The limit on tip speed determines a maximum diameter [R Eqs. 10.21, 10.22]. With $n$ in revolutions per second and $V_h$ the helical tip speed:
+
+Rotational tip speed
+
+\[
+V_{rot}=\pi n D_p
+\]
+
+It is at right angles to the flight speed, so they add as vectors
+
+\[
+V_h^2=(\pi nD_p)^2+V^2
+\]
+
+Subtract $V^2$ and take the root
+
+\[
+\pi nD_p=\sqrt{V_h^2-V^2}
+\]
+
+Solve for diameter
+
+\[
+D_p=\frac{\sqrt{V_h^2-V^2}}{\pi n}
+\]
+
+Chosen case: wood limit 850 ft/s, 2,700 rpm (45 rev/s), 250 ft/s flight speed
+
+\[
+D_p=\frac{\sqrt{850^2-250^2}}{\pi\times45}=5.75\ \text{ft}
+\]
+
+A larger propeller is more efficient, but this is obtained at the expense of weight, mount loads and landing gear length. When the diameter is limited, a larger number of blades is used to absorb the power, in which case each blade operates in the downwash and tip vortex of the preceding one [R \S{}10.4.1].
+
+\subsubsection*{Ducted Fans}
+
+A duct draws in a stream of air larger than the fan disk, develops thrust on its lips and acts as an end plate at the blade tips. A ducted fan therefore gives better performance than a propeller of equal diameter. However, it can rarely be made with that diameter, since the weight of the duct and its drag at high speed would cancel the gain [R \S{}10.4.3]. By way of illustration, Raymer quotes an efficiency of 80 percent for a propeller, which may become 90 percent in a good duct, but only 60 to 70 percent net when the drag of the duct in forward flight is included. At equal diameter the static thrust may be about 30 percent greater. The tip gap must be very small and the inflow undisturbed.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It is misleading to compare a ducted fan with a propeller of equal diameter if the fan is subsequently installed with a smaller diameter.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The effect of the propeller wake on the airframe may be estimated by means of momentum theory.
+\end{quote}
+
+\setcounter{section}{14}
+\section{Slipstream}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The slipstream is the accelerated, swirling stream behind a propeller. In momentum theory the propeller is replaced by a uniformly loaded \textbf{actuator disk} in an inviscid, incompressible flow without swirl. The air reaches the disk at $V+v$ and far downstream moves at $V+2v$ [N \S{}17.3.1, Fig. 17.1].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Surfaces immersed in the slipstream experience an increased dynamic pressure. The consequences are more lift, more friction, greater control power and a trim condition which changes with throttle setting. Nicolai points out that on a multi-engine STOL airplane a large part of the wing can be immersed in this manner, so that lift is obtained independently of the freestream [N \S{}17.2].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The thrust is equal to the mass flow through the disk multiplied by the total change of velocity [N Eqs. 17.3, 17.4]:
+
+Mass flow at the disk
+
+\[
+\dot m=\rho A_p\,(V+v)
+\]
+
+Times the velocity change $2v$
+
+\[
+T=2\rho A_p\,(V+v)\,v
+\]
+
+Divide by $2\rho A_p$ and arrange as a quadratic in $v$
+
+\[
+v^2+Vv-\frac{T}{2\rho A_p}=0
+\]
+
+Take the positive root [N Eq. 17.6]
+
+\[
+v=-\frac V2+\sqrt{\frac{V^2}{4}+\frac{T}{2\rho A_p}}
+\]
+
+The dynamic pressure far downstream can be obtained without solving for $v$.
+
+Far-wake speed
+
+\[
+V_2=V+2v
+\]
+
+Difference of squares
+
+\[
+V_2^2-V^2=4v\,(V+v)
+\]
+
+Replace $4v(V+v)$ using the thrust equation
+
+\[
+V_2^2-V^2=\frac{2T}{\rho A_p}
+\]
+
+Divide by $V^2$
+
+\[
+\frac{V_2^2}{V^2}-1=\frac{2T}{\rho V^2A_p}
+\]
+
+Use $q=\rho V^2/2$; density is unchanged, so dynamic pressure goes as speed squared
+
+\[
+\frac{q_{slip}}{q}=1+\frac{T}{qA_p}
+\]
+
+From the continuity condition it follows that the stream tube contracts, its area in the far wake being $A_p(V+v)/(V+2v)$. Nicolai's Eq. 17.2 gives half the disk area, which is the static case $V=0$.
+
+The thrust loading is written by Roskam with the power in horsepower, the flight speed $U_1$ in ft/s and the propeller diameter in ft [RK6 Eq. 8.41].
+
+Thrust power equals available propulsive power $P_{av}$
+
+\[
+T\,U_1=550\,P_{av}
+\]
+
+Disk area
+
+\[
+A_p=\frac{\pi D_p^2}{4}
+\]
+
+Divide thrust by $qA_p$, substituting both
+
+\[
+\frac{T}{qA_p}=\frac{550\,P_{av}}{U_1}\cdot\frac{4}{q\,\pi D_p^2}
+\]
+
+Collect the constants
+
+\[
+\frac{T}{qA_p}=\frac{2200\,P_{av}}{q\,U_1\,\pi D_p^2}
+\]
+
+It should be noted that $P_{av}$ already includes the propeller efficiency. If the shaft power is substituted for it, the thrust is overestimated.
+
+\subsubsection*{Wing Lift Increment}
+
+Consider a wing of which the area $S_p$ lies in the slipstream, and assume that the same section lift coefficient is maintained there [after RK6 Eq. 8.57].
+
+Lift of the dry and washed parts
+
+\[
+L=qC_L(S-S_p)+q_{slip}C_LS_p
+\]
+
+Subtract the power-off lift $qC_LS$
+
+\[
+\Delta L=C_LS_p\,(q_{slip}-q)
+\]
+
+Divide by $qS$
+
+\[
+\Delta C_L=\frac{S_p}{S}\,C_L\left(\frac{q_{slip}}{q}-1\right)
+\]
+
+Insert the momentum result, summing over propellers
+
+\[
+\Delta C_L=\sum\frac{S_p}{S}\,C_L\,\frac{T}{qA_p}
+\]
+
+Or in Roskam's horsepower form
+
+\[
+\Delta C_L=\sum\frac{S_p}{S}C_L\frac{2200\,P_{av}}{qU_1\pi D_p^2}
+\]
+
+The increment of pitching moment is obtained by applying this lift at the aerodynamic center of the slipstream, both positions being expressed in mean chords as defined in [RK6 Fig. 8.127] [RK6 Eq. 8.103]:
+
+\[
+\Delta C_m=(\bar x_{ac,TS}-\bar x_{ref})\,\Delta C_L
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 10.} Far-wake dynamic pressure ratio against speed at constant power, from [N Eqs. 17.4, 17.6], and the lift increment of the relations above. Sea-level density 0.002377 slug/ft\ensuremath{^{3}}. All inputs are chosen; the immersed fraction is the total over all propellers, each taken to have the power and diameter shown. Ideal fully developed stream.\par}
+
+When a surface is only partly immersed, the thrust term is scaled by the immersed fraction [R \S{}16.3; RK6]. None of the sources consulted here gives quantitative information on the development or decay of the slipstream with distance behind the disk.
+
+\subsubsection*{Drag and Swirl}
+
+According to Torenbeek, the primary drag effects of tractor slipstreams are an increase of parasite drag and the induced drag associated with the downwash behind the propellers. The swirl produces upwash on one side of the axis and downwash on the other, which may in theory reduce the induced drag. In practice, however, the Oswald factor of propeller transports may be reduced by about 4 percent [T \S{}4.5.1].
+
+At transport speeds the effect of swirl is measurable. Tests of a simulated propeller slipstream on a supercritical wing found, for a two-engine arrangement at Mach 0.8 and nominal conditions, ten counts of interference drag, about 3 percent of wing-body drag; raising swirl from the nominal 7 deg to 11 deg made the interference favourable by about the same amount [CR-152138]. The companion conference paper puts the 7 deg penalty, with upwash inboard at a lift coefficient of 0.5, at the equivalent of 0.024 in propeller efficiency [Bencze et al.].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The lift due to the slipstream should not be included in the clean drag polar or in the maximum lift. It is an increment which depends on power and which largely disappears when the throttle is closed.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} A force which varies with throttle setting and whose line of action does not pass through the center of gravity will change the trim of the airplane.
+\end{quote}
+
+\setcounter{section}{15}
+\section{Power Effects}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The pitching moment is affected by the engines in three ways: by the direct moment of the thrust, by a normal force at the location where the inlet or propeller turns the flow, and by the influence of the propwash or jet on the tail, wing and aft fuselage [R \S{}16.3]. When the third effect is subdivided, five paths are obtained.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+These terms alter the trim, and often the stability, when the power is changed, and they are most pronounced at low speed and high power. Roskam notes that when the tail is in the slipstream, an increase of power during a go-around can require a large pilot force, for which tail dihedral is an interim remedy. He also notes that a tail in the slipstream of a high-power twin is exposed to a risk of fatigue [RK2 Ch. 3].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.262\linewidth-2\tabcolsep\relax}L{\dimexpr 0.497\linewidth-2\tabcolsep\relax}L{\dimexpr 0.231\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 20.} Five paths from power to pitching moment.}\\
+\toprule
+Path & Effect & Source \\
+\midrule
+\endhead
+Thrust-line offset & $\Delta C_m=\sum T\,d_T/(qS\bar c)$, with $d_T$ positive for a thrust line below the reference point and $\bar c$ the mean chord & RK6 Eq. 8.102; R Eq. 16.7 \\
+Inlet or propeller normal force & Destabilizing ahead of the center of gravity, stabilizing aft (a pusher advantage) & R Eqs. 16.26 to 16.29 \\
+Tail dynamic pressure & More tail download with power gives a nose-up change & R Eq. 16.31 \\
+Downwash at the tail & A propeller term adds to the wing downwash derivative and reduces tail effectiveness & R Eq. 16.30 \\
+Slipstream lift on the wing & The lift increment acting at the slipstream aerodynamic center & RK6 Eq. 8.103 \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+\subsubsection*{Normal Force}
+
+When an inlet turns the flow through a small angle $\alpha_p$, it must exert a force on the air [R \S{}16.3, Eqs. 16.26 to 16.28].
+
+Mass flow times change of vertical velocity
+
+\[
+F_p=\dot m\,V\tan\alpha_p
+\]
+
+Small angle
+
+\[
+F_p\approx\dot m\,V\alpha_p
+\]
+
+Mass flow with capture-area ratio of one, if engine data are missing
+
+\[
+\dot m\approx\rho V A_{inlet}
+\]
+
+Insert and use $q=\rho V^2/2$
+
+\[
+F_p\approx2qA_{inlet}\,\alpha_p
+\]
+
+Differentiate with respect to airplane angle of attack, mass flow and speed fixed
+
+\[
+\frac{\partial F_p}{\partial\alpha}=\dot m\,V\,\frac{\partial\alpha_p}{\partial\alpha}
+\]
+
+Ahead of the wing $\partial\alpha_p/\partial\alpha=1+\partial\varepsilon_u/\partial\alpha$, with upwash angle $\varepsilon_u$; behind it, $1-\partial\varepsilon/\partial\alpha$ with downwash angle $\varepsilon$ [R Eqs. 16.22, 16.23]. In the case of an inlet under the wing, the flow has already been turned by the wing, and the force is approximately zero. Since a propeller does not turn the flow completely, Raymer uses an empirical expression involving the number of blades $N_B$, the normal-force slope of a blade and a thrust factor $f(T)$ which is read from charts [R Eq. 16.29, Figs. 16.15, 16.16]:
+
+\[
+F_{p\alpha}=q\,N_B A_p\,C_{N\alpha,bl}\,f(T)
+\]
+
+Here $C_{N\alpha,bl}$ is the normal-force slope of one blade. The constants in the downwash term of [R Eq. 16.30] are likewise obtained from a chart, and for this reason neither expression is evaluated here.
+
+\subsubsection*{Tail Dynamic Pressure}
+
+The tail-to-freestream dynamic pressure ratio $\eta_h$ is about 0.9 without thrust. For a tail which is located largely in the propwash, the ratio is [R Eq. 16.31]:
+
+\[
+\eta_h=\eta_{h,0}\left(1+\frac{T}{qA_p}\right)
+\]
+
+With the default case of Figure 10, $T/(qA_p)=0.99$, a fully immersed tail goes from 0.90 to $0.90\times1.99=1.79$. Roskam writes the corresponding idea for partial immersion as [RK6 Eq. 8.41]
+
+\[
+\begin{aligned}\eta_h&=1+\frac{S_{h,slip}}{S_h}\\&\quad\times\frac{2200\,P_{av}}{qU_1\pi D_p^2}\end{aligned}
+\]
+
+The same term can be used to estimate the dynamic pressure at the wing and hence the effect on the pitching moment of the flaps. On single-engine airplanes it is common practice to tilt the propeller axis downward by several degrees in order to offset the effect of power on trim [R \S{}16.3].
+
+\subsubsection*{Speed Stability}
+
+The thrust of a propeller decreases as the speed increases. Consequently, if the thrust axis lies well above the center of gravity, an increase of speed produces a nose-up moment which tends to reduce the speed. The apparent static margin thereby increases by roughly 0.25 percent for each 1 percent of mean chord of height, and a low thrust axis has the opposite effect. It should be noted that this effect operates only after the speed has changed, and that it cannot be used to justify a reduction of the power-off static margin. The thrust of a jet engine varies little with speed, so that the height of the engine has little effect of this kind [R \S{}16.3].
+
+\subsubsection*{Yaw and Roll}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.216\linewidth-2\tabcolsep\relax}L{\dimexpr 0.444\linewidth-2\tabcolsep\relax}L{\dimexpr 0.330\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 21.} Propeller effects out of the pitch plane [R \S{}16.4; K \S{}10.7.2; L Ch. 18].}\\
+\toprule
+Effect & Mechanism & Stated remedy \\
+\midrule
+\endhead
+Slipstream swirl on the fin & With the usual rotation (clockwise from behind) a fin above the fuselage yaws the nose slightly left [R] & Yawed thrust axis of 1 to 2 deg, or an inclined fin [K] \\
+P-effect & Disk at an angle, as in slow climb: the descending blade has more angle of attack and speed, the thrust centre shifts toward it, nose yaws left; hard to predict & Fin incidence of 1 to 2 deg, or axis angled right [R] \\
+Torque & Reaction rolls the airplane against propeller rotation, worst in steep, slow, high-rpm climb & Opposite aileron [L] \\
+Gyroscopic precession & The propeller resists a change of its plane, coupling pitch and yaw & Allowed for in the 1 to 2 deg of axis inclination [K] \\
+Uneven propwash on the wing & In sideslip one wing gets more wash: destabilizing roll, worst with the propeller far ahead on a single & Allow for it in the dihedral effect [R] \\
+\bottomrule
+\end{longtable}
+}
+
+A fin located in the propwash or near a jet also experiences changes of dynamic pressure and sideslip angle. With one engine inoperative, the rolling moment due to the asymmetric wash is usually small compared with the yawing moment, and the rolling moment induced by a jet is negligible unless the exhaust impinges on the flaps, as on the YC-15 [R \S{}16.4].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} It should not be assumed that a tail which can trim the airplane with power off will also be adequate with power on. Takeoff and go-around thrust should be checked with the flaps down.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The largest asymmetry occurs when one of two engines stops.
+\end{quote}
+
+\setcounter{section}{16}
+\section{Engine-Out}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+When one engine has failed, the operating engine produces a yawing moment toward the inoperative one, and the drag of the failed engine adds to this moment. The balancing moment must be supplied by the fin with the rudder deflected [R \S{}16.4].
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+This case can determine the size of the fin and rudder of a twin with wing-mounted engines. The condition specified by Raymer is zero sideslip at the takeoff speed of 1.1 times the stall speed, with the center of gravity at its most aft position. The rudder deflection should preferably not exceed 20 deg, so that some deflection remains available for control. Certification also requires a minimum climb gradient with the critical engine inoperative, where drag from the dead engine and the rudder counts [K \S{}\S{}9.14.4, 10.7.1]. For the climb case the thrust-to-weight ratio is reduced to account for the lost engine, and the drag of the stopped or windmilling engine is added. Raymer does allow that this drag can probably be ignored in a first rough estimate [R Ch. 5].
+
+\placeholder{Diagram (Penrose source: diagrams/engineout.trio.json)}
+
+\begin{enumerate}
+  \item{} Engine fails
+  \item{} Yaw moment
+  \item{} Fin force
+  \item{} Rudder enough?
+  \item{} Resize, move
+\end{enumerate}
+
+After a change, evaluate the fin force again.
+
+{\small\color{muted}\figlabel{Figure 11.} The engine-out check, represented as an iterative loop [R \S{}16.4]. Original diagram.\par}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The static yaw balance for a twin is [R Eq. 16.35]
+
+\[
+\begin{aligned}N&=N_{wing}+N_{w\delta_a}\delta_a+N_{fus}\\&\quad+F_v(x_{acv}-x_{cg})\\&\quad-TY_p-DY_p\\&\quad-F_p(x_{cg}-x_p)\end{aligned}
+\]
+
+with $F_v$ the fin side force, $D$ the failed engine's drag and $F_p$ the normal force at the inlet or disk.
+
+Zero sideslip and neutral ailerons remove the wing, aileron and fuselage terms; neglect $F_p$
+
+\[
+\begin{aligned}N&=F_v(x_{acv}-x_{cg})\\&\quad-TY_p-DY_p\end{aligned}
+\]
+
+Trim needs zero net moment; write the fin arm $l_v=x_{acv}-x_{cg}$
+
+\[
+0=F_vl_v-(T+D)\,Y_p
+\]
+
+Solve for the fin force
+
+\[
+F_v=\frac{(T+D)\,Y_p}{l_v}
+\]
+
+Write dead-engine drag as drag area $f$ times $q$, and the largest fin force as $qS_vC_{F}$
+
+\[
+qS_vC_{F}\,l_v=(T+qf)\,Y_p
+\]
+
+Collect the terms in $q$
+
+\[
+q\,(S_vC_{F}l_v-fY_p)=TY_p
+\]
+
+The lowest dynamic pressure at which the fin can hold the balance
+
+\[
+q_{min}=\frac{TY_p}{S_vC_{F}l_v-fY_p}
+\]
+
+It should be noted that this result is a speed for static balance with a chosen fin capability. It is not a certified minimum control speed, which also depends on bank angle, dynamic effects and regulations that are not covered here.
+
+\subsubsection*{Dead-Engine Drag}
+
+In the absence of data from the manufacturer, the following rough subsonic values given by Raymer may be used [R \S{}12.5, Eqs. 12.39, 12.40]:
+
+{\small
+\begin{longtable}{L{\dimexpr 0.526\linewidth-2\tabcolsep\relax}L{\dimexpr 0.464\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 22.} Stopped and windmilling drag estimates [R \S{}12.5].}\\
+\toprule
+Case & Drag area $D/q$ \\
+\midrule
+\endhead
+Feathered propeller & $0.1\,\sigma A_p$ \\
+Stopped, unfeathered fixed-pitch propeller & $0.8\,\sigma A_p$ \\
+Windmilling turbojet & $0.3\times$ engine front-face area \\
+\bottomrule
+\end{longtable}
+}
+
+Solidity $\sigma$ is blade area over disk area. With $N_B$ blades of radius $r$, mean chord $c$ and blade aspect ratio $A_b=r/c$
+
+\[
+\sigma=\frac{N_Brc}{\pi r^2}=\frac{N_B}{\pi A_b}
+\]
+
+For a typical blade aspect ratio of 8
+
+\[
+\sigma\approx0.04\,N_B
+\]
+
+A chosen 6.5 ft two-blade propeller, feathered
+
+\[
+0.1\times0.08\times33.2=0.27\ \text{ft}^2
+\]
+
+The same propeller stopped and unfeathered
+
+\[
+0.8\times0.08\times33.2=2.12\ \text{ft}^2
+\]
+
+An older NACA test shows that the condition of the rotor is also significant for a jet engine: at a simulated Mach 0.8 an axial turbojet with its rotor locked had 210 lb of corrected internal drag, only 46 percent of the windmilling value [RM E51K15]. Increments for the complete airplane with one engine inoperative, including the effect of the rudder, are given by Kundu [K Table 9.7].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.673\linewidth-2\tabcolsep\relax}L{\dimexpr 0.317\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 23.} One-engine-inoperative drag increment, engine out plus rudder [K Table 9.7].}\\
+\toprule
+Installation & $\Delta C_D$ \\
+\midrule
+\endhead
+Fuselage-mounted engines & 0.0035 \\
+Wing-mounted twin & 0.0045 \\
+Wing-mounted four-engine, outboard failure & 0.0050 \\
+\bottomrule
+\end{longtable}
+}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 12.} Yaw balance of [R Eq. 16.35] reduced as above, with windmilling jet drag from [R Eq. 12.40], sea-level density, and fin dynamic pressure equal to freestream. Thrust is held constant with speed. Every input, including the fin capability, is chosen. The plan view is a schematic with the two arms to a common scale. The force chart is clipped where the available force greatly exceeds the required force.\par}
+
+\subsubsection*{Other Checks and Remedies}
+
+Raymer considers in addition a landing in a crosswind equal to 20 percent of the takeoff speed, again with a rudder deflection of no more than 20 deg, and quotes the equivalent sideslip angle as 11.5 deg [R \S{}16.4].
+
+Take takeoff speed as the speed relative to the air and the crosswind as its side component
+
+\[
+\sin\beta_{ss}=\frac{0.2\,V_{TO}}{V_{TO}}=0.2
+\]
+
+Sideslip angle
+
+\[
+\beta_{ss}=11.5^\circ
+\]
+
+If the fin is not adequate, several remedies are available. The fin may be enlarged, at a cost in weight and drag; the chord or span of the rudder may be increased; a double-hinged rudder may be used, as on the DC-10; an all-moving fin may be adopted; or the engines may be moved inboard, which increases the structural weight of the wing [R \S{}16.4]. On short-coupled airplanes with widely spaced engines, the aileron power should also be checked, together with the adverse yaw produced by the ailerons. In the push-pull layout the yawing moment is eliminated altogether.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The drag of the failed engine must not be omitted when the thrust moment is balanced. This drag acts on the same arm and in the same sense, and the drag of an unfeathered propeller is several times that of a feathered one.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The same consideration governs the choice between powered-lift schemes, in which the engine provides lift as well as thrust.
+\end{quote}
+
+\setcounter{section}{17}
+\section{Powered Lift}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+In powered lift the exhaust or slipstream is used to produce lift on the wing. The strength of the blowing is measured by [N \S{}9.6, Eqs. 9.12, 9.13]
+
+\[
+C_j=\frac{T}{qS},\qquad C_\mu=\frac{\dot m\,V_e}{qS}
+\]
+
+with $\dot m$ in slug/s and $V_e$ the jet exit velocity. The sizing logic, the 1,000 ft field case and the maximum-lift limits are worked in the \href{https://bennygodwinm.github.io/machnotes/articles/high-lift/}{High Lift} note. The present discussion is concerned with the installation.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Nicolai argues that a mechanical maximum lift coefficient of 4.0 would permit a wing loading of only about 20 lb/ft\ensuremath{^{2}} for a 1,000 ft field, whereas the Breguet 941 landed within that distance at about 45 lb/ft\ensuremath{^{2}} [N \S{}9.6]. When the engine forms part of the high-lift system, its position is governed by the wing, and its failure causes a loss of lift as well as of thrust on one side.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.292\linewidth-2\tabcolsep\relax}L{\dimexpr 0.698\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 24.} Powered-lift concepts seen as installations [N \S{}9.6, Fig. 9.28].}\\
+\toprule
+Concept & Installation consequence \\
+\midrule
+\endhead
+Externally blown flap & Light and simple, no internal ducting; flaps see severe temperature and load; engine-out is a major design problem (YC-15, and later the C-17) \\
+Upper surface blowing & Over-wing exhaust turned by the Coanda effect (YC-14) \\
+Internally blown flap & Exhaust ducted through the wing; cross-over ducts solve engine-out but are heavy and complex \\
+Jet flap & Sheet jet from the trailing edge; no flap drag, which helps manoeuvre but not landing \\
+Augmentor wing & Ducted air entrains more in a diffuser between flaps, augmenting primary thrust by as much as a factor of two \\
+\bottomrule
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.423\linewidth-2\tabcolsep\relax}L{\dimexpr 0.306\linewidth-2\tabcolsep\relax}L{\dimexpr 0.260\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 25.} The two medium STOL transport prototypes [N Fig. 9.29].}\\
+\toprule
+Quantity & YC-14 (upper surface) & YC-15 (external) \\
+\midrule
+\endhead
+Takeoff gross weight, lb & 160,000 & 150,000 \\
+Wing loading, lb/ft\ensuremath{^{2}} & 91 & 86 \\
+Aspect ratio & 9.44 & 7.0 \\
+Takeoff thrust-to-weight & 0.63 & 0.42 \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The concepts should be compared in the engine-out condition as well as with all engines operating. Nicolai plots low-speed drag polars for several concepts [N Fig. 9.30]; no lift values are transcribed from that chart here. For vertical lift his rule is that a downward force of about 1.2 times the weight is required. The excess covers control about three axes and the suction under the airframe near the ground, and provision is also made for fore-and-aft translation in hover [N \S{}9.7].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} The choice between external and internal blowing should not be based on lift coefficient alone. The penalty in the engine-out condition accounts for a large part of the difference between them.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Small and unusual installations, at the opposite end of the scale, are subject to rules of their own.
+\end{quote}
+
+\setcounter{section}{18}
+\section{Special Installations}
+
+\setcounter{subsection}{0}
+\subsection{Model Scale}
+
+On radio-controlled models the speed of the propeller is high in comparison with that of the airplane. The example given by Lennon is a 12 in propeller turning at 10,000 rpm, with a tip speed near 360 mph, on a model flying at 47 mph [L Ch. 18].
+
+Rotational tip speed
+
+\[
+\pi\times\frac{10{,}000}{60}\times1.0=524\ \text{ft/s}
+\]
+
+In miles per hour
+
+\[
+524\times\frac{3600}{5280}=357\ \text{mph}
+\]
+
+He lists five effects which must be dealt with, namely slipstream, asymmetric blade loading, pitching moment, torque and gyroscopic precession [L Ch. 18]. A T-tail places the elevator outside the slipstream and the fuselage boundary layer [L Ch. 7]. None of the sources consulted here gives quantitative information on slipstream effects at the low Reynolds numbers of small propellers. A sensible procedure at this scale is therefore to adjust the thrust-line angles on the airframe itself.
+
+\setcounter{subsection}{1}
+\subsection{Research Aircraft Case}
+
+The F/A-18 High Alpha Research Vehicle is an example of a buried twin-engine installation. Some of the data that a student would require are available for it, while others are missing [TM-4772].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.394\linewidth-2\tabcolsep\relax}L{\dimexpr 0.596\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 26.} Propulsion-related data for the research aircraft [TM-4772, Table 1 and text; fins and extension from TM-101724].}\\
+\toprule
+Item & Value \\
+\midrule
+\endhead
+Engines & Two modified F404-GE-400, rated about 16,000 lbf sea-level static each \\
+Weight, phase one & 31,980 lb \\
+Weight, phases two and three & 36,099 lb \\
+Reference area & 400 ft\ensuremath{^{2}} \\
+Wing loading, phases two and three & $36{,}099/400=90.2$ lb/ft\ensuremath{^{2}} \\
+Static thrust-to-weight, phases two and three & $32{,}000/36{,}099=0.89$ \\
+Fins and leading-edge extension & Twin fins canted 20 deg; extension from the wing root to just forward of the windscreen \\
+Thrust-vectoring vanes & Three per engine; about 15 deg more trim angle of attack, to a maximum of 70 deg; removed a transient wing rock between 38 and 45 deg \\
+Engine stall behaviour & No unintentional stalls in envelope expansion; pop-stalls were recorded in deliberate high-yaw-rate spins \\
+Not obtained here & Inlet capture area, engine mass flow, inlet recovery, nozzle geometry \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Formulas for the full-scale actuator disk should not be applied to a model or a small drone as though they had been calibrated at that scale.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} This completes the survey of installations. The principal results are collected in the summary.
+\end{quote}
+
+\setcounter{section}{19}
+\section{Summary}
+
+\begin{itemize}
+  \item{} It should be agreed, before any calculation is made, which drag items are carried in the polar and which in the thrust. The installed specific fuel consumption is the engine fuel flow divided by the net force.
+  \item{} The nacelle should be sized from the engine envelope. As a starting position the inlet should be placed two diameters ahead and one below, after which the ground clearance should be checked.
+  \item{} Wing nacelles can cause induced drag through their effect on the span loading, in addition to parasite drag. A large part of this penalty can be recovered by shaping.
+  \item{} The inlet should be selected according to the design Mach number. At supersonic speed, each additional shock increases both the recovery and the complexity.
+  \item{} At subsonic speed a loss of one point of recovery costs about 1.35 points of thrust.
+  \item{} The capture area is determined by the most demanding case, and the remaining conditions are accommodated by spillage and bypass.
+  \item{} Aft closure and nozzle angles should be kept moderate, and bases small.
+  \item{} The ideal slipstream dynamic pressure ratio is $1+T/(qA_p)$, and it affects wing lift, tail effectiveness and trim.
+  \item{} The engine-out balance is expressed by $F_vl_v=(T+D)\,Y_p$.
+  \item{} Powered-lift concepts should be selected with due regard to the engine-failure case.
+\end{itemize}
+
+\setcounter{subsection}{0}
+\subsection{Open Items}
+
+\begin{itemize}
+  \item{} Whether the two-diameter and one-diameter placement distances run to the lip or the inlet centre.
+  \item{} The nacelle drag increment and nacelle geometry of the Common Research Model were not taken from its data files.
+  \item{} Quantities available from charts only: capture-area and bleed sizing [R Figs. 10.17, 10.19], additive-drag correction [N Fig. 16.4], propeller normal-force and downwash constants [R Figs. 16.15 to 16.17], subsonic boattail curves [N Fig. 16.11].
+  \item{} Slipstream development with distance, and slipstream effects at low Reynolds number.
+  \item{} Powered-lift coefficients, given as polar charts only.
+  \item{} The statements cited to Roskam Parts II and VI and to Lennon were not re-checked against page text.
+  \item{} Inlet and nozzle data for the research aircraft of chapter 19.
+  \item{} Distributed and boundary-layer-ingesting propulsion are not covered by the sources used.
+\end{itemize}
+
+\setcounter{section}{20}
+\section{Source Conflicts}
+
+The points listed below are those at which printed values differ, either from one another or from the results of the arithmetic.
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.157\linewidth-2\tabcolsep\relax}L{\dimexpr 0.289\linewidth-2\tabcolsep\relax}L{\dimexpr 0.310\linewidth-2\tabcolsep\relax}L{\dimexpr 0.233\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 27.} Disagreements and apparent misprints.}\\
+\toprule
+Topic & One says & Another says & How to treat it \\
+\midrule
+\endhead
+Wing nacelle incidence & Raymer: nose down 2 to 4 deg & Kundu: aft end slightly inclined 1 to 1.5 deg downward, and elsewhere no quick answer for incidence & Opposite in sense on their face. Set from the local flow \\
+Pitot inlet limit & Raymer: rarely prolonged above Mach 1.4 & Nicolai: still a candidate at Mach 1.6, at about 0.9 recovery & A trade, not a boundary \\
+Inlet height above ground & Raymer: 80 or 50 percent of inlet height & Nicolai: preferably over two inlet diameters & Different strictness; state which is used \\
+Lip suction & Raymer: 30 to 40 percent in low supersonic; nearly all for rounded subsonic lips & Nicolai: up to 80 percent for subsonic and 50 percent for supersonic inlets & Different speeds and lips; use data for the lip \\
+Iris nozzle drag & Raymer Table 13.1: 0.001 to 0.020 & Nicolai Table 16.1: 0.01 to 0.02 & 0.001 is possibly a misprint; not proven \\
+Twin nozzle spacing & Raymer: separated by 1 to 2 exit diameters & Nicolai: optimum $s/d_e$ about 2.5 & Definitions may differ \\
+Mach 2 wedge example & Raymer: 1.66 behind the shock & Relations give 1.64 & Overall recovery about 86 to 87 percent either way \\
+Subsonic inlet diameter ratio & Raymer: about 0.88 & $\sqrt{0.747}=0.864$ & Use 0.86 \\
+MIL-E-5008B constant & Nicolai Fig. 16.2 prints 0.75 & Raymer and NASA Glenn: 0.075 & Use 0.075 \\
+Units of mass flow & Nicolai Eq. 16.4 text: slug/s, yet divides by 32.17 & Nicolai Eq. 15.2: lb/s with 32.17 & With 32.17, use lb/s \\
+Slipstream contraction & Nicolai Eq. 17.2: far area half the disk & Continuity at flight speed: $(V+v)/(V+2v)$ & Half holds only statically \\
+Nacelle diameter example & Kundu \S{}6.7.1: 5.52 ft & 1.074 m is 3.52 ft & Use 3.52 ft \\
+Demand area, Mach 0.25 & Nicolai Table 15.3: 10.9 ft\ensuremath{^{2}} & Recomputed about 10.3 ft\ensuremath{^{2}} & Other rows agree closely \\
+\bottomrule
+\end{longtable}
+}
+
+Related notes in this series: \href{https://bennygodwinm.github.io/machnotes/articles/requirements/}{Requirements} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/analysis-theory/}{Analysis Theory} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/airfoils/}{Airfoils} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-lift/}{High Lift} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/tips-and-laminar-flow/}{Tips and Laminar Flow} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/empennage-and-controls/}{Empennage and Controls} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/aeroelasticity/}{Aeroelasticity} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-speed-design/}{High-Speed Design} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/vehicle-classes-and-airships/}{Vehicle Classes and Airships} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/geometry-and-optimization/}{Geometry and Optimization} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/test-and-certification/}{Test and Certification}
+
+\section*{Sources}
+
+\begin{enumerate}
+  \item{} [R] Raymer, D. P., \emph{Aircraft Design: A Conceptual Approach}, 6th ed., AIAA. Ch. 10 (engine sizing, inlets, nozzles, propellers); \S{}\S{}12.5, 12.7; Ch. 13; \S{}\S{}16.3, 16.4; Ch. 5.
+  \item{} [N] Nicolai, L. M. and Carichner, G. E., \emph{Fundamentals of Aircraft and Airship Design}, Vol. 1, AIAA. \S{}\S{}9.6, 9.7; Ch. 15; Ch. 16; \S{}\S{}17.2, 17.3.
+  \item{} [K] Kundu, A. K., \emph{Aircraft Design}, Cambridge University Press. \S{}\S{}6.3, 6.7, 9.8, 9.14, 9.15, 10.7.
+  \item{} [T] Torenbeek, E., \emph{Advanced Aircraft Design}, Wiley, 2013. \S{}\S{}4.1, 4.3, 4.5, 6.4; Eq. 4.12; Fig. 4.4.
+  \item{} [RK] Roskam, J., \emph{Airplane Design}, Part II Ch. 3; Part VI \S{}\S{}8.1, 8.2, Eqs. 8.41, 8.57, 8.102, 8.103.
+  \item{} [L] Lennon, A., \emph{Basics of R/C Model Aircraft Design}. Chs. 7, 18.
+  \item{} [TR-1135] Ames Research Staff, NACA Report 1135, \emph{Equations, tables, and charts for compressible flow}, 1953.
+  \item{} NASA Glenn Research Center: \href{https://www.grc.nasa.gov/www/k-12/airplane/inleth.html}{inlet pressure recovery}, \href{https://www.grc.nasa.gov/www/k-12/airplane/oblique.html}{oblique shocks}, \href{https://www.grc.nasa.gov/www/k-12/airplane/normal.html}{normal shocks}, \href{https://www.grc.nasa.gov/www/k-12/airplane/atmos.html}{atmosphere model}.
+  \item{} Rivers, M. B. and Dittberner, A., AIAA 2011-1126. \href{https://ntrs.nasa.gov/citations/20110003168}{Experimental investigations of the NASA Common Research Model}.
+  \item{} [TP-2497] Henderson, W. P. and Abeyounis, W. K. \href{https://ntrs.nasa.gov/citations/19860006723}{High-wing transport with an over-the-wing nacelle-pylon arrangement}, NASA Technical Paper 2497.
+  \item{} Blaesser, N. J., Schetz, J. A. and Kapania, R. K. \href{https://ntrs.nasa.gov/api/citations/20200002417/downloads/20200002417.pdf}{Interference drag associated with engine locations for multidisciplinary design optimization}.
+  \item{} [CR-152138] Welge, H. R. and Crowder, J. P., 1978. \href{https://ntrs.nasa.gov/citations/19790016853}{Simulated propeller slipstream effects on a supercritical wing}.
+  \item{} Bencze, D. P., Smith, R. C., Welge, H. R. and Crowder, J. P. \href{https://ntrs.nasa.gov/citations/19790041868}{Propeller slipstream wing interactions at Mach 0.8}.
+  \item{} [RM E51K15] Vincent, K. R., Huntley, S. C. and Wilsted, H. D., 1952. \href{https://ntrs.nasa.gov/citations/19930087213}{Locked-rotor and windmilling drag of an axial-flow turbojet}.
+  \item{} [TM-4772] Bowers, A. H. et al., 1996. \href{https://ntrs.nasa.gov/citations/19970003009}{An overview of the NASA F-18 High Alpha Research Vehicle}.
+  \item{} [TM-101724] Fisher, D. F. et al., NASA TM-101724, forebody flow on the F-18 research aircraft.
+\end{enumerate}
+
+\end{document}

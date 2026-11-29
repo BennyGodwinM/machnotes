@@ -1,0 +1,1540 @@
+% !TeX program = xelatex
+% Source for the MachNotes article "airfoils".
+% Generated from index.html: text and equations are carried over verbatim.
+% Brand: light mode. Compile with XeLaTeX (Overleaf: Menu > Compiler > XeLaTeX).
+% Wordmark font: fonts/InstrumentSans-Bold.ttf in the repo (in Overleaf, upload it beside this file).
+\documentclass[11pt,fleqn]{article}
+\usepackage[letterpaper,margin=1.2in,bottom=1.1in]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,xcolor}
+\usepackage{array,booktabs,longtable,caption,colortbl}
+\usepackage[normalem]{ulem}
+\usepackage{url,titlesec,fancyhdr,enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0C0E}
+\definecolor{muted}{HTML}{5B6068}
+\definecolor{hair}{HTML}{E3E5E9}
+\definecolor{accent}{HTML}{1F5FD0}
+\definecolor{amber}{HTML}{A85F00}
+
+\setmainfont{IBMPlexSans}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic]
+\newfontfamily\seriffont{IBMPlexSerif-Medium.otf}
+\setmonofont{IBMPlexMono-Regular.otf}[Scale=0.92]
+\IfFileExists{InstrumentSans-Bold.ttf}
+  {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[LetterSpace=-2.5]}
+  {\IfFileExists{../../fonts/InstrumentSans-Bold.ttf}
+    {\newfontfamily\wordmarkfont{InstrumentSans-Bold.ttf}[Path=../../fonts/,LetterSpace=-2.5]}
+    {\newfontfamily\wordmarkfont{IBMPlexSans-Bold.otf}[LetterSpace=-2.5]}}
+% Math in IBM Plex Sans; Latin Modern Math supplies only the operators Plex lacks.
+\setmathfont{latinmodern-math.otf}
+\setmathfont{IBMPlexSans-Italic.otf}[range={it/{Latin,latin,Greek,greek}}]
+\setmathfont{IBMPlexSans-Regular.otf}[range={up/{Latin,latin,Greek,greek,num}}]
+\setmathfont{latinmodern-math.otf}[range={"03D1,"1D717}] % vartheta, absent from Plex
+\setmathfont{IBMPlexSans-Regular.otf}[range={"002B,"003D,"00D7,"2212,"00B1,"2248,"2264,"2265}]
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}%
+  \setlength{\belowdisplayskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\AtBeginDocument{\renewcommand{\phi}{\varphi}\renewcommand{\epsilon}{\varepsilon}%
+  \renewcommand{\boldsymbol}[1]{\symbf{#1}}}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
+\providecommand{\checkmark}{\ensuremath{\surd}}
+
+\color{ink}
+\linespread{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt}
+\setlength{\mathindent}{1.5em}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\newcommand{\labeltag}[1]{{\addfontfeatures{LetterSpace=8}\ttfamily\scriptsize\color{accent}\MakeUppercase{#1}}}
+\titleformat{\section}[display]{\seriffont\fontsize{16}{20}\selectfont\raggedright}
+  {{\ttfamily\scriptsize\color{accent}SECTION \thesection}}{2pt}{}
+  [\vspace{3pt}{\color{hair}\titlerule[0.5pt]}]
+\titleformat{\subsection}{\bfseries\normalsize\raggedright}{\color{accent}\ttfamily\small\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\small\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{22pt plus 4pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{{\color{hair}\hrule height 0.5pt}\vskip 6pt}
+\fancyfoot[L]{{\wordmarkfont\small Benny}\quad{\ttfamily\scriptsize\color{muted}2026-11-28}}
+\fancyfoot[R]{\ttfamily\scriptsize\color{muted}\thepage}
+\fancypagestyle{plain}{}
+
+\captionsetup{font={small,color=muted},justification=raggedright,singlelinecheck=false}
+\arrayrulecolor{hair}
+\setlength{\heavyrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% operation caption above an equation step
+\newcommand{\step}[1]{\par\addvspace{4pt}{\small\color{muted}#1\par}\nopagebreak\vspace{-8pt}}
+\newcommand{\figlabel}[1]{{\ttfamily\small\color{accent}#1}}
+\newcommand{\placeholder}[1]{\par\addvspace{8pt}{\color{hair}\hrule height 0.5pt}\vspace{6pt}%
+  {\small\color{muted}#1\par}\vspace{6pt}{\color{hair}\hrule height 0.5pt}\addvspace{8pt}}
+
+\hypersetup{pdftitle={Airfoils},pdfauthor={Benny Godwin M}}
+\begin{document}
+
+{\ttfamily\scriptsize\color{accent}MACHNOTES\par}
+\vspace{6pt}
+{\raggedright\seriffont\fontsize{24}{29}\selectfont Airfoils\par}
+\vspace{14pt}
+{\wordmarkfont\fontsize{22}{24}\selectfont Benny\par}
+\vspace{3pt}
+{\color{accent}\rule{54pt}{1.2pt}\par}
+\vspace{6pt}
+{\ttfamily\scriptsize\color{muted}2026-11-28\par}
+\vspace{16pt}
+
+An airfoil section is the shape obtained by cutting a wing parallel to the direction of flight. Although the outline appears simple, it determines the lift carried by the wing in cruise, the character of the stall, the speed at which shock waves appear, the pitching moment that must be balanced by the tail, and the internal depth available for the spar and fuel. In this note the section is constructed from its coordinates, each relation is derived line by line, and the inputs may be varied by the reader.
+
+\setcounter{section}{0}
+\section{Overview}
+
+The selection of an airfoil is one of the earliest questions in wing design, but it cannot be answered until several other quantities are known. These include the lift coefficient which the section must carry at the most important design condition, the Mach number and Reynolds number at which it will operate, the consequences for the aircraft of an abrupt stall or of a leading edge contaminated by insects, and the depth of wing required for the spar, the landing gear and the fuel.
+
+The section must satisfy all of these requirements together, and a choice which improves one of them usually penalizes another. Camber raises the maximum lift, but it also increases the nose-down moment, which must be balanced by the tail. Thickness saves structural weight, but it lowers the speed at which compressibility drag appears. An extensive run of laminar flow reduces drag, but the benefit is lost when the surface becomes rough. A section designed to obtain the greatest possible lift per unit of chord may lose all of that lift abruptly.
+
+The purpose of this note is therefore not to recommend a particular airfoil. It is to show the effect of each geometric quantity, the manner in which the pressure distribution connects geometry with behaviour, the families of sections which have been developed to solve particular problems, and the published numerical values together with the conditions to which they apply. Where the books disagree, or where a value was not available, this is stated.
+
+\subsection*{Nomenclature}
+
+\begin{description}
+  \item[{$C_L$}] wing lift coefficient
+  \item[{$C_p$}] pressure coefficient
+  \item[{$c$}] chord, ft or in.
+  \item[{$c_d$}] section drag coefficient
+  \item[{$c_l$}] section lift coefficient
+  \item[{$c_m$}] section moment coefficient
+  \item[{$M$}] Mach number
+  \item[{$q$}] dynamic pressure, lb/ft\ensuremath{^{2}}
+  \item[{$R_{LE}$}] leading-edge radius, chord fraction
+  \item[{$Re$}] Reynolds number based on chord
+  \item[{$t$}] local \emph{half}-thickness, chord fraction
+  \item[{$t_{max}$}] maximum \emph{full} thickness, chord fraction (written $t/c$ for a wing)
+  \item[{$W/S$}] wing loading, lb/ft\ensuremath{^{2}}
+  \item[{$x$}] distance along the chord, fraction of $c$
+  \item[{$x_{mc}$}] station of maximum camber
+  \item[{$z_c$}] camber-line height
+  \item[{$z_{max}$}] maximum camber
+  \item[{$\Lambda$}] sweep angle
+\end{description}
+
+Units are US customary. Lower-case coefficients belong to a two-dimensional section, upper-case to a whole wing.
+
+Bracketed keys point to the sources: R Raymer, N Nicolai and Carichner, T Torenbeek 2013, T 1982 Torenbeek 1982, S Sobester and Forrester, L Lennon, and the NACA and NASA reports by number.
+
+\setcounter{section}{1}
+\section{Section Map}
+
+The airfoil is selected in the course of wing design, not at its beginning. The mission determines the cruise Mach number and altitude, and the weight and area determine the wing loading. Only then can a target lift coefficient be defined, for which the section is to be well suited. The selected section in turn influences the wing planform, since sweep and thickness are traded against one another, as well as the high-lift system, the structure and the tail.
+
+\placeholder{Diagram (Penrose source: diagrams/selection.trio.json)}
+
+\begin{enumerate}
+  \item{} Design lift
+  \item{} Thickness
+  \item{} Family
+  \item{} Stall check
+  \item{} Moment check
+  \item{} Re and surface
+\end{enumerate}
+
+If a check fails, the process returns to the design lift coefficient.
+
+{\small\color{muted}\figlabel{Figure 1.} The order of work in section selection, following [R \S{}4.2] and [T \S{}10.6]. The dashed return path is a normal part of the procedure and does not indicate an error.\par}
+
+The chapters follow approximately the same order. Chapters 3 and 4 describe the shape, and chapters 5 and 6 relate the shape to pressure and lift. The families of sections are introduced in chapters 7 and 8. After a short review, chapters 10 to 12 treat stall, thickness and drag rise, and chapters 13 and 14 treat the effects of Reynolds number. In chapter 15 these elements are assembled into a single procedure.
+
+The question arises of how much weight should be given to the choice at the conceptual stage. Raymer's position is that the section at this stage mainly fixes the depth available for structure, landing gear and fuel, and that the choice should be regarded as provisional until it is settled by later trade studies [R \S{}4.2]. This does not justify a careless selection. It is rather a reason to record \emph{why} a section was chosen, so that the grounds for the choice can be examined again.
+
+\setcounter{section}{2}
+\section{Section Geometry}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A section is described by three elements. The \textbf{chord line} is the straight line of reference. Raymer defines the chord as running from the point on the section farthest from the trailing edge to the midpoint of the trailing-edge thickness [R \S{}4.2]. The \textbf{mean camber line} lies midway between the upper and lower surfaces and represents the curvature of the section. The \textbf{thickness distribution} is laid off on both sides of the camber line. Together with the \textbf{leading-edge radius} and the \textbf{trailing-edge thickness}, these terms form the vocabulary used in the remainder of this note.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 2.} The section quantities, drawn on a four-digit shape with 4 percent camber at 0.4 chord and 12 percent thickness (equations of chapter 4). Original drawing, after the definitions in [R \S{}4.2, Fig. 4.1].\par}
+
+The definition of the chord line is of more consequence than might be expected. Incidence, twist and angle of attack are all angles measured from a reference line, and two drawings which use different lines will give different values for the same piece of hardware. The reference axis should therefore be stated with every incidence angle [R \S{}4.2].
+
+A further rule concerns scaling. When a thinner version of a section is required, the \emph{thickness distribution} should be scaled and the shape reconstructed on the camber line. The complete outline should not be compressed vertically [R \S{}4.2]. Vertical compression of a cambered section changes the camber together with the thickness, so that the design lift coefficient is altered although only a change of depth was intended.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Camber and thickness have largely different functions. Camber mainly determines the position of the lift curve, that is, the angle of zero lift, the pitching moment and the lift coefficient at which the section performs best. Thickness mainly determines the profile drag, the shape of the nose, the structural depth and the limiting Mach number. The leading-edge radius, which in many families is determined by the thickness, has a strong influence on the manner in which the section stalls.
+
+\setcounter{subsection}{2}
+\subsection{Parameter Effects}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.200\linewidth-2\tabcolsep\relax}L{\dimexpr 0.395\linewidth-2\tabcolsep\relax}L{\dimexpr 0.395\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 1.} What each geometric parameter does, as stated in [R \S{}4.2], [N \S{}\S{}7.2 to 7.5] and [TR-460].}\\
+\toprule
+Parameter & Lift, moment and stall & Drag \\
+\midrule
+\endhead
+Camber & More lift at zero angle of attack and higher $c_{l\,max}$. Zero-lift angle in degrees is roughly minus the percent camber [R]. More nose-down moment [N \S{}7.5]. & More section drag; the polar shifts toward higher lift coefficient [N \S{}7.5, Fig. 7.6]. \\
+Thickness ratio & Acts through the nose shape on stall angle and $c_{l\,max}$ [R]. In the early NACA tests the highest maximum lift came at 9 to 15 percent [TR-460]. & Subsonic drag rises with thickness [R Fig. 4.11]. Supersonic wave drag grows about as thickness squared [N \S{}7.2]. \\
+Leading-edge radius & A larger radius gives a higher stall angle and $c_{l\,max}$ [R; N \S{}7.4]. & A fat nose adds drag [R]. Supersonic leading edges use a sharp nose, radius 0 to 0.25 percent chord [N \S{}7.4]. \\
+Location of maximum thickness & Front-loaded shapes give a nose-up moment, aft-loaded a nose-down moment [N \S{}7.3]. & Moving it aft lengthens the laminar run and cuts skin friction [N \S{}7.3]. \\
+Reflexed trailing edge & Gives the positive moment that a tailless layout needs [R; N \S{}7.5]. & Lower lift-to-drag ratio than a section free of that constraint [R]. \\
+\bottomrule
+\end{longtable}
+}
+
+The early NACA investigation of 78 related sections remains a clear statement of the trends. It should be noted, however, that the tests were made in the Variable-Density Tunnel between April 1931 and February 1932, so that the directions of the trends may be used but the magnitudes should be regarded as particular to that facility [TR-460]. As thickness increased, the lift-curve slope fell from about 95 to about 81 percent of the thin-airfoil value of $2\pi$ per radian, and the zero-lift moment fell from about 87 to about 64 percent of the value given by thin-airfoil theory. As camber increased, the maximum lift rose, more steeply when the camber position was moved forward or aft of 0.3 chord; the zero-lift angle lay between about 100 and 75 percent of the thin-airfoil value; and the zero-lift moment was nearly proportional to camber [TR-460 Conclusions].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Make it 10 percent thick instead of 12 by scaling the y coordinates." For a symmetrical section this procedure is harmless. For a cambered section, however, one sixth of the camber is also removed, and the design lift coefficient changes accordingly.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Terms such as "thickness distribution" and "camber line" become useful when they are expressed as equations. The NACA four-digit family provides the simplest example, and it is considered next.
+\end{quote}
+
+\setcounter{section}{3}
+\section{Four-Digit Construction}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The four-digit family employs a single thickness shape, with a camber line constructed from two parabolas [S \S{}6.1; TR-460 p. 5]. In a designation such as NACA 4412, the first digit gives the maximum camber in percent chord, the second gives the position of that camber in tenths of chord, and the last two give the thickness in percent [S Eq. 6.9; TR-460]. The designation 4412 therefore denotes 4 percent camber at 0.4 chord and 12 percent thickness.
+
+The thickness shape was not derived from theory. NACA observed that the G\"ottingen 398 and Clark Y sections, which had proved to be efficient, were nearly alike when their camber was removed and they were reduced to the same thickness, and an equation was written to match them [TR-460].
+
+\setcounter{subsection}{1}
+\subsection{Thickness Distribution}
+
+The raw form has five terms [S Eq. 6.1]:
+
+\[
+\begin{aligned}t(x)&=a_0\sqrt{x}+a_1x+a_2x^2 \\ &\quad+a_3x^3+a_4x^4\end{aligned}
+\]
+
+with $a_0=0.29690$, $a_1=-0.12600$, $a_2=-0.35160$, $a_3=0.28430$ and $a_4=-0.10150$. Five conditions are required to determine five constants, and they are listed by Sobester [S \S{}6.1.1]: a half-thickness of 0.10 at $x=0.3$, zero slope there, a half-thickness of 0.002 at the trailing edge, a slope of $-0.234$ at $x=1$, and a half-thickness of 0.078 at $x=0.1$. The same set is stated in TR-460. The round nose is produced by the square-root term.
+
+It is worthwhile to verify the conditions with the printed constants. The check requires little time and confirms that the coefficients have been copied correctly.
+
+Maximum point, $x=0.3$, term by term
+
+\[
+\begin{aligned}t(0.3)&=0.16262-0.03780-0.03164 \\ &\quad+0.00768-0.00082 \\ &\approx0.1000\end{aligned}
+\]
+
+Station $x=0.1$
+
+\[
+\begin{aligned}t(0.1)&=0.09389-0.01260-0.00352 \\ &\quad+0.00028-0.00001 \\ &=0.07804\end{aligned}
+\]
+
+Trailing edge, $x=1$, where every power of $x$ is one
+
+\[
+\begin{aligned}t(1)&=0.29690-0.12600-0.35160 \\ &\quad+0.28430-0.10150 \\ &=0.00210\end{aligned}
+\]
+
+The full thickness of the basic shape is therefore twice 0.10, or 0.20 of chord. Any other thickness is obtained by dividing by 0.20 and multiplying by the required thickness.
+
+Scale the raw half-thickness by the ratio of wanted to raw full thickness
+
+\[
+\begin{aligned}t(x)={}&\frac{t_{max}}{0.20}\big(a_0\sqrt{x}+a_1x \\[4pt] &+a_2x^2+a_3x^3+a_4x^4\big)\end{aligned}
+\]
+
+Carry out the five divisions
+
+\[
+\begin{aligned}\frac{0.29690}{0.2}&=1.4845, &\frac{0.12600}{0.2}&=0.630 \\ \frac{0.35160}{0.2}&=1.758, &\frac{0.28430}{0.2}&=1.4215 \\ \frac{0.10150}{0.2}&=0.5075\end{aligned}
+\]
+
+Collect, restoring the signs [S Eq. 6.2]
+
+\[
+\begin{aligned}t(x)=t_{max}\big(&1.4845\sqrt{x}-0.63x \\ &-1.758x^2+1.4215x^3 \\ &-0.5075x^4\big)\end{aligned}
+\]
+
+\setcounter{subsection}{2}
+\subsection{Leading-Edge Radius}
+
+Very close to the nose the square-root term is dominant over all the others, so that the nose of the section is locally a parabola with its axis along the chord. The radius of this parabola may be found from the ordinary formula for radius of curvature.
+
+Keep only the leading term near $x=0$, and name its coefficient
+
+\[
+t\approx a\sqrt{x},\qquad a=1.4845\,t_{max}
+\]
+
+Differentiate once, then again
+
+\[
+t'=\frac{a}{2\sqrt{x}},\qquad t''=-\frac{a}{4x^{3/2}}
+\]
+
+Radius of curvature of a curve $t(x)$
+
+\[
+R=\frac{(1+t'^2)^{3/2}}{|t''|}
+\]
+
+Substitute both derivatives
+
+\[
+R=\frac{\left(1+\dfrac{a^2}{4x}\right)^{3/2}}{\dfrac{a}{4x^{3/2}}}
+\]
+
+As $x\to0$ the term $a^2/4x$ grows without limit, so the 1 beside it may be dropped
+
+\[
+R\to\frac{\left(\dfrac{a^2}{4x}\right)^{3/2}}{\dfrac{a}{4x^{3/2}}}
+\]
+
+Raise the numerator to the three-halves power
+
+\[
+R=\frac{\dfrac{a^3}{8x^{3/2}}}{\dfrac{a}{4x^{3/2}}}
+\]
+
+The powers of $x$ cancel and $4/8=1/2$
+
+\[
+R_{LE}=\frac{a^2}{2}
+\]
+
+Insert $a$ [S Eq. 6.3]
+
+\[
+R_{LE}=\frac{(1.4845)^2}{2}t_{max}^2=1.1019\,t_{max}^2
+\]
+
+TR-460 prints the same result rounded to $1.10\,t^2$, and lists 4.40 percent for the 20 percent basic section. For NACA 0012,
+
+\[
+\begin{aligned}R_{LE}&=1.1019\times0.12^2 \\ &=1.1019\times0.0144 \\ &=0.01587\ \text{chord}\end{aligned}
+\]
+
+On a 60 in chord this corresponds to a nose radius of about 0.95 in (chord chosen for illustration). Since the radius is proportional to the square of the thickness, the selection of the thickness also determines the nose radius: if the thickness is halved, the radius is reduced to a quarter.
+
+\setcounter{subsection}{3}
+\subsection{Camber Line}
+
+The camber line consists of one parabola from the nose to the highest point and a second parabola from the highest point to the trailing edge. Both are determined by simple conditions: the line begins and ends on the chord, reaches $z_{max}$ at $x_{mc}$, and is level at that station.
+
+Forward parabola, general form
+
+\[
+z=b_0+b_1x+b_2x^2
+\]
+
+It starts at the origin, $z(0)=0$
+
+\[
+b_0=0
+\]
+
+Zero slope at $x_{mc}$
+
+\[
+b_1+2b_2x_{mc}=0\;\Rightarrow\;b_1=-2b_2x_{mc}
+\]
+
+Height $z_{max}$ at $x_{mc}$
+
+\[
+z_{max}=b_1x_{mc}+b_2x_{mc}^2=-b_2x_{mc}^2
+\]
+
+Solve for both constants
+
+\[
+b_2=-\frac{z_{max}}{x_{mc}^2},\qquad b_1=\frac{2z_{max}}{x_{mc}}
+\]
+
+Assemble, for $x\le x_{mc}$ [S Eq. 6.5]
+
+\[
+z_c=\frac{z_{max}}{x_{mc}^2}\left(2x_{mc}x-x^2\right)
+\]
+
+Aft parabola: written about its crest it already has the right height and slope
+
+\[
+z=z_{max}+k\,(x-x_{mc})^2
+\]
+
+It ends on the chord, $z(1)=0$
+
+\[
+k=-\frac{z_{max}}{(1-x_{mc})^2}
+\]
+
+Put everything over one denominator
+
+\[
+z_c=\frac{z_{max}\left[(1-x_{mc})^2-(x-x_{mc})^2\right]}{(1-x_{mc})^2}
+\]
+
+Expand both squares; the two $x_{mc}^2$ terms cancel, giving $x\gt x_{mc}$ [S Eq. 6.5]
+
+\[
+z_c=\frac{z_{max}\left(1-2x_{mc}+2x_{mc}x-x^2\right)}{(1-x_{mc})^2}
+\]
+
+The two arcs join with a continuous slope, since both are level at the junction [S \S{}6.1.3].
+
+\setcounter{subsection}{4}
+\subsection{Surface Points}
+
+Errors are most often made in the final step. The half-thickness is measured \emph{perpendicular to the camber line}, not vertically [S \S{}6.1.4; TR-460 Fig. 2].
+
+Slope of the forward arc, then of the aft arc
+
+\[
+\frac{dz_c}{dx}=\frac{2z_{max}(x_{mc}-x)}{x_{mc}^2}
+\]
+
+\[
+\frac{dz_c}{dx}=\frac{2z_{max}(x_{mc}-x)}{(1-x_{mc})^2}
+\]
+
+Inclination of the camber line [S Eq. 6.6]
+
+\[
+\theta=\arctan\frac{dz_c}{dx}
+\]
+
+The unit normal pointing upward from a line inclined at $\theta$
+
+\[
+\hat n=(-\sin\theta,\ \cos\theta)
+\]
+
+Step a distance $t$ along it for the upper surface [S Eq. 6.8]
+
+\[
+x_u=x-t\sin\theta,\quad z_u=z_c+t\cos\theta
+\]
+
+Step the same distance the other way for the lower surface
+
+\[
+x_l=x+t\sin\theta,\quad z_l=z_c-t\cos\theta
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 3.} A four-digit section computed from S Eqs. 6.2, 6.5 and 6.8, drawn with equal scales. The red dashed outline shows the result of incorrectly adding the thickness vertically. The zero-lift angle is obtained from Raymer's approximate rule and is not calculated. "Heavily cambered" is an arbitrary case chosen to make the error visible.\par}
+
+If the camber slider is moved with the thickness held fixed, the section bends without any change of its depth measured along the normals. The four-digit family is still used as a baseline for light aircraft, low-speed UAV sections and optimisation studies [S \S{}6.1], and uncambered four-digit sections are still common on subsonic tail surfaces [R \S{}4.2]. It is a good choice for a tail surface or a reference case. It is not a good choice for a wing which has a drag-rise requirement or which is intended to maintain laminar flow.
+
+Two practical consequences follow from the method of construction. First, the surfaces are not explicit functions of $x$, because each point is displaced forward or aft by $t\sin\theta$; if $z$ is required as a function of $x$, a function should be fitted to the computed points [S \S{}6.1.5]. Second, the trailing edge has a finite thickness [S \S{}6.1.3]. If the trailing edge is closed in a mesh or drawing, this modification should be recorded.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Adding $\pm t$ to $z_c$ in the vertical direction and continuing to describe the result as a NACA four-digit section. The result is a different shape, and the difference increases with camber [S \S{}6.1.5].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The geometry determines the capability of a section. The manner in which that capability is realized is shown by the pressure distribution.
+\end{quote}
+
+\setcounter{section}{4}
+\section{Pressure Distribution}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The pressure coefficient measures the difference between the local surface pressure and the free-stream pressure, referred to the dynamic pressure. Its variation along the chord is characteristic of the section. By long convention negative values (suction) are plotted upward, so that the curve for the upper surface usually appears on top.
+
+The lift is obtained from the difference between the pressures on the lower and upper surfaces, integrated along the chord. For small surface slopes and angles the derivation is short.
+
+Force per unit span normal to the chord, on a chord of length $c$
+
+\[
+n=\int_0^c\left(p_l-p_u\right)dx
+\]
+
+Add and subtract free-stream pressure $p_\infty$ inside the integral
+
+\[
+n=\int_0^c\left[(p_l-p_\infty)-(p_u-p_\infty)\right]dx
+\]
+
+Divide by $qc$ to form the coefficient
+
+\[
+c_n=\frac{n}{qc}=\int_0^c\frac{(p_l-p_\infty)-(p_u-p_\infty)}{q}\,\frac{dx}{c}
+\]
+
+Recognise $C_p=(p-p_\infty)/q$ and integrate over the chord fraction
+
+\[
+c_n=\int_0^1\left(C_{p,l}-C_{p,u}\right)d\!\left(\tfrac{x}{c}\right)
+\]
+
+At small angles of attack the normal force and the lift are nearly equal
+
+\[
+c_l\approx c_n
+\]
+
+The area enclosed between the two curves therefore \emph{is} the lift. Raymer notes that about two-thirds of it is contributed by the upper surface [R \S{}4.2].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 4.} Schematic pressure distribution, after the ideas in [R \S{}4.2, Fig. 4.2]. The shaded area represents the lift. The shapes are not to scale and are not computed.\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The main difficulties arise downstream of the suction peak. Between the peak and the trailing edge the pressure must rise again, and the boundary layer, already retarded by friction, must advance against this rising pressure. If the rise is too steep, the flow separates. Both camber and angle of attack increase the height of the peak, and therefore increase the pressure rise which must subsequently be recovered. A laminar boundary layer is particularly unsuited to this task: it becomes turbulent at or before the point where the pressure begins to rise, which on a conventional shape is near the maximum thickness [N \S{}7.3].
+
+The same difference between the two surfaces leads to a useful rule for installations. If one surface must be disturbed by a wheel-well bump or a strut, the disturbance should be placed on the lower surface [R \S{}4.2].
+
+It also serves to correct a common misunderstanding concerning drag. In two-dimensional inviscid flow there is no drag due to lift. The drag of a section consists of skin friction together with the effects of separation and shock waves [R \S{}4.2]. In a real fluid the section drag does increase with lift, but this occurs through the boundary layer and not through the mechanism which produces induced drag on a finite wing.
+
+\setcounter{subsection}{2}
+\subsection{Rooftop and Recovery}
+
+The problem may also be inverted. Instead of determining the pressures produced by a given shape, one may determine the upper-surface pressures which give the most lift without separation, and then find the corresponding shape. Liebeck's solution is a flat \emph{rooftop} of high velocity followed by a \emph{Stratford recovery} [Liebeck 1978 \S{}II.A]. In a Stratford recovery the turbulent boundary layer is held at a constant margin from separation as far as the trailing edge, and a given pressure rise is thereby achieved in the shortest distance [Liebeck 1978 \S{}I].
+
+The recovery is described with a canonical pressure coefficient $\bar C_p$, which starts at zero where the recovery begins, at distance $x_0$ with velocity $V_0$, and with the Reynolds number built on those two [Liebeck and Ormsbee 1970 Eq. 1]:
+
+\[
+Re_{x0}=\frac{V_0x_0}{\nu}
+\]
+
+The first branch applies up to $\bar C_p=4/7$ [L-O 1970 Eq. 2]:
+
+\[
+\begin{aligned}\bar C_p&=0.49\,\Big\{Re_{x0}^{1/5} \\ &\qquad\times\Big[\Big(\tfrac{x}{x_0}\Big)^{1/5}-1\Big]\Big\}^{1/3}\end{aligned}
+\]
+
+Beyond that a second branch applies, one with constant form parameter and zero wall shear [L-O 1970 Eq. 3]:
+
+\[
+\bar C_p=1-\frac{a}{\sqrt{x/x_0+b}}
+\]
+
+The constants $a$ and $b$ are chosen so that the value and the slope are continuous at the junction. Their determination is a useful exercise. Let $X=x/x_0$ and $K=Re_{x0}^{1/5}$.
+
+Junction station $X_1$: set the first branch to $4/7$
+
+\[
+0.49\left[K\left(X_1^{1/5}-1\right)\right]^{1/3}=\frac47
+\]
+
+Divide by 0.49 and cube
+
+\[
+K\left(X_1^{1/5}-1\right)=\left(\frac{4}{7\times0.49}\right)^3=1.586
+\]
+
+Solve for $X_1$
+
+\[
+X_1=\left(1+\frac{1.586}{K}\right)^5
+\]
+
+Slope of the first branch, by the chain rule
+
+\[
+S=\frac{0.49}{3}\left[K\left(X^{1/5}-1\right)\right]^{-2/3}\frac{K}{5}X^{-4/5}
+\]
+
+At the junction the bracket equals 1.586
+
+\[
+S_1=\frac{0.49}{3}\,(1.586)^{-2/3}\,\frac{K}{5}\,X_1^{-4/5}
+\]
+
+Match the value of the second branch to $4/7$
+
+\[
+1-\frac{a}{\sqrt{X_1+b}}=\frac47\;\Rightarrow\;a=\frac37\sqrt{X_1+b}
+\]
+
+Slope of the second branch at the junction
+
+\[
+S_1=\frac{a}{2\,(X_1+b)^{3/2}}
+\]
+
+Substitute $a$ from the value condition
+
+\[
+S_1=\frac{3}{14\,(X_1+b)}
+\]
+
+Solve for $b$, then recover $a$
+
+\[
+b=\frac{3}{14S_1}-X_1,\quad a=\frac37\sqrt{\frac{3}{14S_1}}
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 5.} Stratford recovery from L-O 1970 Eqs. 2 and 3, with the second branch matched as derived above. Both inputs are chosen values. Stratford's original papers were not consulted; the relation is used as quoted by Liebeck and Ormsbee.\par}
+
+It may be observed that the curve is steep at first and becomes progressively flatter. The boundary layer can accept a rapid pressure rise at the beginning of the recovery, and a smaller rate of rise farther downstream. At a higher Reynolds number a shorter distance is required. It should also be noted that the curve approaches $\bar C_p=1$ without reaching it.
+
+Liebeck gives two further numerical values. The velocity ratio at the trailing edge should lie between 0.80 and 0.95, and an increase of 10 percent in this ratio may raise the upper-surface lift by up to 15 percent [Liebeck 1978 p. 549].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Regarding the optimum as being obtained without penalty. A rooftop with Stratford recovery gives maximum lift only as long as the boundary layer remains attached, and the design holds the layer close to separation over the whole of the recovery simultaneously.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The pressure distribution has now been described. The amount of lift which it is required to provide is considered next.
+\end{quote}
+
+\setcounter{section}{5}
+\section{Design Lift}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The design lift coefficient is the section lift coefficient at which the airfoil is intended to give its best performance. In level flight the lift is equal to the weight, and as a first approximation the section coefficient is taken equal to the wing coefficient [R Eqs. 4.4, 4.5].
+
+Lift equals weight, written with the wing coefficient
+
+\[
+W=L=qSC_L
+\]
+
+Approximate the wing coefficient by the section coefficient
+
+\[
+W\approx qSc_l
+\]
+
+Divide both sides by $qS$
+
+\[
+c_l=\frac{W}{qS}
+\]
+
+Group the wing loading
+
+\[
+c_l=\frac1q\,\frac{W}{S}
+\]
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The camber is selected on the basis of this single quantity. For NACA 6-series sections the camber in percent is about 5.5 times the design lift coefficient [R \S{}4.2]. The design value also indicates where the low-drag range of a laminar section should be placed, and the condition at which a supercritical section should have its weak shock.
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+The calculation should be made for the significant points of the mission, not for a single condition chosen for convenience. Raymer reports that past experience for most airplanes places the design value between 0.3 and 0.5 [R \S{}4.2]. Nicolai gives 0.3 to 0.4 for range-dominated cruise at Mach 0.8, and 0.7 to 1.0 for high-altitude surveillance loiter [N \S{}7.5].
+
+The consumption of fuel reduces the wing loading in the course of the cruise. In order to maintain the same lift coefficient, $q$ must be reduced in proportion, which at a fixed Mach number requires the aircraft to climb. This is known as the cruise-climb [R \S{}4.2].
+
+Hold the coefficient equal at the start (1) and end (2) of cruise
+
+\[
+\frac{(W/S)_1}{q_1}=\frac{(W/S)_2}{q_2}
+\]
+
+Solve for the final dynamic pressure; the area cancels
+
+\[
+q_2=q_1\frac{W_2}{W_1}
+\]
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 6.} Section lift coefficient plotted against dynamic pressure from R Eq. 4.5. The shaded band is Raymer's range of 0.3 to 0.5. All slider values and the comparison wing loadings of 10, 40 and 100 lb/ft\ensuremath{^{2}} are chosen inputs, not data for any aircraft. The camber readout applies only to NACA 6-series sections.\par}
+
+As a check by hand calculation, consider a wing loading of 100 lb/ft\ensuremath{^{2}} at a dynamic pressure of 250 lb/ft\ensuremath{^{2}} (chosen values):
+
+\[
+\begin{aligned}c_l&=\frac{100}{250}=0.40 \\[4pt] \text{camber}&\approx5.5\times0.40=2.2\,\%\end{aligned}
+\]
+
+A caution concerning terminology is necessary. "Design lift coefficient" is not defined in the same way by all authors. Raymer's figure marks the point of best lift-to-drag ratio, found by drawing a tangent to the polar from the origin [R Fig. 4.9]. TR-824 uses the centre of the low-drag range, which is equal to the design lift coefficient of the mean line [TR-824].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Determining $c_l$ from the takeoff weight alone. The cruise is flown at lower weights, and a section designed for the heaviest case operates away from its design point during most of the flight.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} With a target value established, the existing section families may be examined. These represent different solutions of the problem of pressure recovery.
+\end{quote}
+
+\setcounter{section}{6}
+\section{Section Families}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A family is a set of sections designed with the same intent and by the same method. In the older families the geometry was specified first and the aerodynamic properties were then measured. In the later families a desired pressure distribution was specified and the corresponding geometry was determined.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.142\linewidth-2\tabcolsep\relax}L{\dimexpr 0.452\linewidth-2\tabcolsep\relax}L{\dimexpr 0.396\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 2.} Families, design intent and typical use [R \S{}4.2; TR-460; TR-824; T \S{}10.6.4; TM X-1109; TP-2969; TN D-7428; TP-1861; Liebeck 1978].}\\
+\toprule
+Family & Design intent & Typical use or example \\
+\midrule
+\endhead
+NACA 4-digit & Geometry first: systematic thickness and camber, one thickness shape with parabolic camber lines & Tails and baselines \\
+NACA 5-digit & Maximum camber moved forward for more maximum lift & Tails and baselines \\
+NACA 6-series & Pressure distribution first; low-drag bucket; high critical Mach number & 64A and 65A as starting points for high-speed and swept supersonic wings \\
+Peaky & A small pocket of supersonic flow above the nose & Long-range airliners and executive aircraft of the 1960s \\
+Supercritical & Flat upper surface, weak shock, aft camber; delays drag rise & Transports \\
+GA(W) and LS & Supercritical lessons at low speed: large nose, aft camber, blunt trailing edge & GA(W)-1, maximum lift above 2.0 \\
+NLF & A laminar run without making maximum lift depend on it & NLF(1)-0416 \\
+Liebeck & Rooftop plus Stratford recovery for maximum lift & Low Reynolds number, high lift \\
+\bottomrule
+\end{longtable}
+}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+A useful way to compare families is to consider the manner in which each of them fails. A 6-series section loses its low-drag range when the surface is rough. The drag-rise benefit of a supercritical section is obtained at the cost of a larger pitching moment. A Liebeck section stalls sharply. The family should be selected such that its mode of failure is acceptable for the aircraft concerned.
+
+\setcounter{subsection}{2}
+\subsection{Six-Series Numbering}
+
+Take NACA 65,3-218, a = 0.5 [TR-824 pp. 5 and 6]:
+
+{\small
+\begin{longtable}{L{\dimexpr 0.132\linewidth-2\tabcolsep\relax}L{\dimexpr 0.858\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 3.} Reading a 6-series designation [TR-824].}\\
+\toprule
+Part & Meaning \\
+\midrule
+\endhead
+6 & Series \\
+5 & Position of minimum pressure on the symmetrical section, tenths of chord \\
+3 & Range of lift coefficient, in tenths, either side of design with favourable gradients on both surfaces \\
+2 & Design lift coefficient in tenths \\
+18 & Thickness in percent chord \\
+\bottomrule
+\end{longtable}
+}
+
+This section therefore has its minimum pressure at half chord, a design lift coefficient of 0.2, favourable gradients on both surfaces from about $-0.1$ to $0.5$, and a thickness of 18 percent. The suffix "a = 0.5" forms part of the designation; its definition was not available in the material read for this note.
+
+\setcounter{subsection}{3}
+\subsection{Drag Bucket}
+
+The favourable gradient maintains laminar flow over a long run only within this range of lift coefficient. Within the range the drag polar has a depression, known as the \emph{bucket}. At either limit of the range the transition point moves abruptly forward and the drag rises sharply [TR-824, Drag characteristics].
+
+The width of the bucket is given by TR-824 in a convenient form: a 12 percent section has a theoretical range of about 0.2, the range increases by about 0.2 for each further 3 percent of thickness, and it decreases as the Reynolds number rises. For sections with a thickness of 12 percent and greater this may be written
+
+\[
+\Delta c_l\approx0.2+0.2\,\frac{t_{max}-0.12}{0.03}
+\]
+
+For the 18 percent section mentioned above, $0.2+0.2\times(0.06/0.03)=0.6$, or 0.3 on either side of the design value. The rule is thus in agreement with the designation.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 7.} Theoretical bucket range from the TR-824 width rule, centred on the design lift coefficient. Only the horizontal extent is computed. The drag curve is a schematic without numerical values, after [R Fig. 4.9] and TR-824.\par}
+
+The condition attached to the bucket is a severe one. It exists only if the surfaces are fair and smooth [TR-824 Conclusion 1]. Moreover, the theoretical width is optimistic at large scale: for the 65(421)-420 section the range measured at a Reynolds number of 35 million was about half the theoretical value [TR-824]. For practical wings TR-824 gives a value of about 0.0080 for the minimum section drag coefficient reached (Conclusion 3).
+
+For comparison, the older tests of four-digit sections give the following fitted expression for the minimum profile drag [TR-460 Conclusions]
+
+\[
+c_{d,min}=k+0.0056+0.01t+0.1t^2
+\]
+
+where $k$ depends on camber and $t$ is the thickness ratio. At $t=0.12$ this gives $k+0.00824$; at $t=0.06$, $k+0.00656$; and at $t=0.18$, $k+0.01064$. These values apply to one tunnel of the 1930s and to one family of sections. They may be used to indicate the form of the trend, but not to size a drag budget.
+
+\setcounter{subsection}{4}
+\subsection{Low-Speed Sections}
+
+Two NASA programs illustrate different approaches to obtaining good low-speed behaviour. The GA(W)-1, later renamed LS(1)-0417 [TM-78709], adopted the large nose, aft camber and blunt trailing edge of the supercritical research. The NLF(1)-0416 was designed to combine natural laminar flow with a maximum lift which is retained when the laminar flow is lost.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.171\linewidth-2\tabcolsep\relax}L{\dimexpr 0.409\linewidth-2\tabcolsep\relax}L{\dimexpr 0.409\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 4.} Two low-speed answers [TN D-7428; TP-1861].}\\
+\toprule
+Item & GA(W)-1 (LS(1)-0417) & NLF(1)-0416 \\
+\midrule
+\endhead
+Thickness & 17 percent & 16 percent \\
+Design goal & Cruise $c_l$ about 0.40 at $Re$ about 6 million; lift-to-drag at $c_l$ 1.0; maximum lift about 2.0 & Low drag at $Re$ about 4 million; cruise $c_l$ 0.4, climb 0.5 to 1.0; maximum lift not tied to laminar flow \\
+Key features & Upper nose radius about 0.06 chord; near-uniform load at $c_l$ 0.4 with extra aft camber; blunt trailing edge & Favourable gradient limited to 0.30 chord; transition moves slowly forward as lift rises, without the abrupt jump of the 6-series \\
+Measured maximum lift & Above 2.0 plain; above 3.0 with a 20 percent split flap at 60 deg & About 1.69 at $Re$ 3 million \\
+Stall and roughness & Gradual trailing-edge stall; maximum lift about 30 percent above a typical NACA 65 section & Roughness had no significant effect on maximum lift; with transition fixed it matches the LS(1)-0413 class \\
+\bottomrule
+\end{longtable}
+}
+
+NASA's designation for this series follows a simple system: LS(1) for low speed, first series, or MS(1) for medium speed; two digits for design lift coefficient in tenths; two for thickness in percent [TM-78709]. The low-speed family was derived by scaling the thickness distribution of the 17 percent section, keeping one camber distribution and a design value of 0.40. At a Reynolds number of 4 million with transition fixed, maximum lift rose with thickness up to about 13 percent, where it was about 1.9, and fell beyond. Comparing smooth models at 6 million, the best of the older NACA sections reached 1.75 (the 230 series at 12 percent), while the 13 percent NASA section exceeded 2. A roughness strip had little effect on the 9 and 13 percent sections but cost the thicker ones heavily [TM-78709].
+
+Two later refinements deserve mention. The 17 percent section was redesigned with more forward loading and a more gradual aft recovery, and theory indicated that the pitching moment would be reduced by about 28 percent. A region of reduced gradient ahead of the final recovery was found, on a modified 13 percent section, to slow the rapid forward movement of separation at the stall and thereby to give docile behaviour. The medium-speed pair, with thicknesses of 13 and 17 percent and a design value of 0.30, were derived in order to raise the cruise Mach number while retaining the low-speed qualities [TM-78709].
+
+\setcounter{subsection}{5}
+\subsection{Liebeck Sections}
+
+\subsubsection*{What is gained}
+
+\begin{itemize}
+  \item{} High lift at low drag. Theory gave maximum lift up to 2.8 at $Re$ of 5 to 10 million with drag of order 0.01 [L-O 1970 abstract].
+  \item{} The L1003 section: design $c_l$ 1.8 at $Re$ 2 million, 18 percent thick, low drag from $c_l$ 0.7 to 2.2 [Liebeck 1978 Figs. 4, 6].
+  \item{} Lissaman credits these sections with the highest lift-to-drag ratios of any airfoil at any Reynolds number [Lissaman 1983].
+\end{itemize}
+
+\subsubsection*{What it costs}
+
+\begin{itemize}
+  \item{} Flow stays fully attached up to stall, after which the whole recovery region separates simultaneously [Liebeck 1978 p. 551].
+  \item{} On the laminar-rooftop L1003, a transition strip near the leading edge reduced the maximum lift to about 1.0.
+  \item{} Below $c_l$ of 0.7 a lower-surface spike forms a bubble and drag rises sharply [Liebeck 1978 \S{}III.A].
+  \item{} Narrow tolerance to off-design conditions and to shape error.
+\end{itemize}
+
+These sections are appropriate where a high lift per unit of chord is important and where the character of the stall can be tolerated or controlled.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "A laminar section gives low drag." Low drag is obtained when the section is fair and smooth and is operated within its bucket. With surface roughness the bucket is lost [TR-824 Conclusion 1; R \S{}4.2].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} One group of families owes its existence to compressibility, and it is treated separately in the next chapter.
+\end{quote}
+
+\setcounter{section}{7}
+\section{Transonic Sections}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+As the flight speed increases, the flow over the upper surface reaches the local speed of sound while the aircraft is still flying at a subsonic speed. A section which is designed to operate with this region of supersonic flow, rather than to avoid it, is called a transonic section. Torenbeek distinguishes two generations [T \S{}10.6.4]. The \textbf{peaky} sections of the 1960s have a small supersonic pocket above the nose. The \textbf{supercritical} sections, developed from about 1970 to 1990, combine a large nose radius, reduced curvature over the middle of the upper surface and substantial aft camber, and a large supercritical region is terminated by a weak shock.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 8.} Schematic of peaky and supercritical pressure distributions, after the ideas in [T \S{}10.6.4, Fig. 10.9b] and [R Fig. 4.8]. Shapes are illustrative and not computed.\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The clearest early evidence is provided by a wind-tunnel comparison, made by Whitcomb and Clark, of two sections of 13.5 percent thickness [TM X-1109]. At the design normal-force coefficient of 0.65 the drag rise of the new shape occurred at a Mach number just above 0.79, compared with 0.67 for a NACA 64A-series section of the same thickness. Just below the drag rise its drag, which was almost entirely skin friction, was about 10 percent greater than that of the reference section, and its pitching moment was substantially more negative.
+
+The configuration of that model is significant. It had a \emph{slot} between the upper and lower surfaces near the trailing edge, the purpose of which was to delay shock-induced separation [TM X-1109 Summary]. Because the slot increased the skin friction and complicated the structure, and because very close tolerances were required on the lower surface ahead of it, NASA proceeded to the unslotted, or integral, supercritical section [TP-2969]. The integral section which was tested had a thickness of 11 percent rather than 13.5, and at $c_n=0.65$ its drag-rise Mach number was slightly higher than that of the slotted section. In comparison with a NACA 64\ensuremath{_{1}}-212 it delayed the drag rise by somewhat more than 0.1, while being roughly equivalent in structure to a 12 percent 6-series section [TP-2969].
+
+\setcounter{subsection}{2}
+\subsection{Design Guidelines}
+
+Four guidelines which emerged from the experimental work are recorded by Harris [TP-2969, General Design Guidelines].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.179\linewidth-2\tabcolsep\relax}L{\dimexpr 0.406\linewidth-2\tabcolsep\relax}L{\dimexpr 0.406\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 5.} Guidelines for supercritical sections [TP-2969].}\\
+\toprule
+Guideline & What it asks & Why \\
+\midrule
+\endhead
+1. Sonic plateau & At a condition below design in lift and Mach number, both surfaces flat, the upper just below sonic & Best compromise between design and off-design drag \\
+2. Gradual aft recovery & Recovery gentle enough to avoid trailing-edge separation up to the design point & Limits how far aft the plateau reaches; thicker sections must start recovery farther forward \\
+3. Aft camber & Enough that the design angle of attack is about zero & Positive incidence brings an abrupt rise in wave drag \\
+4. Gradual deceleration & Velocity falling steadily through the supercritical region, ending in a weak shock & Usually the highest drag-rise Mach number; fewer off-design penalties than a shock-free point design \\
+\bottomrule
+\end{longtable}
+}
+
+Aft camber is accompanied by penalties. It results in a concave region on the lower surface near the trailing edge, which carries a positive pressure. This produces a nose-down pitching moment and higher hinge moments, and the concavity reduces the depth available for the flap or aileron structure. The positive pressures are nevertheless important for obtaining a high drag-rise Mach number, so that the depth of the concavity is a compromise [TP-2969].
+
+\setcounter{subsection}{3}
+\subsection{Phase 2 Family}
+
+The guidelines were applied to the design of a matrix of related sections designated SC(2), 2 to 18 percent thick with design lift coefficients from 0 to 1.0 [TP-2969]. In SC(2)-0710 the digits mean a design lift coefficient of 0.7 and a thickness of 10 percent; SC(1) and SC(3) mark other phases. Drag divergence in that report is where $dc_d/dM=0.1$, and the rule of thumb given there is that, other things equal, 0.01 of thickness ratio is worth about 0.01 of drag-rise Mach number.
+
+Some further details are helpful in forming expectations. Two computationally designed sections of 10 and 14 percent thickness, both for $c_n=0.7$, maintained their upper-surface sonic plateau from about 3 to 80 percent chord and from about 5 to 66 percent chord respectively. The 14 percent section reached an unflapped maximum lift of 2.22 at low speed at a Reynolds number of 12 million. The nose radius in the family varies parabolically with thickness. In an earlier trial on an 11 percent section, thickening the trailing edge from zero to 1.0 percent chord reduced the transonic wave drag at the cost of increased drag at subcritical speeds [TP-2969]. Quantified drag-divergence Mach numbers for individual SC(2) members are plotted in that report but were not read off for this note.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Quoting "0.79 against 0.67" as the gain obtained with a supercritical wing. These are two-dimensional results for one slotted model at one lift coefficient. A swept, finite, unslotted wing is a different case.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} When the gain in drag-rise Mach number is adopted, the tail must be sized for the nose-down moment and the flap depth must be checked. Before the stall is considered, the results obtained so far are reviewed.
+\end{quote}
+
+\setcounter{section}{8}
+\section{Midpoint Review}
+
+It is useful at this point to review the argument. A shape consists of a camber line and a thickness distribution. The shape produces a pressure distribution. The area enclosed by that distribution represents the lift, and the manner in which the upper curve recovers toward the trailing edge determines whether the boundary layer remains attached. The wing loading and the dynamic pressure determine the area which is required, and each family represents a particular method of providing it.
+
+The behaviour of the section at the limits of its operation has not yet been considered. It remains to determine how the section behaves when more lift is demanded than it can provide, how thick it may be before shock waves become dominant, and what changes when the same shape is built to a small size and flown slowly. These questions are treated in the next five chapters, and any one of them may overturn a choice which appeared satisfactory at the design point.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The limit of greatest importance for safety, the stall, is considered first.
+\end{quote}
+
+\setcounter{section}{9}
+\section{Section Stall}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+A section is stalled when separation has developed to such an extent that the lift no longer increases with angle of attack. Raymer describes three ways in which this occurs [R \S{}4.2, Fig. 4.10].
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.130\linewidth-2\tabcolsep\relax}L{\dimexpr 0.178\linewidth-2\tabcolsep\relax}L{\dimexpr 0.415\linewidth-2\tabcolsep\relax}L{\dimexpr 0.267\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 6.} Three types of section stall [R \S{}4.2].}\\
+\toprule
+Type & Thickness & Mechanism & Behaviour \\
+\midrule
+\endhead
+Trailing-edge & Above about 14 percent & Boundary layer separates at the trailing edge near 10 deg and the separation point moves forward & Gradual; small change in moment \\
+Leading-edge & About 6 to 14 percent & Flow separates at the nose and reattaches, then fails to reattach & Abrupt change in lift and moment \\
+Thin-airfoil & Very thin & The nose bubble lengthens until it reaches the trailing edge & Smooth loss of lift; large change in moment \\
+\bottomrule
+\end{longtable}
+}
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 9.} Schematic lift curves for the three stall types, after the description in [R \S{}4.2, Fig. 4.10]. No axis values are given; the curves indicate only the character of each type.\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+A gradual stall gives the pilot a warning, and the pitching moment remains manageable. An abrupt stall has neither of these properties. In the early NACA tests the greatest instability of flow at maximum lift was found on moderately thick sections with little camber, and greater stability was obtained with more camber when the camber was located at the usual positions of 0.3 to 0.5 chord [TR-460].
+
+Care is required in applying a result for a section to a complete wing. The stall of the \emph{wing} follows that of the section only for unswept wings of high aspect ratio. At low aspect ratio or large sweep, three-dimensional effects are dominant [R \S{}4.2]. Even the effect of nose radius is reversed: on a wing of high aspect ratio and moderate sweep a larger radius gives a higher stall angle and maximum lift [R Fig. 4.13], whereas on a swept wing of low aspect ratio a sharper edge can give more lift, through leading-edge vortices [R \S{}4.2].
+
+\setcounter{subsection}{2}
+\subsection{Sharpness Parameter}
+
+The nose radius alone does not describe the upper surface near the nose, because the latter is also changed by camber. The sharpness parameter $\Delta y$ is defined as the vertical separation between the points on the upper surface at 0.15 percent and 6 percent chord [R Fig. 12.8]. Values for common sections are tabulated by Raymer [R Table 12.1].
+
+{\small
+\begin{longtable}{L{\dimexpr 0.357\linewidth-2\tabcolsep\relax}L{\dimexpr 0.292\linewidth-2\tabcolsep\relax}L{\dimexpr 0.341\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 7.} Leading-edge sharpness parameter, $\Delta y$ in percent chord with $t/c$ as a fraction [R Table 12.1].}\\
+\toprule
+Section & $\Delta y$ & At $t/c=0.12$ \\
+\midrule
+\endhead
+NACA 4-digit & 26 t/c & 3.12 \\
+NACA 5-digit & 26 t/c & 3.12 \\
+NACA 64-series & 21.3 t/c & 2.56 \\
+NACA 65-series & 19.3 t/c & 2.32 \\
+Biconvex & 11.8 t/c & 1.42 \\
+\bottomrule
+\end{longtable}
+}
+
+The units of that table are not printed, and it is therefore worthwhile to establish them by means of the four-digit equation. For NACA 0012:
+
+Half-thickness at $x=0.0015$, term by term (the last two are negligible)
+
+\[
+\begin{aligned}t&=0.12\,(0.05749-0.00095 \\ &\qquad\quad-0.000004) \\ &=0.00679\end{aligned}
+\]
+
+Half-thickness at $x=0.06$
+
+\[
+\begin{aligned}t&=0.12\,(0.36363-0.03780 \\ &\qquad\quad-0.00633+0.00031 \\ &\qquad\quad-0.00001) \\ &=0.03838\end{aligned}
+\]
+
+Subtract
+
+\[
+\Delta y=0.03838-0.00679=0.03159
+\]
+
+Express in percent chord and compare with the table
+
+\[
+3.16\,\%\quad\text{against}\quad26\times0.12=3.12
+\]
+
+The agreement establishes the interpretation of the table: $\Delta y$ is obtained in percent of chord when $t/c$ is entered as a fraction.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 10.} Nose of NACA 0012 from S Eq. 6.2, with the two stations that define $\Delta y$ [R Fig. 12.8]. Vertical and horizontal scales are equal.\par}
+
+Torenbeek's earlier book, following the DATCOM approach, places the boundary at 12 percent: below this value leading-edge stall predominates, and above it trailing-edge stall, together with sensitivity to Reynolds number [T 1982 App. E]. This value and Raymer's 14 percent may be regarded as defining a band, and the sharpness parameter and section data should be used to classify a particular airfoil.
+
+\setcounter{subsection}{3}
+\subsection{Design Response}
+
+The section should be chosen to give the type of stall which the aircraft requires, and the design is then completed on the wing by means of washout, a change of airfoil from root to tip, or leading-edge devices [R \S{}4.2].
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "The section stalls gently, so the airplane will." This follows only if the wing is long, unswept and loaded in such a manner that the section with the gentle stall is the first to stall.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Thickness has entered into each of the preceding chapters. It also influences the structural weight, the internal volume and the limiting Mach number.
+\end{quote}
+
+\setcounter{section}{10}
+\section{Thickness Ratio}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The thickness ratio $t/c$ is the maximum depth of the section divided by its chord. On a wing it usually varies along the span, so that any single value is a representative one.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The wing is structurally a beam, and the depth of a beam is of great value. Raymer's statistical statement is that wing weight varies approximately as $1/\sqrt{t/c}$ [R \S{}4.2]. The consequence of halving the thickness may be calculated as follows.
+
+Weight trend with everything else held fixed
+
+\[
+W_w\propto\frac{1}{\sqrt{t/c}}
+\]
+
+Take the ratio of the thin case (2) to the original (1)
+
+\[
+\frac{W_{w2}}{W_{w1}}=\sqrt{\frac{(t/c)_1}{(t/c)_2}}
+\]
+
+Halve the thickness
+
+\[
+\frac{W_{w2}}{W_{w1}}=\sqrt2=1.414
+\]
+
+The wing is about 15 percent of empty weight, so the increase as a share of empty weight is
+
+\[
+0.414\times15\,\%=6.2\,\%
+\]
+
+This result agrees with Raymer's figures of about 41 percent on the wing weight and about 6 percent on the empty weight [R \S{}4.2].
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 11.} Relative wing weight from the $1/\sqrt{t/c}$ statement [R \S{}4.2], normalised to the selected reference thickness. The empty weight is a chosen input. The trend ignores the weight growth that the heavier wing would cause elsewhere in the aircraft.\par}
+
+\setcounter{subsection}{2}
+\subsection{Competing Trends}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.400\linewidth-2\tabcolsep\relax}L{\dimexpr 0.590\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 8.} What rising thickness ratio does [R \S{}4.2, Figs. 4.11 to 4.14; N \S{}7.2].}\\
+\toprule
+Driver & Trend as $t/c$ rises \\
+\midrule
+\endhead
+Subsonic drag & Rises, through separation [R Fig. 4.11] \\
+Critical Mach number & Falls. A supercritical section can carry about 10 percent more thickness (a factor of 1.1) [R Figs. 4.12, 4.14; N \S{}7.2] \\
+Maximum lift, high aspect ratio, moderate sweep & Larger nose radius gives higher stall angle and maximum lift [R Fig. 4.13] \\
+Maximum lift, low aspect ratio, swept & The reverse: a sharper edge gives more vortex lift [R \S{}4.2] \\
+Supersonic wave drag & Grows about as $(t/c)^2$ [N \S{}7.2, Eq. 2.31] \\
+Fuel and gear volume & Rises [N \S{}7.2, Fig. 7.10] \\
+\bottomrule
+\end{longtable}
+}
+
+For supersonic missions Nicolai gives 4 to 6 percent, with 3 percent as a lower bound. The loss of volume is of practical importance: the B-58, with a NACA 0003 section, required an external fuel pod [N \S{}7.2].
+
+\setcounter{subsection}{3}
+\subsection{Spanwise Variation}
+
+The root can be made 20 to 60 percent thicker than the tip without a large drag penalty, provided that the thick root section is confined to approximately the inner 30 percent of the span [R \S{}4.2]. On transonic wings the thickness ratio at the root is typically 1.2 times the outboard value [T \S{}10.6.1]. Where the opposite effect is desired, a tip which is thicker than the root causes the root to stall first, which is useful on aerobatic aircraft [R \S{}4.2].
+
+The order of the decisions follows from these considerations. The thickness is first determined from the mission Mach number and the volume is then checked, after which any additional depth is placed at the root, where the loads and the volume requirements are greatest.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Thicker always means more maximum lift." Several families show a peak, located between about 9 and 15 percent in the data cited here. See chapter 17.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} The rule of taking the "Mission Mach number first" requires a numerical value, which is provided by the drag rise.
+\end{quote}
+
+\setcounter{section}{11}
+\section{Drag Rise}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+Two Mach numbers should be carefully distinguished. The \textbf{critical Mach number} $M_{crit}$ is the flight Mach number at which supersonic flow first appears at some point on the section. At higher speeds the shock becomes stronger and thickens or separates the boundary layer [R \S{}4.2]. The \textbf{drag-divergence Mach number} $M_{dd}$ is that at which the drag is increasing at a stated rate, commonly $dC_D/dM=0.10$ [T \S{}10.6.2; S \S{}5.2.3]. The second is higher than the first, and the difference is greater for a supercritical section.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+The cruise condition is set in relation to $M_{dd}$, with a margin $\Delta M$ which is typically 0 to 0.05 [T Eq. 10.41]:
+
+\[
+M_{dd}=M_{des}+\Delta M
+\]
+
+At the design Mach number the wing drag is composed of profile drag, drag due to lift and compressibility drag [T Eq. 10.42]:
+
+\[
+C_{Dw}=C_{Dp}+C_{DL}+C_{Dc}
+\]
+
+The compressibility part in cruise is typically 0.0005 to 0.0010, or 5 to 10 counts [T \S{}10.6.2]. It should also be noted that $M_{dd}$ decreases as the lift coefficient increases [T \S{}4.4.4, Fig. 4.11b]. The design Mach number should be set at or slightly below drag divergence, and the compressibility counts should be included in the drag budget.
+
+\setcounter{subsection}{2}
+\subsection{Korn Relation}
+
+For supercritical sections the relation between thickness, lift and drag-divergence Mach number is expressed by the Korn relation [T Eq. 10.46]:
+
+\[
+M_{dd}+t/c+0.10\,c_l=\kappa,\qquad\kappa\approx0.95
+\]
+
+Torenbeek's modified form, fitted to data on second-generation sections, uses a power of the lift coefficient [T Eq. 10.47]:
+
+\[
+\begin{aligned}M_{dd}+t/c+0.10\,c_l^{1.5}&=M^* \\ M^*&=0.935\end{aligned}
+\]
+
+In either form, an increase of 0.01 in thickness ratio reduces $M_{dd}$ by 0.01, which agrees with the rule of thumb of TP-2969. For chosen values of $M_{dd}=0.75$ and $c_l=0.6$:
+
+\[
+\begin{aligned}t/c&=0.935-0.75-0.10\,(0.6)^{1.5} \\ &=0.185-0.10\,(0.4648) \\ &=0.185-0.0465=0.139\end{aligned}
+\]
+
+The first form, with $\kappa=0.95$, gives $0.95-0.75-0.06=0.14$.
+
+\setcounter{subsection}{3}
+\subsection{Swept Wings}
+
+For a swept wing Torenbeek applies simple sweep theory using $\Lambda$, the mid-chord sweep of the outboard wing, and includes a factor of 1.1 to allow for the higher than average loading in that region [T Eq. 10.48]:
+
+\[
+\begin{aligned}&M_{dd}\cos\Lambda+\frac{t/c}{\cos\Lambda} \\ &\quad+0.10\left(\frac{1.1\,C_L}{\cos^2\Lambda}\right)^{1.5}=M^*\end{aligned}
+\]
+
+Separate the powers in the lift term
+
+\[
+0.10\left(\frac{1.1C_L}{\cos^2\Lambda}\right)^{1.5}=0.10\,(1.1)^{1.5}\frac{C_L^{1.5}}{\cos^3\Lambda}
+\]
+
+Evaluate the constant
+
+\[
+0.10\times1.1537=0.1154\approx0.115
+\]
+
+Isolate the thickness term
+
+\[
+\frac{t/c}{\cos\Lambda}=M^*-M_{dd}\cos\Lambda-\frac{0.115\,C_L^{1.5}}{\cos^3\Lambda}
+\]
+
+Multiply every term by $\cos^3\Lambda$ [T Eq. 10.49]
+
+\[
+\begin{aligned}\frac tc\cos^2\Lambda&=\cos^3\Lambda\,(M^*-M_{dd}\cos\Lambda) \\ &\quad-0.115\,C_L^{1.5}\end{aligned}
+\]
+
+The sweep angle which makes the left-hand group a maximum may now be determined.
+
+Write $k=\cos\Lambda$ and expand the right-hand side
+
+\[
+f(k)=M^*k^3-M_{dd}k^4-0.115\,C_L^{1.5}
+\]
+
+Differentiate; the lift term is a constant and drops out
+
+\[
+\frac{df}{dk}=3M^*k^2-4M_{dd}k^3
+\]
+
+Set to zero and factor
+
+\[
+k^2\,(3M^*-4M_{dd}k)=0
+\]
+
+Discard $k=0$ and solve [T Eq. 10.50]
+
+\[
+\cos\Lambda=0.75\,\frac{M^*}{M_{dd}}
+\]
+
+Confirm it is a maximum: second derivative at that point
+
+\[
+\begin{aligned}\frac{d^2f}{dk^2}&=6M^*k-12M_{dd}k^2 \\ &=\frac{9M^{*2}}{2M_{dd}}-\frac{27M^{*2}}{4M_{dd}} \\ &=-\frac{9M^{*2}}{4M_{dd}}\lt0\end{aligned}
+\]
+
+The result requires that $M_{dd}\ge0.75M^*$, about 0.70, in order that the cosine does not exceed one; below this value, sweep is not needed to reach the largest value. The result is independent of the lift coefficient [T \S{}10.6.4]. Expressed in words, the component of the drag-divergence Mach number normal to the mid-chord line is equal to $0.75M^*$. Statistically $M_{des}\cos\Lambda$ is about 0.70 for modern transports and executive aircraft [T \S{}10.6.4].
+
+One point of interpretation requires care. The quantity which is maximised is the group $(t/c)\cos^2\Lambda$, not $t/c$ itself. Since $t/c$ is equal to this group divided by $\cos^2\Lambda$, and the divisor continues to decrease as the sweep increases, the thickness limit may still be rising at the sweep given by Eq. 10.50. Consider the chosen values $M_{dd}=0.80$ and $C_L=0.55$. Equation 10.50 gives $\cos\Lambda=0.877$, or about 28.8 deg, where $t/c=0.144$. At 40 deg Eq. 10.49 still permits $t/c=0.167$, although the group has decreased from 0.111 to 0.098. Both curves are shown in Figure 12.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 12.} Thickness limit and the group $(t/c)\cos^2\Lambda$ against sweep, from T Eq. 10.49 with $M^*=0.935$. The marker is the sweep of T Eq. 10.50. Inputs are chosen values; the defaults of $C_L=0.55$ and $M^*$ follow [T Fig. 10.10]. The relation is empirical and assumes second-generation supercritical sections.\par}
+
+The penalties of sweep in weight, low-speed lift and handling, and the manner in which the planform trade is completed, are the subject of the \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} note and are not repeated here.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} "Critical Mach and drag-divergence Mach are the same thing." The former corresponds to the first appearance of sonic flow, whereas the latter corresponds to a chosen slope of the drag curve.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} All the values of maximum lift and drag quoted so far are affected by the Reynolds number and the Mach number.
+\end{quote}
+
+\setcounter{section}{12}
+\section{Scale Effects}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+The Reynolds number expresses the ratio of inertial to viscous forces, referred to the chord, and therefore governs the state of the boundary layer. The Mach number governs the effects of compressibility. The value of section data depends on how closely these two numbers in the test match those in flight.
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+Raymer warns that data taken at the wrong Reynolds number can be in error by more than the effect which the designer is seeking to obtain [R \S{}4.2]. The maximum lift is the quantity most strongly affected, and it can change even at speeds at which the flow appears to be entirely incompressible.
+
+{\small
+\begin{longtable}{L{\dimexpr 0.296\linewidth-2\tabcolsep\relax}L{\dimexpr 0.489\linewidth-2\tabcolsep\relax}L{\dimexpr 0.204\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 9.} Reynolds and Mach effects on section data [TN D-7428; TN 2824; TR-824].}\\
+\toprule
+Effect & Evidence & Source \\
+\midrule
+\endhead
+Reynolds number raises maximum lift & GA(W)-1, smooth, $M=0.15$: about 1.64 at $Re$ 2 million to about 2.12 at 12 million; steepest from 2 to 6 million, flat above 12 million & TN D-7428 \\
+Mach number lowers maximum lift & GA(W)-1 at $Re$ 6 million, $M$ 0.10 to 0.28: stall angle down about 2 deg, maximum lift down about 5 percent & TN D-7428 \\
+The Mach effect grows with thickness & $M$ 0.1 to 0.4: very small for NACA 65-006, a loss of 0.2 to 0.4 for thicker 6-series sections; abrupt stalls become gradual & TN 2824 \\
+The bucket narrows with Reynolds number & 65(421)-420: about half the theoretical range at $Re$ 35 million & TR-824 \\
+Test data can mix the two & In atmospheric tunnels the apparent Reynolds trend hides a Mach change & TN 2824, Conclusion 3 \\
+\bottomrule
+\end{longtable}
+}
+
+The low-speed NASA family shows a trend in the same direction: an increase of the Reynolds number from about 2 to 9 million improved the maximum lift at every thickness, generally by a larger amount for the thicker sections [TM-78709].
+
+\setcounter{subsection}{2}
+\subsection{Method}
+
+Data should be used which correspond to the Reynolds and Mach numbers in flight, or corrections should be applied for both. Raymer suggests that the data should be within about half an order of magnitude in Reynolds number [R \S{}4.2]. As an indication of the difference in scale, the NASA Common Research Model transport has a design Reynolds number of 40 million [Vassberg et al.], which is far above the range of the results for the GA(W)-1.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Interpreting the variation of maximum lift with Reynolds number measured in an atmospheric tunnel as a pure Reynolds effect. The increase of tunnel speed raised the Mach number at the same time [TN 2824].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} Below a few hundred thousand, the Reynolds number is no longer merely a correction but becomes the central problem.
+\end{quote}
+
+\setcounter{section}{13}
+\section{Laminar Bubbles}
+
+\setcounter{subsection}{0}
+\subsection{Definition}
+
+At low Reynolds numbers the boundary layer is often still laminar when it encounters the rising pressure, and it then separates. The separated shear layer subsequently becomes turbulent away from the surface, and the energised flow may reattach. The closed region beneath is called a \textbf{laminar separation bubble} [Lissaman 1983 p. 229].
+
+\placeholder{Diagram (Penrose source: diagrams/bubble.trio.json)}
+
+\begin{enumerate}
+  \item{} Laminar layer
+  \item{} Separation
+  \item{} Shear transition
+  \item{} Reattachment
+  \item{} Turbulent layer
+\end{enumerate}
+
+{\small\color{muted}\figlabel{Figure 13.} The sequence that forms a bubble, as described by [Lissaman 1983]. If reattachment does not occur, the layer remains separated.\par}
+
+\setcounter{subsection}{1}
+\subsection{Significance}
+
+At a Reynolds number near 100,000 a long bubble can cover 20 to 30 percent of the chord and change the entire pressure distribution. At higher values a short bubble, a few percent of chord in length, serves mainly as the means by which transition occurs. As the angle of attack is increased, a short bubble can burst into a long one, or into a shear layer which does not reattach, with the result that the stall is abrupt. The short bubble is then recovered only by reducing the angle of attack below that at which it was lost, a phenomenon known as hysteresis [Lissaman 1983 pp. 228 to 231].
+
+\setcounter{subsection}{2}
+\subsection{Bubble Length}
+
+The distance from separation to reattachment corresponds to an approximately constant bubble-length Reynolds number of about 50,000 [Carmichael 1981, as cited by Lissaman]. The fraction of a given chord required by the bubble follows directly.
+
+Bubble-length Reynolds number, with bubble length $l_b$
+
+\[
+Re_b=\frac{Vl_b}{\nu}\approx50{,}000
+\]
+
+Chord Reynolds number
+
+\[
+Re_c=\frac{Vc}{\nu}
+\]
+
+Divide the first by the second; $V$ and $\nu$ cancel
+
+\[
+\frac{Re_b}{Re_c}=\frac{l_b}{c}
+\]
+
+Solve for the fraction of chord
+
+\[
+\frac{l_b}{c}\approx\frac{50{,}000}{Re_c}
+\]
+
+Reattachment on the section needs the bubble to fit behind separation at $x_s$
+
+\[
+\frac{x_s}{c}+\frac{50{,}000}{Re_c}\le1
+\]
+
+This is an order-of-magnitude estimate in which the local velocity is taken equal to the free-stream velocity. It does not agree exactly with the observed value of 20 to 30 percent near 100,000, since it gives half a chord at that Reynolds number. The principal conclusion is that on a sufficiently short chord the flow cannot reattach at all; the result should not be regarded as accurate to two significant figures.
+
+For work at model scale Lennon gives a convenient expression for the chord Reynolds number at sea level [L Formula 1, p. 7]:
+
+\[
+Re\approx780\times V_{\text{mph}}\times c_{\text{in}}
+\]
+
+For a chosen case of 40 mph and a chord of 8 in this gives $780\times40\times8=249{,}600$.
+
+\placeholder{Web figure: see the web page}
+
+{\small\color{muted}\figlabel{Figure 14.} Bubble length from the 50,000 bubble-length Reynolds number, with chord Reynolds number from Lennon's sea-level formula. The separation point is a chosen input; no prediction of the location of separation is made here. The section outline and bubble height are schematic.\par}
+
+\setcounter{subsection}{3}
+\subsection{Regimes}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.250\linewidth-2\tabcolsep\relax}L{\dimexpr 0.599\linewidth-2\tabcolsep\relax}L{\dimexpr 0.140\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 10.} Low Reynolds number behaviour [Lissaman 1983; Selig et al. 1996].}\\
+\toprule
+Chord Reynolds number & Behaviour & Source \\
+\midrule
+\endhead
+About 70,000 & Critical value; smooth-section lift-to-drag ratio rises by more than an order of magnitude across it & Lissaman \\
+40,000 to 100,000 & Plateau in the lift curve near 0 deg on symmetrical sections, reduced by zig-zag trips & Selig \\
+80,000 to 150,000 & Bubbles dominate several high-lift sections; hysteresis loops & Selig \\
+Toward 200,000 & Bubble often avoided if transition is arranged ahead of a severe adverse gradient & Lissaman \\
+Above 500,000 & Bubble can usually be avoided & Lissaman \\
+\bottomrule
+\end{longtable}
+}
+
+Selig and co-workers measured 34 airfoils in the UIUC tunnel, with turbulence level below 0.1 percent, on 12 in chord models. Their data show that trips reduce the lift-curve nonlinearity by shrinking the bubble, and that some sections show hysteresis loops in either direction [Selig et al. 1996, AIAA 96-0062]. Sobester uses "low-speed airfoil" for Reynolds numbers below 500,000 [S \S{}5.2.1].
+
+\setcounter{subsection}{4}
+\subsection{Method}
+
+Below 500,000, the design should be based on \emph{where transition happens}, not on the greatest extent to which laminar flow can be maintained. If the boundary layer is tripped ahead of the adverse gradient, the bubble remains short.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Scaling down a full-size laminar airfoil for a small UAV because its polar appears attractive. At small size the long laminar run is precisely the cause of the long bubble.
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} All the necessary checks have now been introduced, and they may be arranged in a single order of work.
+\end{quote}
+
+\setcounter{section}{14}
+\section{Section Selection}
+
+\setcounter{subsection}{0}
+\subsection{Procedure}
+
+\begin{enumerate}
+  \item{} \textbf{Design lift coefficient} from wing loading and dynamic pressure at the key mission points [R Eq. 4.5]; 0.3 to 0.5 as a first value.
+  \item{} \textbf{Thickness ratio} from Mach number and sweep: the historical trend [R Fig. 4.14], or the Korn relation for a transonic wing [T Eqs. 10.47 to 10.50]; about 1.1 times the trend for a supercritical section. The values of the historical trend line were not read from the figure for this note.
+  \item{} \textbf{Family} for the regime: supercritical, NLF or GA(W), 6-series, thin supersonic, or low Reynolds number (Tables 2 and 11).
+  \item{} \textbf{Stall}: type from thickness and $\Delta y$; plan washout, a root-to-tip airfoil change or leading-edge devices [R \S{}4.2].
+  \item{} \textbf{Pitching moment} and tail cost: rear loading gives a large nose-down moment [R \S{}4.2].
+  \item{} \textbf{Reynolds number and surface}: data within half an order of magnitude; laminar sections need smooth skins and cost more [R \S{}4.2].
+  \item{} \textbf{Record and revisit.} The section remains provisional until it is settled by trade studies [R \S{}4.2].
+\end{enumerate}
+
+\setcounter{subsection}{1}
+\subsection{Vehicle Classes}
+
+{\small
+\begin{longtable}{L{\dimexpr 0.338\linewidth-2\tabcolsep\relax}L{\dimexpr 0.652\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 11.} Section choice by class [T \S{}\S{}10.6.1, 10.6.4; N \S{}\S{}7.2 to 7.5; S \S{}\S{}5.2.1, 5.2.4; R \S{}4.2; L Ch. 1; TN D-7428; TP-1861].}\\
+\toprule
+Class & Section choice and reason \\
+\midrule
+\endhead
+Transport & Supercritical, thick root near 1.2 times the outboard value; thickness limited by the Korn relation \\
+General aviation and propeller & GA(W) or NLF sections with maximum lift independent of transition; NACA 4-, 5- and 6-series as legacy choices \\
+Supersonic fighter & Thin, 4 to 6 percent with 3 percent a lower bound; sharp or nearly sharp nose. F-104: biconvex, 3.36 percent. F-15: 64A with nose camber. F-16: 64-204 \\
+Tailless and flying wing & Reflexed or S-shaped camber for natural stability, at a cost in lift-to-drag ratio \\
+High-altitude surveillance & Highly cambered, $c_l$ 0.7 to 1.0; the LRN 1015 is laminar to about 55 percent chord at $c_l$ near 0.9 \\
+UAV and radio-control scale & Low Reynolds number sections below 500,000. Sport models: moderate camber and gentle stall. Aerobatic models: symmetrical, sharp stall \\
+\bottomrule
+\end{longtable}
+}
+
+The sources read here do not address section selection for eVTOL wings or rotors.
+
+\setcounter{subsection}{2}
+\subsection{Legacy or Custom}
+
+\subsubsection*{Legacy section}
+
+\begin{itemize}
+  \item{} Wind-tunnel and computed data are often already available.
+  \item{} For sections which have flown, experience of stall behaviour and contamination is available.
+  \item{} Development cost is much lower [S \S{}5.3].
+  \item{} Still a normal starting point for local optimisation [S \S{}5.3].
+\end{itemize}
+
+\subsubsection*{Custom section}
+
+\begin{itemize}
+  \item{} Designed for the aircraft's own conditions.
+  \item{} Cheaper and more accurate computation makes it attractive on smaller projects [S \S{}5.3].
+  \item{} Inverse design from a target pressure distribution is now the usual method [R \S{}4.2].
+\end{itemize}
+
+It is recommended that a legacy section be used as the starting point in conceptual design, and that it be customised when the programme can bear the cost.
+
+\setcounter{subsection}{3}
+\subsection{Parameterisation}
+
+A custom section requires a geometry which is controlled by a manageable set of parameters, and these are then adjusted by direct or inverse optimisation with respect to an objective function [S \S{}5.3]. Since the four-digit surfaces are not explicit in $x$, an explicit surrogate, such as the class-shape transformation (CST), is fitted to the computed coordinates [S \S{}\S{}6.1.5, 7.3]. The fitting of any legacy set of coordinates raises the questions of which point is to be taken as the leading edge, how the trailing edge is defined and how densely the points should be sampled [S \S{}\S{}5.4, 6.1.6]. The reference axis and the sampling should be fixed before fitting. Methods of optimisation form a separate subject and are not treated here.
+
+\setcounter{subsection}{4}
+\subsection{Worked Pass}
+
+The procedure is now applied once to a wing of transport type. All inputs are chosen for illustration and do not describe any particular aircraft.
+
+Step 1: wing loading 100 lb/ft\ensuremath{^{2}}, dynamic pressure 250 lb/ft\ensuremath{^{2}}
+
+\[
+c_l=\frac{100}{250}=0.40
+\]
+
+Step 2: require $M_{dd}=0.80$ with $C_L=0.40$; optimum-group sweep
+
+\[
+\cos\Lambda=\frac{0.75\times0.935}{0.80}=0.8766,\quad\Lambda=28.8^\circ
+\]
+
+Choose $\Lambda=25^\circ$, so $\cos\Lambda=0.9063$; evaluate the lift term
+
+\[
+0.115\times0.40^{1.5}=0.115\times0.2530=0.0291
+\]
+
+Evaluate T Eq. 10.49
+
+\[
+\begin{aligned}\tfrac tc\cos^2\Lambda&=0.7444\,(0.935-0.7250)-0.0291 \\ &=0.1563-0.0291=0.1272\end{aligned}
+\]
+
+Divide by $\cos^2\Lambda=0.8214$
+
+\[
+\frac tc=\frac{0.1272}{0.8214}=0.155
+\]
+
+Step 3: root at 1.2 times the outboard value
+
+\[
+(t/c)_{root}\approx1.2\times0.155=0.186
+\]
+
+Step 4 leads to the supercritical family. At an outboard thickness of 15 percent, the stall is of the trailing-edge type according to Raymer's classification. Step 5 indicates that the aft camber will impose a load on the tail, and step 6 that data are required at a Reynolds number in the tens of millions. Buffet, volume and field performance have not yet been checked, and any of these may require the thickness or sweep to be revised in a further iteration.
+
+\begin{quote}
+\textcolor{amber}{\textbf{Trap.}} Expending effort during conceptual design in the search for a perfect airfoil. The section will be changed by later trade studies [R \S{}4.2].
+\end{quote}
+
+\begin{quote}
+\textcolor{amber}{\textbf{Bridge.}} With a provisional section selected, the wing planform may be defined around it.
+\end{quote}
+
+\setcounter{section}{15}
+\section{Summary}
+
+\begin{itemize}
+  \item{} A section consists of a camber line and a thickness distribution laid off along its normals. The two should be scaled separately.
+  \item{} Four-digit thickness: $t(x)$ from S Eq. 6.2, nose radius $1.1019\,t_{max}^2$, camber from two parabolas.
+  \item{} Lift is the area between the pressure curves; about two-thirds comes from the upper surface.
+  \item{} The occurrence of separation is determined by the pressure recovery behind the suction peak. Stratford's recovery gives the shortest distance with attached flow.
+  \item{} Design $c_l=(W/S)/q$, typically 0.3 to 0.5; 6-series camber in percent about 5.5 times that.
+  \item{} The families differ in their limitations: surface roughness for laminar sections, pitching moment for supercritical sections and a sharp stall for Liebeck sections.
+  \item{} The type of stall changes at around 12 to 14 percent thickness; $\Delta y$ is a better guide than thickness alone.
+  \item{} Wing weight varies approximately as $1/\sqrt{t/c}$.
+  \item{} Transonic limit: $M_{dd}+t/c+0.10c_l^{1.5}=0.935$ for a section, with sweep relations for a wing.
+  \item{} Below a Reynolds number of about 500,000, the laminar separation bubble must be controlled.
+\end{itemize}
+
+\setcounter{subsection}{0}
+\subsection{Open Items}
+
+\begin{itemize}
+  \item{} The historical trend of thickness ratio against design Mach number [R Fig. 4.14] was not read from the plot.
+  \item{} No catalogue of maximum lift by family and Reynolds number is given, because the TR-824 data figures were not read.
+  \item{} Drag-divergence Mach numbers of individual SC(2) sections were not extracted from TP-2969.
+  \item{} Lift-to-drag values annotated on Liebeck's 1970 figures, and the maximum lift of the L1003, were not verified.
+  \item{} Stratford's 1959 papers were not opened.
+  \item{} The sources give no section guidance for eVTOL wings or rotors.
+\end{itemize}
+
+\setcounter{section}{16}
+\section{Source Conflicts}
+
+A number of statements which appear to be established facts are in reality the results of particular tests, definitions or roundings.
+
+{\footnotesize
+\begin{longtable}{L{\dimexpr 0.202\linewidth-2\tabcolsep\relax}L{\dimexpr 0.247\linewidth-2\tabcolsep\relax}L{\dimexpr 0.287\linewidth-2\tabcolsep\relax}L{\dimexpr 0.253\linewidth-2\tabcolsep\relax}}
+\caption*{\figlabel{Table 12.} Points on which the sources used here do not agree.}\\
+\toprule
+Topic & One says & Another says & How to treat it \\
+\midrule
+\endhead
+Maximum-lift gain from camber & Raymer: about 0.03 per percent camber & Nicolai \S{}7.5: about 0.4 for 6 percent camber at 0.3 chord, near 0.07 per percent & Sections and conditions are not stated; section data should be consulted \\
+Stall type boundary & Raymer: trailing-edge above about 14 percent, leading-edge 6 to 14 & T 1982 App. E: leading-edge below 12 percent, trailing-edge above & A band from 12 to 14 percent; check nose shape \\
+Maximum lift against thickness & Nicolai \S{}7.2, Fig. 7.2: rises with thickness, plotted to 22 percent & TR-460: highest at 9 to 15 percent. TR-824: 12 percent for 4- and 5-digit. TM-78709: about 13 percent for the LS(1) family & Data for the family concerned should be used \\
+Trailing-edge half-thickness, raw 20 percent shape & Sobester: 0.002 & Polynomial gives 0.0021; the TR-460 table prints 0.210 percent & Rounding; use 0.0021 \\
+Cruise Mach number & Raymer: airliners generally cruise about at the critical Mach number & Torenbeek: set against $M_{dd}=M_{des}+\Delta M$ & These are different quantities; the one intended should be stated \\
+Design lift coefficient & Raymer Fig. 4.9: point of best lift-to-drag ratio & TR-824: centre of the low-drag range & Close for 6-series sections, not identical \\
+Stations for $\Delta y$ & Raymer text: "0.15 and 6 percent" of chord & Figure label: 0.0015c & The same point: 0.15 percent chord \\
+Lift term, swept Korn relation & T Eq. 10.49 prints 0.115 & T Eq. 10.52 prints 0.11 & 0.1154, so 0.115 is consistent \\
+Sweep "for the thickest wing" & T Eq. 10.50 maximises $(t/c)\cos^2\Lambda$ & Our algebra: $t/c$ from Eq. 10.49 can keep rising past that sweep & This is not a conflict between books; the group should be read as written \\
+Bubble length near $Re$ 100,000 & Lissaman: long bubble over 20 to 30 percent chord & The 50,000 bubble-length rule gives about half a chord & Both are rough estimates, to be used only as orders of magnitude \\
+\bottomrule
+\end{longtable}
+}
+
+Related notes in this series: \href{https://bennygodwinm.github.io/machnotes/articles/requirements/}{Requirements} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/analysis-theory/}{Analysis Theory} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/wing-planform-twist-thickness/}{Wing Planform} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-lift/}{High Lift} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/stall/}{Stall} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/tips-and-laminar-flow/}{Tips and Laminar Flow} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/empennage-and-controls/}{Empennage and Controls} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/propulsion-integration/}{Propulsion Integration} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/aeroelasticity/}{Aeroelasticity} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/high-speed-design/}{High-Speed Design} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/vehicle-classes-and-airships/}{Vehicle Classes and Airships} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/geometry-and-optimization/}{Geometry and Optimization} \ensuremath{\cdot} \href{https://bennygodwinm.github.io/machnotes/articles/test-and-certification/}{Test and Certification}
+
+\section*{Sources}
+
+\begin{enumerate}
+  \item{} [R] Raymer, D. P., \emph{Aircraft Design: A Conceptual Approach}, AIAA. \S{}4.2; Ch. 12, Fig. 12.8, Table 12.1.
+  \item{} [N] Nicolai, L. M. and Carichner, G. E., \emph{Fundamentals of Aircraft and Airship Design}, Vol. 1, AIAA. \S{}\S{}7.2 to 7.5.
+  \item{} [T] Torenbeek, E., \emph{Advanced Aircraft Design}, Wiley, 2013. \S{}\S{}4.4.4, 10.6.1 to 10.6.4; Eqs. 10.41, 10.42, 10.46 to 10.50.
+  \item{} [T 1982] Torenbeek, E., \emph{Synthesis of Subsonic Airplane Design}, Delft University Press, 1982. App. A, App. E.
+  \item{} [S] Sobester, A. and Forrester, A. I. J., \emph{Aircraft Aerodynamic Design: Geometry and Optimization}, Wiley. \S{}\S{}5.1 to 5.4, 6.1, 7.3; Eqs. 6.1 to 6.9.
+  \item{} [L] Lennon, A., \emph{Basics of R/C Model Aircraft Design}. Ch. 1; Formula 1.
+  \item{} [TR-460] Jacobs, E. N., Ward, K. E. and Pinkerton, R. M., NACA Report 460, 1933. \href{https://ntrs.nasa.gov/api/citations/19930091108/downloads/19930091108.pdf}{Related airfoil sections in the variable-density tunnel}.
+  \item{} [TR-824] Abbott, I. H., Von Doenhoff, A. E. and Stivers, L., NACA Report 824, 1945.\href{https://ntrs.nasa.gov/api/citations/19930090976/downloads/19930090976.pdf}{Summary of airfoil data}.
+  \item{} [TN 2824] NACA Technical Note 2824, section lift at varied Reynolds and Mach numbers.
+  \item{} [TM X-1109] Whitcomb, R. T. and Clark, L. R., NASA TM X-1109, 1965. \href{https://ntrs.nasa.gov/api/citations/19720066117/downloads/19720066117_Redacted.pdf}{An airfoil shape for efficient flight at supercritical Mach numbers}.
+  \item{} [TP-2969] Harris, C. D., NASA Technical Paper 2969, 1990. \href{https://ntrs.nasa.gov/api/citations/19900007394/downloads/19900007394.pdf}{NASA supercritical airfoils}.
+  \item{} [TN D-7428] McGhee, R. J. and Beasley, W. D., NASA TN D-7428, 1973. \href{https://ntrs.nasa.gov/citations/19740003708}{GA(W)-1 low-speed characteristics}.
+  \item{} [TM-78709] McGhee, R. J., Beasley, W. D. and Whitcomb, R. T., NASA TM-78709, 1979. \href{https://ntrs.nasa.gov/api/citations/19800012809/downloads/19800012809.pdf}{NASA low- and medium-speed airfoil development}.
+  \item{} [TP-1861] Somers, D. M., NASA Technical Paper 1861, 1981. \href{https://ntrs.nasa.gov/citations/19810015487}{Natural-laminar-flow airfoil for general aviation}.
+  \item{} [L-O 1970] Liebeck, R. H. and Ormsbee, A. I., \emph{Journal of Aircraft}, 1970. \S{}2.2, Eqs. 1 to 3.
+  \item{} [Liebeck 1978] Liebeck, R. H., \emph{Journal of Aircraft} 15(9), 1978. \S{}\S{}I, II.A, III.A.
+  \item{} [Lissaman 1983] Lissaman, P. B. S., "Low-Reynolds-number airfoils", \emph{Annual Review of Fluid Mechanics} 15, pp. 223 to 239.
+  \item{} [Selig 1996] Selig, M. S., Guglielmo, J. J., Broeren, A. P. and Gigu\`ere, P., AIAA 96-0062. \href{https://m-selig.web.engr.illinois.edu/pubs/SeligGuglielmoBroerenGiguere-1996-AIAA-1996-0062.pdf}{Experiments on airfoils at low Reynolds numbers}.
+  \item{} Vassberg, J. C., DeHaan, M. A., Rivers, S. M. and Wahls, R. A., AIAA 2008-6919. \href{https://ntrs.nasa.gov/api/citations/20080034653/downloads/20080034653.pdf}{Common Research Model}.
+\end{enumerate}
+
+\end{document}
