@@ -1,0 +1,13 @@
+Step planform, load, lift, induced, viscous, wave
+Flows(planform, load)
+Flows(load, lift)
+Flows(lift, induced)
+Flows(induced, viscous)
+Flows(viscous, wave)
+Highlighted(load)
+Label planform "Planform"
+Label load "Elliptic load"
+Label lift "Lift"
+Label induced "Induced drag"
+Label viscous "Viscous drag"
+Label wave "Wave drag"

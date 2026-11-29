@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<link rel="stylesheet" href="{{base}}assets/series.css">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<!-- @header -->
+<main class="wp">
+  <header class="wp-hero">
+    <!-- @byline -->
+    <p class="wp-lede">A design optimiser may ask for the lift and drag of a new wing thousands of times before lunch. Frédéric Moens of ONERA published a set of closed formulas that answer in about a second per polar, for tube-and-wing and blended wing-body aircraft. This note takes the formulas one at a time, derives what can be derived, traces each to the source it came from, and runs the whole model in your browser. Several formulas are not what their sources say. The note shows which, and what each difference costs in drag.</p>
+  </header>
+
+  <div class="wp-shell">
+    <nav class="wp-toc" aria-label="On this page">
+      <p class="wp-toc-title">On this page</p>
+      <ol>
+        <li><a href="#overview">1. Overview</a></li>
+        <li><a href="#map">2. Model Structure</a></li>
+        <li><a href="#atmosphere">3. Atmosphere</a></li>
+        <li><a href="#geometry">4. Reference Geometry</a></li>
+        <li><a href="#loading">5. Spanwise Loading</a></li>
+        <li><a href="#slope">6. Lift Slope</a></li>
+        <li><a href="#induced">7. Induced Drag</a></li>
+        <li><a href="#devices">8. Fuselage and Winglets</a></li>
+        <li><a href="#friction">9. Skin Friction</a></li>
+        <li><a href="#transition">10. Transition</a></li>
+        <li><a href="#form">11. Form and Wetted Area</a></li>
+        <li><a href="#nacelle">12. Nacelle Interference</a></li>
+        <li><a href="#additive">13. Profile Drag due to Lift</a></li>
+        <li><a href="#wave">14. Wave Drag</a></li>
+        <li><a href="#parasitic">15. Parasitic Drag</a></li>
+        <li><a href="#calculator">16. Calculator</a></li>
+        <li><a href="#validation">17. Validation</a></li>
+        <li><a href="#summary">18. Summary</a></li>
+        <li><a href="#conflicts">19. Source Conflicts</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <article class="wp-body">
+
+<!-- ============================================================ -->
+<section id="overview">
+<h2>1. Overview</h2>
+<p>Computational fluid dynamics can give the drag of a transport aircraft to a few counts, where one drag count is \(C_D = 0.0001\). It cannot do so five thousand times for each of a few hundred candidate planforms in an afternoon. Multidisciplinary design analysis and optimisation (MDAO) needs exactly that: a wing is changed, and the structure, the engines, the mission and the handling qualities all ask for the new polar. Moens' paper [P] describes the lowest-fidelity aerodynamic module in ONERA's process, built to serve that loop.</p>
+<p>The module takes only planform data: spanwise stations, chords, leading-edge positions, thickness ratios, section maximum lift, and a few dimensions for the fuselage, winglets, nacelles and tail. It needs no surface grid. It returns the lift curve and a drag polar split into induced, friction, profile-due-to-lift, wave and parasitic parts. The author is clear about the price. Two wings with the same planform and thickness distribution get identical answers, because airfoil shape, camber and twist never enter. The module is meant to rank planforms, not to design a wing.</p>
+<p>That honesty is a good starting point, and it raises the question this note keeps asking. When a model is a chain of borrowed formulas, how far can you trust each link? The paper cites Raymer, Torenbeek, Gur, Korn, Hoerner, Nita and Scholz and others. Following those citations turns up relations used outside their limits, terms that the cited method does not contain, and a few plain misprints. It also turns up a model that, for one of its blended wing-body cases, can be reproduced almost count for count.</p>
+
+<aside class="wp-notation">
+<h3>Nomenclature</h3>
+<dl>
+<div><dt>\(A\)</dt><dd>aspect ratio, \(b^2/S\) (the paper writes \(\lambda\))</dd></div>
+<div><dt>\(b\)</dt><dd>span, ft</dd></div>
+<div><dt>\(c\)</dt><dd>local chord, ft</dd></div>
+<div><dt>\(c_l\)</dt><dd>section lift coefficient</dd></div>
+<div><dt>\(C_D\)</dt><dd>drag coefficient</dd></div>
+<div><dt>\(C_F\)</dt><dd>flat-plate friction coefficient, one side</dd></div>
+<div><dt>\(C_L\)</dt><dd>lift coefficient</dd></div>
+<div><dt>\(D\)</dt><dd>fuselage or nacelle diameter, ft</dd></div>
+<div><dt>\(e\)</dt><dd>Oswald efficiency (the paper writes \(Osw\))</dd></div>
+<div><dt>\(M\)</dt><dd>Mach number</dd></div>
+<div><dt>\(Re\)</dt><dd>Reynolds number</dd></div>
+<div><dt>\(S\)</dt><dd>reference area, ft²</dd></div>
+<div><dt>\(t/c\)</dt><dd>thickness ratio</dd></div>
+<div><dt>\(X\)</dt><dd>laminar fraction of chord</dd></div>
+<div><dt>\(y, \eta\)</dt><dd>spanwise station, ft; \(\eta = 2y/b\)</dd></div>
+<div><dt>\(\delta\)</dt><dd>induced drag factor, \(e = 1/(1+\delta)\)</dd></div>
+<div><dt>\(\theta\)</dt><dd>momentum thickness, ft</dd></div>
+<div><dt>\(\Lambda\)</dt><dd>sweep angle (subscript gives the chord fraction)</dd></div>
+<div><dt>\(\lambda\)</dt><dd>taper ratio, \(c_t/c_r\) (the paper writes \(\varepsilon\))</dd></div>
+<div><dt>\(\rho, \mu\)</dt><dd>density, slug/ft³; viscosity, slug/(ft·s)</dd></div>
+</dl>
+<p>This note uses the common Western symbols \(A\), \(\lambda\) and \(e\). The paper swaps them, writing \(\lambda\) for aspect ratio and \(\varepsilon\) for taper, so keep that in mind if you read it side by side.</p>
+<p>Units are US customary. Constants that belong to a formula are shown in the paper's SI form where converting them would hide the source. Equation numbers such as (13) are the paper's. Bracketed keys point to the <a href="#sources">sources</a>.</p>
+</aside>
+</section>
+
+<!-- ============================================================ -->
+<section id="map">
+<h2>2. Model Structure</h2>
+<p>The module runs in two stages. First it builds a clean reference wing from the planform and assumes that this wing carries an elliptic span loading. Everything about the wing, including its maximum lift and its local section lift coefficients, follows from that assumption. Second it adds the fuselage, winglets, tail and nacelles as drag increments, without recomputing the span loading.</p>
+<figure class="wp-figure wp-penrose">
+  <!-- @penrose diagrams/chain -->
+  <ol class="wp-flow" aria-label="Order of calculation"><li>Planform</li><li>Elliptic load</li><li>Lift</li><li>Induced drag</li><li>Viscous drag</li><li>Wave drag</li></ol>
+  <figcaption><b>Figure 1.</b> The order of calculation. The elliptic load is computed once from the planform and then feeds maximum lift, profile drag due to lift and wave drag.</figcaption>
+</figure>
+<p>The drag build-up is a plain sum, taken from the full-configuration method of Gur, Mason and Schetz as the paper reports it:</p>
+$$\begin{aligned} C_D ={}& C_{D,\text{induced}} + C_{D,\text{friction}} + C_{D,\text{add}} \\ &+ C_{D,\text{wave}} + C_{D,\text{parasitic}} \end{aligned} \tag{14}$$
+<p>Each term has its own section below. Sections 3 to 6 set up the atmosphere, geometry and lift that the drag terms consume.</p>
+<div class="wp-table"><table>
+<caption><b>Table 1.</b> The chain at a glance, with the verdict this note reaches on each link.</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">Eqs.</th><th scope="col">Claimed origin</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><th scope="row">Atmosphere</th><td>1 to 3</td><td>Standard atmosphere</td><td>One sign error above 65,600 ft</td></tr>
+<tr><th scope="row">Geometry</th><td>4 to 9</td><td>Definitions</td><td>Area printed as half the wing</td></tr>
+<tr><th scope="row">Loading and lift</th><td>10 to 13</td><td>Elliptic wing, Polhamus, Raymer</td><td>Sound; fuselage factor stays on with no fuselage</td></tr>
+<tr><th scope="row">Induced drag</th><td>15 to 24</td><td>Anderson, Hoerner, Nita and Scholz</td><td>Fit used outside its range; winglet form differs</td></tr>
+<tr><th scope="row">Friction and form</th><td>25 to 32</td><td>Schlichting, Blasius, Michel</td><td>Algebra sound; Mach factor lost in transition path</td></tr>
+<tr><th scope="row">Nacelles</th><td>33 to 35</td><td>Raymer</td><td>Anchors are Raymer's, the curves are new</td></tr>
+<tr><th scope="row">Profile drag due to lift</th><td>36, 37</td><td>Torenbeek</td><td>Three terms not in the cited method</td></tr>
+<tr><th scope="row">Wave drag</th><td>38 to 44</td><td>Korn, Lock</td><td>Matches Mason; sweep line left open</td></tr>
+<tr><th scope="row">Parasitic</th><td>45</td><td>Common practice</td><td>At or below textbook allowances</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="atmosphere">
+<h2>3. Atmosphere</h2>
+<h3>3.1 Definition</h3>
+<p>Every Reynolds number and Mach number in the model needs air properties at altitude. The paper uses the standard atmosphere: temperature is linear in altitude within each layer, pressure follows from hydrostatic balance, and density from the perfect gas law.</p>
+$$\frac{dP}{dz} = -\rho g, \qquad \rho = \frac{P}{RT} \tag{1, 2}$$
+<h3>3.2 Derivation of the Layer Formulas</h3>
+<p>The tabulated pressure laws are two lines of calculus away from (1) and (2), and doing the calculus once is the quickest way to catch an error in the table. Constant \(g\) in (1) means that \(z\) is geopotential altitude, which differs from tape-measure altitude by under 1 percent at these heights.</p>
+<div class="wp-derive">
+<p>Put (2) into (1) and divide by pressure</p>
+$$\frac{dP}{P} = -\frac{g}{RT}\,dz$$
+<p>In a layer with lapse rate \(L\) the temperature is \(T = T_b + L(z - z_b)\), so \(dz = dT/L\)</p>
+$$\frac{dP}{P} = -\frac{g}{RL}\,\frac{dT}{T}$$
+<p>Integrate from the base of the layer, where \(P = P_b\) and \(T = T_b\)</p>
+$$\ln\frac{P}{P_b} = -\frac{g}{RL}\ln\frac{T}{T_b}$$
+<p>Exponentiate</p>
+$$P = P_b\left(\frac{T}{T_b}\right)^{-g/(RL)}$$
+<p>For an isothermal layer, \(L = 0\), return to the first line and integrate with \(T\) constant</p>
+$$P = P_b\,\exp\!\left[-\frac{g\,(z - z_b)}{R\,T_b}\right]$$
+</div>
+<p>With \(R = 287.04\) J/(kg·K), \(g = 9.80665\) m/s² and a troposphere lapse of 6.5 K per km, the exponent is 5.2561, as printed. In US units the three layers read as follows.</p>
+<div class="wp-table"><table>
+<caption><b>Table 2.</b> Standard atmosphere layers, converted from the SI values. The third row is corrected.</caption>
+<thead><tr><th scope="col">Layer</th><th scope="col">Altitude, ft</th><th scope="col">Temperature</th><th scope="col">Base pressure, lbf/ft²</th></tr></thead>
+<tbody>
+<tr><th scope="row">Troposphere</th><td>0 to 36,089</td><td>518.67 °R, falling 3.57 °R per 1,000 ft</td><td>2,116.2</td></tr>
+<tr><th scope="row">Lower stratosphere</th><td>36,089 to 65,617</td><td>389.97 °R, constant (−69.7 °F)</td><td>472.7</td></tr>
+<tr><th scope="row">Upper layer</th><td>65,617 to 104,987</td><td>389.97 °R, <b>rising</b> 0.549 °R per 1,000 ft</td><td>114.3</td></tr>
+</tbody>
+</table></div>
+<aside class="mn-callout">
+<p><b>Trap.</b> The paper's table prints the 20 to 32 km layer as \(T = 216.65 - (Z - 20)\). The standard atmosphere warms there: \(T = 216.65 + (Z - 20)\) with \(Z\) in km. With the printed sign the temperature at 104,987 ft would be 368 °R instead of 412 °R. No subsonic transport flies there, so no result in the paper is affected, but a code copied from the table would carry the error.</p>
+</aside>
+<h3>3.3 Viscosity</h3>
+<p>Viscosity comes from Sutherland's law:</p>
+$$\mu = \mu_0\left(\frac{T}{T_0}\right)^{3/2}\frac{T_0 + 110.4}{T + 110.4} \tag{3}$$
+<p>with \(T_0 = 273.15\) K and \(\mu_0 = 1.711\times10^{-5}\) kg/(m·s), which is \(3.574\times10^{-7}\) slug/(ft·s). The more usual constant is \(1.716\times10^{-5}\), which reproduces the US 1976 sea-level viscosity. The paper's value sits 0.3 percent low. The effect on friction drag is far below one count.</p>
+<h3>3.4 Running Example</h3>
+<p>One example runs through this note: a trapezoidal transport wing with the NASA Common Research Model (CRM) overall dimensions, \(S = 4{,}130\) ft², \(b = 192.8\) ft, \(\lambda = 0.275\), \(\Lambda_{1/4} = 35^\circ\) [V], cruising at Mach 0.85, 37,000 ft and \(C_L = 0.50\). The 10.8 percent thickness is the CRM mean exposed value. The fuselage (206 ft long, 20.3 ft diameter), \(c_{l,max} = 1.5\), \(C_{L0} = 0.2\) and the supercritical Korn factor are round assumptions of this note. At 37,000 ft:</p>
+<div class="wp-table"><table>
+<caption><b>Table 3.</b> Flight condition for the running example.</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Temperature</th><td>389.97 °R</td></tr>
+<tr><th scope="row">Pressure</th><td>452 lbf/ft²</td></tr>
+<tr><th scope="row">Density</th><td>0.000676 slug/ft³</td></tr>
+<tr><th scope="row">Viscosity (paper's \(\mu_0\))</th><td>\(2.96\times10^{-7}\) slug/(ft·s)</td></tr>
+<tr><th scope="row">True airspeed</th><td>823 ft/s</td></tr>
+<tr><th scope="row">Reynolds number per foot</th><td>\(1.88\times10^{6}\)</td></tr>
+<tr><th scope="row">Reynolds number on mean chord (23.7 ft)</th><td>\(44.6\times10^{6}\)</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="geometry">
+<h2>4. Reference Geometry</h2>
+<h3>4.1 Definition</h3>
+<p>The wing is described by a list of airfoil stations from the symmetry plane to the tip, with straight segments between them. The leading-edge position and chord at each station give the sweep of any chord line in each segment, and linear interpolation gives them at the many narrow strips used for integration.</p>
+<h3>4.2 Area and Aspect Ratio</h3>
+<p>The area of one trapezoidal segment is its span times the average of its end chords. A full wing has two of each segment:</p>
+<div class="wp-derive">
+<p>One segment between stations \(i\) and \(i+1\), one side</p>
+$$\Delta S_i = (y_{i+1} - y_i)\,\frac{c_i + c_{i+1}}{2}$$
+<p>Sum over the \(N\) segments and double for the other side; the 2 cancels</p>
+$$S = 2\sum_{i=1}^{N}\Delta S_i = \sum_{i=1}^{N}(y_{i+1} - y_i)\,(c_i + c_{i+1})$$
+<p>Aspect ratio and taper ratio follow</p>
+$$A = \frac{b^2}{S}, \qquad \lambda = \frac{c_t}{c_r} \tag{5, 6}$$
+</div>
+<aside class="mn-callout">
+<p><b>Trap.</b> Equation (4) as printed keeps the divide-by-two and drops the doubling, so it gives the half-wing area. Its sum also starts at \(i = 0\), a station that does not exist in the paper's own numbering. Used literally, (5) would double the aspect ratio. Equations (7) to (9) divide by the area in a way that is only consistent with the full wing, so the intent is clear.</p>
+</aside>
+<h3>4.3 Mean Aerodynamic Chord</h3>
+<p>The mean aerodynamic chord is the chord-weighted average chord. It comes from asking for a single chord that reproduces the wing's zero-lift pitching moment when every section has the same moment coefficient \(c_m\).</p>
+<div class="wp-derive">
+<p>Moment of all strips, both halves</p>
+$$\mathcal M = 2q\int_0^{b/2} c_m\,c(y)^2\,dy$$
+<p>Set it equal to the moment of the equivalent wing, \(q S \bar c\, c_m\)</p>
+$$q S\,\bar c\,c_m = 2 q\,c_m\int_0^{b/2} c^2\,dy$$
+<p>Cancel \(q c_m\) and solve</p>
+$$\bar c = \frac{2}{S}\int_0^{b/2} c(y)^2\,dy \tag{7}$$
+<p>Its spanwise and chordwise position are the area-weighted averages</p>
+$$\begin{gathered} \bar x_{LE} = \frac{2}{S}\int_0^{b/2} x_{LE}\,c\,dy \\ \bar y = \frac{2}{S}\int_0^{b/2} y\,c\,dy \end{gathered} \tag{8, 9}$$
+</div>
+<p>For the running example the root chord is 33.60 ft and the tip chord 9.24 ft, the mean chord is 23.73 ft at 39.1 ft from the centreline, and the sweeps are 37.4° at the leading edge, 35.0° at quarter chord and 32.5° at half chord. Three different sweeps for one wing is worth remembering: the model uses all three, and in one place it does not say which.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="loading">
+<h2>5. Spanwise Loading</h2>
+<h3>5.1 Definition</h3>
+<p>The module assumes the best case: whatever the planform, the lift is spread elliptically along the span, as if twist and camber had been optimised to make it so. Define the loading \(K(y) = c(y)\,c_l(y)\), which has units of length.</p>
+$$K(y) = K_0\sqrt{1 - \left(\frac{y}{b/2}\right)^2} \tag{10}$$
+<h3>5.2 Derivation of the Centreline Value</h3>
+<p>The constant \(K_0\) is fixed by requiring the loading to add up to the wing's lift.</p>
+<div class="wp-derive">
+<p>Lift is dynamic pressure times loading, integrated over the whole span</p>
+$$L = q\int_{-b/2}^{b/2} K_0\sqrt{1 - \eta^2}\,dy$$
+<p>Change variable with \(y = (b/2)\,\eta\), so \(dy = (b/2)\,d\eta\)</p>
+$$L = qK_0\,\frac{b}{2}\int_{-1}^{1}\sqrt{1 - \eta^2}\,d\eta$$
+<p>The integral is the area of a unit half circle, \(\pi/2\)</p>
+$$L = qK_0\,\frac{\pi b}{4}$$
+<p>Set \(L = qSC_L\) and solve for \(K_0\)</p>
+$$K_0 = \frac{4S\,C_L}{\pi b} = \frac{2S}{\pi (b/2)}\,C_L \tag{11}$$
+<p>The local section lift coefficient follows</p>
+$$c_l(y) = \frac{K(y)}{c(y)} \tag{12}$$
+</div>
+<h3>5.3 Maximum Lift</h3>
+<p>The wing is declared to be at its maximum lift when any one section reaches its own \(c_{l,max}\). Since \(c_l\) is proportional to \(C_L\), compute \(c_l\) at \(C_L = 1\) for each strip, divide each strip's \(c_{l,max}\) by it, and take the smallest result:</p>
+$$C_{L,max} = \min_{y}\; c_{l,max}(y)\,\frac{\pi b\,c(y)}{4S\sqrt{1 - \eta^2}}$$
+<p>For the running example this gives \(C_{L,max} = 1.27\), reached at 72 percent of the semispan. Try the planform below. A strong taper moves the critical station outboard, because the tip chord shrinks faster than the elliptic load does. A rectangular wing puts it at the root.</p>
+
+<figure class="wp-figure" id="fig-load">
+  <div class="wp-controls">
+    <label>Aspect ratio <output></output><input type="range" data-k="A" min="4" max="14" step="0.5" value="9"></label>
+    <label>Taper ratio <output></output><input type="range" data-k="lam" min="0.1" max="1" step="0.025" value="0.275"></label>
+    <label>Wing lift coefficient <output></output><input type="range" data-k="CL" min="0.1" max="1.2" step="0.05" value="0.5"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 2.</b> Section lift coefficient implied by an elliptic load on a straight-tapered wing with a section maximum of 1.5. The model assumes this load; it does not compute it.</figcaption>
+</figure>
+<p><b>Step back.</b> Nothing here is a prediction of the real load. A swept wing without washout loads its tips more heavily than this, and a blended wing-body's centre body does not behave like a thin wing at all. The assumption buys speed, and it is the first thing to remember when the maximum lift, the profile drag due to lift or the wave drag look surprising.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="slope">
+<h2>6. Lift Slope</h2>
+<h3>6.1 Definition</h3>
+<p>The lift-curve slope uses the Polhamus form with Raymer's fuselage factor:</p>
+$$\begin{gathered} \frac{\partial C_L}{\partial\alpha} = \frac{\pi A}{1 + \sqrt{1 + \dfrac{A^2}{4}\left(1 + \tan^2\Lambda_{1/2} - M^2\right)}}\;F_{fus} \\[6pt] F_{fus} = 1.07\left(1 + \frac{D}{b}\right)^{2}\left(1 - \frac{D}{b}\right) \end{gathered} \tag{13}$$
+<p>The slope is per radian. The paper prints the fuselage factor split above and below the fraction; it is collected here.</p>
+<h3>6.2 Derivation of the Wing Part</h3>
+<p>The wing part can be built in four moves from lifting-line theory [A].</p>
+<div class="wp-derive">
+<p>Lifting line, elliptic load: the section sees the geometric angle less the induced angle \(C_L/(\pi A)\), with section slope \(a_0\)</p>
+$$C_L = a_0\left(\alpha - \alpha_0 - \frac{C_L}{\pi A}\right)$$
+<p>Collect \(C_L\) and differentiate</p>
+$$C_{L\alpha} = \frac{a_0}{1 + a_0/(\pi A)}$$
+<p>That is poor at low aspect ratio. Helmbold's correction (quoted, not derived from lifting line) is</p>
+$$C_{L\alpha} = \frac{a_0}{\sqrt{1 + \left(\dfrac{a_0}{\pi A}\right)^2} + \dfrac{a_0}{\pi A}}$$
+<p>For sweep, Küchemann replaces \(a_0\) by \(a_0\cos\Lambda\). Take \(a_0 = 2\pi\), so \(a_0\cos\Lambda/(\pi A) = 2\cos\Lambda/A\)</p>
+$$C_{L\alpha} = \frac{2\pi\cos\Lambda}{\sqrt{1 + (2\cos\Lambda/A)^2} + 2\cos\Lambda/A}$$
+<p>Multiply numerator and denominator by \(A/(2\cos\Lambda)\), and use \(1/\cos^2\Lambda = 1 + \tan^2\Lambda\)</p>
+$$C_{L\alpha} = \frac{\pi A}{1 + \sqrt{1 + \dfrac{A^2}{4}\left(1 + \tan^2\Lambda\right)}}$$
+<p>Compressibility: the Prandtl-Glauert similarity rule evaluates the incompressible wing at \(\beta A\) and \(\tan\Lambda/\beta\), then divides by \(\beta\), with \(\beta^2 = 1 - M^2\). The \(\beta\) cancels in the numerator, and under the root</p>
+$$(\beta A)^2\left(1 + \frac{\tan^2\Lambda}{\beta^2}\right) = A^2\left(1 - M^2 + \tan^2\Lambda\right)$$
+</div>
+<p>That is exactly the core of (13), and exactly Raymer's Eq. 12.6 with section efficiency equal to one [R].</p>
+<h3>6.3 Fuselage Factor</h3>
+<p>Raymer multiplies the wing slope by the ratio of exposed to reference area and by \(F = 1.07(1 + D/b)^2\), which accounts for lift carried over onto the body. He adds that if the product exceeds one, it should be held slightly under one, for example at 0.98 [R]. The paper replaces the exposed-area ratio by \(1 - D/b\) and applies no cap.</p>
+<p>For the running example the wing part is 5.83 per radian. With \(D/b = 20.3/192.8 = 0.105\) the factor is \(1.07 \times 1.105^2 \times 0.895 = 1.170\), giving 6.82 per radian.</p>
+<aside class="mn-callout">
+<p><b>Trap.</b> The paper says to set \(D = 0\) for flying wings and blended wing-bodies. Then \(1.07 \times 1^2 \times 1 = 1.07\): a wing with no fuselage still gets 7 percent extra lift slope for a fuselage. The factor should be one when there is no fuselage.</p>
+</aside>
+<p>The module cannot find the zero-lift angle, because that depends on camber and twist. It must be typed in, from experience or from a few higher-fidelity runs.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="induced">
+<h2>7. Induced Drag</h2>
+<h3>7.1 Definition</h3>
+<p>A finite wing sheds a vortex wake, and the downwash from that wake tilts each section's lift backward. The streamwise component of the tilted lift is induced drag.</p>
+$$C_{Di} = \frac{C_L^2}{\pi A\,e}, \qquad e = \frac{1}{1 + \delta} \tag{15, 16}$$
+<h3>7.2 Derivation for the Elliptic Load</h3>
+<div class="wp-derive">
+<p>An elliptic circulation gives a downwash that is the same at every station [A]. The induced angle is then</p>
+$$\alpha_i = \frac{C_L}{\pi A}$$
+<p>Each section's lift \(dL\) is tilted back through \(\alpha_i\), so the drag is its small component</p>
+$$D_i = \int \alpha_i\,dL = \alpha_i\,L$$
+<p>Divide by \(qS\)</p>
+$$C_{Di} = \alpha_i\,C_L = \frac{C_L^2}{\pi A}$$
+<p>A general load written as a Fourier sine series with coefficients \(A_n\) adds only squared terms [A]</p>
+$$C_{Di} = \frac{C_L^2}{\pi A}\left(1 + \sum_{n=2}^{\infty} n\left(\frac{A_n}{A_1}\right)^2\right) = \frac{C_L^2}{\pi A}\,(1+\delta)$$
+</div>
+<p>Notice what the last line says. Every added term is a square, so \(\delta \ge 0\) and \(e \le 1\) for any planar wing. Hold on to that.</p>
+<h3>7.3 The Paper's Formula for delta</h3>
+<p>The paper takes \(\delta\) from what it calls the Anderson formulation:</p>
+$$\begin{gathered} \delta = \left[0.0015 + 0.016\,(\lambda - 0.4)^2\right]\left(\beta A - 4.5\right) \\ \beta = \sqrt{1 - M^2} \end{gathered} \tag{17, 18}$$
+<p>This is Torenbeek's Eq. F-18 [T]. Torenbeek mentions R. F. Anderson's 1936 chart just before it, but states that the formula itself represents lifting-surface design charts computed at Delft by Kapteijn (1972). The name "Anderson" appears to have travelled with it through later papers [NS]. Torenbeek also gives its limits: \(6 \lt \beta A \lt 30\), \(0.3 \lt \lambda \lt 1.0\), and zero quarter-chord sweep.</p>
+<aside class="mn-callout">
+<p><b>Trap.</b> Below \(\beta A = 4.5\) the second bracket is negative, so \(\delta \lt 0\) and \(e \gt 1\). That contradicts the line derived above. Blended wing-bodies live there: the AVECA case in this paper has \(A \approx 4.7\) at Mach 0.85, so \(\beta A \approx 2.5\). The excess is under 1 percent here because the first bracket is small, but the formula is being read far outside its data.</p>
+</aside>
+
+<figure class="wp-figure" id="fig-oswald">
+  <div class="wp-controls">
+    <label>Taper ratio <output></output><input type="range" data-k="lam" min="0.05" max="1" step="0.025" value="0.275"></label>
+    <label>Sweep <output></output><input type="range" data-k="sw" min="0" max="45" step="1" value="35"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 3.</b> Oswald efficiency from (18) and (20) against \(\beta A\). Left of the amber line the formula gives \(\delta \lt 0\); left of the grey line it is outside Torenbeek's stated range.</figcaption>
+</figure>
+
+<h3>7.4 Sweep</h3>
+<p>Equation (17) is for unswept wings. For sweep the paper recalls Hoerner's simple correction, \(e_\Lambda = e\cos\Lambda\), and reports that CFD drag decompositions of swept wings fell between the corrected and uncorrected values. So it takes the average:</p>
+<div class="wp-derive">
+<p>Mean of the unswept value and Hoerner's swept value</p>
+$$e_{wing} = \frac{1}{2}\left(e + e\cos\Lambda\right)$$
+<p>Factor out \(e\)</p>
+$$e_{wing} = \frac{1 + \cos\Lambda}{2}\,e \tag{20}$$
+</div>
+<p>This is a calibration, not a theory, and the paper does not say which sweep line \(\Lambda\) is. Fitting the induced drag curves in its figures suggests the mid-chord line, though that is an inference of this note. For the running example with quarter-chord sweep: \(\delta = 0.00175 \times (9 \times 0.527 - 4.5) = 0.00042\), and \(e_{wing} = 0.9096 \times 0.9996 = 0.909\).</p>
+<p><b>Step back.</b> An \(e\) near 0.9 is an inviscid, wing-only number. Raymer's statistical fits for real aircraft are lower [R], mostly because the profile drag also grows with lift. The model books that growth separately, in section 13, so a high \(e\) here is deliberate and not a mistake.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="devices">
+<h2>8. Fuselage and Winglets</h2>
+<h3>8.1 Fuselage</h3>
+<p>The fuselage disturbs the span loading, and the paper multiplies \(e\) by a factor taken from Nita and Scholz [NS]:</p>
+$$K_{fus} = 1 - 2\left(\frac{D}{b}\right)^2 \tag{21, 22}$$
+<p>This one matches its source. For the running example \(K_{fus} = 1 - 2(0.105)^2 = 0.978\), and the total \(e = 0.909 \times 0.978 = 0.889\). The induced drag at \(C_L = 0.5\) is then</p>
+$$C_{Di} = \frac{0.5^2}{\pi \times 9 \times 0.889} = 0.00995 \quad (99.5 \text{ counts})$$
+<p>Nita and Scholz also apply factors for zero-lift drag and Mach number. The paper drops both; since it computes the lift-dependent viscous drag separately, dropping the first is reasonable.</p>
+<h3>8.2 Winglets</h3>
+<p>Fold a winglet of height \(h\) flat and each tip grows by \(h\). If the winglet were as good as that, the effective aspect ratio would rise by the square of the span ratio:</p>
+<div class="wp-derive">
+<p>Span with both winglets folded out</p>
+$$b_{eff} = b + 2h$$
+<p>Aspect ratio at fixed reference area</p>
+$$\frac{A_{eff}}{A} = \left(\frac{b + 2h}{b}\right)^2 = \left(1 + \frac{2h}{b}\right)^2$$
+<p>Nita and Scholz discount the folded height by a penalty \(k_{WL}\) <em>inside</em> the square, with a fleet average of 2.83 [NS]</p>
+$$K_{WLT} = \left(1 + \frac{2}{k_{WL}}\,\frac{h}{b}\right)^2$$
+</div>
+<p>The paper instead divides the whole square by a polynomial in the cant angle \(\delta_w\) in degrees:</p>
+$$K_{WLT} = \frac{1}{Coef}\left(1 + \frac{2h}{b}\right)^2 \tag{23}$$
+$$\begin{aligned} Coef ={}& 1.0 + 4\times10^{-4}\delta_w + 1\times10^{-5}\delta_w^2 \\ &- 3\times10^{-8}\delta_w^3 - 5\times10^{-10}\delta_w^4 \end{aligned} \tag{24}$$
+<p>The polynomial is credited to work by Bourdin and by Delavenne and others; no source containing it was found. It only ranges from 1.000 at zero cant to 1.062 at 90°, so it cannot stand in for \(k_{WL}\).</p>
+<aside class="mn-callout">
+<p><b>Trap.</b> Set \(h = 0\) in (23) and \(K_{WLT} = 1/Coef\), which is 0.94 at 90° cant: a winglet of no height changes the drag. Take \(h/b = 0.05\) at 90° cant. Equation (23) gives \(K = 1.139\); Nita and Scholz's average gives 1.072; Raymer's rule \((1 + h/b)^2\) gives 1.10. At zero cant (23) gives 1.21, the full span-extension credit. The calculator in section 16 lets you switch between the paper's form and Nita and Scholz's. Its narrowbody preset, with 8 ft winglets on a 112 ft span, gives a total \(e\) of 1.20 with the paper's form: an induced drag well below that of an ideal flat wing of the same span.</p>
+</aside>
+</section>
+
+<!-- ============================================================ -->
+<section id="friction">
+<h2>9. Skin Friction</h2>
+<h3>9.1 Component Build-up</h3>
+<p>Each component's friction and pressure drag at zero lift is a flat-plate friction coefficient, multiplied by a form factor for thickness, on the component's wetted area [R]:</p>
+$$C_{D,fric} = C_F\; FF\;\frac{S_{wet}}{S_{ref}} \tag{25}$$
+<h3>9.2 Momentum Thickness and Friction</h3>
+<p>The paper writes \(C_F = 2\theta/c\) (26), where \(\theta\) is the momentum thickness at the trailing edge. It is worth proving, because the whole transition method rests on it. Start from the boundary layer on a flat plate with no pressure gradient and free-stream speed \(U\).</p>
+<div class="wp-derive">
+<p>Continuity and momentum</p>
+$$\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0, \qquad u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = \frac1\rho\frac{\partial\tau}{\partial y}$$
+<p>Add \(u\) times continuity to the left side of momentum</p>
+$$\frac{\partial (u^2)}{\partial x} + \frac{\partial (uv)}{\partial y} = \frac1\rho\frac{\partial\tau}{\partial y}$$
+<p>Integrate from the wall to a height \(h\) outside the layer, where \(u = U\), \(\tau = 0\), and \(v = v_h\)</p>
+$$\frac{d}{dx}\int_0^h u^2\,dy + U v_h = -\frac{\tau_w}{\rho}$$
+<p>Continuity gives the velocity through the top</p>
+$$v_h = -\frac{d}{dx}\int_0^h u\,dy$$
+<p>Substitute; \(U\) is constant, so it goes inside the derivative</p>
+$$\frac{d}{dx}\int_0^h \left(u^2 - Uu\right)dy = -\frac{\tau_w}{\rho}$$
+<p>Change sign and write \(\theta = \int (u/U)(1 - u/U)\,dy\)</p>
+$$U^2\,\frac{d\theta}{dx} = \frac{\tau_w}{\rho}$$
+<p>The drag per unit span on one side is the integral of the shear</p>
+$$D' = \int_0^c \tau_w\,dx = \rho U^2\left[\theta(c) - \theta(0)\right] = \rho U^2\,\theta(c)$$
+<p>Divide by \(\tfrac12\rho U^2 c\)</p>
+$$C_F = \frac{2\,\theta(c)}{c} \tag{26}$$
+</div>
+<h3>9.3 Laminar Flow</h3>
+<p>For laminar flow Blasius solved the same equations by similarity. The steps give both constants the paper uses.</p>
+<div class="wp-derive">
+<p>Similarity variable and stream function</p>
+$$\eta = y\sqrt{\frac{U}{\nu x}}, \qquad \psi = \sqrt{\nu U x}\,f(\eta)$$
+<p>Velocities from the stream function</p>
+$$u = U f', \qquad v = \frac12\sqrt{\frac{\nu U}{x}}\,(\eta f' - f)$$
+<p>The derivatives needed by the momentum equation</p>
+$$\begin{gathered} \frac{\partial u}{\partial x} = -\frac{U\eta f''}{2x} \\ \frac{\partial u}{\partial y} = Uf''\sqrt{\frac{U}{\nu x}} \\ \frac{\partial^2 u}{\partial y^2} = \frac{U^2 f'''}{\nu x} \end{gathered}$$
+<p>Substitute; the \(\eta f' f''\) terms cancel</p>
+$$-\frac{U^2 f f''}{2x} = \frac{U^2 f'''}{x}$$
+<p>Which is the Blasius equation, with \(f(0) = f'(0) = 0\) and \(f'(\infty) = 1\)</p>
+$$f''' + \tfrac12 f f'' = 0$$
+<p>A numerical solution gives the wall value</p>
+$$f''(0) = 0.33206$$
+<p>For \(\theta\), note that</p>
+$$\begin{aligned} \frac{d}{d\eta}\left[f(1 - f')\right] &= f'(1 - f') - f f'' \\ &= f'(1-f') + 2f''' \end{aligned}$$
+<p>Integrate from 0 to infinity; the left side vanishes at both ends</p>
+$$0 = \int_0^\infty f'(1 - f')\,d\eta - 2f''(0)$$
+<p>So the momentum thickness is</p>
+$$\frac{\theta}{x} = \frac{2 f''(0)}{\sqrt{Re_x}} = \frac{0.664}{\sqrt{Re_x}}$$
+<p>And by (26)</p>
+$$C_{F,lam} = \frac{1.328}{\sqrt{Re_L}} \tag{27}$$
+</div>
+<h3>9.4 Turbulent Flow</h3>
+<p>For turbulent flow the paper uses the compressible form of the Prandtl-Schlichting law as Raymer gives it [R]:</p>
+$$C_{F,turb} = \frac{0.455}{\left(\log_{10} Re_L\right)^{2.58}\left(1 + 0.144M^2\right)^{0.65}} \tag{28}$$
+<p>At Mach 0.85 the compressibility factor is 0.938, so friction is 6 percent below the incompressible value. The Reynolds number uses the component's own length: local chord for the wing, overall length for a body.</p>
+<p>Raymer adds a limit that the paper leaves out. A real surface is rough, and above a cut-off Reynolds number the roughness sets the friction, so the cut-off value must be used in (28) instead of the true one: \(Re_{cut} = 38.21\,(l/k)^{1.053}\) subsonic, with a Mach-dependent form for transonic flight, where \(k\) is the roughness height [R]. For a 15 ft chord with smooth paint (\(k = 2.08\times10^{-5}\) ft) the subsonic cut-off is about \(56\times10^6\).</p>
+<p>For the running example, at the mean chord \(C_{F,turb} = 0.00224\), and for the fuselage, with its much longer run, 0.00166.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="transition">
+<h2>10. Transition</h2>
+<h3>10.1 Where Transition Occurs</h3>
+<p>For natural laminar flow (NLF) or hybrid laminar flow control (HLF) wings, the paper reads the largest attainable laminar fraction from a chart in local Reynolds number and quarter-chord sweep (from Reneaux, 1987). The chart falls from 60 percent of chord toward zero as either rises, which is the crossflow and Reynolds number story in one picture. That fraction applies at the design lift coefficient \(C_{L,adapt}\). Away from it the pressure gradients change and the transition point moves forward on whichever surface is losing its favourable gradient. The paper's schedule is:</p>
+<ul>
+<li>Suction side: full laminar extent up to \(C_{L,adapt} + 0.25\), then linearly to zero at \(C_L = 1.50\).</li>
+<li>Pressure side: full extent from \(C_{L,adapt} - 0.15\) upward, falling linearly to zero at \(C_L = -0.50\).</li>
+</ul>
+<figure class="wp-figure" id="fig-transition">
+  <div class="wp-controls">
+    <label>Maximum laminar extent <output></output><input type="range" data-k="xmax" min="0.05" max="0.6" step="0.05" value="0.5"></label>
+    <label>Design lift coefficient <output></output><input type="range" data-k="adapt" min="0.2" max="0.8" step="0.05" value="0.5"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 4.</b> Laminar fraction against lift coefficient, redrawn from the limits printed on the paper's Figure 11.</figcaption>
+</figure>
+<h3>10.2 The Turbulent Law Used After Transition</h3>
+<p>After transition the paper switches to a power-law momentum thickness, \(\theta/x = 0.02208\,Re_x^{-1/6}\), and credits "Michel relationships" through Cousteix's textbook. This is Michel's flat-plate relation: a 1959 British review of Michel's work prints it with a constant of 0.0221 and a compressibility factor \((1 + 0.14M^2)^{-0.685}\) [ARC]. It is not the familiar one-seventh power-law result, which gives \(\theta/x = 0.036\,Re_x^{-1/5}\).</p>
+<h3>10.3 The Virtual Origin</h3>
+<p>A turbulent layer that starts at transition does not start from nothing: it inherits the momentum already lost to laminar friction. The trick is to find the length \(L_f\) of an imaginary, fully turbulent run that would have produced the same momentum thickness at the transition point, \(x_t = Xc\). Write \(K = U/\nu\), the Reynolds number per unit length.</p>
+<div class="wp-derive">
+<p>Momentum thickness at transition, from Blasius</p>
+$$\theta_{tr} = \frac{0.664\,x_t}{\sqrt{K x_t}} \tag{29}$$
+<p>A turbulent layer of length \(l\) from its own origin has</p>
+$$\theta(l) = 0.02208\,l\,(Kl)^{-1/6} = 0.02208\,K^{-1/6}\,l^{5/6}$$
+<p>Momentum thickness is continuous at transition, so set \(\theta(L_f) = \theta_{tr}\)</p>
+$$L_f^{5/6} = \frac{\theta_{tr}\,K^{1/6}}{0.02208}$$
+<p>Raise both sides to the power 6/5</p>
+$$L_f = \left[\frac{\theta_{tr}}{0.02208}\left(\frac{Re_{x_t}}{x_t}\right)^{1/6}\right]^{1.2} \tag{30}$$
+<p>Run the turbulent layer from there to the trailing edge</p>
+$$L_{turb} = L_f + (1 - X)\,c \tag{31}$$
+<p>Evaluate the momentum thickness at the end</p>
+$$\theta_{TE} = 0.02208\,\frac{L_{turb}}{Re_{L_{turb}}^{1/6}} \tag{32}$$
+</div>
+<p>Putting (29) to (32) into (26) collapses to one line, which makes a good check on any code.</p>
+<div class="wp-derive">
+<p>Insert (29) into (30), then collect powers of \(x_t\) and \(Re_{x_t} = Kx_t\)</p>
+$$\frac{L_f}{x_t} = \left(\frac{0.664}{0.02208}\right)^{1.2} Re_{x_t}^{-0.4} = 59.40\,Re_{x_t}^{-0.4}$$
+<p>With \(Re_{x_t} = X\,Re_c\)</p>
+$$\frac{L_f}{c} = 59.40\,X^{0.6}\,Re_c^{-0.4}$$
+<p>Then \(C_F = 2\theta_{TE}/c\) gives</p>
+$$\begin{aligned} C_F ={}& 0.04416\,Re_c^{-1/6} \\ &\times\left[1 - X + 59.40\,X^{0.6}\,Re_c^{-0.4}\right]^{5/6} \end{aligned}$$
+<p>At \(X = 1\) the bracket is \(59.40\,Re_c^{-0.4}\), and</p>
+$$C_F = 0.04416 \times 59.40^{5/6}\,Re_c^{-1/2} = 1.328\,Re_c^{-1/2}$$
+</div>
+<p>So the method meets Blasius exactly at full laminar flow. At the other end, \(X = 0\), it gives \(0.04416\,Re_c^{-1/6}\), within about 1 percent of (28) at low speed for Reynolds numbers from one to thirty million.</p>
+<figure class="wp-figure" id="fig-friction">
+  <div class="wp-controls">
+    <label>Laminar fraction <output></output><input type="range" data-k="X" min="0" max="0.6" step="0.05" value="0.4"></label>
+    <label>Mach number <output></output><input type="range" data-k="M" min="0" max="0.9" step="0.05" value="0.85"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 5.</b> One-side friction coefficient against chord Reynolds number: fully laminar (27), fully turbulent (28), and transitional by (29) to (32).</figcaption>
+</figure>
+<aside class="mn-callout">
+<p><b>Trap.</b> Equations (29) to (32) carry no Mach number. At Mach 0.85, set the laminar fraction to zero in Figure 5: the transition path lies about 6 percent above the turbulent law the same model uses for turbulent wings. So switching a wing from "turbulent" to "1 percent laminar" raises its drag. Michel's own compressibility factor, 0.936 at Mach 0.85, would close the gap.</p>
+</aside>
+</section>
+
+<!-- ============================================================ -->
+<section id="form">
+<h2>11. Form and Wetted Area</h2>
+<h3>11.1 Form Factors</h3>
+<p>The form factor lifts flat-plate friction to account for the higher local speeds over a thick body and the pressure drag from the thickened boundary layer.</p>
+<div class="wp-table"><table>
+<caption><b>Table 4.</b> Form factors and wetted areas used by the model [P, Table 2].</caption>
+<thead><tr><th scope="col">Element</th><th scope="col">Form factor</th><th scope="col">Wetted area</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wing</th><td>\(1 + \left[3.4004\,\tfrac tc - 0.4578\left(\tfrac tc\right)^2 + 13.0119\left(\tfrac tc\right)^3\right]\cos^2\Lambda_{1/2}\)</td><td>\(2S_{wing}\)</td></tr>
+<tr><th scope="row">Fuselage</th><td>\(1 + 60/(l/D)^3 + 0.0025\,(l/D)\)</td><td>\(\pi\,l\,D\)</td></tr>
+<tr><th scope="row">Winglet and tail</th><td>\(1 + 3.52\,\tfrac tc\cos\Lambda\)</td><td>\(2S\)</td></tr>
+<tr><th scope="row">Nacelle</th><td>\(1 + 0.35\,D/l\)</td><td>\(2\pi D\,l\)</td></tr>
+</tbody>
+</table></div>
+<p><b>Wing.</b> The structure, a cubic in thickness ratio reduced by the cosine squared of half-chord sweep with the "1" outside, matches the Torenbeek and Jenkinson family [T]. The numbers sit close to Jenkinson's published polynomial. The paper credits Haftmann and others (1988), which could not be obtained, so the coefficients are unverified.</p>
+<p><b>Fuselage.</b> This is the older Raymer formula. Raymer's sixth edition replaced it, noting that it appears to overestimate for fineness ratios \(l/D\) well below 5 [R]. At \(l/D = 8\) it gives 1.14; at \(l/D = 3\), 3.23. A short, wide blended wing-body centre body should not be treated as a fuselage here, and the paper does not do so.</p>
+<p><b>Tail and winglet.</b> The Jenkinson form, as quoted by the OpenVSP documentation, uses \(\cos^2\) of half-chord sweep on the increment [OV]. The paper prints a single cosine of an unnamed sweep.</p>
+<p><b>Nacelle.</b> This is Raymer's Eq. 12.32 [R]. The paper credits Torenbeek, where this note did not find it.</p>
+<h3>11.2 Wetted Area</h3>
+<p>Twice the gross wing area is a simplification Torenbeek explicitly allows as a crude allowance for the wing-fuselage junction, since the covered area is counted as if it were wetted [T]. Raymer instead uses the exposed area times \(1.977 + 0.52\,t/c\) [R]: the paper leaves out the thickness factor but includes covered area, two errors of opposite sign. \(\pi l D\) treats the fuselage as an open cylinder and runs high for a real body. For the nacelle, \(2\pi D l\) is twice a cylinder's outer area. It makes sense only as the inside plus outside of a flow-through tube, and engine inlet friction is normally charged against thrust, so it may count that friction twice.</p>
+<p>For the running example \(FF_{wing} = 1.269\) and \(FF_{fus} = 1.083\). The wing gives about \(2 \times 0.00224 \times 1.269 = 57\) counts and the fuselage, \(0.00166 \times 1.083 \times \pi (206)(20.3)/4130\), another 57.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="nacelle">
+<h2>12. Nacelle Interference</h2>
+<h3>12.1 Definition</h3>
+<p>A nacelle close to a wing or body costs more than its isolated drag. Raymer gives three anchor points for an interference factor \(Q\): about 1.5 for a nacelle mounted directly on the surface, about 1.3 for one less than about a diameter away, and near 1.0 well beyond a diameter [R]. The paper turns these into a continuous function of the gap \(Z\), measured from the surface to the nearest side of the nacelle, divided by the fan diameter. A negative \(Z\) means the nacelle is partly buried, as on a boundary-layer-ingesting installation.</p>
+$$Z \ge 0:\quad Q = \max\left(1,\; 1.5 - 0.25\,\frac{Z}{D_{fan}}\right) \tag{33}$$
+$$\begin{gathered} Z \lt 0: \\ Q = \max\left(1,\; 1.5\left[1 - \frac{\arccos\left(1 + 2Z/D_{fan}\right)}{\pi}\right]\right) \end{gathered} \tag{34}$$
+<h3>12.2 Derivation of the Buried Branch</h3>
+<div class="wp-derive">
+<p>A circle of radius \(r = D/2\) sunk a depth \(d = -Z\) into a flat surface. Let \(\varphi\) be half the angle of the buried arc</p>
+$$\cos\varphi = \frac{r - d}{r}$$
+<p>Substitute \(r\) and \(d\)</p>
+$$\cos\varphi = 1 - \frac{2d}{D} = 1 + \frac{2Z}{D}$$
+<p>The buried arc is \(2\varphi\) out of \(2\pi\), so the exposed fraction of the circumference is</p>
+$$f = 1 - \frac{\varphi}{\pi} = 1 - \frac{\arccos(1 + 2Z/D)}{\pi}$$
+<p>The paper multiplies the peak interference by this fraction</p>
+$$Q = 1.5\,f$$
+</div>
+<p>The buried nacelles then cost, with the factor applied to the outer element only:</p>
+$$C_{D,eng} = N\left(Q\,C_{D,NAC1} + C_{D,NAC2}\right) \tag{35}$$
+<figure class="wp-figure" id="fig-nacelle">
+  <div class="wp-controls">
+    <label>Gap over fan diameter <output></output><input type="range" data-k="z" min="-0.6" max="2.4" step="0.05" value="0.35"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 6.</b> Interference factor from (33) and (34), with the nacelle cross-section at the chosen gap. Dots are Raymer's anchor values.</figcaption>
+</figure>
+<p>Three things are worth noticing, and they are the paper's own construction rather than Raymer's. The straight ramp passes through 1.25 at one diameter, so Raymer's 1.3 falls at 0.8 diameter. The buried branch reaches its floor of 1.0 at \(Z = -D/4\), so burying deeper saves nothing more. And an area ratio has been turned into an interference factor.</p>
+<h3>12.3 Reported Check</h3>
+<div class="wp-table"><table>
+<caption><b>Table 5.</b> Drag increase from engine installation on the NOVA aircraft at \(C_L = 0.50\), in counts [P, Table 3].</caption>
+<thead><tr><th scope="col">Installation</th><th scope="col">Gap, ft</th><th scope="col">Model</th><th scope="col">CFD</th></tr></thead>
+<tbody>
+<tr><th scope="row">Baseline</th><td>+32.8</td><td>+22</td><td>+28</td></tr>
+<tr><th scope="row">Podded</th><td>+2.46</td><td>+34</td><td>+34</td></tr>
+<tr><th scope="row">Boundary-layer ingesting</th><td>−1.64</td><td>+16</td><td>+18</td></tr>
+</tbody>
+</table></div>
+<p>The agreement is good for the podded and ingesting cases. NOVA's fan diameter, about 7.1 ft, is published separately by ONERA [N]; with it, (33) and (34) give \(Q = 1.00\), 1.41 and 1.02 for the three installations.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="additive">
+<h2>13. Profile Drag due to Lift</h2>
+<h3>13.1 Definition</h3>
+<p>Section profile drag is smallest at a design lift coefficient set mainly by camber, and grows roughly as the square of the distance from it. The paper's version, for each wing segment, is</p>
+$$\begin{aligned} C_{D,add} ={}& 0.75\,\Delta_{ref}\left(\frac{C_L - C_{L0}}{C_{L,max} - C_{L0}}\right)^{2} \\ &\times\sqrt{1 - (M\cos\Lambda_{1/4})^2}\;\frac{S_{seg}}{S_{ref}} \end{aligned} \tag{36}$$
+$$\begin{aligned} \Delta_{ref} ={}& \Big[0.010\,C_{L,max} - 0.0046\Big(1 + 2.75\,\tfrac tc \\ &+ 100\left(\tfrac tc\right)^4\Big)\Big]\cos^3\Lambda_{1/4} \end{aligned} \tag{37}$$
+<h3>13.2 What Torenbeek Gives</h3>
+<p>The method is in Appendix F of Torenbeek's <i>Synthesis of Subsonic Airplane Design</i> [T], built on test data for NACA four and five digit sections:</p>
+$$\Delta_l c_{dp} = 0.75\,(\Delta c_{dp})_{ref}\left(\frac{c_l - c_{li}}{c_{l,max} - c_{li}}\right)^2$$
+$$\begin{gathered} Re \gt 10^7: \\ (\Delta c_{dp})_{ref} = 0.010\,c_{l,max} - 0.0046\,(1 + 2.75\,t/c) \\[6pt] Re \le 10^7: \\ (\Delta c_{dp})_{ref} = \frac{67\,c_{l,max}}{(\log_{10} Re)^{4.5}} - 0.0046\,(1 + 2.75\,t/c) \end{gathered}$$
+<p>He states a scatter of about ±10 percent, and that the straight-line fit holds up to 85 percent of the way from \(c_{li}\) to \(c_{l,max}\). So \(C_{L0}\) in (36) is his \(c_{li}\), the lift coefficient for minimum profile drag.</p>
+<p>Comparing term by term, the 0.75, the squared ratio and the core of the bracket agree. Three things in (36) and (37) are not in the cited method:</p>
+<ul>
+<li>the \(100(t/c)^4\) term, which appears in Torenbeek's separate <em>minimum</em>-drag thickness factor, \(2.7\,t/c + 100\,(t/c)^4\);</li>
+<li>the factor \(\cos^3\Lambda_{1/4}\);</li>
+<li>the factor \(\sqrt{1 - (M\cos\Lambda_{1/4})^2}\), which makes the drag <em>fall</em> as Mach number rises.</li>
+</ul>
+<p>No source for them was found. They may be ONERA's own calibration. The low-Reynolds-number branch is dropped, which matters when comparing with wind-tunnel data at a few million.</p>
+<figure class="wp-figure" id="fig-add">
+  <div class="wp-controls">
+    <label>Sweep <output></output><input type="range" data-k="sw" min="0" max="45" step="1" value="35"></label>
+    <label>Mach number <output></output><input type="range" data-k="M" min="0.3" max="0.9" step="0.01" value="0.85"></label>
+    <label>Thickness ratio <output></output><input type="range" data-k="tc" min="0.06" max="0.18" step="0.005" value="0.12"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 7.</b> Profile drag due to lift for a whole wing with \(C_{L,max} = 1.5\), \(C_{L0} = 0.2\), at high Reynolds number: the paper's form against Torenbeek's.</figcaption>
+</figure>
+<p>For a section with \(c_{l,max} = 1.5\), \(t/c = 0.12\), \(C_{L0} = 0.2\) at \(C_L = 0.5\), Torenbeek gives 3.5 counts. The paper's form at 35° sweep and Mach 0.85 gives 1.4: the two extra factors, 0.55 and 0.72, remove 60 percent of the term. For the running example, with its \(C_{L,max}\) of 1.27, the paper's term is 1.6 counts and Torenbeek's 4.0.</p>
+<aside class="mn-callout">
+<p><b>Trap.</b> Nothing stops the bracket in (37) from going negative when \(C_{L,max}\) is low, as it is for the slender-tipped blended wing-bodies in this paper (about 0.5 to 0.6 under the elliptic-load rule). The term then <em>subtracts</em> drag. It is small, under a count, but it has the wrong sign.</p>
+</aside>
+</section>
+
+<!-- ============================================================ -->
+<section id="wave">
+<h2>14. Wave Drag</h2>
+<h3>14.1 Korn Equation</h3>
+<p>Wave drag appears when local supersonic flow ends in shocks. The drag-divergence Mach number \(M_{DD}\) of an airfoil is estimated by an empirical relation that Dave Korn of New York University developed in the early 1970s [M]:</p>
+$$M_{DD} = \kappa_A - \frac{c_l}{10} - \frac tc \tag{38}$$
+<p>Mason gives \(\kappa_A = 0.87\) for NACA 6-series sections and 0.95 for supercritical ones [M]. The paper adds 0.90 for the transition region of a blended wing-body, with no source found for that value.</p>
+<h3>14.2 Sweep</h3>
+<p>Equation (38) is for a two-dimensional section. Simple sweep theory says that only the flow normal to the sweep line shapes the pressures.</p>
+<div class="wp-derive">
+<p>The normal component of velocity, with the same speed of sound</p>
+$$M_n = M\cos\Lambda \tag{39}$$
+<p>Normal dynamic pressure is \(q\cos^2\Lambda\). A strip keeps its area and its lift, so</p>
+$$c_{l,n} = \frac{c_l}{\cos^2\Lambda} \tag{40}$$
+<p>Thickness is unchanged while the normal chord is \(c\cos\Lambda\)</p>
+$$\left(\frac tc\right)_n = \frac{t/c}{\cos\Lambda} \tag{41}$$
+<p>Apply Korn to the normal section</p>
+$$M_{DD}\cos\Lambda = \kappa_A - \frac{c_l}{10\cos^2\Lambda} - \frac{t/c}{\cos\Lambda}$$
+<p>Divide by \(\cos\Lambda\)</p>
+$$M_{DD} = \frac{\kappa_A}{\cos\Lambda} - \frac{c_l}{10\cos^3\Lambda} - \frac{t/c}{\cos^2\Lambda} \tag{42}$$
+</div>
+<h3>14.3 Drag Rise</h3>
+<p>The drag rise is taken as a fourth-power law above a critical Mach number, and \(M_{DD}\) is defined as the point where its slope reaches 0.1:</p>
+<div class="wp-derive">
+<p>Assumed shape of the rise</p>
+$$C_{Dw} = 20\,(M - M_{cr})^4$$
+<p>Differentiate</p>
+$$\frac{dC_{Dw}}{dM} = 80\,(M - M_{cr})^3$$
+<p>Set the slope to 0.1 at \(M = M_{DD}\)</p>
+$$80\,(M_{DD} - M_{cr})^3 = 0.1$$
+<p>Solve for the critical Mach number</p>
+$$\begin{aligned} M_{cr} &= M_{DD} - \left(\frac{0.1}{80}\right)^{1/3} \\ &= M_{DD} - 0.108 \end{aligned} \tag{43}$$
+</div>
+<p>Then each spanwise strip contributes, using its own thickness and its own \(c_l\) from the elliptic load:</p>
+$$\begin{gathered} C_{Dw} = \sum 20\,(M - M_{cr})^4\,\frac{S_{strip}}{S_{ref}} \\ \text{over strips with } M \gt M_{cr} \end{gathered} \tag{44}$$
+<p>At \(M = M_{DD}\) the strip carries \(20 \times 0.108^4 = 0.0027\), or 27 counts. Equations (38) to (44) match Mason's presentation [M]. Lock's 1945 analysis supports a leading fourth-power term for ideal shock drag [L], though with a coefficient that depends on the section, so the \(M_{cr}\) of (43) is a fitting constant and should not be quoted as the true critical Mach number.</p>
+<h3>14.4 Which Sweep</h3>
+<p>Simple sweep theory assumes an infinite wing with one sweep angle. A tapered wing has a different sweep on every chord line. The paper's text refers to flow normal to the leading edge; Mason uses half-chord sweep [M]; Torenbeek's later book uses the outboard mid-chord [T13]. The choice is not a detail.</p>
+<figure class="wp-figure" id="fig-wave">
+  <div class="wp-controls">
+    <label>Wing lift coefficient <output></output><input type="range" data-k="CL" min="0.2" max="0.7" step="0.02" value="0.5"></label>
+    <label>Thickness ratio <output></output><input type="range" data-k="tc" min="0.08" max="0.15" step="0.002" value="0.108"></label>
+    <label>Korn factor <output></output><input type="range" data-k="ka" min="0.87" max="0.95" step="0.005" value="0.95"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 8.</b> Wave drag against Mach number for the running-example wing, using leading-edge, quarter-chord and half-chord sweep in (42).</figcaption>
+</figure>
+<p>For the running example the strip at the mean chord has \(c_l = 0.526\), and \(M_{DD}\) is 0.920 with leading-edge sweep but 0.887 with half-chord sweep. Under a fourth-power law that spread turns into 0.4 counts, 1.6 counts or 4.5 counts of wave drag for the leading-edge, quarter-chord and half-chord choices. The curves in the paper's figures for its blended wing-bodies sit closer to the quarter-chord result than the leading-edge one, but with unpublished Korn factors and thicknesses that is only suggestive.</p>
+<p><b>Step back.</b> The Korn relation is sensitive to \(\kappa_A\): at 35° sweep, 0.02 in \(\kappa_A\) moves \(M_{DD}\) by 0.024. A technology factor and a sweep line, neither fixed by theory, set most of the answer near the drag rise.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="parasitic">
+<h2>15. Parasitic Drag</h2>
+<p>Antennas, probes, gaps, rivets and paint steps add drag that no smooth-surface formula sees. The paper takes a fraction of friction drag:</p>
+$$\begin{gathered} C_{D,para} = X_{para}\,C_{D,fric} \\ X_{para} = 0.025 \text{ (aircraft)}, \; 0 \text{ (CFD, tunnel)} \end{gathered} \tag{45}$$
+<p>Setting it to zero for smooth models is right. The value 0.025 is low. Raymer gives leakage and protuberance drag as 2 to 5 percent of total <em>parasite</em> drag for jet transports, a larger base than friction [R]. Torenbeek's 2013 book puts roughness and excrescences at about 15 percent of zero-lift drag for large jetliners [T13]. For the running example (45) adds 2.9 counts; a 15 percent allowance would add about 17.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="calculator">
+<h2>16. Calculator</h2>
+<p>Here is the whole model, running in your browser on the equations above. It starts on the running example. "As published" reproduces the paper; "as sourced" replaces three disputed terms with what the cited or comparable source gives: Torenbeek's profile drag due to lift (section 13), the Nita and Scholz winglet factor with \(e\) not allowed above the elliptic value from (17), and Raymer's cap on the fuselage lift factor. Wave drag sweep is chosen separately.</p>
+<figure class="wp-figure" id="fig-calc">
+  <div class="wp-presets" data-group="preset" role="group" aria-label="Configuration">
+    <button type="button" data-preset="transport" aria-pressed="true">Transport</button>
+    <button type="button" data-preset="narrowbody" aria-pressed="false">Narrowbody, winglets</button>
+    <button type="button" data-preset="bwb" aria-pressed="false">Blended wing-body</button>
+  </div>
+  <div class="wp-controls">
+    <label>Wing area <output></output><input type="range" data-k="S" min="1000" max="16000" step="10" value="4130"></label>
+    <label>Aspect ratio <output></output><input type="range" data-k="A" min="3.5" max="13" step="0.1" value="9"></label>
+    <label>Taper ratio <output></output><input type="range" data-k="lam" min="0.05" max="1" step="0.005" value="0.275"></label>
+    <label>Quarter-chord sweep <output></output><input type="range" data-k="sw" min="0" max="45" step="0.5" value="35"></label>
+    <label>Thickness ratio <output></output><input type="range" data-k="tc" min="0.07" max="0.17" step="0.002" value="0.108"></label>
+    <label>Mach number <output></output><input type="range" data-k="M" min="0.4" max="0.9" step="0.005" value="0.85"></label>
+    <label>Altitude <output></output><input type="range" data-k="h" min="0" max="45000" step="1000" value="37000"></label>
+    <label>Lift coefficient <output></output><input type="range" data-k="CL" min="0.05" max="0.8" step="0.01" value="0.5"></label>
+    <label>Laminar extent, both surfaces <output></output><input type="range" data-k="xlam" min="0" max="0.6" step="0.05" value="0"></label>
+  </div>
+  <div class="wp-presets" data-group="mode" role="group" aria-label="Formula set">
+    <button type="button" data-mode="paper" aria-pressed="true">As published</button>
+    <button type="button" data-mode="sourced" aria-pressed="false">As sourced</button>
+  </div>
+  <div class="wp-presets" data-group="wsweep" role="group" aria-label="Sweep line for wave drag">
+    <button type="button" data-wsweep="le" aria-pressed="true">Wave: leading edge</button>
+    <button type="button" data-wsweep="q" aria-pressed="false">Quarter chord</button>
+    <button type="button" data-wsweep="h" aria-pressed="false">Half chord</button>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 9.</b> Planform, drag polar and build-up at the chosen lift coefficient. Fuselage and winglet dimensions come with the preset. All presets use \(c_{l,max} = 1.5\), \(C_{L0} = 0.2\), \(\kappa_A = 0.95\) and 2.5 percent parasitic drag; tail and nacelles are left out. The blended wing-body preset is a plain trapezoid with AVECA's area, aspect ratio, taper and sweep, not its real cranked planform.</figcaption>
+</figure>
+</section>
+
+<!-- ============================================================ -->
+<section id="validation">
+<h2>17. Validation</h2>
+<h3>17.1 What the Paper Shows</h3>
+<p>The paper compares the module with CFD far-field drag decompositions and some wind-tunnel data for six configurations: the ONERA NOVA transport, the NASA CRM, the CRM with a natural-laminar-flow wing, a regional turboprop with laminar flow on both surfaces, and two blended wing-bodies, AVECA and SMILE. It reports a quite good agreement for lift slope, total drag and the separate components, with differences where CFD shows separation that the module cannot.</p>
+<h3>17.2 What Can Be Reproduced</h3>
+<p>No test case comes with a complete published input file. The section maximum lift, minimum-drag lift coefficient and Korn factor are never printed, and the winglet and nacelle sizes are mostly missing. So this note measured the planforms from the paper's geometry figures, assumed the rest as stated under the chart, and compared against curve points read from the result figures (reading uncertainty about one count, or 0.002 in \(C_L\)).</p>
+<figure class="wp-figure" id="fig-val">
+  <div class="wp-presets" data-group="case" role="group" aria-label="Validation case">
+    <button type="button" data-case="crm" aria-pressed="false">CRM</button>
+    <button type="button" data-case="aveca" aria-pressed="true">AVECA</button>
+    <button type="button" data-case="smile" aria-pressed="false">SMILE</button>
+  </div>
+  <div class="wp-presets" data-group="vsweep" role="group" aria-label="Sweep line for wave drag">
+    <button type="button" data-wsweep="le" aria-pressed="true">Wave: leading edge</button>
+    <button type="button" data-wsweep="q" aria-pressed="false">Quarter chord</button>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <p class="fa-note"></p>
+  <figcaption><b>Figure 10.</b> This note's rebuild of the module against the paper's module curve and its CFD reference, in drag counts. Dots are read from the paper's figures.</figcaption>
+</figure>
+<div class="wp-table"><table>
+<caption><b>Table 6.</b> Quantities that depend least on the unpublished inputs. Slopes per radian; induced factor \(k\) in \(C_{Di}\) (counts) \(= k\,C_L^2\).</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Lift slope, rebuild / paper</th><th scope="col">Induced \(k\), rebuild / paper</th><th scope="col">Reading</th></tr></thead>
+<tbody>
+<tr><th scope="row">CRM, wing and fuselage</th><td>7.13 / 6.98</td><td>422 / 418</td><td>Within 2 percent</td></tr>
+<tr><th scope="row">AVECA</th><td>5.61 / 5.54</td><td>747 / 690</td><td>Slope good; induced 8 percent high</td></tr>
+<tr><th scope="row">SMILE</th><td>4.80 / 4.29</td><td>779 / 635</td><td>Does not close; winglet size unpublished</td></tr>
+</tbody>
+</table></div>
+<p><b>AVECA</b> is the clean success. It has no fuselage, winglet or nacelle, so there is little to guess. The rebuild gives 53.1 counts of viscous drag, the paper's value to the first decimal, and the total polar is within 2 counts up to \(C_L = 0.27\). Above that the paper's wave drag rises sooner than the leading-edge sweep gives. The slope matches better with the 1.07 factor (5.61) than without it (5.24), which suggests that the published module does apply it with no fuselage.</p>
+<p><b>CRM</b> splits cleanly. The wing friction at the quoted Reynolds number of 5 million on the mean chord is 84 counts against about 85 read from the paper's wing-alone curve. The fuselage, computed at the same unit Reynolds number, is about 19 counts high; it would match only at a flight-scale Reynolds number. The paper does not say how the fuselage Reynolds number is set.</p>
+<p><b>SMILE</b> does not close, and it would be wrong to tune it until it did. The lift slope read from the paper needs an aspect ratio near 3.5 or much more sweep than its geometry figure shows, and the zero-lift drag is about 14 counts above a clean wing, which is the right order for the winglet and nacelles whose dimensions are not given.</p>
+<h3>17.3 Reading the Paper's Agreement</h3>
+<p>Two features of the comparisons deserve weight when judging the agreement. The zero-lift angle is typed in for every case to match the reference, so the lift comparisons test the slope only. And the unpublished inputs (\(C_{L0}\), \(\kappa_A\), section \(c_{l,max}\)) are exactly the ones that control the curve shape near the drag rise. The induced and friction terms are well supported by the rebuild; the wave and profile-due-to-lift terms cannot be checked independently by anyone without the input files.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="summary">
+<h2>18. Summary</h2>
+<p>The model in one pass, for the running example at Mach 0.85, 37,000 ft and \(C_L = 0.50\):</p>
+<div class="wp-table"><table>
+<caption><b>Table 7.</b> Drag build-up of the running example, as published, wave drag on leading-edge sweep.</caption>
+<thead><tr><th scope="col">Component</th><th scope="col">Counts</th><th scope="col">Share</th></tr></thead>
+<tbody>
+<tr><th scope="row">Friction, wing</th><td>57.4</td><td>26%</td></tr>
+<tr><th scope="row">Friction, fuselage</th><td>57.3</td><td>26%</td></tr>
+<tr><th scope="row">Induced</th><td>99.5</td><td>45%</td></tr>
+<tr><th scope="row">Profile due to lift</th><td>1.6</td><td>1%</td></tr>
+<tr><th scope="row">Wave</th><td>0.4</td><td>0%</td></tr>
+<tr><th scope="row">Parasitic</th><td>2.9</td><td>1%</td></tr>
+<tr><th scope="row">Total, \(L/D = 22.8\)</th><td>218.9</td><td>100%</td></tr>
+</tbody>
+</table></div>
+<p>With no tail, no nacelles and no excrescence allowance to speak of, 22.8 is optimistic for a complete transport. Induced and friction drag make up almost all of it, and those are the two best-founded parts of the model.</p>
+<p><b>What to take away.</b> Use the module for what it claims: ranking planforms at subsonic and transonic cruise, attached flow, early in design. Trust differences between similar planforms more than absolute values. Before reusing any single formula outside this model, go back to its source: check the range of (17), the form of (23), the added factors in (36) and (37), and the sweep line in (42).</p>
+<aside class="mn-callout">
+<p><b>Check question.</b> A colleague doubles the aspect ratio of a blended wing-body from 4 to 8 in this model at Mach 0.85 and reports that the Oswald factor went <em>down</em>. Is that the aerodynamics or the formula, and what is \(e\) from (18) doing at each end?</p>
+</aside>
+</section>
+
+<!-- ============================================================ -->
+<section id="conflicts">
+<h2>19. Source Conflicts</h2>
+<div class="wp-table"><table>
+<caption><b>Table 8.</b> Where the paper and its sources disagree. "Effect" is on the quantity, not on the paper's published comparisons.</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">As printed</th><th scope="col">What the source or theory gives</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Table 1, 20 to 32 km</th><td>\(T\) falls with altitude</td><td>\(T\) rises 1 K per km</td><td>Wrong only above 65,600 ft</td></tr>
+<tr><th scope="row">Eq. 3 constant</th><td>\(1.711\times10^{-5}\)</td><td>\(1.716\times10^{-5}\) is usual</td><td>0.3% in viscosity</td></tr>
+<tr><th scope="row">Eq. 4</th><td>Half-wing area, sum from 0</td><td>Full area, sum from 1</td><td>Misprint</td></tr>
+<tr><th scope="row">Eq. 13</th><td>1.07 even with \(D = 0\)</td><td>1 with no fuselage; Raymer caps near 0.98</td><td>7% in slope for flying wings</td></tr>
+<tr><th scope="row">Eq. 17</th><td>"Anderson", no limits</td><td>Torenbeek F-18, \(6 \lt \beta A \lt 30\), unswept</td><td>\(e \gt 1\) below \(\beta A = 4.5\)</td></tr>
+<tr><th scope="row">Eq. 23</th><td>\(Coef\) outside the square</td><td>Penalty inside the square on \(h/b\)</td><td>About double the credit at 90° cant</td></tr>
+<tr><th scope="row">Eq. 28</th><td>No roughness limit</td><td>Cut-off Reynolds number</td><td>Under-predicts at high \(Re\)</td></tr>
+<tr><th scope="row">Eqs. 29 to 32</th><td>No Mach number</td><td>Michel includes one</td><td>About 6% at Mach 0.85</td></tr>
+<tr><th scope="row">Tail form factor</th><td>\(\cos\Lambda\)</td><td>\(\cos^2\Lambda_{1/2}\) (Jenkinson, secondhand)</td><td>Few percent of tail drag</td></tr>
+<tr><th scope="row">Nacelle form factor</th><td>Credited to Torenbeek</td><td>Raymer 12.32</td><td>Citation only</td></tr>
+<tr><th scope="row">Eqs. 36, 37</th><td>Extra \((t/c)^4\), \(\cos^3\), Mach terms</td><td>Not in Torenbeek F-32 to F-36</td><td>About 60% of the term at 35°</td></tr>
+<tr><th scope="row">\(C_{L,max}\) cross-reference</th><td>"from Eq. 12"</td><td>Eq. 12 is local \(c_l\); the rule is in the text of 3.2.1</td><td>Citation only</td></tr>
+<tr><th scope="row">Eq. 42 sweep</th><td>Leading edge (text)</td><td>Mason half chord; Torenbeek outboard mid-chord</td><td>Factor of ten in example wave drag</td></tr>
+<tr><th scope="row">Eq. 45</th><td>2.5% of friction</td><td>2 to 5% of parasite (Raymer); about 15% (Torenbeek 2013)</td><td>Up to about 14 counts</td></tr>
+</tbody>
+</table></div>
+<p><b>Not verified.</b> Haftmann and others (1988, wing form factor), Reneaux (1987, laminar extent chart), Hoerner's sweep correction in the original, the Lowry and Polhamus report, DATCOM, the Gur, Mason and Schetz paper, Cousteix's textbook, Kapteijn's charts and any origin for the winglet polynomial (24) were not read. Where this note relies on a restatement it says so.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="sources">
+<h2>Sources</h2>
+<ul class="fa-sources">
+<li>[P] F. Moens, "A Fast Aerodynamic Model for Aircraft Multidisciplinary Design and Optimization Process", <i>Aerospace</i> 10, 7, 2023. <a href="https://doi.org/10.3390/aerospace10010007">doi:10.3390/aerospace10010007</a>. Open access, CC BY 4.0. Figures here are redrawn.</li>
+<li>[R] D. P. Raymer, <i>Aircraft Design: A Conceptual Approach</i>, 6th ed., AIAA. Lift slope pp. 399-400; friction, form and interference pp. 417-431; wetted area pp. 204-205.</li>
+<li>[T] E. Torenbeek, <i>Synthesis of Subsonic Airplane Design</i>, Delft University Press, 1982. Appendix F, pp. 492-517.</li>
+<li>[T13] E. Torenbeek, <i>Advanced Aircraft Design</i>, Wiley, 2013. Sections 4.5.2 and 10.</li>
+<li>[M] W. H. Mason, <a href="https://archive.aoe.vt.edu/mason/Mason_f/ConfigAeroTransonics.pdf">Transonic Aerodynamics of Airfoils and Wings</a>, Virginia Tech course notes, 2006. Section 7.4.</li>
+<li>[A] J. D. Anderson, <i>Fundamentals of Aerodynamics</i>, 6th ed., McGraw-Hill. Chapter 5.</li>
+<li>[NS] M. Nita and D. Scholz, <a href="https://www.fzt.haw-hamburg.de/pers/Scholz/OPerA/OPerA_PUB_DLRK_12-09-10.pdf">Estimating the Oswald Factor from Basic Aircraft Geometrical Parameters</a>, DLRK 2012.</li>
+<li>[L] C. N. H. Lock, <a href="https://reports.aerade.cranfield.ac.uk/bitstream/handle/1826.2/3677/arc-rm-2512.pdf">ARC R&amp;M 2512</a>, 1945.</li>
+<li>[ARC] <a href="https://aerade.cranfield.ac.uk/bitstream/handle/1826.2/3778/arc-rm-3207.pdf">ARC R&amp;M 3207</a>, 1959, review of Michel's boundary-layer method.</li>
+<li>[OV] OpenVSP, <a href="https://openvsp.org/wiki/doku.php?id=parasitedrag">Parasite drag documentation</a>.</li>
+<li>[V] J. C. Vassberg and others, <a href="https://ntrs.nasa.gov/api/citations/20080034653/downloads/20080034653.pdf">Development of a Common Research Model for Applied CFD Validation Studies</a>, AIAA 2008-6919.</li>
+<li>[N] O. Atinault, <a href="https://www.fzt.haw-hamburg.de/pers/Scholz/ewade/2015/SCAD2015_Atinault_NovaConfiguration.pdf">NOVA configuration</a>, ONERA, SCAD 2015 presentation.</li>
+</ul>
+</section>
+
+    </article>
+  </div>
+</main>
+<!-- @footer -->
+<script type="module" src="article.js"></script>
+</body>
+</html>

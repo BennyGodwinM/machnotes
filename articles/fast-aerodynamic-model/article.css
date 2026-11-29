@@ -1,0 +1,13 @@
+/* Fast Aerodynamic Model: layout comes from assets/series.css. */
+.fa-sources { padding-left: 1.1rem; font-size: 0.95rem; }
+.fa-sources li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+.wp-body .fa-note { margin: 1rem 0 0; font-size: 0.9rem; color: var(--mn-text-muted); }
+.wp-body .wp-figure .wp-presets + .wp-presets { margin-top: -0.5rem; }
+.fa-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1.5rem 2rem; align-items: start; }
+.fa-split > div { min-width: 0; }
+.fa-sub { margin: 0 0 0.5rem; font-size: 0.9rem; font-weight: 600; color: var(--mn-text-strong); }
+
+/* below desktop width, equation numbers sit under the equation, not beside it */
+@media (max-width: 64rem) {
+  .wp-body .katex-display > .katex > .katex-html > .tag { position: static; display: block; text-align: right; }
+}

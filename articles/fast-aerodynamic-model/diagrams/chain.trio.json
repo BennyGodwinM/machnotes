@@ -1,0 +1,7 @@
+{
+  "title": "Order of calculation: planform, elliptic load, lift, induced drag, viscous drag, wave drag",
+  "substance": "chain.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "FastAeroChain1"
+}
