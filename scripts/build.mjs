@@ -101,7 +101,8 @@ async function buildArticle(a) {
   // 1. Penrose diagrams -> SVG (both inlinable and as standalone files)
   const diagrams = new Map();
   for (const f of files.filter((f) => f.endsWith(".trio.json"))) {
-    const rel = path.relative(a.dir, f).replace(/\.trio\.json$/, "");
+    // Forward slashes so page markers match on Windows too.
+    const rel = path.relative(a.dir, f).replace(/\.trio\.json$/, "").replaceAll(path.sep, "/");
     const svg = await renderTrio(f);
     diagrams.set(rel, svg);
     await mkdir(path.dirname(path.join(dest, rel)), { recursive: true });

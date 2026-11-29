@@ -11,8 +11,10 @@ createServer(async (req, res) => {
   let p = path.join(OUT, decodeURIComponent(new URL(req.url, "http://x").pathname));
   try { if ((await stat(p)).isDirectory()) p = path.join(p, "index.html"); } catch {}
   try {
+    // Read first: headers must not be sent before we know the file exists.
+    const body = await readFile(p);
     res.writeHead(200, { "content-type": TYPES[path.extname(p)] ?? "application/octet-stream" });
-    res.end(await readFile(p));
+    res.end(body);
   } catch {
     res.writeHead(404, { "content-type": "text/html" });
     res.end(await readFile(path.join(OUT, "404.html")).catch(() => "Not found"));

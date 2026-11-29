@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<!-- @header -->
+<main class="mn-article">
+  <!-- @byline -->
+
+  <p class="lede">Drag, part 1 of 4. A first estimate usually takes a zero-lift drag coefficient from a table and moves on. This note rebuilds that number from what it scales with, and shows which parts of it are physics and which are statistics.</p>
+
+  <figure class="mn-bleed">
+    <!-- @penrose diagrams/map -->
+    <figcaption><span class="fig">FIG 1.1</span> The four parts of the series.</figcaption>
+  </figure>
+
+  <p>The primary sources are Torenbeek, <em>Advanced Aircraft Design</em> (2013), Chapter 4, and Raymer, <em>Aircraft Design</em>, 6th edition, Chapter 12. Units are US customary. Two aircraft carry the examples: a Cessna Skyhawk at low speed and a Boeing 747-100 at cruise.</p>
+
+  <h2>1. Why drag enters design as L/D</h2>
+  <h3>What</h3>
+  <p><strong>Drag</strong> $D$ is the force opposing the airspeed vector. <strong>Lift</strong> $L$ acts normal to it. Their ratio $L/D$ is the aerodynamic efficiency.</p>
+  <h3>Why it matters</h3>
+  <p>In steady level flight with a small path angle, thrust $T$ balances drag and lift balances gross weight $W$:</p>
+  <p class="cap">Force balance along and normal to the flight path</p>
+  $$ T = D, \qquad L = W $$
+  <p class="cap">Multiply drag by $L/L = 1$</p>
+  $$ D = L\,\frac{D}{L} $$
+  <p class="cap">Substitute $L = W$ and rewrite the ratio</p>
+  $$ T = D = \frac{W}{L/D} $$
+  <h3>How</h3>
+  <p>Coefficients refer both forces to the dynamic pressure $q = \tfrac12 \rho V^2$ and a reference wing area $S$:</p>
+  $$ C_L = \frac{L}{qS}, \qquad C_D = \frac{D}{qS}, \qquad \frac{L}{D} = \frac{C_L}{C_D} $$
+  <p>One <strong>drag count</strong> is $\Delta C_D = 0.0001$. The <strong>drag area</strong> $f = D/q$, in ft², is the same drag without a reference area, so $C_D = f/S$. Torenbeek writes the zero-lift drag area as $F_p$.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Aircraft A has a lower zero-lift drag coefficient than B, so it is cleaner.</s> There is no universal definition of reference wing area; Airbus and Boeing treat the area inside the fuselage differently. Compare drag areas or $L/D$, which do not depend on that choice (Torenbeek §4.1.1).</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> $L/D$ is the target. Before estimating its drag, decide how the drag is divided.</p></div>
+
+  <h2>2. Drag bookkeeping</h2>
+  <h3>What</h3>
+  <p>Bookkeeping is the rule for splitting one force into named parts. Torenbeek (§4.1.2, Fig. 4.1) gives three schemes for the same drag.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Scheme</th><th>Parts</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>By force on the surface</td><td>Pressure, skin friction</td><td>CFD and surface integration</td></tr>
+        <tr><td>By physical mechanism</td><td>Viscous, vortex, wave</td><td>Understanding where energy goes</td></tr>
+        <tr><td>By dependence on lift</td><td>Parasite, induced</td><td>Conceptual design</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tblcap"><span class="fig">TBL 1.1</span> Three decompositions of one force. The "Used for" column is this note's summary.</p>
+  <h3>Why it matters</h3>
+  <p>Every later number is a sum of parts. Mix a build-up from one method with a correction from another and items are counted twice or dropped.</p>
+  <h3>How</h3>
+  <ul>
+    <li><strong>Viscous drag</strong> is mostly shear stress in the boundary layer. The boundary layer also displaces the outer flow, which unbalances the pressure on the body: <strong>form drag</strong>.</li>
+    <li><strong>Vortex drag</strong> pays for the rotational energy shed behind a finite span.</li>
+    <li><strong>Wave drag</strong> comes from the entropy rise through shocks.</li>
+    <li><strong>Parasite drag</strong> is skin friction plus form drag. For airfoil sections the older term <em>profile drag</em> survives.</li>
+  </ul>
+  <p>The split between airframe and engine also has to be written down. Mason notes that aerodynamics normally supplies a reference polar while throttle-dependent effects, such as spillage, are charged to thrust.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Parasite drag and zero-lift drag are the same thing.</s> They are closely related but not equal: part of the parasite drag changes with lift (Torenbeek §4.3). Some manufacturers also call only the roughness penalty "parasite drag" (§4.5.2).</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> This series books by lift. Part 1 takes the part that remains at zero lift, $C_{D_0}$.</p></div>
+
+  <h2>3. A first estimate: equivalent skin friction</h2>
+  <h3>What</h3>
+  <p>A well-designed subsonic airplane in cruise has mostly friction drag. The <strong>equivalent skin friction coefficient</strong> $C_{fe}$ lumps friction and separation drag into one number on the total wetted area $S_{wet}$, the area in contact with the airflow (Raymer Eq. 12.23; Torenbeek §4.5.4 writes $C_{f_{eq}}$).</p>
+  $$ C_{D_0} = C_{fe}\,\frac{S_{wet}}{S} $$
+  <h3>Why it matters</h3>
+  <p>It needs only wetted area, so it works before there is detailed geometry, and it checks the detailed build-up later.</p>
+  <h3>How</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Class</th><th class="n">$C_{fe}$</th></tr></thead>
+      <tbody>
+        <tr><td>Bomber</td><td class="n">0.0030</td></tr>
+        <tr><td>Civil transport</td><td class="n">0.0026</td></tr>
+        <tr><td>Military cargo (high upsweep)</td><td class="n">0.0035</td></tr>
+        <tr><td>Air Force fighter</td><td class="n">0.0035</td></tr>
+        <tr><td>Navy fighter</td><td class="n">0.0040</td></tr>
+        <tr><td>Clean supersonic cruise aircraft</td><td class="n">0.0025</td></tr>
+        <tr><td>Light aircraft, single engine</td><td class="n">0.0055</td></tr>
+        <tr><td>Light aircraft, twin engine</td><td class="n">0.0045</td></tr>
+        <tr><td>Propeller seaplane</td><td class="n">0.0065</td></tr>
+        <tr><td>Jet seaplane</td><td class="n">0.0040</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tblcap"><span class="fig">TBL 1.2</span> Raymer, 6th ed., Table 12.3.</p>
+  <p><strong>747-100.</strong> Torenbeek (§4.3.1) quotes a parasite drag area of about 7.1 m² for the 747-100 and 1.7 m² for the Fokker 100.</p>
+  <p class="cap">Convert to ft² (1 m² = 10.764 ft²)</p>
+  $$ F_p = 7.1 \times 10.764 = 76.4\ \text{ft}^2 $$
+  <p class="cap">Divide by the 747-100 reference area, 5,500 ft² (NASA CR-114494)</p>
+  $$ C_{D_p} = \frac{F_p}{S} = \frac{76.4}{5500} = 0.0139 $$
+  <p class="cap">Solve the equivalent friction relation for wetted area, with the civil transport value</p>
+  $$ S_{wet} = \frac{F_p}{C_{fe}} = \frac{76.4}{0.0026} \approx 29{,}400\ \text{ft}^2 $$
+  <p><strong>Skyhawk.</strong> Loftin (NASA SP-468) gives, from flight performance, $W = 2{,}300$ lb, $W/S = 13.1$ lb/ft² and $C_{D_0} = 0.0319$.</p>
+  <p class="cap">Wing area from wing loading</p>
+  $$ S = \frac{W}{W/S} = \frac{2300}{13.1} = 175.6\ \text{ft}^2 $$
+  <p class="cap">Drag area</p>
+  $$ f = C_{D_0} S = 0.0319 \times 175.6 = 5.60\ \text{ft}^2 $$
+  <p class="cap">Implied wetted area with the light single value</p>
+  $$ S_{wet} = \frac{f}{C_{fe}} = \frac{5.60}{0.0055} \approx 1{,}020\ \text{ft}^2 $$
+  <p>Both wetted areas are what the table value <em>implies</em>. They are not measurements, and no published wetted area was confirmed for either aircraft.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Use 0.003 for anything subsonic.</s> Table 12.3 spans a factor of 2.6. The coefficient belongs to a class of aircraft with a typical amount of gear, bracing, cooling flow and surface finish.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> $C_{fe}$ gives a total but no sensitivity to shape or size. The build-up replaces it with friction, form and corrections for each component.</p></div>
+
+  <h2>4. Skin friction and Reynolds number</h2>
+  <h3>What</h3>
+  <p>The <strong>flat plate analogy</strong> takes each component's friction to be that of a flat plate with the same wetted area and Reynolds number (Torenbeek Eq. 4.8). The Reynolds number is</p>
+  $$ Re = \frac{\rho V \ell}{\mu} = \frac{V\ell}{\nu} $$
+  <p>with $\ell$ the mean aerodynamic chord for wings and tails and the total length for a fuselage (Raymer §12.5).</p>
+  <h3>Why it matters</h3>
+  <p>The state of the boundary layer, laminar or turbulent, changes friction several fold. On practical airplanes it is almost entirely turbulent.</p>
+  <h3>How</h3>
+  <p class="cap">Laminar (Raymer Eq. 12.26)</p>
+  $$ C_f = \frac{1.328}{\sqrt{Re}} $$
+  <p class="cap">Turbulent, Prandtl-Schlichting with a compressibility term (Raymer Eq. 12.27; Torenbeek Eq. 4.6 is the incompressible form)</p>
+  $$ C_f = \frac{0.455}{(\log_{10} Re)^{2.58}\,(1 + 0.144M^2)^{0.65}} $$
+  <p class="cap">Turbulent, power-law fit at Mach 0.5, for $10^6 &lt; Re &lt; 10^8$ (Torenbeek Eq. 4.7)</p>
+  $$ C_f = \frac{0.044}{Re^{1/6}} $$
+  <p class="cap">Partly laminar surface: weight by the laminar fraction $k_{lam}$</p>
+  $$ C_f = k_{lam}\,C_{f,lam} + (1 - k_{lam})\,C_{f,turb} $$
+  <p>On a smooth flat plate, laminar flow lasts to a local Reynolds number of roughly half a million (Raymer §12.5). Most metal airplanes keep little of it; Raymer cites the composite Piaggio P.180 with up to 50% laminar flow on wings and tails and 20 to 35% on the fuselage. NASA tests of the VariEze, Long-EZ and Bellanca Skyrocket, which have significant laminar flow, found that tripping transition at the leading edge raised whole-airplane cruise drag by 25%.</p>
+  <figure>
+    <img src="https://images-assets.nasa.gov/image/EC87-0100-4/EC87-0100-4~large.jpg" alt="F-14 in flight with contrasting smooth gloves on its wing upper surfaces" loading="lazy">
+    <figcaption><span class="fig">PHOTO 1.1</span> F-14 NASA 834 in the Variable-Sweep Transition Flight Experiment, with smooth laminar-flow gloves on the wing. NASA, 1987, EC87-0100-4.</figcaption>
+  </figure>
+  <h4>Roughness cutoff</h4>
+  <p>A rough surface raises turbulent friction. Raymer's method caps the Reynolds number used in the turbulent formula (Eq. 12.28, subsonic):</p>
+  $$ Re_{cutoff} = 38.21\left(\frac{\ell}{k}\right)^{1.053} $$
+  <p>If $Re_{cutoff}$ is lower than the actual $Re$, use $Re_{cutoff}$.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Surface</th><th class="n">$k$, ft</th></tr></thead>
+      <tbody>
+        <tr><td>Camouflage paint on aluminium</td><td class="n">3.33 × 10⁻⁵</td></tr>
+        <tr><td>Smooth paint</td><td class="n">2.08 × 10⁻⁵</td></tr>
+        <tr><td>Production sheet metal</td><td class="n">1.33 × 10⁻⁵</td></tr>
+        <tr><td>Polished sheet metal</td><td class="n">0.50 × 10⁻⁵</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tblcap"><span class="fig">TBL 1.3</span> Raymer, 6th ed., Table 12.5.</p>
+
+  <h4>Worked: two wings</h4>
+  <p><strong>Skyhawk wing</strong> at 121.9 ft/s, sea level ($\nu = 1.572\times10^{-4}$ ft²/s, speed of sound 1,116 ft/s). Mean aerodynamic chord 58.8 in = 4.90 ft, from the pilot's operating handbook.</p>
+  <p class="cap">Reynolds and Mach numbers</p>
+  $$ Re = \frac{121.9 \times 4.90}{1.572\times10^{-4}} = 3.80\times10^{6}, \qquad M = \frac{121.9}{1116} = 0.109 $$
+  <p class="cap">Turbulent friction, Eq. 12.27</p>
+  $$ \log_{10}(3.80\times10^6) = 6.580, \qquad 6.580^{2.58} = 129 $$
+  $$ C_f = \frac{0.455}{129 \times (1 + 0.144 \times 0.109^2)^{0.65}} = 0.00352 $$
+  <p class="cap">Check with the power law, Eq. 4.7</p>
+  $$ (3.80\times10^6)^{1/6} = 12.49, \qquad C_f = \frac{0.044}{12.49} = 0.00352 $$
+  <p class="cap">The same surface if fully laminar</p>
+  $$ C_f = \frac{1.328}{\sqrt{3.80\times10^6}} = \frac{1.328}{1949} = 0.00068 $$
+  <p class="cap">Roughness cutoff, smooth paint</p>
+  $$ Re_{cutoff} = 38.21\left(\frac{4.90}{2.08\times10^{-5}}\right)^{1.053} = 1.73\times10^{7} &gt; 3.80\times10^{6} $$
+  <p>The surface counts as smooth. Fully laminar friction would be about one fifth of turbulent.</p>
+  <p><strong>747-100 wing</strong> at Mach 0.85 and an assumed 35,000 ft ($\nu = 4.02\times10^{-4}$ ft²/s, speed of sound 973 ft/s), mean aerodynamic chord 27.31 ft (NASA CR-114494).</p>
+  <p class="cap">Speed and Reynolds number</p>
+  $$ V = 0.85 \times 973 = 827\ \text{ft/s}, \qquad Re = \frac{827 \times 27.31}{4.02\times10^{-4}} = 5.62\times10^{7} $$
+  <p class="cap">Turbulent friction, Eq. 12.27</p>
+  $$ C_f = \frac{0.455}{(\log_{10} 5.62\times10^7)^{2.58}\,(1 + 0.144 \times 0.85^2)^{0.65}} = 0.00217 $$
+  <p>Eq. 4.7 gives 0.00225. It was fitted at Mach 0.5, so it carries less compressibility reduction than Eq. 12.27 at Mach 0.85. The cutoff, $1.06\times10^8$, does not bind.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Assume generous laminar flow; the tools will refine it later.</s> Raymer warns that an optimistic laminar guess looks good on paper and then misses range and performance when the airplane is built. A joint, a leading-edge device or dried insects can trip the flow.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> A flat plate has no thickness. The form factor adds what shape does.</p></div>
+
+  <h2>5. Form factors</h2>
+  <h3>What</h3>
+  <p>The <strong>form factor</strong> is the ratio of a body's parasite drag to the friction drag of the equivalent plate. It covers the faster flow over a thick body and the resulting pressure drag. Torenbeek writes $\Phi_f$; Raymer writes $FF$.</p>
+  <h3>Why it matters</h3>
+  <p>It is where thickness and fineness enter drag. The $C_{fe}$ method cannot see them.</p>
+  <h3>How</h3>
+  <p class="cap">Torenbeek Eq. 4.31: frontal area over wetted area, with $r = 4.8$ (straight wing), 4.1 (swept wing), 3.5 (fuselage)</p>
+  $$ \Phi_f = 1 + r\,\frac{S_{front}}{S_{wet}} $$
+  <p class="cap">Raymer Eq. 12.30: wing, tail, strut and pylon, with $(x/c)_m$ the position of maximum thickness and $\Lambda_m$ the sweep of that line</p>
+  $$ FF = \left[1 + \frac{0.6}{(x/c)_m}\,\frac{t}{c} + 100\left(\frac{t}{c}\right)^4\right]\left[1.34\,M^{0.18}(\cos\Lambda_m)^{0.28}\right] $$
+  <p class="cap">Raymer Eq. 12.31: fuselage, with fineness ratio $f_r$ = length over equivalent diameter</p>
+  $$ FF = 0.9 + \frac{5}{f_r^{1.5}} + \frac{f_r}{400} $$
+  <p class="cap">Hoerner, as listed in the OpenVSP documentation: wing, then streamlined body</p>
+  $$ FF = 1 + 2\frac{t}{c} + 60\left(\frac{t}{c}\right)^4, \qquad FF = 1 + \frac{1.5}{f_r^{1.5}} + \frac{7}{f_r^{3}} $$
+
+  <p><strong>Skyhawk wing</strong>, NACA 2412: $t/c = 0.12$, $(x/c)_m = 0.3$, taken as unswept.</p>
+  <p class="cap">Raymer thickness bracket</p>
+  $$ 1 + \frac{0.6}{0.3}(0.12) + 100(0.12)^4 = 1 + 0.240 + 0.021 = 1.261 $$
+  <p class="cap">Raymer Mach bracket</p>
+  $$ 1.34\,(0.109)^{0.18} = 0.899 $$
+  <p class="cap">Product</p>
+  $$ FF = 1.261 \times 0.899 = 1.134 $$
+  <p class="cap">Torenbeek, with $S_{front}/S_{wet} \approx (t/c)/2 = 0.06$ (an approximation used here)</p>
+  $$ \Phi_f = 1 + 4.8 \times 0.06 = 1.288 $$
+
+  <p><strong>747-100 wing</strong>: $t/c = 0.094$ and sweep 37.5° from a textbook data file, with $(x/c)_m = 0.5$ assumed and the quoted sweep used for $\Lambda_m$.</p>
+  <p class="cap">Raymer thickness bracket</p>
+  $$ 1 + \frac{0.6}{0.5}(0.094) + 100(0.094)^4 = 1 + 0.113 + 0.008 = 1.121 $$
+  <p class="cap">Raymer Mach bracket</p>
+  $$ 1.34\,(0.85)^{0.18}(\cos 37.5^\circ)^{0.28} = 1.220 $$
+  <p class="cap">Product</p>
+  $$ FF = 1.121 \times 1.220 = 1.367 $$
+  <p class="cap">Torenbeek, swept wing</p>
+  $$ \Phi_f = 1 + 4.1 \times \frac{0.094}{2} = 1.193 $$
+
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Method</th><th class="n">Skyhawk wing</th><th class="n">747-100 wing</th></tr></thead>
+      <tbody>
+        <tr><td>Torenbeek Eq. 4.31</td><td class="n">1.29</td><td class="n">1.19</td></tr>
+        <tr><td>Raymer Eq. 12.30</td><td class="n">1.13</td><td class="n">1.37</td></tr>
+        <tr><td>Hoerner (no sweep or Mach term)</td><td class="n">1.25</td><td class="n">1.19</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tblcap"><span class="fig">TBL 1.4</span> Wing form factors computed from the equations above.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Quote the form factor to four figures.</s> Raymer's Mach bracket drops below 1 at low speed and lowers the Skyhawk's form factor. The three methods differ by 14 to 15% on each wing. Torenbeek's warning applies: handbook form factors rest on a specific class of sections and a turbulent boundary layer, so their precision is not accuracy.</p></div>
+  <p>Raymer adds corrections to the pressure part, $FF - 1$: a square-sided fuselage raises it 30 to 40%, and a hinged rudder or elevator raises the tail form factor by about 10%.</p>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> Friction times form gives each component on its own. Assembled and built, they have more drag.</p></div>
+
+  <h2>6. Interference, roughness and everything else</h2>
+  <h3>What</h3>
+  <ul>
+    <li><strong>Interference</strong>: junctions thicken the boundary layer and can separate it, and one body's faster flow raises the drag of another. Booked as a factor $Q$.</li>
+    <li><strong>Miscellaneous drag</strong>: gear, upsweep, base areas and other items estimated from test data.</li>
+    <li><strong>Leakage and protuberance</strong>: air passing through gaps, antennas, lights, vents, rivets and skin steps.</li>
+  </ul>
+  <h3>Why it matters</h3>
+  <p>Torenbeek (§4.5.2): roughness and excrescences may add 15% to the zero-lift drag of a large jetliner and 30% or more on a small propeller transport.</p>
+  <h3>How</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Interference case</th><th class="n">$Q$</th></tr></thead>
+      <tbody>
+        <tr><td>Nacelle or store mounted directly on wing or fuselage</td><td class="n">1.5</td></tr>
+        <tr><td>Same, less than about one diameter away</td><td class="n">1.3</td></tr>
+        <tr><td>Same, much more than one diameter away</td><td class="n">1.0</td></tr>
+        <tr><td>High wing, mid wing, or well-filleted low wing</td><td class="n">1.0</td></tr>
+        <tr><td>Unfilleted low wing</td><td class="n">1.1 to 1.4</td></tr>
+        <tr><td>Fuselage, in most cases</td><td class="n">1.0</td></tr>
+        <tr><td>Tail: clean V-tail</td><td class="n">1.03</td></tr>
+        <tr><td>Tail: conventional</td><td class="n">1.04 to 1.05</td></tr>
+        <tr><td>Tail: H-tail</td><td class="n">1.08</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tblcap"><span class="fig">TBL 1.5</span> Raymer, 6th ed., §12.5.</p>
+  <p class="cap">Upsweep, with centreline upsweep angle $u$ in radians and maximum fuselage cross-section $A_{max}$ (Raymer Eq. 12.36)</p>
+  $$ (D/q)_{upsweep} = 3.83\,u^{2.5} A_{max} $$
+  <p class="cap">Subsonic base drag, for aft-facing flat or separated area $A_{base}$ (Raymer Eq. 12.37)</p>
+  $$ (D/q)_{base} = \left[0.139 + 0.419\,(M - 0.161)^2\right] A_{base} $$
+  <p>For gear, Raymer (Table 12.6) gives drag area per unit frontal area: regular wheel and tire 0.25, streamlined wheel and tire 0.18, wheel and tire with fairing 0.13, streamlined strut 0.05. Multiply the sum of gear parts by 1.2 for their mutual interference.</p>
+  <p>Leakage and protuberance is added as a share of parasite drag (Raymer Table 12.8): propeller aircraft 5 to 10%, jet transports and bombers 2 to 5%, non-stealth fighters 10 to 15%, stealth fighters 3 to 5%. For surface roughness on jet transports, Torenbeek quotes an average equivalent sand grain of 0.0016 in, too rough for a surface meant to stay laminar.</p>
+  <h4>What cleanup measured</h4>
+  <p>NACA's Langley full-scale tunnel tested complete military airplanes from 1935 to 1945, sealing and fairing them and then restoring one item at a time. McKinney's later NASA summary gives averages for five early wartime fighters:</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Zero-lift drag coefficient</th><th class="n">As received</th><th class="n">Cleaned</th></tr></thead>
+      <tbody>
+        <tr><td>Friction</td><td class="n">0.0130</td><td class="n">0.0130</td></tr>
+        <tr><td>Cooling</td><td class="n">0.0070</td><td class="n">0.0040</td></tr>
+        <tr><td>Other parasite items</td><td class="n">0.0025</td><td class="n">0.0005</td></tr>
+        <tr><td><strong>Total</strong></td><td class="n"><strong>0.0225</strong></td><td class="n"><strong>0.0175</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tblcap"><span class="fig">TBL 1.6</span> Historical data: McKinney, NASA, NTRS 19760003912.</p>
+  <p>Friction did not move. All of the 50 counts came from cooling flow and detail items.</p>
+  <figure>
+    <img src="https://images-assets.nasa.gov/image/GRC-1944-C-05552/GRC-1944-C-05552~medium.jpg" alt="Radial engine, cowling and four-blade propeller mounted in a wind tunnel" loading="lazy">
+    <figcaption><span class="fig">PHOTO 1.2</span> B-29 engine in the Altitude Wind Tunnel, 1944. Reshaping the cowling inlet and outlet reduced drag and improved cooling flow. NASA, GRC-1944-C-05552.</figcaption>
+  </figure>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>These items are small, so leave them for detail design.</s> Each is small. Their sum is not, and most are invisible in a conceptual layout, which is why they are booked as statistical allowances.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> All the pieces now exist. Add them.</p></div>
+
+  <div class="stepback">
+    <p><strong>Step back.</strong> $C_{fe}$ gave a total from wetted area alone. The flat plate laws set the friction level from Reynolds number. Form factors add shape. $Q$, miscellaneous items and leakage add the airplane as built.</p>
+  </div>
+
+  <h2>7. Result: the component build-up</h2>
+  <p>Raymer Eq. 12.24 sums over components $c$:</p>
+  $$ C_{D_0} = \frac{\sum_c C_{f,c}\,FF_c\,Q_c\,S_{wet,c}}{S_{ref}} + C_{D,misc} + C_{D,L\&P} $$
+  <p>The calculator below applies it. The two presets are <strong>illustrative geometry</strong>, not data for the Skyhawk or the 747. Edit any cell.</p>
+
+  <div class="calc mn-bleed" id="calc">
+    <div class="controls">
+      <label>Preset <select id="preset"><option value="light">Illustrative light single</option><option value="jet">Illustrative jet transport</option></select></label>
+      <label>Speed, ft/s <input id="V" type="number" min="50" step="1"></label>
+      <label>Altitude <select id="alt"><option value="sl">Sea level</option><option value="h35">35,000 ft</option></select></label>
+      <label>Reference area, ft² <input id="S" type="number" min="1" step="1"></label>
+      <label>Surface <select id="k"><option value="3.33e-5">Camouflage paint</option><option value="2.08e-5">Smooth paint</option><option value="1.33e-5">Production sheet metal</option><option value="0.5e-5">Polished sheet metal</option></select></label>
+      <label>Miscellaneous D/q, ft² <input id="misc" type="number" min="0" step="0.1"></label>
+      <label>Leakage and protuberance, % <input id="lp" type="number" min="0" step="0.5"></label>
+    </div>
+    <div class="scroll">
+      <table id="comps">
+        <thead><tr><th>Component</th><th>Wetted area, ft²</th><th>Length, ft</th><th>t/c or fineness</th><th>Sweep, deg</th><th>Q</th><th>Laminar, %</th><th class="n">Re, millions</th><th class="n">C<sub>f</sub></th><th class="n">FF</th><th class="n">D/q, ft²</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <label class="method">Form factor method <select id="method"><option value="raymer">Raymer Eqs. 12.30, 12.31</option><option value="hoerner">Hoerner</option></select></label>
+    <div class="totals" aria-live="polite">
+      <div><span>Drag area</span><b id="outF"></b></div>
+      <div><span>Zero-lift drag coefficient</span><b id="outCD"></b></div>
+      <div><span>Equivalent friction coefficient</span><b id="outCfe"></b></div>
+      <div><span>Zero-lift drag at this speed</span><b id="outD"></b></div>
+    </div>
+    <div id="bars" class="bars"></div>
+    <p class="note">Model: Eqs. 12.24, 12.27, 12.28 and the form factors above, with the laminar weighting of section 4. Lifting surfaces use $(x/c)_m = 0.3$ below Mach 0.5 and 0.5 above, and the entered sweep. Miscellaneous drag is entered directly. Sea level: $\nu = 1.572\times10^{-4}$ ft²/s; 35,000 ft: $\nu = 4.02\times10^{-4}$ ft²/s. No wave drag.</p>
+  </div>
+  <p class="tblcap"><span class="fig">FIG 1.2</span> Component build-up calculator.</p>
+
+  <p>Try three things. Change the form factor method and watch the total. Add laminar flow to the wing. Raise the miscellaneous drag area by the size of one unfaired item.</p>
+
+  <h4>A shortcut that keeps size and thickness</h4>
+  <p>Torenbeek (§4.5.4) applies one friction coefficient to the whole airplane, based on an average plate length $S_{wet}/b$, one factor $r$ (4.0 propeller, 3.5 jet) on the total frontal area, and one multiplier $k_{nid} = C_{f_{eq}}/C_{f_{id}}$ for non-ideal drag:</p>
+  $$ Re = \frac{V}{\nu}\,\frac{S_{wet}}{b} \qquad \text{(Eq. 4.30)} $$
+  $$ C_{D_0} S = 0.044\,k_{nid}\,Re^{-1/6}\,(S_{wet} + r\,S_{front}) \qquad \text{(Eq. 4.33)} $$
+  <p>His statistical fits are $k_{nid} = 1 + 5100\,Re^{-0.50}$ for propeller aircraft and $k_{nid} = 1 + 255\,Re^{-0.35}$ for commercial jets, with typical values of 1.25 to 1.50.</p>
+  <div class="mn-callout trap"><p><strong>Trap.</strong> <s>The build-up converged to the drag assumed in sizing, so both are right.</s> Torenbeek records full-scale drag prediction errors of 10 to 20% in some development programs. Carry a margin, state which method produced each number, and compare the build-up against $C_{fe}$ as an independent check.</p></div>
+
+  <h2>Where the sources disagree</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Topic</th><th>Disagreement</th></tr></thead>
+      <tbody>
+        <tr><td>Civil transport $C_{fe}$</td><td>0.0026 in Raymer's 6th edition; 0.0030 in HAW Hamburg notes citing the 1992 edition. This note uses the 6th edition.</td></tr>
+        <tr><td>Wing form factor</td><td>14 to 15% spread on the two example wings (TBL 1.4).</td></tr>
+        <tr><td>Fuselage form factor</td><td>Raymer's 6th edition replaced $1 + 60/f_r^3 + f_r/400$ with Eq. 12.31. At $f_r = 5.5$ they give 1.37 and 1.30.</td></tr>
+        <tr><td>Public typos</td><td>Mason's Chapter 5 prints the turbulent numerator as 1.455; it is 0.455.</td></tr>
+        <tr><td>Skyhawk geometry</td><td>Loftin's wing loading implies 175.6 ft²; the 172R handbook lists 174 ft² and EASA's data sheet 175.5 ft². Loftin's drag data describe an earlier 2,300 lb Skyhawk, while the chord used here is from the 172R. The area difference does not affect the chord-based results.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What's next</h2>
+  <p>Part 2 adds the drag that lift causes: induced drag, the Oswald factor, the two-term polar and the maximum $L/D$ that $C_{D_0}$ from this note helps set.</p>
+
+  <section class="mn-sources">
+    <h2>Sources</h2>
+    <ol>
+      <li>Torenbeek, E., <em>Advanced Aircraft Design: Conceptual Design, Analysis and Optimization of Subsonic Civil Airplanes</em>, Wiley, 2013. §4.1 to 4.3.1, §4.5; Eqs. 4.1 to 4.8, 4.30 to 4.33; Figs. 4.1, 4.2.</li>
+      <li>Raymer, D. P., <em>Aircraft Design: A Conceptual Approach</em>, 6th ed., AIAA, 2018. §12.5; Eqs. 12.23 to 12.37; Tables 12.3, 12.5, 12.6, 12.8.</li>
+      <li>Loftin, L. K., <a href="https://ntrs.nasa.gov/citations/19850023776">Quest for Performance</a>, NASA SP-468, 1985.</li>
+      <li>Hanke, C. R. and Nordwall, D. R., <a href="https://ntrs.nasa.gov/citations/19730001300">NASA CR-114494</a> (747 reference area and chord).</li>
+      <li>Jenkinson et al., <a href="https://booksite.elsevier.com/9780340741528/appendices/data%2Da/table-3/table.htm">aircraft data file, Data A, table 3</a>, Elsevier (747-100 thickness and sweep).</li>
+      <li>Cessna 172R Pilot's Operating Handbook, <a href="https://kerrville.cap.gov/media/cms/Cessna_172R_POH_712F3D6CCB3C7.pdf">copy hosted by the Civil Air Patrol</a> (mean aerodynamic chord, wing area).</li>
+      <li>EASA, <a href="https://www.easa.europa.eu/es/downloads/7423/en">type-certificate data sheet IM.A.051</a> (wing area).</li>
+      <li>McKinney, M. O., <a href="https://ntrs.nasa.gov/api/citations/19760003912/downloads/19760003912.pdf">experience with drag cleanup in the Langley full-scale tunnel</a>, NASA, NTRS 19760003912.</li>
+      <li>Mason, W. H., <a href="https://archive.aoe.vt.edu/mason/Mason_f/CAtxtChap5.pdf">Applied Computational Aerodynamics, Chapter 5</a>, Virginia Tech.</li>
+      <li>Scholz, D., <a href="https://www.fzt.haw-hamburg.de/pers/Scholz/HOOU/AircraftDesign_13_Drag.pdf">Aircraft Design, section 13: Drag Prediction</a>, HAW Hamburg.</li>
+      <li>OpenVSP, <a href="https://openvsp.org/wiki/doku.php?id=parasitedrag">Parasite Drag tool documentation</a>.</li>
+      <li>NASA, <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">Images and media usage guidelines</a>. Photographs: EC87-0100-4, GRC-1944-C-05552.</li>
+    </ol>
+  </section>
+</main>
+<!-- @footer -->
+<script type="module" src="article.js"></script>
+</body>
+</html>

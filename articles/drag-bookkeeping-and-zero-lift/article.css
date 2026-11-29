@@ -1,0 +1,31 @@
+.lede { font-size: 1.2rem; color: var(--mn-text-muted); }
+.mn-article h4 { color: var(--mn-text-strong); font-size: 1.05rem; margin: 1.75rem 0 0.25rem; }
+.mn-article p.cap { color: var(--mn-text-muted); font-size: 0.875rem; margin: 1rem 0 -0.5rem; }
+.mn-article .katex-display { text-align: left; }
+.mn-article .katex-display > .katex { text-align: left; }
+.fig { font-family: var(--mn-mono); font-size: 0.75rem; color: var(--mn-primary); margin-right: 0.5rem; }
+.mn-article p.tblcap { color: var(--mn-text-muted); font-size: 0.875rem; text-align: center; margin-top: -0.75rem; }
+.scroll { overflow-x: auto; }
+.n { text-align: right !important; font-variant-numeric: tabular-nums; }
+.mn-article figure img { display: block; margin: 0 auto; border: 1px solid var(--mn-border); border-radius: var(--mn-radius); }
+.stepback { margin: 2.5rem 0; padding: 0.5rem 0; border-block: 1px solid var(--mn-border); }
+
+.calc { border: 1px solid var(--mn-border); border-radius: var(--mn-radius); background: var(--mn-bg-muted); padding: 1.25rem; margin-block: 1.5rem; }
+.calc label { display: grid; gap: 0.2rem; font-size: 0.8rem; color: var(--mn-text-muted); }
+.calc input, .calc select { font: inherit; font-size: 0.875rem; background: var(--mn-bg-elevated); color: var(--mn-text-strong); border: 1px solid var(--mn-border); border-radius: 0.4rem; padding: 0.3rem 0.5rem; min-width: 0; }
+.calc input:focus, .calc select:focus { outline: 2px solid var(--mn-primary); outline-offset: 1px; }
+.controls { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.mn-article .calc table { font-size: 0.85rem; margin: 1rem 0; }
+.mn-article .calc th, .mn-article .calc td { padding: 0.35rem 0.4rem; white-space: nowrap; }
+.calc td input { width: 5.5rem; }
+.calc .method { max-width: 18rem; }
+.totals { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin: 1.25rem 0; }
+.totals div { border-top: 2px solid var(--mn-primary); padding-top: 0.4rem; }
+.totals span { display: block; font-size: 0.8rem; color: var(--mn-text-muted); }
+.totals b { font-family: var(--mn-mono); font-size: 1.25rem; color: var(--mn-text-strong); }
+.bars { display: grid; gap: 0.35rem; }
+.bar { display: grid; grid-template-columns: 10rem 1fr 5rem; gap: 0.6rem; align-items: center; font-size: 0.8rem; color: var(--mn-text-muted); }
+.bar i { display: block; height: 0.8rem; background: var(--mn-primary); border-radius: 0 4px 4px 0; }
+.bar b { font-family: var(--mn-mono); font-weight: 400; text-align: right; color: var(--mn-text); }
+.mn-article .calc p.note { font-size: 0.8rem; color: var(--mn-text-muted); margin-bottom: 0; }
+@media (max-width: 40rem) { .bar { grid-template-columns: 6.5rem 1fr 4rem; } }
