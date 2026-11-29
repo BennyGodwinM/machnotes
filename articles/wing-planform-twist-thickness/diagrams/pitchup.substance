@@ -1,0 +1,12 @@
+Step a, b, c, d
+Decision e
+Flows(a, b)
+Flows(b, c)
+Flows(c, d)
+Flows(d, e)
+Highlighted(a)
+Label a "Outer wing stalls"
+Label b "Lift moves forward"
+Label c "Downwash grows"
+Label d "Tail load drops"
+Label e "Pitch-up"

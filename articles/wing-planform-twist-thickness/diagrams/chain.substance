@@ -1,0 +1,17 @@
+Step mission, loading, aspect, sweep, shape, check
+Flows(mission, loading)
+Flows(loading, aspect)
+Flows(aspect, sweep)
+Flows(sweep, shape)
+Flows(shape, check)
+LoopsBack(check, loading)
+Highlighted(loading)
+Highlighted(aspect)
+Highlighted(sweep)
+Highlighted(shape)
+Label mission "Mission"
+Label loading "Wing loading"
+Label aspect "Aspect ratio"
+Label sweep "Sweep, t/c"
+Label shape "Taper, twist"
+Label check "Off-design"

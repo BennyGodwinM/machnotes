@@ -1,0 +1,7 @@
+{
+  "title": "Pitch-up mechanism: outer wing breakdown, centre of pressure moves forward and inboard, downwash at the tail rises, nose pitches up",
+  "substance": "pitchup.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "PitchUp1"
+}

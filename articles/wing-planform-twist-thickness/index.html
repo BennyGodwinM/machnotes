@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+<!-- @header -->
+<main class="wp">
+  <header class="wp-hero">
+    <!-- @byline -->
+    <p class="wp-lede">A wing drawing has only a handful of numbers on it: area, span, sweep, taper, twist, thickness, dihedral. Every one of them is pulled in at least two directions at once. This note takes them one at a time, in roughly the order a designer settles them, shows where each relation comes from, and lets you move the inputs yourself.</p>
+  </header>
+
+  <div class="wp-shell">
+    <nav class="wp-toc" aria-label="On this page">
+      <p class="wp-toc-title">On this page</p>
+      <ol>
+        <li><a href="#hook">The problem</a></li>
+        <li><a href="#map">The map</a></li>
+        <li><a href="#trapezoid">The reference trapezoid</a></li>
+        <li><a href="#loading">Wing loading and cruise lift</a></li>
+        <li><a href="#aspect">Aspect ratio</a></li>
+        <li><a href="#penalty">The wing penalty function</a></li>
+        <li><a href="#constraints">Constraints</a></li>
+        <li><a href="#sweep">Sweep</a></li>
+        <li><a href="#thickness">Thickness and Korn</a></li>
+        <li><a href="#taper">Taper</a></li>
+        <li><a href="#twist">Twist and stall</a></li>
+        <li><a href="#offdesign">Off-design limits</a></li>
+        <li><a href="#placement">Dihedral and position</a></li>
+        <li><a href="#special">Special wings and tips</a></li>
+        <li><a href="#result">Result</a></li>
+        <li><a href="#disagree">Where sources differ</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <article class="wp-body">
+
+<!-- ============================================================ -->
+<section id="hook">
+<h2>The problem</h2>
+<p>Ask a new designer to draw a wing and you will usually get one in a few minutes. Ask why the tip chord is that long, or why the sweep is thirty degrees and not twenty-five, and the answers get thin very quickly. The difficulty is not that any single relation is hard. Most of them fit on one line. The difficulty is that each choice is normally made against one figure of merit while it quietly moves several others.</p>
+<p>A longer span lowers drag due to lift, and it also raises the bending moment that the structure must carry. More sweep delays the drag rise, and it also costs lift, adds weight and invites the tip to stall first. A thicker section saves structure and holds more fuel, until the shock on the upper surface takes the saving back. If you optimise any one of these alone you will get a handsome number and a poor airplane.</p>
+<p>So the aim here is not a recipe. It is to see which quantities are tied together, to have the algebra that ties them, and to know the typical values well enough to notice when a result has wandered somewhere no one has built before.</p>
+<aside class="wp-notation">
+<h3>Notation and units</h3>
+<p>\(S\) reference area, ft²; \(b\) span, ft; \(A=b^2/S\) aspect ratio; \(\lambda=c_t/c_r\) taper ratio; \(\Lambda\) sweep angle (the chord line it belongs to is always stated); \(t/c\) thickness ratio; \(W\) weight, lb; \(q\) dynamic pressure, lb/ft²; \(M\) Mach number; \(C_L\) wing lift coefficient; \(C_{Dp}\) profile drag coefficient; \(e\) span efficiency. Units are US customary.</p>
+<p>Bracketed keys point to the <a href="#sources">sources</a>: R Raymer, T Torenbeek, K Kundu, N Nicolai and Carichner.</p>
+</aside>
+</section>
+
+<!-- ============================================================ -->
+<section id="map">
+<h2>The map</h2>
+<p>It helps to know where we are going. Torenbeek divides the wing design job into three activities: the basic planform (area, span, taper, sweep), the distribution of airfoil shape and twist, and the high-lift devices and controls [T 10.1.1]. The first two decide cruise performance and flying qualities. The third decides what the airplane can do at low speed, and is the subject of a later note.</p>
+<figure class="wp-figure wp-penrose">
+  <!-- @penrose diagrams/chain -->
+  <figcaption><b>Figure 1.</b> The order in which this note takes the decisions. The dashed return is the part that matters: off-design limits frequently send the designer back to change wing loading.</figcaption>
+</figure>
+<p>The mission comes first because it fixes cruise Mach number, and cruise Mach number very nearly picks the class of wing before any optimisation has been run. Torenbeek's two civil classes are a good place to anchor your intuition [T 10.2].</p>
+<div class="wp-table"><table>
+<caption><b>Table 1.</b> Two civil wing classes [T §10.2]. Torenbeek states the aspect ratio window separately for each class.</caption>
+<thead><tr><th scope="col">Parameter</th><th scope="col">Subsonic wing, to M 0.65</th><th scope="col">Transonic wing, to M 0.95</th></tr></thead>
+<tbody>
+<tr><th scope="row">Quarter-chord sweep</th><td>No significant sweep</td><td>15 to 40 deg</td></tr>
+<tr><th scope="row">Aspect ratio</th><td>9 to 13</td><td>7 to 10</td></tr>
+<tr><th scope="row">t/c at root</th><td>0.15 to 0.20</td><td>Up to 0.15</td></tr>
+<tr><th scope="row">t/c at tip</th><td>0.12 to 0.15</td><td>0.10 to 0.12</td></tr>
+<tr><th scope="row">Planform</th><td>Straight taper in front and plan view</td><td>Compound taper, kinked leading and trailing edges</td></tr>
+<tr><th scope="row">Sections</th><td>Standard catalogue airfoils</td><td>Purpose-designed with CFD</td></tr>
+</tbody>
+</table></div>
+<p>Two running checks will keep us honest. The first is the NASA Common Research Model (CRM), an open transonic transport geometry used widely for CFD validation: reference area 4,130 ft², span 192.8 ft, aspect ratio 9.0, taper 0.275, quarter-chord sweep 35 deg, design Mach 0.85 at a lift coefficient of 0.50, Reynolds number 40 million on a 275.8 in reference chord, and an average exposed-wing thickness of about 10.8 percent [Vassberg et al., Table 1 and §2]. The 4,130 ft² is the Wimpress reference area; the pure trapezoid is 4,000 ft². The second, where a fighter is more instructive, is the F/A-18 with 400 ft² of area and 37.4 ft of span.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="trapezoid">
+<h2>The reference trapezoid</h2>
+<h3>What it is</h3>
+<p>Before anything can be optimised there must be an agreement about what is being measured. The reference wing is a simple trapezoid. It is carried straight through the fuselage to the centreline, and its area, aspect ratio, taper ratio and one sweep angle fix it completely [R §4.3, Fig. 4.15]. The real wing, with its kinks, fillets and tip treatment, is drawn later around it.</p>
+<h3>Why it matters</h3>
+<p>Every coefficient you will meet is divided by this area, and every stability margin is quoted as a fraction of a chord derived from it. Note that there is no international standard for gross wing area: manufacturers extend the edges into the fuselage in different ways [T §10.2.1, footnote 2; K §3.16.1]. Two quoted values of \(C_{L\,max}\) are only comparable if they share a convention.</p>
+<h3>How: the chords</h3>
+<p>Start with area. The area of a trapezoidal half-wing is the semi-span times the average of the two end chords, and there are two halves.</p>
+<div class="wp-derive">
+<p>Area of two trapezoidal halves</p>
+$$S = 2\cdot\frac{b}{2}\cdot\frac{c_r+c_t}{2}$$
+<p>Cancel the factor of two against the semi-span</p>
+$$S = \frac{b\,(c_r+c_t)}{2}$$
+<p>Substitute \(c_t=\lambda c_r\) and factor out the root chord</p>
+$$S = \frac{b\,c_r(1+\lambda)}{2}$$
+<p>Solve for the root chord, then recover the tip chord</p>
+$$c_r = \frac{2S}{b(1+\lambda)},\qquad c_t=\lambda c_r$$
+</div>
+<p>For the CRM: \(c_r = 2(4130)/[192.8(1.275)] = 8260/245.82 = 33.60\) ft and \(c_t = 0.275(33.60)=9.24\) ft. These are an idealisation built on the listed area; they are not the chords of the kinked wing that was actually tested.</p>
+
+<h3>How: the mean aerodynamic chord</h3>
+<p>The mean aerodynamic chord (MAC) is the chord-weighted average chord. Its quarter-chord point is a good estimate of the subsonic wing aerodynamic centre, which is why the centre of gravity is quoted against it [R §4.3, Fig. 4.17]. It is worth deriving once.</p>
+<div class="wp-derive">
+<p>Definition, integrated over one half and doubled</p>
+$$\bar c = \frac{2}{S}\int_0^{b/2} c(y)^2\,dy$$
+<p>Linear chord, with \(\eta = y/(b/2)\) running from 0 at the root to 1 at the tip</p>
+$$c(\eta)=c_r\left[1-(1-\lambda)\eta\right],\qquad dy=\frac b2\,d\eta$$
+<p>Substitute both into the integral</p>
+$$\bar c = \frac{2}{S}\cdot\frac b2\,c_r^2\int_0^1\left[1-(1-\lambda)\eta\right]^2 d\eta$$
+<p>Expand the square</p>
+$$\int_0^1\left[1-2(1-\lambda)\eta+(1-\lambda)^2\eta^2\right]d\eta$$
+<p>Integrate term by term and apply the limits</p>
+$$= 1-(1-\lambda)+\frac{(1-\lambda)^2}{3}$$
+<p>Collect over a common denominator</p>
+$$= \lambda+\frac{1-2\lambda+\lambda^2}{3}=\frac{1+\lambda+\lambda^2}{3}$$
+<p>Return to the MAC and use \(b\,c_r/S = 2/(1+\lambda)\)</p>
+$$\bar c = \frac{b\,c_r}{S}\,c_r\,\frac{1+\lambda+\lambda^2}{3}$$
+$$\bar c=\frac23\,c_r\,\frac{1+\lambda+\lambda^2}{1+\lambda}$$
+</div>
+<p>The spanwise station of that chord follows from setting \(c(\bar Y)=\bar c\), and gives \(\bar Y = \dfrac{b}{6}\,\dfrac{1+2\lambda}{1+\lambda}\).</p>
+
+<h3>How: moving sweep from one chord line to another</h3>
+<p>Different relations want different sweep angles, and this is a common source of quiet error. Supersonic drag cares about the leading edge. Subsonic relations usually want the quarter chord. Torenbeek's transonic equations use the mid-chord line of the outer wing. Converting among them is pure geometry [AIAA Design Guide p. 9-5].</p>
+<div class="wp-derive">
+<p>The line at chord fraction \(m\) lies a distance \(m\,c(y)\) behind the leading edge</p>
+$$x_m(y) = y\tan\Lambda_{LE} + m\,c(y)$$
+<p>Insert the linear chord distribution</p>
+$$x_m(y) = y\tan\Lambda_{LE} + m\,c_r\left[1-(1-\lambda)\frac{2y}{b}\right]$$
+<p>Differentiate with respect to \(y\) to get the slope of that line</p>
+$$\tan\Lambda_m=\tan\Lambda_{LE}-m\,c_r(1-\lambda)\frac{2}{b}$$
+<p>Replace the root chord using \(c_r=2S/[b(1+\lambda)]\)</p>
+$$\tan\Lambda_m=\tan\Lambda_{LE}-\frac{4mS}{b^2}\,\frac{1-\lambda}{1+\lambda}$$
+<p>Use \(S/b^2 = 1/A\)</p>
+$$\tan\Lambda_m=\tan\Lambda_{LE}-\frac{4m}{A}\,\frac{1-\lambda}{1+\lambda}$$
+<p>Subtract two such lines, \(m\) and \(n\), so the leading edge drops out</p>
+$$\tan\Lambda_n=\tan\Lambda_m-\frac{4(n-m)}{A}\,\frac{1-\lambda}{1+\lambda}$$
+</div>
+<p>On the CRM, going from the quarter chord forward to the leading edge:</p>
+$$\tan\Lambda_{LE}=\tan35^\circ+\frac{4(0.25)}{9.0}\cdot\frac{0.725}{1.275}=0.7002+0.0632=0.7634,\quad\Lambda_{LE}=37.4^\circ$$
+
+<figure class="wp-figure wp-tool" id="fig-planform">
+  <div class="wp-controls">
+    <label>Area <i>S</i>, ft² <output></output><input type="range" data-k="S" min="200" max="5000" step="10" value="4130"></label>
+    <label>Aspect ratio <i>A</i> <output></output><input type="range" data-k="A" min="2" max="16" step="0.1" value="9"></label>
+    <label>Taper ratio <i>λ</i> <output></output><input type="range" data-k="lam" min="0" max="1" step="0.005" value="0.275"></label>
+    <label>Quarter-chord sweep, deg <output></output><input type="range" data-k="sw" min="-20" max="50" step="0.5" value="35"></label>
+  </div>
+  <div class="wp-presets">
+    <button type="button" data-preset="crm">CRM</button>
+    <button type="button" data-preset="ga">Light aircraft</button>
+    <button type="button" data-preset="glider">Sailplane-like</button>
+    <button type="button" data-preset="fighter">Fighter-like</button>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 2.</b> The reference trapezoid, drawn to scale from your four inputs, with the quarter-chord line and the mean aerodynamic chord. Computed from the relations above. Only the CRM preset is sourced; the other presets are round numbers chosen for display.</figcaption>
+</figure>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "The wing has 35 degrees of sweep." Which line? On the CRM the leading edge sits more than two degrees further aft than the quarter chord. A sweep figure without its chord fraction is not yet a number you can use.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The trapezoid has a size, and we have not yet said how big it should be. That is the wing loading question.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="loading">
+<h2>Wing loading and cruise lift coefficient</h2>
+<h3>What</h3>
+<p>In level cruise the lift equals the weight. Dividing by dynamic pressure and area gives the design lift coefficient, which Torenbeek treats as one of the two primary variables of wing selection, the other being aspect ratio [T §10.2.1, Eqs. 10.1, 10.2].</p>
+<div class="wp-derive">
+<p>Lift equals weight at the initial cruise point</p>
+$$W = q\,S\,C_L$$
+<p>Solve for the coefficient</p>
+$$C_{L,des}=\frac{W}{qS}$$
+<p>Write dynamic pressure in terms of static pressure and Mach, using \(\rho = \gamma p/a^2\) and \(V = Ma\)</p>
+$$q=\tfrac12\rho V^2 = \tfrac12\,\frac{\gamma p}{a^2}\,M^2a^2=\tfrac12\gamma p M^2$$
+<p>Divide through so that altitude and speed separate</p>
+$$C_{L,des}=\frac{W/S}{M^2\,(q/M^2)},\qquad \frac{q}{M^2}=\tfrac12\gamma p$$
+</div>
+<p>The last form is convenient because \(q/M^2\) depends on altitude alone, and handbooks tabulate it. At 36,089 ft it is about 331.2 lb/ft² [AIAA Design Guide pp. 9-10, 9-11].</p>
+<h3>Why it matters</h3>
+<p>Wing loading is, strictly speaking, not a free choice. Takeoff weight follows from payload and range, and area follows from the lift coefficient you are prepared to fly [T §10.2.1]. For a transonic airliner a high cruise lift coefficient is a demanding condition, because the upper-surface flow must carry it without strong shocks. Note also that the weight at the start of cruise is typically 2 to 3 percent below takeoff weight; Torenbeek absorbs this by raising \(q\) by the same percentage.</p>
+<h3>How it behaves</h3>
+<figure class="wp-figure wp-tool" id="fig-clalt">
+  <div class="wp-controls">
+    <label>Wing loading, lb/ft² <output></output><input type="range" data-k="ws" min="40" max="160" step="1" value="120"></label>
+    <label>Cruise Mach <output></output><input type="range" data-k="M" min="0.4" max="0.92" step="0.01" value="0.78"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 3.</b> Design lift coefficient against altitude, computed from T Eq. 10.1 with standard-atmosphere static pressure (which gives q/M² of 330.9 lb/ft² at 36,089 ft, against the handbook's 331.2). Wing loadings other than your slider value are drawn for comparison and are not source values.</figcaption>
+</figure>
+<p>Move the sliders and the lesson is plain. At fixed Mach number and wing loading, climbing raises the required lift coefficient, because the air is thinner. A high wing loading and a high cruise altitude both push the same way, so the two must be chosen together. Between 30,000 and 40,000 ft the value of \(q/M^2\) falls by roughly 38 percent.</p>
+<p>A check on the arithmetic at 36,089 ft, \(M=0.78\), \(W/S=120\) lb/ft²:</p>
+$$C_L=\frac{120}{(0.78)^2(331.2)}=\frac{120}{(0.6084)(331.2)}=\frac{120}{201.5}=0.596$$
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Pick the wing loading that maximises cruise L/D and size the flaps afterwards." The cruise optimum is an aerodynamic result, not a requirement. Field length, stall speed and climb with an engine out may each demand a larger wing, and Raymer's advice is to take the lowest wing loading among all the requirements after converting them to a common weight [R §5.4].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> With area in hand the remaining first-order question is how far to spread it.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="aspect">
+<h2>Aspect ratio</h2>
+<h3>What</h3>
+<p>Aspect ratio is \(A=b^2/S\). For a rectangular wing it is simply span over chord. For any other planform it is the natural generalisation, and it is the number that appears in the drag due to lift [T Eq. 10.40]:</p>
+$$C_{DL}=K_L C_L^2=\frac{C_L^2}{\pi A e}$$
+<h3>Why it matters</h3>
+<p>It is worth being careful here, because the usual statement ("aspect ratio sets induced drag") hides what is going on. Multiply the coefficient by \(qS\) and substitute the two definitions:</p>
+<div class="wp-derive">
+<p>Drag due to lift as a force</p>
+$$D_L = qS\,\frac{C_L^2}{\pi A e}$$
+<p>Insert \(C_L = L/(qS)\)</p>
+$$D_L = qS\,\frac{L^2}{q^2S^2\,\pi A e}$$
+<p>Cancel one power of \(qS\), then insert \(A=b^2/S\)</p>
+$$D_L=\frac{L^2}{qS\,\pi e\,b^2/S}$$
+<p>The area cancels</p>
+$$D_L=\frac{(L/b)^2}{q\,\pi e}$$
+</div>
+<p>So the dimensional drag due to lift depends on <em>span loading</em>, \(L/b\), and on dynamic pressure. Area has disappeared. At a fixed area a higher aspect ratio helps only because it is the same thing as more span [R §4.3.1; T §10.2.2].</p>
+<p>Two further effects are carried along. A low aspect ratio wing stalls at a higher angle of attack, which is why tail surfaces are usually given less aspect ratio than the wing they serve [R Fig. 4.19]. And weight rises: Raymer observes that maximum subsonic L/D rises roughly as the square root of aspect ratio, and that wing weight rises by about the same factor [R Fig. 3.5].</p>
+<h3>How: there is no best aspect ratio, aerodynamically</h3>
+<figure class="wp-figure wp-tool" id="fig-polar">
+  <div class="wp-controls">
+    <label>Aspect ratio <i>A</i> <output></output><input type="range" data-k="A" min="4" max="20" step="0.5" value="9"></label>
+    <label>Span efficiency <i>e</i> <output></output><input type="range" data-k="e" min="0.7" max="1" step="0.01" value="0.92"></label>
+    <label>Profile drag <i>C<sub>Dp</sub></i> <output></output><input type="range" data-k="cdp" min="0.006" max="0.03" step="0.0005" value="0.02"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 4.</b> Drag-to-lift ratio against lift coefficient, split into its profile and lift-dependent parts. The marker is the minimum, from T Eqs. 10.4 and 10.5. Input values are chosen for display.</figcaption>
+</figure>
+<p>Drag due to lift falls continuously as aspect ratio grows; there is no turning point to find. Only the lift coefficient has an optimum for a given wing. Here it is, in full [T §10.3.1, Eqs. 10.3 to 10.5].</p>
+<div class="wp-derive">
+<p>Drag over lift for a parabolic polar</p>
+$$\frac{C_D}{C_L}=\frac{C_{Dp}}{C_L}+\frac{C_L}{\pi A e}$$
+<p>Differentiate with respect to \(C_L\), holding the geometry fixed</p>
+$$\frac{\partial}{\partial C_L}\left(\frac{C_D}{C_L}\right)=-\frac{C_{Dp}}{C_L^2}+\frac{1}{\pi A e}$$
+<p>Set to zero and rearrange</p>
+$$\frac{C_{Dp}}{C_L^2}=\frac{1}{\pi A e}$$
+<p>Solve for the lift coefficient</p>
+$$C_{L,ref}=\sqrt{C_{Dp}\,\pi A e}$$
+<p>Substitute back; the two terms become equal</p>
+$$\left(\frac{C_D}{C_L}\right)_{ref}=\frac{C_{Dp}}{\sqrt{C_{Dp}\pi Ae}}+\frac{\sqrt{C_{Dp}\pi Ae}}{\pi Ae}=2\sqrt{\frac{C_{Dp}}{\pi A e}}$$
+</div>
+<p>Torenbeek is careful to distinguish this reference value from the minimum-drag lift coefficient of a finished airplane, \(C_{L,MD}=\sqrt{C_{D0}\pi Ae}\) (his Eq. 10.6). The algebra is identical. The question is not: in the first case the geometry is being chosen and the flight condition is fixed, and in the second the airplane exists and the flight condition is being chosen. Neither is an optimum for the aircraft as a system, which is the point of the next section.</p>
+<h3>Statistical starting values</h3>
+<p>When no trade study exists yet, history is a reasonable first guess [R §4.3.1, Table 4.1]. Here "equivalent" aspect ratio means span squared over the combined wing and canard area.</p>
+<div class="wp-grid2">
+<div class="wp-table"><table>
+<caption><b>Table 2.</b> Equivalent aspect ratio, propeller aircraft and gliders [R Table 4.1].</caption>
+<thead><tr><th scope="col">Class</th><th scope="col">A</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sailplane</th><td>0.19 (best L/D)<sup>1.3</sup></td></tr>
+<tr><th scope="row">Homebuilt</th><td>6.0</td></tr>
+<tr><th scope="row">GA, single engine</th><td>7.6</td></tr>
+<tr><th scope="row">GA, twin engine</th><td>7.8</td></tr>
+<tr><th scope="row">Agricultural</th><td>7.5</td></tr>
+<tr><th scope="row">Twin turboprop</th><td>9.2</td></tr>
+<tr><th scope="row">Flying boat</th><td>8.0</td></tr>
+</tbody></table></div>
+<div class="wp-table"><table>
+<caption><b>Table 3.</b> Jets: \(A = a\,M_{max}^{\,C}\) [R Table 4.1]. Jet transports: 7.5 to 10.</caption>
+<thead><tr><th scope="col">Class</th><th scope="col">a</th><th scope="col">C</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jet trainer</th><td>4.737</td><td>−0.979</td></tr>
+<tr><th scope="row">Dogfighter</th><td>5.416</td><td>−0.622</td></tr>
+<tr><th scope="row">Fighter, other</th><td>4.110</td><td>−0.622</td></tr>
+<tr><th scope="row">Military cargo, bomber</th><td>5.570</td><td>−1.075</td></tr>
+</tbody></table></div>
+</div>
+<p>For a dogfighter with a maximum Mach number of 2, \(A = 5.416\times 2^{-0.622} = 3.52\). The F/A-18's aspect ratio is \(37.4^2/400 = 3.50\), though its maximum Mach number is not in the sources used here, so treat the agreement as suggestive only. If the configuration carries a lifting canard with 10 to 25 percent of the lifting area, divide the statistical value by 0.9 to 0.75 to get the wing's own aspect ratio.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Raising aspect ratio at fixed area is free once the induced drag saving is booked." It lowers tank volume as \(A^{-0.5}\) [T Eq. 10.30], raises structure weight, and is eventually stopped by pitch-up or by the airport gate.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Drag due to lift pulls aspect ratio up and weight pushes it down. To find where they balance we need one objective that holds both.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="penalty">
+<h2>The wing penalty function</h2>
+<h3>What</h3>
+<p>Torenbeek's device for the early sizing of a wing is to collect, in one expression, everything about takeoff weight that actually changes when you change \(C_L\) and \(A\) [T §10.3.4, Eq. 10.14]:</p>
+$$F_{wp}=\Phi_1 A\sqrt{\frac{A}{C_L}}+\frac{\Phi_2}{C_L}+F_{prop}\left(\frac{C_{Dp}}{C_L}+\frac{C_L}{\pi A e}\right)$$
+<p>Read it as three bills. The first two are wing and tail structure weight, one growing with aspect ratio and one growing with area (that is, with low \(C_L\)). The last is the engine weight and mission fuel needed to carry wing and tail drag. The factor \(F_{prop}\) is set by cruise condition and range [T Eq. 10.9], and \(\Phi_1 = 0.0020\), \(\Phi_2 = 0.025\) are the baseline values used on Torenbeek's Fig. 8.1.</p>
+<h3>Why it matters</h3>
+<p>At a fixed cruise altitude and speed, \(F_{wp}\) is the only term in the takeoff weight expression [T Eq. 10.15] that varies with \(C_L\) and \(A\). Minimise it and you have minimised takeoff weight without having to know every other weight in the airplane. It also means the answer is only as good as the penalty function itself.</p>
+<h3>How: the unconstrained optimum</h3>
+<p>The textbook states the optimum; here is the route to it. To keep the algebra light, define two groupings.</p>
+<div class="wp-derive">
+<p>Group the terms</p>
+$$K=\Phi_2+F_{prop}C_{Dp},\qquad G=\frac{F_{prop}}{\pi e}$$
+<p>The penalty function becomes</p>
+$$F=\Phi_1A^{3/2}C_L^{-1/2}+K\,C_L^{-1}+G\,C_L\,A^{-1}$$
+<p>Name the structural and lift-drag terms</p>
+$$W_s=\Phi_1A^{3/2}C_L^{-1/2},\qquad T=\frac{G\,C_L}{A}$$
+<p>Differentiate with respect to \(A\) and set to zero</p>
+$$\frac32\Phi_1A^{1/2}C_L^{-1/2}-G\,C_LA^{-2}=0$$
+<p>Multiply by \(A\); this says</p>
+$$\tfrac32 W_s = T \;\Rightarrow\; W_s=\tfrac23 T$$
+<p>Differentiate with respect to \(C_L\) and set to zero</p>
+$$-\tfrac12\Phi_1A^{3/2}C_L^{-3/2}-K\,C_L^{-2}+G\,A^{-1}=0$$
+<p>Multiply by \(C_L\)</p>
+$$-\tfrac12 W_s-\frac{K}{C_L}+T=0$$
+<p>Substitute \(W_s=\tfrac23T\)</p>
+$$-\tfrac13T-\frac{K}{C_L}+T=0\;\Rightarrow\; T=\frac32\frac{K}{C_L}$$
+<p>Insert the definition of \(T\) and solve for \(A\)</p>
+$$\frac{G\,C_L}{A}=\frac{3K}{2C_L}\;\Rightarrow\;A=\frac{G\,C_L^2}{1.5K}$$
+<p>Put that into the first condition, \(A^{5/2}=G\,C_L^{3/2}/(1.5\,\Phi_1)\)</p>
+$$\left(\frac{G\,C_L^2}{1.5K}\right)^{5/2}=\frac{G\,C_L^{3/2}}{1.5\,\Phi_1}$$
+<p>Collect the powers of \(C_L\), noting \(5-\tfrac32=\tfrac72\)</p>
+$$C_L^{7/2}=\frac{(1.5K)^{5/2}}{1.5\,\Phi_1\,G^{3/2}}$$
+<p>Raise both sides to the power \(2/7\)</p>
+$$C_L=(1.5)^{3/7}K^{5/7}G^{-3/7}\Phi_1^{-2/7}$$
+<p>Restore \(G=F_{prop}/(\pi e)\) and write \(k=K/F_{prop}=C_{Dp}+\Phi_2/F_{prop}\)</p>
+$$C_L^{*}=\left(C_{Dp}+\frac{\Phi_2}{F_{prop}}\right)^{5/7}(1.5\,\pi e)^{3/7}\left(\frac{F_{prop}}{\Phi_1}\right)^{2/7}\qquad\text{[T 10.19]}$$
+<p>Substitute into \(A=C_L^2/(1.5\,\pi e\,k)\)</p>
+$$A^{*}=\left(C_{Dp}+\frac{\Phi_2}{F_{prop}}\right)^{3/7}(1.5\,\pi e)^{-1/7}\left(\frac{F_{prop}}{\Phi_1}\right)^{4/7}\qquad\text{[T 10.20]}$$
+</div>
+<p>The minimum value follows almost free. At the optimum \(W_s=\tfrac23T\) and \(K/C_L=\tfrac23T\), so</p>
+<div class="wp-derive">
+<p>Add the three terms</p>
+$$F_{min}=\tfrac23T+\tfrac23T+T=\tfrac73 T$$
+<p>Express through \(K/C_L\) using \(T=\tfrac32K/C_L\)</p>
+$$F_{min}=\tfrac73\cdot\tfrac32\,\frac{K}{C_L}=3.5\,\frac{K}{C_L}$$
+<p>Insert the optimum \(C_L\)</p>
+$$F_{min}=3.5\left(\frac{F_{prop}}{1.5\,\pi e}\right)^{3/7}\left\{\Phi_1\left(C_{Dp}F_{prop}+\Phi_2\right)\right\}^{2/7}\qquad\text{[T 10.23]}$$
+</div>
+<p>One more consequence is worth having. Divide the structural terms by the fuel and engine terms at the optimum:</p>
+<div class="wp-derive">
+<p>Structure over drag-related weight</p>
+$$\frac{W_s+\Phi_2/C_L}{F_{prop}C_{Dp}/C_L+T}$$
+<p>Use \(W_s=K/C_L\) and \(T=1.5K/C_L\), then cancel \(C_L\)</p>
+$$=\frac{K+\Phi_2}{F_{prop}C_{Dp}+1.5K}$$
+<p>Expand \(K\) and multiply top and bottom by two</p>
+$$=\frac{2F_{prop}C_{Dp}+4\Phi_2}{5F_{prop}C_{Dp}+3\Phi_2}\qquad\text{[T 10.22]}$$
+</div>
+<figure class="wp-figure wp-tool" id="fig-penalty">
+  <div class="wp-controls">
+    <label><i>F<sub>prop</sub></i> <output></output><input type="range" data-k="fp" min="1" max="6" step="0.1" value="3"></label>
+    <label>Profile drag <i>C<sub>Dp</sub></i> <output></output><input type="range" data-k="cdp" min="0.006" max="0.016" step="0.0005" value="0.01"></label>
+    <label>Span efficiency <i>e</i> <output></output><input type="range" data-k="e" min="0.75" max="1" step="0.01" value="0.92"></label>
+    <label>Span-loading line, <i>C<sub>L</sub>/A</i> <output></output><input type="range" data-k="lam" min="0.03" max="0.14" step="0.002" value="0.06"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 5.</b> Contours of the penalty function over aspect ratio and design lift coefficient, labelled as percent above the minimum. Computed from T Eqs. 10.14, 10.19, 10.20 and 10.29 with Φ₁ = 0.0020 and Φ₂ = 0.025. The values of F<sub>prop</sub>, C<sub>Dp</sub>, e and the constraint are chosen inputs, so read the shape, not the numbers.</figcaption>
+</figure>
+<p>The most useful thing in this picture is how flat it is. Torenbeek reports that moving \(C_L\) by 20 percent either side of the optimum changes takeoff weight by only about 1.5 percent [T §10.4.2]. A flat optimum is good news: it leaves you free to satisfy the things the equation does not know about. He also notes that for his study cases the optimum structure weight comes out at 50 to 60 percent of mission fuel weight, that longer range (a larger \(F_{prop}\)) favours both higher \(C_L\) and higher \(A\), and that laminar flow, by lowering profile drag, moves both optima down.</p>
+<p>Set \(\Phi_2=0\) and the optimum reduces neatly. Then \(k=C_{Dp}\) and \(C_L^2 = 1.5\,\pi e\,A\,C_{Dp}\), so \(C_L^{*}=\sqrt{1.5}\;C_{L,ref}=1.22\,C_{L,ref}\). The weight-optimal wing flies about 22 percent above its own minimum drag-to-lift coefficient, because a somewhat smaller wing saves more structure than it costs in drag.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Optimise the wing for maximum L/D." That objective contains no structure at all, and will ask for more span for as long as you let it.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The optimum above knows nothing about runways, fuel tanks or buffet. Those usually decide.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="constraints">
+<h2>Constraints that move the optimum</h2>
+<h3>Field length, as a line of constant span loading</h3>
+<p>Field and climb requirements can be expressed as a limit on span loading, which in these coordinates is a straight line through the origin, \(C_L/A = W/(q\,b^2)\) [T Eq. 10.28]. The best design on that line is not the unconstrained optimum, and finding it is a short exercise [T Eq. 10.29].</p>
+<div class="wp-derive">
+<p>Along the line write \(C_L=\sigma A\), with \(\sigma\) fixed</p>
+$$F(A)=\Phi_1\sigma^{-1/2}A+\frac{K}{\sigma A}+G\,\sigma$$
+<p>Differentiate and set to zero</p>
+$$\Phi_1\sigma^{-1/2}-\frac{K}{\sigma A^2}=0$$
+<p>Solve for \(A^2\)</p>
+$$A^2=\frac{K}{\Phi_1\,\sigma^{1/2}}$$
+<p>Return \(\sigma=C_L/A\)</p>
+$$A^{3/2}C_L^{1/2}=\frac{K}{\Phi_1}$$
+<p>Raise to the power \(2/3\)</p>
+$$A\,C_L^{1/3}=\left(\frac{C_{Dp}F_{prop}+\Phi_2}{\Phi_1}\right)^{2/3}$$
+</div>
+<p>You can see this point on Figure 5: it is where the constraint line is tangent to a contour. In Torenbeek's freighter example the constrained baseline carried 10 percent less wing loading than the unconstrained point, burned 2 percent less mission fuel and weighed 0.4 percent more at takeoff.</p>
+<h3>Fuel tank volume</h3>
+<p>A first estimate of integral tank volume is [T Eq. 10.30]</p>
+$$V_{tank}=0.90\,\eta_{tank}\,(t/c)\,S^{1.5}A^{-0.5}$$
+<p>with \(\eta_{tank}\) about 0.55 for a fully wet wing. Notice the signs: area helps strongly, aspect ratio hurts. Torenbeek points out that the volume limit matters chiefly for small long-range aircraft, and that because tank volume and maximum L/D both vary as \(1/\sqrt A\), the volume-limited wing loading is nearly independent of aspect ratio [T §10.5.2].</p>
+<h3>A ceiling on weight fraction</h3>
+<p>If the wing and tail are allowed at most a fraction \(\mu\) of weight, then [T Eq. 10.32]</p>
+<div class="wp-derive">
+<p>Structural terms within the allowance</p>
+$$\Phi_1A^{3/2}C_L^{-1/2}+\frac{\Phi_2}{C_L}\le\mu$$
+<p>Isolate the aspect ratio term</p>
+$$A^{3/2}\le \frac{C_L^{1/2}}{\Phi_1}\left(\mu-\frac{\Phi_2}{C_L}\right)$$
+<p>Raise to the power \(2/3\)</p>
+$$A\le C_L^{1/3}\left(\frac{\mu-\Phi_2/C_L}{\Phi_1}\right)^{2/3}$$
+</div>
+<h3>When nothing is feasible</h3>
+<p>If no point satisfies every constraint at once, the aerodynamics will not rescue you. Torenbeek lists the three honest options: change the engine, add technology, or relax a requirement [T §10.5.4]. If feasible points exist but the unconstrained optimum is outside them, the design generally ends up at the intersection of two active constraints.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Refining the unconstrained optimum to three figures before finding out which constraints are active. Find the boundaries first.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> We now have area and span. Whether the wing can actually cruise at the chosen Mach number depends on sweep and thickness.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="sweep">
+<h2>Sweep</h2>
+<h3>What</h3>
+<p>Imagine an infinitely long wing of constant section, yawed to the stream by an angle \(\Lambda\). The velocity can be split into a part along the wing and a part across it. The part along the wing meets no change of shape and, ignoring friction, produces no pressure change. Only the normal part knows there is an airfoil there [R §4.3.2; K §3.18].</p>
+$$V_n = V\cos\Lambda,\qquad V_t = V\sin\Lambda,\qquad M_n = M\cos\Lambda$$
+<figure class="wp-figure wp-tool" id="fig-sweep">
+  <div class="wp-controls">
+    <label>Sweep Λ, deg <output></output><input type="range" data-k="sw" min="0" max="70" step="1" value="35"></label>
+    <label>Flight Mach <output></output><input type="range" data-k="M" min="0.5" max="2.5" step="0.01" value="0.85"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 6.</b> The freestream split into components normal to and along a swept wing of constant chord. Above Mach 1 the dashed line shows the Mach cone, and the readout states whether the leading edge lies inside it. Diagram original.</figcaption>
+</figure>
+<h3>Where the idea came from</h3>
+<p>The idea is older than the airplanes that needed it. Busemann presented sweep for supersonic wings in 1935, and R. T. Jones developed the argument independently in the United States in 1945 [Jones, NACA Report 863]. Jones's reasoning is worth keeping in your head because it is so physical: take an infinitely long cylinder of airfoil section and slide it lengthwise. In a frictionless fluid nothing happens, because no part of the surface pushes the air out of its way. So the sliding component of velocity cannot create pressure, and only the component across the leading edge counts. He noted in the same report that the flow near the centre section and near the tips departs from this simple picture, which is exactly where a modern transonic wing spends much of its design effort.</p>
+<h3>Why it matters</h3>
+<p>If the drag rise belongs to the normal Mach number, then sweeping the wing lets the airplane fly faster than its section could manage alone. The same factor works against you elsewhere. Kundu gives the simple pair [K Eqs. 3.41, 3.42]:</p>
+$$M_{div,swept}=\frac{M_{div,unswept}}{\cos\Lambda_{1/4}},\qquad C_{L\,max,swept}=C_{L\,max,unswept}\cos\Lambda_{1/4}$$
+<p>Treat both as first estimates. A real wing is neither infinite nor of constant section: at the root and at the tip the isobars cannot stay parallel to the planform lines, so the benefit there is less than the cosine promises. A good deal of the art of transonic wing design is the effort to recover it near the root.</p>
+<h3>How much sweep</h3>
+<p>For transports and executive jets Torenbeek finds that, statistically, \(M_{des}\cos\Lambda\) comes out near 0.70 [T §10.6.4]. For a design Mach number of 0.82, \(\cos\Lambda = 0.70/0.82 = 0.854\), or about 31 deg of mid-chord sweep. The CRM gives \(0.85\cos35^\circ = 0.696\), a close agreement, with the caution that 35 deg is its quarter-chord sweep and not its mid-chord sweep.</p>
+<p>For supersonic designs the usual idea is to keep the leading edge behind the Mach cone. The Mach angle \(\mu = \arcsin(1/M)\) is measured from the flight direction, while sweep is measured from the spanwise direction, so the two add to a right angle [R Fig. 4.20]:</p>
+$$\Lambda_{LE}=90^\circ-\arcsin\!\left(\frac1M\right)$$
+<p>At Mach 2.5 this is \(90 - 23.6 = 66.4\) deg. Raymer remarks that something like 60 deg with a sharp, supersonic leading edge is often the more practical choice. History offers a counterexample worth remembering: the F-104 went to Mach 2 with about 30 deg.</p>
+<h3>What it costs</h3>
+<div class="wp-grid2">
+<div class="wp-card"><h4>Gains</h4><ul>
+<li>Higher critical Mach number.</li>
+<li>Leading edge behind the Mach cone lowers supersonic drag.</li>
+<li>Moves the aerodynamic centre aft, useful for canard pushers and tip fins.</li>
+<li>Adds dihedral effect, about 1 deg per 10 deg of aft sweep.</li>
+</ul></div>
+<div class="wp-card"><h4>Costs</h4><ul>
+<li>Heavier wing.</li>
+<li>Less lift per degree and lower maximum lift, both roughly by cos Λ.</li>
+<li>Less effective ailerons and flaps.</li>
+<li>Tips strike the ground more readily.</li>
+<li>Pitch-up at higher aspect ratio.</li>
+</ul></div>
+</div>
+<p>For a low-speed propeller airplane, zero sweep is usually the right answer [R §4.3.2]. Sweep should be bought only as far as the cruise Mach number requires.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Applying one cosine to everything with whichever sweep angle is to hand. Kundu's relations use the quarter chord; Torenbeek's transonic equations use the outboard mid-chord line; Raymer notes the line of maximum thickness may be better still.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Sweep is only half of the compressibility bargain. The other half is thickness, and the two are best handled in one equation.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="thickness">
+<h2>Thickness, and the Korn relation</h2>
+<h3>Drag at the design Mach number</h3>
+<p>Torenbeek writes wing drag at the design point as the sum of profile drag, drag due to lift and compressibility drag [T §10.6.2, Eqs. 10.39 to 10.42]:</p>
+$$C_{Dw}=C_{Dp}+C_{DL}+C_{Dc},\qquad C_{Dp}\approx 2\,d_{w+h}\left\{1+r_\Phi\,(t/c)\cos^2\Lambda\right\}C_f$$
+<p>with \(r_\Phi\) from 2.5 to 3.5 for thickness up to 0.15, and \(d_{w+h}\) from 1.2 to 1.3 to bring in the horizontal tail. The design Mach number is placed a little below the drag divergence Mach number, \(M_{dd}=M_{des}+\Delta M\) with \(\Delta M\) from 0 to 0.05, so that compressibility drag stays near 5 to 10 counts. Be careful when comparing values of \(M_{dd}\): NASA defines it where \(dC_D/dM=0.10\), Torenbeek also quotes a definition at \(C_{Dc}=0.0020\), and Kundu a 20-count rise.</p>
+<h3>The Korn relation</h3>
+<p>The designer needs a quick answer to the question: how thick may the wing be, at this sweep, lift coefficient and Mach number? The Korn relation, calibrated on second-generation supercritical sections, gives it for a section [T Eq. 10.47]:</p>
+$$M_{dd}+\frac tc+0.10\,c_l^{1.5}=M^{*},\qquad M^{*}\approx0.935$$
+<p>Here \(M^{*}\) is a technology level: better sections raise it. You will meet other forms of this relation. Mason's widely used version is linear in lift coefficient, \(M_{dd}=\kappa_A/\cos\Lambda-(t/c)/\cos^2\Lambda-c_l/(10\cos^3\Lambda)\), with \(\kappa_A\) of 0.87 for NACA 6-series and 0.95 for supercritical sections, and with his own warning that the answer is sensitive to that constant [Mason, Eq. 7-4]. The 1.5 exponent used here is Torenbeek's; no independent public statement of it turned up while checking this note, so do not mix constants between the two forms.</p>
+<p>The technology behind the higher \(M^{*}\) is largely Whitcomb's supercritical section. His published summary puts its drag-rise Mach number about 0.1 above comparable NACA 6-series sections [Whitcomb, ICAS 74-10, abstract]. NASA flew a supercritical wing on a modified F-8 from March 1971 to May 1973 and reported transonic efficiency improved by as much as 15 percent [NASA FS-2002-09-044].</p>
+<p>For a swept wing the section quantities are replaced by their components normal to the outboard mid-chord line, with a factor 1.1 to allow for the higher than average loading outboard [T Eq. 10.48]:</p>
+$$M_{dd}\cos\Lambda+\frac{t/c}{\cos\Lambda}+0.10\left(\frac{1.1\,C_L}{\cos^2\Lambda}\right)^{1.5}=M^{*}$$
+<div class="wp-derive">
+<p>Multiply every term by \(\cos^3\Lambda\)</p>
+$$M_{dd}\cos^4\Lambda+(t/c)\cos^2\Lambda+0.10\,(1.1\,C_L)^{1.5}=M^{*}\cos^3\Lambda$$
+<p>Note that \((\cos^2\Lambda)^{1.5}=\cos^3\Lambda\), which is why the lift term lost its cosine. Isolate the thickness group</p>
+$$(t/c)\cos^2\Lambda=\cos^3\Lambda\left(M^{*}-M_{dd}\cos\Lambda\right)-0.10\,(1.1)^{1.5}C_L^{1.5}$$
+<p>Evaluate \(0.10\times1.1^{1.5}=0.1154\)</p>
+$$(t/c)\cos^2\Lambda=\cos^3\Lambda\left(M^{*}-M_{dd}\cos\Lambda\right)-0.115\,C_L^{1.5}\qquad\text{[T 10.49]}$$
+</div>
+<h3>The sweep that allows the most thickness</h3>
+<p>The right-hand side does not rise forever with sweep. Let \(c=\cos\Lambda\) and look for its turning point.</p>
+<div class="wp-derive">
+<p>The part that depends on sweep</p>
+$$f(c)=M^{*}c^3-M_{dd}\,c^4$$
+<p>Differentiate</p>
+$$\frac{df}{dc}=3M^{*}c^2-4M_{dd}\,c^3$$
+<p>Set to zero and factor out \(c^2\)</p>
+$$c^2\left(3M^{*}-4M_{dd}\,c\right)=0$$
+<p>Take the non-trivial root</p>
+$$\cos\Lambda=\frac{3M^{*}}{4M_{dd}}=0.75\,\frac{M^{*}}{M_{dd}}\qquad\text{[T 10.50]}$$
+</div>
+<p>It exists only if the cosine is no greater than one, that is for \(M_{dd}\ge0.75M^{*}\). Notice that the lift coefficient has vanished from the condition: choose the sweep first, then solve for thickness. Physically it says the normal Mach number on the mid-chord line equals \(0.75M^{*}\) at drag divergence.</p>
+<h3>The sweep that allows the most lift</h3>
+<p>One may ask the other question: with the thickness fixed, what sweep permits the highest cruise lift coefficient [T Eq. 10.51]?</p>
+<div class="wp-derive">
+<p>Rearrange Eq. 10.49 so the lift term stands alone, with \(\tau=t/c\)</p>
+$$0.1154\,C_L^{1.5}=M^{*}c^3-M_{dd}c^4-\tau c^2$$
+<p>Differentiate the right side and set to zero</p>
+$$3M^{*}c^2-4M_{dd}c^3-2\tau c=0$$
+<p>Divide by \(-c\)</p>
+$$4M_{dd}c^2-3M^{*}c+2\tau=0$$
+<p>Apply the quadratic formula</p>
+$$c=\frac{3M^{*}\pm\sqrt{9M^{*2}-32\,M_{dd}\,\tau}}{8M_{dd}}$$
+<p>Take the larger root and factor out \(3M^{*}\)</p>
+$$\cos\Lambda=\frac{3M^{*}}{8M_{dd}}\left\{1+\sqrt{1-\frac{32\,\tau\,M_{dd}}{9M^{*2}}}\right\}\qquad\text{[T 10.51]}$$
+</div>
+<p>This asks for more sweep than the weight optimum, and the wing it describes weighs more at takeoff. For a study wing with \(M_{dd}=0.825\) and \(A=9\), Torenbeek finds the minimum penalty function near 31 deg, against a baseline of 30 deg, and advises choosing a few degrees less sweep still: the penalty is slight, low-speed behaviour improves, and the pitch-up limit allows more aspect ratio [T §10.6.4, 10.6.5].</p>
+
+<figure class="wp-figure wp-tool" id="fig-korn">
+  <div class="wp-controls">
+    <label>Drag divergence Mach <i>M<sub>dd</sub></i> <output></output><input type="range" data-k="mdd" min="0.70" max="0.90" step="0.005" value="0.80"></label>
+    <label>Wing <i>C<sub>L</sub></i> <output></output><input type="range" data-k="cl" min="0.2" max="0.75" step="0.01" value="0.55"></label>
+    <label>Technology level <i>M*</i> <output></output><input type="range" data-k="ms" min="0.86" max="0.96" step="0.005" value="0.935"></label>
+    <label>Chosen sweep, deg <output></output><input type="range" data-k="sw" min="0" max="45" step="0.5" value="28.5"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 7.</b> Greatest permitted thickness against mid-chord sweep, computed from T Eq. 10.49. The solid curve is (t/c) cos²Λ, the quantity the source plots; the dashed curve is t/c itself. The vertical marker is the optimum of Eq. 10.50.</figcaption>
+</figure>
+<p>A worked case, \(M_{dd}=0.80\), \(C_L=0.55\):</p>
+<div class="wp-derive">
+<p>Optimum sweep</p>
+$$\cos\Lambda=\frac{0.75(0.935)}{0.80}=0.8766,\qquad\Lambda=28.8^\circ$$
+<p>Thickness group from Eq. 10.49</p>
+$$(t/c)\cos^2\Lambda=(0.8766)^3\,[0.935-0.80(0.8766)]-0.1154(0.55)^{1.5}$$
+$$=(0.6735)(0.2337)-(0.1154)(0.4079)=0.1574-0.0471=0.1104$$
+<p>Divide by \(\cos^2\Lambda=0.7684\)</p>
+$$t/c=\frac{0.1104}{0.7684}=0.144$$
+</div>
+<h3>Spreading thickness along the span</h3>
+<p>The value just found is representative of the outer wing. Inboard there is every reason to do better: the bending moment is largest there, fuel and landing gear want room, and a thicker root makes a lighter structure. Torenbeek suggests a root about 1.2 times the outboard value [T §10.6.1]. Raymer puts the root 20 to 60 percent thicker than the tip, with the change confined to about the inner 30 percent of span, and allows about 10 percent more thickness for a supercritical section [R §4.2].</p>
+<figure class="wp-figure" id="fig-thick">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 8.</b> Spanwise thickness in schematic form: a thick root, a rapid reduction to a kink, then a nearly constant outer wing. Diagram original; not data.</figcaption>
+</figure>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "More sweep always allows a thicker wing." The group \((t/c)\cos^2\Lambda\) has a maximum. Move the sweep slider in Figure 7 past the marker and watch it fall.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Step back for a moment. Area, aspect ratio, sweep and outboard thickness are now settled together. What remains is how the chord and the incidence vary along the span, and that decides both the drag due to lift and the manner of the stall.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="taper">
+<h2>Taper</h2>
+<h3>What and why</h3>
+<p>A wing without twist sheds the least vortex drag when its spanwise lift distribution is elliptical. An elliptical planform achieves this, and is expensive to build: compound skin forming, ribs that are all different, awkward spars [R §4.3.3]. A straight taper gets nearly all of the benefit for a small fraction of the trouble.</p>
+<p>Raymer's figures are a useful memory: an untwisted rectangular wing carries about 7 percent more drag due to lift than an elliptical wing of the same aspect ratio, and an unswept wing with taper 0.45 comes within 1 percent. You do not have to take this on trust. The figure below solves lifting-line theory directly.</p>
+<h3>How: lifting-line theory in brief</h3>
+<p>Prandtl's model replaces the wing by a bound vortex whose strength varies along the span, trailing a sheet behind it. Write the circulation as a sine series in the angle \(\theta\), where \(y=-(b/2)\cos\theta\):</p>
+$$\Gamma(\theta)=2bV\sum_n A_n\sin n\theta$$
+<div class="wp-derive">
+<p>Each section lifts according to its local effective incidence, with section slope \(a_0\)</p>
+$$\Gamma=\tfrac12 a_0\,c\,V\,(\alpha-\alpha_{0}-\alpha_i)$$
+<p>The induced angle produced by the series</p>
+$$\alpha_i(\theta)=\sum_n n A_n\frac{\sin n\theta}{\sin\theta}$$
+<p>Combine, writing \(\mu=a_0c/(4b)\) and rearranging so the unknowns are on the left</p>
+$$\sum_n A_n\sin n\theta\,\left(\sin\theta+n\mu\right)=\mu\,(\alpha-\alpha_0)\sin\theta$$
+<p>Integrating the loading over the span leaves only the first coefficient for lift</p>
+$$C_L=\pi A A_1$$
+<p>Induced drag collects every coefficient</p>
+$$C_{Di}=\frac{C_L^2}{\pi A}(1+\delta),\qquad\delta=\sum_{n\ge2}n\left(\frac{A_n}{A_1}\right)^2$$
+</div>
+<p>Because every \(A_n\) enters \(\delta\) squared, any departure from a pure first harmonic costs drag. The elliptical loading is the case in which only \(A_1\) survives.</p>
+
+<figure class="wp-figure wp-tool" id="fig-load">
+  <div class="wp-controls">
+    <label>Aspect ratio <output></output><input type="range" data-k="A" min="4" max="14" step="0.5" value="9"></label>
+    <label>Taper ratio <output></output><input type="range" data-k="lam" min="0.05" max="1" step="0.01" value="0.45"></label>
+    <label>Washout at tip, deg <output></output><input type="range" data-k="tw" min="0" max="8" step="0.25" value="0"></label>
+    <label>Wing <i>C<sub>L</sub></i> <output></output><input type="range" data-k="cl" min="0.2" max="1.4" step="0.05" value="0.5"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 9.</b> Spanwise load (section c&#8203;<sub>l</sub>c divided by wing C<sub>L</sub> times mean chord) and section lift coefficient for an <em>unswept</em> trapezoidal wing, computed here by lifting-line theory (section lift slope 2π, linear twist, 40 odd harmonics). The marker shows where section lift coefficient peaks, a first indication of where stall begins. Sweep is not modelled.</figcaption>
+</figure>
+<p>Try three things. First, set taper to 1 and read the induced drag factor, then lower it toward 0.4. Second, push taper below 0.2 and watch the peak in section lift coefficient run out toward the tip: the load has not grown there, but the chord has shrunk faster than the load. Third, add washout and see the peak move inboard, then lower the wing lift coefficient and see what washout does when there is little lift to distribute.</p>
+<h3>What the NACA work found</h3>
+<p>These trends were established by calculation and test before the Second World War ended. Anderson's design charts show the induced drag of untwisted tapered wings smallest at a taper ratio of roughly 0.3 to 0.5 [NACA Report 572; chart reading]. Soulé and Anderson found that the rectangular wing has the most desirable stall, starting at the centre, and that taper moves the first stall steadily outboard; they suggested keeping the section lift coefficient at least 0.1 below its maximum at 70 percent of the semi-span [NACA Report 703]. Be careful reading that report, since it defines taper ratio as root chord over tip chord.</p>
+<p>The most instructive study weighs the wings. For a 64,000 lb four-engine airplane, with the wings matched in stall speed and drag, Anderson found the lightest wing that avoided tip stall had a taper ratio between one half and one third, using moderate washout and added camber [NACA TN 713, 1939]. The report cautions that its idealised spar weights may not match real structures.</p>
+<h3>Sweep and manufacture change the answer</h3>
+<p>Aft sweep pushes load outboard, so swept wings use lower taper ratios, typically 0.2 to 0.3, against about 0.4 to 0.5 for unswept wings [R §4.3.3, Fig. 4.24]. Torenbeek adds the structural argument: a highly tapered wing carries its load closer to the root, so the bending moment is smaller, and for a given area and span the root is thicker and the structure lighter [T §10.8.1]. Transport wings go further and kink the trailing edge. The longer root chord houses the landing gear, and the lower lift coefficient inboard of the kink permits a thicker root.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Pushing taper toward zero to save structure. Below about 0.2 the tip is invited to stall first [R §4.3.3]; the exception is the delta, which has its own flow physics.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Choose taper mainly for structure, then correct the loading and the stall with twist.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="twist">
+<h2>Twist and the stall pattern</h2>
+<h3>What</h3>
+<p>Geometric twist is the change of incidence along the span, measured from the root section; nose-down at the tip is called washout and carries a negative sign. Aerodynamic twist adds the difference in zero-lift angle between sections, which matters whenever root and tip use different airfoils [R §4.3.4]:</p>
+$$\alpha_{aero}=\alpha_{geo}+\alpha_{0L,root}-\alpha_{0L,tip}$$
+<h3>Why</h3>
+<p>We would like the stall to begin at the root. The ailerons are outboard, and a pilot who still has roll control while the inner wing is buffeting has both a warning and the means to respond. If the tip lets go first, one tip usually lets go before the other, and the airplane rolls [K §3.19]. Aft-swept, untwisted wings tend to stall at the tip.</p>
+<figure class="wp-figure" id="fig-stall">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 10.</b> Where stall tends to begin on three planforms, in schematic form after the discussion in K §3.19 and R §4.3.4. Diagram original.</figcaption>
+</figure>
+<h3>How much</h3>
+<p>Raymer gives 0 to 5 deg of washout, typically 3, and advises against going much beyond 5. Kundu is more sparing: 1 to 2 deg, rarely over 3. The reason for restraint is that a twisted wing has its intended loading at only one lift coefficient. Everywhere else the twist is a penalty, and the penalty grows with the amount. Torenbeek's older text puts a figure on it: more than 5 deg of washout costs of order 5 to 10 drag counts [T 1982 §7.4.6].</p>
+<p>Aerobatic aircraft are a neat special case. Washout would make the tips stall first when flying inverted, so a designer may instead use a thicker section at the tip to make the root stall first in both attitudes [R §4.3.4].</p>
+<p>Sweep also costs maximum lift in the tunnel, as the cosine rule suggests. In one NACA series with identical cambered sections, \(C_{L\,max}\) fell from 1.68 unswept to 1.63 at 15 deg and 1.43 at 30 deg of sweepback, and the swept wing stalled progressively, beginning behind its aerodynamic centre [NACA Report 572].</p>
+<p>The CRM carries about 8 deg of washout from side-of-body to tip. That is far beyond the statistical values, and is a reminder that a swept transonic wing designed by CFD, and bending upward in flight, is not described by a guideline written for simple wings.</p>
+<h3>Camber and twist on a supercritical wing</h3>
+<p>On a modern transonic wing the intent is that large regions see a nearly two-dimensional pressure distribution [T §10.8.2]. Outboard, the sections are loaded toward the rear with a supersonic plateau at a local Mach number near 1.20. The price is a nose-down pitching moment, which the tail must balance at the cost of trim drag. The remedy is spent inboard: twist the inner wing and give the root negative camber, so that its forward loading offsets the aft loading further out. Raising the inboard leading-edge sweep helps in the same direction. The outer wing is left close to the two-dimensional design, with little twist except near the very tip.</p>
+<p>One warning for later: a swept wing twists as it bends, so the shape built in the jig can differ by several degrees at the tip from the shape flown at 1 g [T §10.8.2, footnote 4].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Washout is a free fix for stall." It costs drag at every condition other than the one it was tuned for, and it reduces the gain of any winglet or tip device added afterwards.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Stall at low speed is one boundary. At high speed there are two others.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="offdesign">
+<h2>Off-design limits: buffet and pitch-up</h2>
+<h3>Buffet</h3>
+<p>An airplane in cruise must be able to turn and to ride through a gust without the wing buffeting. Torenbeek's criterion is freedom from buffet to a load factor of at least 1.30, or to a 41 ft/s (12.5 m/s) vertical gust, from the trimmed state [T §10.7.2].</p>
+<div class="wp-derive">
+<p>At fixed dynamic pressure, the lift coefficient scales with load factor</p>
+$$C_{L,n}=\frac{nW}{qS}=n\,C_{L,1g}$$
+<p>Require the 1.30 point to remain below buffet onset</p>
+$$1.30\,C_{L,cruise}\le C_{L,buffet}$$
+<p>Solve for the cruise value</p>
+$$C_{L,cruise}\le\frac{C_{L,buffet}}{1.30}$$
+</div>
+<p>With his study value of 0.80 for a 12 percent supercritical wing at Mach 0.81, cruise \(C_L\) may not exceed \(0.80/1.30=0.615\). Buffet onset is hard to predict early in design and is normally established in the tunnel and in flight.</p>
+<h3>Pitch-up</h3>
+<p>The second limit is geometric. Above a certain combination of aspect ratio and sweep, the outer wing breaks down first and the airplane noses up of its own accord.</p>
+<figure class="wp-figure wp-penrose">
+  <!-- @penrose diagrams/pitchup -->
+  <figcaption><b>Figure 11.</b> The chain of events in pitch-up, as described in T §10.7.2.</figcaption>
+</figure>
+<p>The classic boundary of aspect ratio against quarter-chord sweep comes from Shortal and Maggin's low-speed, wing-alone tests [NACA TN 1093, 1946], and Raymer reproduces its trend. The report states that at about 40 deg of sweep the aspect ratio must be below 3.5 to stay stable near the stall, and at 60 deg below 1.5. Read from their Fig. 41, and therefore only approximate, the boundary runs through roughly these points:</p>
+<div class="wp-table"><table>
+<caption><b>Table 4.</b> Approximate stability boundary read by eye from NACA TN 1093, Fig. 41. Low Reynolds number, no flaps, tail off.</caption>
+<thead><tr><th scope="col">Quarter-chord sweep, deg</th><th scope="col">0</th><th scope="col">20</th><th scope="col">30 to 35</th><th scope="col">40 to 45</th><th scope="col">50</th><th scope="col">60 to 70</th></tr></thead>
+<tbody><tr><th scope="row">Largest stable A</th><td>12</td><td>7</td><td>4.5</td><td>3</td><td>2</td><td>1</td></tr></tbody></table></div>
+<p>A transport wing of aspect ratio 9 at 35 deg is far outside this wing-alone boundary. The boundary describes simple wings at low Reynolds number; a modern transport is made acceptable by section and twist design, by flow-control devices and by the tail.</p>
+<p>The boundary is for the wing alone; a well-placed horizontal tail can allow more aspect ratio, and a badly placed one less [R §4.3.2, Fig. 4.21]. For advanced transonic transports Torenbeek takes an aspect ratio of 10 at 30 deg of sweep as the limit. Fighters, aerobatic types and trainers deserve particular care. The F-16 relies on an angle-of-attack limiter to stay clear of a severe pitch-up at about 25 deg.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Reading the pitch-up chart after the wing is frozen. It is a constraint on the choice of aspect ratio and sweep, and belongs on the same page as the field-length line.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The plan view is complete. The front view remains.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="placement">
+<h2>Incidence, dihedral and vertical position</h2>
+<h3>Incidence</h3>
+<p>Incidence is set so that the fuselage sits level, and near its minimum drag attitude, in cruise. For a first layout Raymer suggests about 2 deg for general aviation and homebuilt aircraft, 1 deg for transports and zero for military aircraft [R §4.3.5]. On a twisted wing it is the average incidence that should take these values.</p>
+<h3>Dihedral</h3>
+<p>Dihedral produces a rolling moment through sideslip. It is not, as is often said, a matter of the lower wing presenting more projected area [R §4.3.6]. When the airplane slips, the leading wing meets the air at a higher angle of attack, and rolls away from the slip. Sweep and wing position add their own dihedral effect, so the geometric value is trimmed to give the total you want. Too much invites Dutch roll.</p>
+<div class="wp-table"><table>
+<caption><b>Table 5.</b> Initial dihedral, degrees, by wing position [R Table 4.2].</caption>
+<thead><tr><th scope="col">Wing</th><th scope="col">Low</th><th scope="col">Mid</th><th scope="col">High</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unswept, civil</th><td>5 to 7</td><td>2 to 4</td><td>0 to 2</td></tr>
+<tr><th scope="row">Subsonic swept</th><td>3 to 7</td><td>−2 to 2</td><td>−5 to −2</td></tr>
+<tr><th scope="row">Supersonic swept</th><td>0 to 5</td><td>−5 to 0</td><td>−5 to 0</td></tr>
+</tbody></table></div>
+<p>By the rule of thumb of 1 deg of effective dihedral per 10 deg of aft sweep, the CRM's 35 deg of sweep is worth about 3.5 deg before any geometric dihedral is added.</p>
+<h3>Vertical position</h3>
+<figure class="wp-figure" id="fig-position">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 12.</b> High, mid and low wing in front view [R §4.3.7]. Diagram original.</figcaption>
+</figure>
+<p>Position is usually decided by what happens on the ground. A high wing puts the cabin or cargo floor near the pavement, keeps engines and propellers clear, and leaves room for large flaps; it pays in fuselage and gear-fairing weight and in the pilot's view in a turn. A mid wing on a round fuselage can give the lowest drag with no fairing, and suits fighters and aerobatic machines. Nearly all high-speed commercial transports are low-wing, accepting that they need fairings and more geometric dihedral [R §4.3.7].</p>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Those are the conventional dimensions. A few designs ask for something else.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="special">
+<h2>Variable sweep, forward sweep and the tips</h2>
+<h3>Variable sweep</h3>
+<p>If takeoff wants no sweep and dash wants a great deal, one may be tempted to give the airplane both. The pivot is placed near the thickest part of the chord, at 30 to 40 percent [R §4.3.2]. The price is high: Raymer's Table 3.1 shows about 4 percent on empty weight, his Chapter 15 about 19 percent on wing weight, and Nicolai about 20 percent [N §7.9]. The aerodynamic centre moves aft far more than the centre of gravity, so fuel must be transferred or the tail must carry a large download, and external stores need swivelling pylons. Variable sweep earns its place only where a requirement leaves no fixed wing that can compromise.</p>
+<h3>Forward sweep</h3>
+<p>Sweep the wing forward instead and the compressibility benefit is the same. The outboard wing is less loaded, the root bending moment is lower at equal span and lift, the stall begins inboard, there is no pitch-up, and the arrangement favours natural laminar flow [T §10.8.3]. The difficulty is divergence: bending upward increases the local incidence, which increases the load, which bends it further. Composite laminates can be arranged to oppose the twist at little weight cost. Few have been built; the HFB 320 Hansa Jet is the example usually cited.</p>
+<p>The numbers behind the composite argument are striking. Krone's computed wing skin weights for a 35 deg forward-swept wing were 3,500 lb in aluminium against 335 lb in a tailored composite, compared with 308 lb for a 15 deg aft-swept composite baseline. The X-29 flew the idea with 30 deg of forward sweep, first on 14 December 1984, and its two airframes made 434 flights. Its engineers predicted that body-freedom flutter would arrive before static divergence [Johnsen, <em>Sweeping Forward</em>, 2013, a history restating the technical reports].</p>
+<p>On the variable-sweep side, the Bell X-5 could move from 20 to 60 deg in flight in about 20 seconds, translating the wing some 27 inches as it did so. It could not be landed safely above 40 deg [NASA X-5 fact sheet].</p>
+<h3>Wing-tip devices</h3>
+<div class="wp-table"><table>
+<caption><b>Table 6.</b> Tip devices as reported by Torenbeek [T §10.8.4].</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Reported result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Winglet, vortex drag</th><td>10 to 15 percent reduction, depending on wing shape and winglet height</td></tr>
+<tr><th scope="row">Winglet, airliner cruise drag</th><td>3.5 to 4.5 percent total reduction for heights of 12 to 16 percent of semi-span</td></tr>
+<tr><th scope="row">Sheared tip, 10 percent more span</th><td>5.5 percent total drag reduction</td></tr>
+<tr><th scope="row">Tip extension at equal root bending</th><td>One parametric study finds a better winglet for almost every extension; another finds more modest advantages</td></tr>
+<tr><th scope="row">Add-on winglet</th><td>Can be detrimental; winglets integrated in the design are widely accepted as beneficial</td></tr>
+</tbody></table></div>
+<p>The sensible reading is this: use winglets when span is capped by a gate or hangar; otherwise compare them with a longer tip at the same root bending moment. Tip devices get a note of their own later in this series.</p>
+<h3>How far can span loading go?</h3>
+<p>The elliptical loading is optimal <em>for a given span</em>. It is not the only question one may ask. Suppose instead the span is free, and what is held fixed is the lift and the bending moment at the root. R. T. Jones showed that one can then use 15 percent more span and obtain 15 percent less induced drag than the elliptic wing, carrying the load more heavily inboard, with a downwash that varies linearly along the semi-span [NACA TN 2249, 1950]. Further span beyond that buys almost nothing.</p>
+<p>Prandtl had asked a related question in 1933 with a different structural constraint and arrived at the "bell" loading, restated by NASA as 22.5 percent more span and about 11.9 percent less induced drag [NASA/TM-20210014683]. The two results are not directly comparable, because the constraints differ, and neither is a full wing weight optimisation. The lesson is the useful part: the elliptical wing is the answer to one question, and the designer should be sure it is the question being asked.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="result">
+<h2>Result: the wing as one set of choices</h2>
+<p>Assembled in order, the procedure for a transonic transport reads as follows.</p>
+<ol class="wp-steps">
+<li><b>Class</b> from cruise Mach number: it fixes the windows for sweep, thickness and aspect ratio.</li>
+<li><b>Design \(C_L\) and aspect ratio</b> from the penalty function, then moved onto whichever constraints are active: field length, tank volume, weight fraction.</li>
+<li><b>Sweep</b> from Eq. 10.50, less a few degrees; <b>outboard thickness</b> from Eq. 10.49; thicker inboard.</li>
+<li><b>Taper</b> for structure (0.2 to 0.3 when swept); <b>twist and camber</b> to set the loading and put the stall inboard.</li>
+<li><b>Check</b> buffet at 1.30 g and the pitch-up boundary; then incidence, dihedral and position.</li>
+<li><b>Iterate.</b> The new weight changes the area, and round you go.</li>
+</ol>
+<div class="wp-table"><table>
+<caption><b>Table 7.</b> The CRM set against the relations in this note.</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">CRM</th><th scope="col">Compared with</th></tr></thead>
+<tbody>
+<tr><th scope="row">Aspect ratio</th><td>9.0</td><td>Inside 7 to 10 for a transonic wing [T]</td></tr>
+<tr><th scope="row">Sweep, c/4</th><td>35 deg</td><td>Inside 15 to 40 deg [T]</td></tr>
+<tr><th scope="row">M cos Λ</th><td>0.696</td><td>Statistical 0.70 [T], different reference line</td></tr>
+<tr><th scope="row">Taper ratio</th><td>0.275</td><td>Inside 0.2 to 0.3 for swept wings [R]</td></tr>
+<tr><th scope="row">Root and tip chord, trapezoid</th><td>33.6 and 9.24 ft</td><td>Computed from S, b, λ</td></tr>
+<tr><th scope="row">Leading-edge sweep</th><td>37.4 deg</td><td>Computed; station coordinates give 37.3 deg</td></tr>
+</tbody></table></div>
+<h3>Starting values by vehicle class</h3>
+<div class="wp-table"><table>
+<caption><b>Table 8.</b> Layout starting points [R Tables 4.1, 4.2, §4.3; T §10.2]. Refine by trade study.</caption>
+<thead><tr><th scope="col">Class</th><th scope="col">Aspect ratio</th><th scope="col">Sweep</th><th scope="col">Taper</th><th scope="col">Dihedral, low wing</th></tr></thead>
+<tbody>
+<tr><th scope="row">Jet transport</th><td>7.5 to 10</td><td>15 to 40 deg c/4</td><td>0.2 to 0.3</td><td>3 to 7 deg</td></tr>
+<tr><th scope="row">Propeller GA</th><td>6.0 to 9.2 by type</td><td>Usually zero</td><td>0.4 to 0.5</td><td>5 to 7 deg</td></tr>
+<tr><th scope="row">Fighter</th><td>\(aM_{max}^{C}\)</td><td>Leading edge behind Mach cone</td><td>0.2 to 0.3</td><td>0 to 5 deg</td></tr>
+<tr><th scope="row">Sailplane</th><td>0.19 (best L/D)<sup>1.3</sup></td><td colspan="3">Not tabulated in the sources used</td></tr>
+<tr><th scope="row">UAV, RC, eVTOL</th><td colspan="4">Not quantified in the sources used</td></tr>
+</tbody></table></div>
+<h3>Assumptions and open items</h3>
+<ul>
+<li>The penalty function is a conceptual-design model; its accuracy is the accuracy of \(\Phi_1\), \(\Phi_2\) and \(F_{prop}\).</li>
+<li>The Korn relation as used here is empirical and assumes second-generation supercritical sections.</li>
+<li>Figure 9 is unswept lifting-line theory and says nothing about sweep-induced tip loading.</li>
+<li>The sources give no quantified planform guidance for UAV or eVTOL wings.</li>
+</ul>
+<h3>What comes next</h3>
+<p>The wing now cruises. It must also take off and land from a runway of finite length, which is the work of the high-lift system, and the subject of a later note in this series.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="disagree">
+<h2>Where the sources differ</h2>
+<p>Good books disagree, and it is better to know where.</p>
+<div class="wp-table"><table>
+<caption><b>Table 9.</b> Points on which the sources used here do not agree.</caption>
+<thead><tr><th scope="col">Topic</th><th scope="col">One says</th><th scope="col">Another says</th></tr></thead>
+<tbody>
+<tr><th scope="row">Typical washout</th><td>Raymer: 0 to 5 deg, typically 3</td><td>Kundu: 1 to 2 deg, rarely over 3</td></tr>
+<tr><th scope="row">Lift term in the swept Korn relation</th><td>T Eq. 10.49 prints 0.115</td><td>T Eq. 10.52 prints 0.11; \(0.10\times1.1^{1.5}=0.1154\), so 0.115 is consistent</td></tr>
+<tr><th scope="row">Sweep for minimum penalty, \(M_{dd}=0.825\)</th><td>T study wing: 31.2 deg</td><td>Eq. 10.50 with \(M^*=0.935\): 31.8 deg</td></tr>
+<tr><th scope="row">Reference line for sweep</th><td>Kundu: quarter chord; Torenbeek: outboard mid-chord</td><td>Raymer: maximum-thickness line may be better</td></tr>
+<tr><th scope="row">Variable-sweep weight</th><td>Raymer: 19 percent on the wing, 4 percent on empty weight</td><td>Nicolai: about 20 percent heavier</td></tr>
+<tr><th scope="row">Lift term in the Korn relation</th><td>Torenbeek: 0.10 c<sub>l</sub><sup>1.5</sup></td><td>Mason: c<sub>l</sub> / 10, linear, with a different technology constant</td></tr>
+<tr><th scope="row">Jones's span-loading result</th><td>Jones's report (1950): 15 percent more span, 15 percent less induced drag</td><td>A 2021 NASA restatement quotes 26 and 17 percent; the primary figures are used here</td></tr>
+<tr><th scope="row">CRM 35 deg sweep</th><td>AIAA 2008-6919 Table 1: quarter chord</td><td>NASA web text: leading edge. Station coordinates give 35.0 deg at c/4 and 37.3 deg at the leading edge</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="sources" class="mn-sources">
+<h2>Sources</h2>
+<ol>
+<li>[R] Raymer, D. P., <em>Aircraft Design: A Conceptual Approach</em>, 6th ed., AIAA. §§3, 4.2, 4.3, 5.4; Tables 3.1, 4.1, 4.2; Figs. 3.5, 4.15 to 4.27; Ch. 15.</li>
+<li>[T] Torenbeek, E., <em>Advanced Aircraft Design</em>, Wiley, 2013. §§10.1 to 10.8; Eqs. 10.1 to 10.51; Figs. 8.1, 10.2 to 10.18.</li>
+<li>[T 1982] Torenbeek, E., <em>Synthesis of Subsonic Airplane Design</em>, Delft University Press, 1982. §7.4.6.</li>
+<li>[K] Kundu, A. K., <em>Aircraft Design</em>, Cambridge University Press. §§3.16 to 3.19; Eqs. 3.39 to 3.42.</li>
+<li>[N] Nicolai, L. M. and Carichner, G. E., <em>Fundamentals of Aircraft and Airship Design</em>, Vol. 1, AIAA. §7.9.</li>
+<li>AIAA, <em>Aerospace Design Engineers Guide</em>, pp. 9-5, 9-10, 9-11.</li>
+<li>Vassberg, J. C., DeHaan, M. A., Rivers, S. M. and Wahls, R. A., "Development of a Common Research Model for Applied CFD Validation Studies", AIAA 2008-6919. <a href="https://ntrs.nasa.gov/api/citations/20080034653/downloads/20080034653.pdf">Table 1 and §2.0</a>.</li>
+<li>Jones, R. T., <a href="https://ntrs.nasa.gov/api/citations/19930091936/downloads/19930091936.pdf">NACA Report 863</a>, 1945.</li>
+<li>Jones, R. T., <a href="https://ntrs.nasa.gov/api/citations/19760012005/downloads/19760012005.pdf">NACA TN 2249</a>, 1950.</li>
+<li>Anderson, R. F., <a href="https://ntrs.nasa.gov/api/citations/19930091647/downloads/19930091647.pdf">NACA Report 572</a>, tapered wings, 1936.</li>
+<li>Soulé, H. A. and Anderson, R. F., <a href="https://ntrs.nasa.gov/api/citations/19930091780/downloads/19930091780.pdf">NACA Report 703</a>, stalling of tapered wings, 1940.</li>
+<li>Anderson, R. F., <a href="https://ntrs.nasa.gov/api/citations/19930081470/downloads/19930081470.pdf">NACA TN 713</a>, 1939.</li>
+<li>Shortal, J. A. and Maggin, B., <a href="https://ntrs.nasa.gov/api/citations/19930087879/downloads/19930087879.pdf">NACA TN 1093</a>, 1946.</li>
+<li>Bowers, A. H. et al., <a href="https://ntrs.nasa.gov/api/citations/20210014683/downloads/H3284FINAL.pdf">NASA/TM-20210014683</a>, 2021.</li>
+<li>Mason, W. H., <a href="https://archive.aoe.vt.edu/mason/Mason_f/ConfigAeroTransonics.pdf">Transonic aerodynamics of airfoils and wings</a>, Virginia Tech, Ch. 7.</li>
+<li>Whitcomb, R. T., <a href="https://ntrs.nasa.gov/citations/19740058562">ICAS Paper 74-10</a>, 1974 (abstract only).</li>
+<li>NASA, <a href="https://www.nasa.gov/wp-content/uploads/2021/09/120299main_FS-044-DFRC.pdf">F-8 Supercritical Wing fact sheet FS-2002-09-044</a>.</li>
+<li>Johnsen, F. A., <a href="https://www.nasa.gov/wp-content/uploads/2015/04/sweeping_forward.pdf">Sweeping Forward</a>, NASA, 2013.</li>
+<li>NASA, <a href="https://www.nasa.gov/centers-and-facilities/armstrong/nasa-armstrong-fact-sheet-x-5-research-aircraft/">X-5 research aircraft fact sheet</a>.</li>
+<li>NASA, <a href="https://www.nasa.gov/common_research_model/high-speed-crm/experimental-approach/">Common Research Model, experimental approach</a>.</li>
+</ol>
+</section>
+
+    </article>
+  </div>
+</main>
+<!-- @footer -->
+<script type="module" src="article.js"></script>
+</body>
+</html>

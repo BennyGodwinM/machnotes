@@ -1,0 +1,7 @@
+{
+  "title": "Order of decisions: mission, wing loading, aspect ratio, sweep and thickness, taper and twist, then off-design checks that loop back to wing loading",
+  "substance": "chain.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "WingChain1"
+}
