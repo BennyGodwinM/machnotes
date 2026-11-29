@@ -1,0 +1,15 @@
+Step section, span, device, pitch, high, protect
+Flows(section, span)
+Flows(span, device)
+Flows(device, pitch)
+Flows(pitch, high)
+Flows(high, protect)
+LoopsBack(pitch, span)
+Highlighted(span)
+Highlighted(device)
+Label section "Section stall"
+Label span "Span onset"
+Label device "Devices"
+Label pitch "Pitch break"
+Label high "High alpha"
+Label protect "Protection"

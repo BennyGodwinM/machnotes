@@ -45,7 +45,7 @@
 .wp-body th, .wp-body td { border-bottom: 1px solid var(--mn-border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
 .wp-body thead th { color: var(--mn-text-strong); font-weight: 600; border-bottom-color: #334155; }
 .wp-body tbody th { color: var(--mn-text-strong); font-weight: 500; }
-.wp-grid2 { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); align-items: start; margin: 1.75rem 0; }
+.wp-grid2 { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); align-items: start; margin: 1.75rem 0; }
 .wp-grid2 .wp-table { margin: 0; }
 .wp-card { border: 1px solid var(--mn-border); border-radius: var(--mn-radius); padding: 1.25rem 1.5rem; height: 100%; }
 .wp-card ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }

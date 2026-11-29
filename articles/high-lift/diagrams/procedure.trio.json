@@ -1,0 +1,7 @@
+{
+  "title": "High-lift design procedure: required CL max, clean CL max, increment, device choice, flap span and chord, then checks that loop back to the device choice",
+  "substance": "procedure.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "HighLiftProc1"
+}

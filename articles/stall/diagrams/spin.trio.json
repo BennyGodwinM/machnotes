@@ -1,0 +1,7 @@
+{
+  "title": "Spin sequence: stall, departure, incipient spin, developed spin, recovery",
+  "substance": "spin.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "StallSpin1"
+}

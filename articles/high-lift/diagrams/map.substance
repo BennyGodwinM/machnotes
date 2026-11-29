@@ -1,0 +1,15 @@
+Step need, clean, trailing, leading, penalty, machine
+Flows(need, clean)
+Flows(clean, trailing)
+Flows(trailing, leading)
+Flows(leading, penalty)
+Flows(penalty, machine)
+LoopsBack(machine, need)
+Highlighted(trailing)
+Highlighted(leading)
+Label need "Required lift"
+Label clean "Clean wing"
+Label trailing "TE flaps"
+Label leading "LE devices"
+Label penalty "Drag, trim"
+Label machine "Mechanism"

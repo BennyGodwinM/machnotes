@@ -1,0 +1,15 @@
+Step required, clean, increment, device, size, check
+Flows(required, clean)
+Flows(clean, increment)
+Flows(increment, device)
+Flows(device, size)
+Flows(size, check)
+LoopsBack(check, device)
+Highlighted(increment)
+Highlighted(check)
+Label required "Required CL"
+Label clean "Clean CL"
+Label increment "Increment"
+Label device "Device choice"
+Label size "Span, chord"
+Label check "Checks"

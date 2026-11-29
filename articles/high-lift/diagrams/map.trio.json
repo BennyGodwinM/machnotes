@@ -1,0 +1,7 @@
+{
+  "title": "Map of the high-lift problem: required lift, clean wing, trailing-edge flaps, leading-edge devices, drag and trim, mechanism, looping back to the requirement",
+  "substance": "map.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "HighLiftMap1"
+}

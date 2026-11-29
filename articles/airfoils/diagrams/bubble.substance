@@ -1,0 +1,13 @@
+Step lam, sep, trans, reat, turb
+Flows(lam, sep)
+Flows(sep, trans)
+Flows(trans, reat)
+Flows(reat, turb)
+Highlighted(sep)
+Highlighted(trans)
+Highlighted(reat)
+Label lam "Laminar layer"
+Label sep "Separation"
+Label trans "Shear transition"
+Label reat "Reattachment"
+Label turb "Turbulent layer"

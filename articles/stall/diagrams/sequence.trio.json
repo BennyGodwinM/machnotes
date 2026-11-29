@@ -1,0 +1,7 @@
+{
+  "title": "Order of stall design decisions: section, span loading, devices, pitch break, high alpha, protection",
+  "substance": "sequence.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "StallSeq1"
+}

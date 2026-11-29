@@ -388,7 +388,7 @@ $$A\le C_L^{1/3}\left(\frac{\mu-\Phi_2/C_L}{\Phi_1}\right)^{2/3}$$
 <h2>8. Sweep</h2>
 <h3>8.1 Definition</h3>
 <p>Imagine an infinitely long wing of constant section, yawed to the stream by an angle \(\Lambda\). The velocity can be split into a part along the wing and a part across it. The part along the wing meets no change of shape and, ignoring friction, produces no pressure change. Only the normal part knows there is an airfoil there [R §4.3.2; K §3.18].</p>
-$$V_n = V\cos\Lambda,\qquad V_t = V\sin\Lambda,\qquad M_n = M\cos\Lambda$$
+$$\begin{aligned}V_n&=V\cos\Lambda \\[4pt] V_t&=V\sin\Lambda \\[4pt] M_n&=M\cos\Lambda\end{aligned}$$
 <figure class="wp-figure wp-tool" id="fig-sweep">
   <div class="wp-controls">
     <label>Sweep Λ, deg <output></output><input type="range" data-k="sw" min="0" max="70" step="1" value="35"></label>
@@ -453,7 +453,7 @@ $$\begin{aligned}(t/c)\cos^2\Lambda={}&\cos^3\Lambda\left(M^{*}-M_{dd}\cos\Lambd
 $$\begin{aligned}(t/c)\cos^2\Lambda={}&\cos^3\Lambda\left(M^{*}-M_{dd}\cos\Lambda\right) \\[4pt] &-0.115\,C_L^{1.5}\quad\text{[T 10.49]}\end{aligned}$$
 </div>
 <h3>9.3 Optimum Sweep</h3>
-<p>The right-hand side does not rise forever with sweep. Let \(c=\cos\Lambda\) and look for its turning point.</p>
+<p>The right-hand side of Eq. 10.49 is the thickness group \((t/c)\cos^2\Lambda\), not the thickness ratio itself, and unlike \(t/c\) it soon stops rising with sweep. Torenbeek takes the optimum of this group. Leave the lift term, which does not depend on sweep, aside, let \(c=\cos\Lambda\), and look for the turning point.</p>
 <div class="wp-derive">
 <p>The part that depends on sweep</p>
 $$f(c)=M^{*}c^3-M_{dd}\,c^4$$
@@ -464,7 +464,7 @@ $$c^2\left(3M^{*}-4M_{dd}\,c\right)=0$$
 <p>Take the non-trivial root</p>
 $$\cos\Lambda=\frac{3M^{*}}{4M_{dd}}=0.75\,\frac{M^{*}}{M_{dd}}\qquad\text{[T 10.50]}$$
 </div>
-<p>It exists only if the cosine is no greater than one, that is for \(M_{dd}\ge0.75M^{*}\). Notice that the lift coefficient has vanished from the condition: choose the sweep first, then solve for thickness. Physically it says the normal Mach number on the mid-chord line equals \(0.75M^{*}\) at drag divergence.</p>
+<p>It exists only if the cosine is no greater than one, that is for \(M_{dd}\ge0.75M^{*}\). Notice that the lift coefficient has vanished from the condition: choose the sweep first, then solve for thickness. Be clear about what has been maximised: it is \((t/c)\cos^2\Lambda\). Dividing by \(\cos^2\Lambda\) shows that \(t/c\) itself goes on rising for some way past this sweep. Physically the condition says the normal Mach number on the mid-chord line equals \(0.75M^{*}\) at drag divergence.</p>
 <h3>9.4 Maximum Lift</h3>
 <p>One may ask the other question: with the thickness fixed, what sweep permits the highest cruise lift coefficient [T Eq. 10.51]?</p>
 <div class="wp-derive">
@@ -497,7 +497,7 @@ $$\begin{aligned}\cos\Lambda={}&\frac{3M^{*}}{8M_{dd}} \\[4pt] &\times\left\{1+\
 <p>Optimum sweep</p>
 $$\cos\Lambda=\frac{0.75(0.935)}{0.80}=0.8766,\qquad\Lambda=28.8^\circ$$
 <p>Thickness group from Eq. 10.49</p>
-$$\begin{aligned}(t/c)\cos^2\Lambda={}&(0.8766)^3\,[0.935-0.80(0.8766)] \\[4pt] &-0.1154(0.55)^{1.5} \\[4pt] ={}&(0.6735)(0.2337) \\[4pt] &-(0.1154)(0.4079) \\[4pt] ={}&0.1574-0.0471=0.1104\end{aligned}$$
+$$\begin{aligned}(t/c)\cos^2\Lambda={}&(0.8766)^3 \\[4pt] &\times[0.935-0.80(0.8766)] \\[4pt] &-0.1154(0.55)^{1.5} \\[4pt] ={}&(0.6735)(0.2337) \\[4pt] &-(0.1154)(0.4079) \\[4pt] ={}&0.1574-0.0471=0.1104\end{aligned}$$
 <p>Divide by \(\cos^2\Lambda=0.7684\)</p>
 $$t/c=\frac{0.1104}{0.7684}=0.144$$
 </div>
@@ -507,7 +507,7 @@ $$t/c=\frac{0.1104}{0.7684}=0.144$$
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 8.</b> Spanwise thickness in schematic form: a thick root, a rapid reduction to a kink, then a nearly constant outer wing. Diagram original; not data.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "More sweep always allows a thicker wing." The group \((t/c)\cos^2\Lambda\) has a maximum. Move the sweep slider in Figure 7 past the marker and watch it fall.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Reading the optimum of Eq. 10.50 as the sweep that gives the thickest wing. It maximises \((t/c)\cos^2\Lambda\). For \(M_{dd}=0.80\) and \(C_L=0.55\), \(t/c\) is 0.144 at the 28.8 deg optimum and still higher, about 0.167, at 40 deg. Move the sweep slider in Figure 7 and compare the two curves.</p></div>
 <div class="mn-callout key"><p><strong>Bridge.</strong> Step back for a moment. Area, aspect ratio, sweep and outboard thickness are now settled together. What remains is how the chord and the incidence vary along the span, and that decides both the drag due to lift and the manner of the stall.</p></div>
 </section>
 
@@ -669,7 +669,7 @@ $$C_{L,cruise}\le\frac{C_{L,buffet}}{1.30}$$
 <ol class="wp-steps">
 <li><b>Class</b> from cruise Mach number: it fixes the windows for sweep, thickness and aspect ratio.</li>
 <li><b>Design \(C_L\) and aspect ratio</b> from the penalty function, then moved onto whichever constraints are active: field length, tank volume, weight fraction.</li>
-<li><b>Sweep</b> from Eq. 10.50, less a few degrees; <b>outboard thickness</b> from Eq. 10.49; thicker inboard.</li>
+<li><b>Sweep</b> from Eq. 10.50 (the optimum of \((t/c)\cos^2\Lambda\)), less a few degrees; <b>outboard thickness</b> from Eq. 10.49; thicker inboard.</li>
 <li><b>Taper</b> for structure (0.2 to 0.3 when swept); <b>twist and camber</b> to set the loading and put the stall inboard.</li>
 <li><b>Check</b> buffet at 1.30 g and the pitch-up boundary; then incidence, dihedral and position.</li>
 <li><b>Iterate.</b> The new weight changes the area, and round you go.</li>
@@ -727,6 +727,8 @@ $$C_{L,cruise}\le\frac{C_{L,buffet}}{1.30}$$
 </section>
 
 <!-- ============================================================ -->
+<p class="wp-related">Related notes in this series: <a href="{{base}}articles/airfoils/">Airfoils</a> · <a href="{{base}}articles/high-lift/">High Lift</a> · <a href="{{base}}articles/stall/">Stall</a></p>
+
 <section id="sources" class="mn-sources">
 <h2>Sources</h2>
 <ol>

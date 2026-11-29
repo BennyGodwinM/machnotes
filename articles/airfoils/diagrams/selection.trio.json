@@ -1,0 +1,7 @@
+{
+  "title": "Order of section selection: design lift coefficient, thickness, family, stall check, moment check, then Reynolds number and surface, looping back when a check fails",
+  "substance": "selection.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "AirfoilSelect1"
+}

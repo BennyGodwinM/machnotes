@@ -1,0 +1,12 @@
+Step a, b, c, d
+Decision e
+Flows(a, b)
+Flows(b, c)
+Flows(c, d)
+Flows(d, e)
+Highlighted(b)
+Label a "Stall"
+Label b "Departure"
+Label c "Incipient spin"
+Label d "Developed spin"
+Label e "Recovery"

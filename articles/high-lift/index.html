@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- @head -->
+<link rel="stylesheet" href="{{base}}assets/series.css">
+</head>
+<body>
+<!-- @header -->
+<main class="wp">
+  <header class="wp-hero">
+    <!-- @byline -->
+    <p class="wp-lede">A wing sized to cruise efficiently is usually too small, and too flat, to land on the runways its owner has. The high-lift system closes that gap with hinged, sliding and slotted pieces that are out of sight for most of the flight. This note works out how much lift is needed, how much each device can be expected to add, what it charges in drag, pitching moment, weight and parts, and where thrust has to take over from geometry.</p>
+  </header>
+
+  <div class="wp-shell">
+    <nav class="wp-toc" aria-label="On this page">
+      <p class="wp-toc-title">On this page</p>
+      <ol>
+        <li><a href="#hook">1. Overview</a></li>
+        <li><a href="#map">2. System Map</a></li>
+        <li><a href="#required">3. Required Lift</a></li>
+        <li><a href="#field">4. Field Performance</a></li>
+        <li><a href="#clean">5. Clean Wing</a></li>
+        <li><a href="#trailing">6. Trailing-Edge Devices</a></li>
+        <li><a href="#increment">7. Flap Increments</a></li>
+        <li><a href="#leading">8. Leading-Edge Devices</a></li>
+        <li><a href="#curves">9. Lift Curves</a></li>
+        <li><a href="#slot">10. Slot Flow</a></li>
+        <li><a href="#stepback">11. Midway Review</a></li>
+        <li><a href="#penalty">12. Drag and Moment</a></li>
+        <li><a href="#settings">13. Flap Settings</a></li>
+        <li><a href="#mechanism">14. Mechanisms and Complexity</a></li>
+        <li><a href="#powered">15. Powered Lift</a></li>
+        <li><a href="#scale">16. Reynolds and Mach Effects</a></li>
+        <li><a href="#classes">17. Class Practice</a></li>
+        <li><a href="#procedure">18. Design Procedure</a></li>
+        <li><a href="#result">19. Summary</a></li>
+        <li><a href="#disagree">20. Source Conflicts</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <article class="wp-body">
+
+<!-- ============================================================ -->
+<section id="hook">
+<h2>1. Overview</h2>
+<p>Stand at the end of a runway and watch an airliner on final approach. The wing you see is hardly the wing that crossed the ocean. Its leading edge has moved forward and down, its trailing edge has slid aft and bent steeply, and daylight shows through gaps that did not exist in cruise. Within a minute of touchdown most of it will be folded away again.</p>
+<p>The reason is a plain conflict. Cruise asks for a wing with little camber and a high wing loading, so that it carries its weight with as little wetted area as possible. Takeoff and landing ask for a great deal of camber and a low wing loading [R §12.5]. A single fixed shape cannot give both. If the wing is simply made large enough to land slowly, the airplane hauls that area, its drag and its structure through every mile of cruise.</p>
+<p>The maximum lift coefficient therefore usually fixes the wing area, and the wing area in turn drives cruise drag and takeoff weight [R §12.4]. A good high-lift system lets the planform be chosen for high speed instead: multi-slotted part-span Fowler flaps with full-span slats can raise \(C_{L\,max}\) by up to 100 percent [T §10.9.1]. The pressure toward such devices came from the jet transport, where wing loading rose and sweep cut low-speed lift just as runway economics, safe speeds and tire speed limits capped how fast the airplane could be allowed to leave the ground [NASA CR-4746].</p>
+<aside class="wp-notation">
+<h3>Notation</h3>
+<p>\(W\) weight, lb; \(S\) reference wing area, ft²; \(\rho\) air density, slug/ft³; \(V\) speed, ft/s (knots, kt, where a requirement is written that way); \(q=\tfrac12\rho V^2\) dynamic pressure, lb/ft²; \(C_L\) wing lift coefficient; \(c_\ell\) section lift coefficient; \(C_{L\,max}\), \(c_{\ell\,max}\) their maxima; \(\alpha\) angle of attack, deg; \(\alpha_{0L}\) zero-lift angle; \(C_{L\alpha}\) lift-curve slope; \(\Lambda\) sweep (reference line always stated); \(c'/c\) extended chord over stowed chord; \(S_{flapped}\) or \(S_{wf}\) wing area that carries the flap; \(T\) thrust, lbf. Units are US customary. TE and LE mean trailing edge and leading edge.</p>
+<p>Bracketed keys point to the <a href="#sources">sources</a>: R Raymer, N Nicolai and Carichner, T Torenbeek 2013, T 1982 Torenbeek's earlier text, K Kundu, RK Roskam, P Pogosyan, L Lennon.</p>
+</aside>
+</section>
+
+<!-- ============================================================ -->
+<section id="map">
+<h2>2. System Map</h2>
+<p>High lift sits between wing planform design and performance sizing. The <a href="../wing-planform-twist-thickness/">wing planform note</a> chose area, aspect ratio, sweep and thickness mainly for cruise. This note asks what must be added so that the same wing meets its low-speed requirements, and the answer frequently sends the designer back to change the area. What happens to the flow after maximum lift is the subject of stall, treated separately; here it enters only as the limit we are trying to push back.</p>
+<figure class="wp-figure wp-penrose">
+  <!-- @penrose diagrams/map -->
+  <ol class="wp-flow" aria-label="Map of the high-lift problem"><li>Required lift</li><li>Clean wing</li><li>TE flaps</li><li>LE devices</li><li>Drag, trim</li><li>Mechanism</li></ol>
+  <p class="wp-flow-loop">A mechanism too costly loops back to the requirement.</p>
+  <figcaption><b>Figure 1.</b> The order of this note. The requirement fixes a target, the clean wing supplies part of it, devices supply the rest, and their penalties decide whether the target was sensible.</figcaption>
+</figure>
+<p>It is worth fixing a sense of scale before any algebra. Raymer's quick values are the ones a designer carries in the head [R §5.3].</p>
+<div class="wp-table"><table>
+<caption><b>Table 1.</b> Typical maximum lift coefficients by configuration [R §5.3].</caption>
+<thead><tr><th scope="col">Configuration</th><th scope="col">C<sub>L max</sub></th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain wing, no flaps</th><td>1.2 to 1.5</td></tr>
+<tr><th scope="row">Normal aircraft, flaps on the inner wing</th><td>1.6 to 2.0</td></tr>
+<tr><th scope="row">Transport with flaps and slats</th><td>About 2.4</td></tr>
+<tr><th scope="row">Short takeoff and landing (STOL) type with very large flaps and slots</th><td>About 3.0</td></tr>
+<tr><th scope="row">Large flaps immersed in propeller or jet wash</th><td>Up to 5.0</td></tr>
+</tbody>
+</table></div>
+<p>The design call that follows from the table is the thread of the whole subject: size the wing for cruise, then buy the low-speed lift with devices, and buy no more of it than the requirement asks for.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="required">
+<h2>3. Required Lift</h2>
+<h3>3.1 Definition</h3>
+<p>The required maximum lift coefficient is the value the low-speed configuration must be able to reach so that stall speed, approach speed and takeoff safety speed all meet their limits. It is a property of the requirement and the wing loading together, not of any particular flap.</p>
+<h3>3.2 Significance</h3>
+<p>Everything downstream is measured against it. Subtract what the clean wing can do and you have the increment the devices owe. Get the requirement wrong on the high side and you pay for mechanism that is carried for the life of the airplane; wrong on the low side and the wing must grow.</p>
+<h3>3.3 Stall Speed</h3>
+<p>At the stall the airplane is, for sizing purposes, still in level flight: lift equals weight and the lift coefficient is at its maximum [R §5.3, Eqs. 5.5, 5.6; RK1 Eq. 3.1].</p>
+<div class="wp-derive">
+<p>Level flight at the stall</p>
+$$W = L$$
+<p>Write lift with the maximum coefficient</p>
+$$W=\tfrac12\rho V_{s}^2\,S\,C_{L\,max}$$
+<p>Divide both sides by the wing area</p>
+$$\frac{W}{S}=\tfrac12\rho V_s^2\,C_{L\,max}$$
+<p>Divide by the dynamic pressure at stall to isolate the requirement</p>
+$$C_{L\,max}=\frac{W/S}{\tfrac12\rho V_s^2}$$
+<p>Or multiply by 2 and divide by \(\rho\,C_{L\,max}\)</p>
+$$V_s^2=\frac{2\,(W/S)}{\rho\,C_{L\,max}}$$
+<p>Take the positive root</p>
+$$V_s=\sqrt{\frac{2\,(W/S)}{\rho\,C_{L\,max}}}$$
+</div>
+<p>Wing loading enters to the first power and speed to the second. A 10 percent lower stall speed therefore needs about 23 percent more \(C_{L\,max}\), or about 19 percent less wing loading. For density Raymer uses 0.00238 slug/ft³ at sea level and 0.00189 slug/ft³ for a hot day at 5,000 ft [R §5.3]; the second figure alone raises the required coefficient by about a quarter.</p>
+<p>His stall-speed limits are 61 kt maximum for light aircraft certificated under FAR 23 below 12,500 lb, with about 50 kt wanted for trainers [R §5.3]. Be careful with the first of these: the current Part 23 stall-speed section, 14 CFR 23.2110, requires the applicant to determine the stall speed for each configuration but states no numerical ceiling. Treat 61 kt as the figure of the edition Raymer wrote against.</p>
+<p>As an illustration with chosen numbers, a wing loaded to 20 lb/ft² that must stall at 61 kt (102.96 ft/s) at sea level sees:</p>
+$$\begin{aligned}q&=0.5\,(0.002377)(102.96)^2\\[4pt]&=12.60\ \text{lb/ft}^2\\[4pt]C_{L\,max}&=\frac{20}{12.60}=1.59\end{aligned}$$
+<p>As a scale check on a very different airplane, the F/A-18 High Alpha Research Vehicle at 36,099 lb on 400 ft² has 90.25 lb/ft². With a wind-tunnel \(C_{L\,max}\) of about 1.8, reached near 38 to 40 deg angle of attack, the same relation gives:</p>
+$$\begin{aligned}V&=\sqrt{\frac{2\,(90.25)}{0.002377\,(1.80)}}\\[4pt]&=\sqrt{42{,}186}=205\ \text{ft/s}\end{aligned}$$
+<p>That is about 122 kt. It is a check on magnitude only, not a flight stall speed.</p>
+
+<h3>3.4 Speed Margins</h3>
+<p>Airplanes are not flown at the stall. Takeoff and approach speeds are set as multiples of a stall speed, and each multiple turns into a fraction of \(C_{L\,max}\). The step is short and worth doing once, because the same factor appears in every rule that follows.</p>
+<div class="wp-derive">
+<p>Fly level at \(k\) times the stall speed, at coefficient \(C_L\)</p>
+$$W=\tfrac12\rho\,(kV_s)^2\,S\,C_L$$
+<p>At the stall itself, same weight</p>
+$$W=\tfrac12\rho V_s^2\,S\,C_{L\,max}$$
+<p>Set the two equal</p>
+$$\begin{aligned}\tfrac12\rho k^2V_s^2SC_L&\\=\tfrac12\rho V_s^2SC_{L\,max}&\end{aligned}$$
+<p>Cancel \(\tfrac12\rho V_s^2 S\)</p>
+$$k^2\,C_L=C_{L\,max}$$
+<p>Solve for the coefficient flown</p>
+$$C_L=\frac{C_{L\,max}}{k^2}$$
+<p>Turned round, for a required speed \(V=kV_s\)</p>
+$$C_{L\,max}=k^2\,\frac{W/S}{\tfrac12\rho V^2}$$
+</div>
+<p>Rudolph's 1996 survey of airliner high-lift systems applies this to the FAR 25 rules of its day, which were written on a <em>minimum dynamic</em> stall speed \(V_{s\,min}\), about 0.95 times the 1 g stall speed \(V_{s1g}\) [NASA CR-4746, §1.5].</p>
+<div class="wp-derive">
+<p>Takeoff safety speed \(V_2\), at least 1.2 times \(V_{s\,min}\)</p>
+$$V_2\ge 1.2\,(0.95\,V_{s1g})=1.14\,V_{s1g}$$
+<p>Insert \(k=1.14\)</p>
+$$C_{L,V_2}\le\frac{C_{L\,max}}{1.14^2}=\frac{C_{L\,max}}{1.30}$$
+<p>Approach speed, at least 1.3 times \(V_{s\,min}\)</p>
+$$V_{app}\ge1.3\,(0.95\,V_{s1g})=1.235\,V_{s1g}$$
+<p>The report rounds this to 1.24, then squares</p>
+$$C_{L,app}\approx\frac{C_{L\,max}}{1.24^2}=\frac{C_{L\,max}}{1.54}$$
+</div>
+<p>Today's rule is written differently. The reference stall speed \(V_{SR}\) may not be less than a 1 g stall speed [14 CFR 25.103]. The minimum \(V_2\) is 1.13 \(V_{SR}\) for two- and three-engine propeller airplanes and for turbojets without a significant one-engine-out reduction in stall speed, and 1.08 \(V_{SR}\) for propeller airplanes with more than three engines and turbojets that have such a reduction; \(V_2\) must also respect a margin of 1.10 over the minimum control speed [14 CFR 25.107]. The landing reference speed may not be less than 1.23 \(V_{SR0}\), the landing-configuration value [14 CFR 25.125]. If \(V_{SR}\) is taken equal to the 1 g stall speed, the first and last of these correspond to \(C_{L\,max}/1.28\) and \(C_{L\,max}/1.51\), close to the older figures.</p>
+<div class="wp-table"><table>
+<caption><b>Table 2.</b> Speed rules and the lift coefficient they leave you.</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">Rule as stated</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stall, light aircraft</th><td>FAR 23 under 12,500 lb: 61 kt maximum; trainers about 50 kt</td><td>R §5.3</td></tr>
+<tr><th scope="row">Approach</th><td>Civil at least 1.3 V<sub>stall</sub>; military at least 1.2</td><td>R §5.3</td></tr>
+<tr><th scope="row">Takeoff, 1996 basis</th><td>V<sub>2</sub> above 1.2 V<sub>s min</sub>; C<sub>L</sub> at V<sub>2</sub> not above C<sub>L max</sub>/1.14²</td><td>CR-4746</td></tr>
+<tr><th scope="row">Approach, 1996 basis</th><td>At least 1.3 V<sub>s min</sub>, about 1.24 V<sub>s1g</sub>; C<sub>L</sub> about C<sub>L max</sub>/1.54</td><td>CR-4746</td></tr>
+<tr><th scope="row">Takeoff, current</th><td>V<sub>2MIN</sub> at least 1.13 or 1.08 V<sub>SR</sub>, by airplane type</td><td>14 CFR 25.107</td></tr>
+<tr><th scope="row">Landing, current</th><td>V<sub>REF</sub> at least 1.23 V<sub>SR0</sub></td><td>14 CFR 25.125</td></tr>
+<tr><th scope="row">STOL, 50 ft obstacle</th><td>Touchdown 1.15 V<sub>stall</sub>, approach 1.3, takeoff 1.2</td><td>N §9.6</td></tr>
+</tbody>
+</table></div>
+<p>The design call is to work out the \(C_{L\,max}\) demanded by the stall, takeoff and approach cases and to let the hardest one govern. Remember that the takeoff case is flown with takeoff flaps, whose maximum lift is only about 80 percent of the landing value [R §5.3], so compare each requirement with what its own configuration can do.</p>
+
+<figure class="wp-figure wp-tool" id="fig-req">
+  <div class="wp-controls">
+    <label>Wing loading, lb/ft² <output></output><input type="range" data-k="ws" min="10" max="150" step="1" value="100"></label>
+    <label>Stall speed limit, kt <output></output><input type="range" data-k="vs" min="40" max="140" step="1" value="115"></label>
+    <label>Approach speed limit, kt <output></output><input type="range" data-k="va" min="50" max="170" step="1" value="140"></label>
+    <label>Takeoff safety speed, kt <output></output><input type="range" data-k="v2" min="50" max="190" step="1" value="150"></label>
+    <label>Air density, 0.001 slug/ft³ <output></output><input type="range" data-k="rho" min="1.89" max="2.38" step="0.01" value="2.38"></label>
+  </div>
+  <div class="wp-presets" data-group="plane">
+    <button type="button" data-plane="jet">Airliner-like</button>
+    <button type="button" data-plane="light">Light aircraft</button>
+  </div>
+  <div class="wp-presets" data-group="basis">
+    <button type="button" data-basis="old">1996 factors</button>
+    <button type="button" data-basis="now">Current factors</button>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 2.</b> Required maximum lift coefficient against wing loading for three speed limits, from the relations above. The speeds and wing loadings are chosen inputs, not source values. The 1996 buttons use 1.14 and 1.24 [CR-4746]; the current buttons use 1.13 and 1.23 [14 CFR 25.107, 25.125] and assume the reference stall speed equals the 1 g stall speed.</figcaption>
+</figure>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Approach \(C_L\) is 0.8 of \(C_{L\,max}\)." Nicolai's landing-distance chart does use \(0.8\,C_{L\,max}\) [N §6.4], but the FAR 25 speed margin gives about \(C_{L\,max}/1.54\), or 0.65 [CR-4746]. They rest on different bases. Do not move a number from one method into the other.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Stall speed is only one face of the field requirement. Takeoff also has to climb, and landing has to be seen and flared.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="field">
+<h2>4. Field Performance</h2>
+<h3>4.1 Takeoff</h3>
+<p>Takeoff field length, in Rudolph's description, is the ground roll to lift-off plus the airborne distance to clear a 35 ft obstacle [CR-4746, §1.5]. Two speeds matter. Lift-off must be at least 1.1 times the minimum unstick speed \(V_{MU}\) with an engine inoperative, in his statement of the rule, and \(V_{MU}\) depends on rotation as well as lift: a long fuselage that strikes its tail first cannot use the whole lift curve. That is a familiar difficulty on stretched derivatives. Then, with the gear up and one engine out, the airplane must climb at a minimum gradient at \(V_2\).</p>
+<div class="wp-table"><table>
+<caption><b>Table 3.</b> Minimum one-engine-inoperative climb gradients in the current rule [14 CFR 25.121], in percent.</caption>
+<thead><tr><th scope="col">Segment</th><th scope="col">Two engines</th><th scope="col">Three</th><th scope="col">Four</th></tr></thead>
+<tbody>
+<tr><th scope="row">Takeoff, gear extended</th><td>Positive</td><td>0.3</td><td>0.5</td></tr>
+<tr><th scope="row">Takeoff at V<sub>2</sub>, gear retracted</th><td>2.4</td><td>2.7</td><td>3.0</td></tr>
+<tr><th scope="row">Final takeoff, en route configuration</th><td>1.2</td><td>1.5</td><td>1.7</td></tr>
+<tr><th scope="row">Approach, go-around power</th><td>2.1</td><td>2.4</td><td>2.7</td></tr>
+</tbody>
+</table></div>
+<p>Why does a high-lift note care about a climb gradient? Because with thrust fixed, the gradient is set by the lift-to-drag ratio of the flapped airplane [R §5.3, Eq. 5.27; CR-4746].</p>
+<div class="wp-derive">
+<p>Climb gradient is excess thrust over weight</p>
+$$G=\frac{T-D}{W}$$
+<p>Split the fraction</p>
+$$G=\frac{T}{W}-\frac{D}{W}$$
+<p>For a shallow climb take lift equal to weight</p>
+$$\frac{D}{W}\approx\frac{D}{L}=\frac{1}{L/D}$$
+<p>Substitute; here \(T\) is the thrust still available</p>
+$$G=\frac{T}{W}-\frac{1}{L/D}$$
+<p>Require at least \(G_{min}\) and move terms</p>
+$$\frac{1}{L/D}\le\frac{T}{W}-G_{min}$$
+<p>Invert, with both sides positive</p>
+$$\frac{L}{D}\ge\frac{1}{T/W-G_{min}}$$
+</div>
+<p>As a chosen example, a twin left with \(T/W=0.15\) after an engine failure, facing 2.4 percent, needs \(L/D\ge 1/(0.15-0.024)=7.9\). The same airplane with a more steeply set flap would lift off sooner and then fail to climb. Rudolph calls this the central conflict of the takeoff setting, sharpest on twins, and it is why takeoff configurations use shallow, preferably sealed, slats, only one open slot in the trailing-edge flap, as much rearward flap travel as possible at small angles, continuous devices along the span and slim, unobstructing supports [CR-4746].</p>
+<h3>4.2 Landing</h3>
+<p>The landing distance is measured from 50 ft above the surface to a full stop, with a stabilised approach at not less than \(V_{REF}\) held down to that height [14 CFR 25.125]. For turbofan airliners the landing field usually matches the takeoff field without difficulty, and what governs is approach speed: accident correlation, tire wear and brake wear all argue for keeping it down, and the 1996 fleet approached at 120 to 150 kt on a 3 deg glide slope [CR-4746].</p>
+<p>The second landing constraint is attitude. The pilot must see the runway over the nose and must have rotation left for the flare, and the tail must not strike. Rudolph's worked picture is useful: with the wing set at +3 deg to the body and an acceptable body attitude of +2 deg, the wing may use only +5 deg of angle of attack on approach [CR-4746, §1.5]. Lift available at a large angle of attack that the airplane cannot adopt is not usable lift. The FAA requirement as restated by Pepper and van Dam makes the same point from the aerodynamic side: a given approach speed and a tail-limited angle of attack may force a more complex system than \(C_{L\,max}\) alone would [NASA CR-202365].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Sizing on \(C_{L\,max}\) alone. A flap can meet the stall requirement and still leave the nose too high on approach, or leave too little \(L/D\) to climb with an engine out.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The target is set. The first contribution toward it costs nothing extra: the lift of the wing with everything stowed.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="clean">
+<h2>5. Clean Wing</h2>
+<h3>5.1 Definition</h3>
+<p>The clean-wing maximum lift coefficient is that of the wing with no devices deployed, built from the airfoil's \(c_{\ell\,max}\) and corrected for planform. Raymer rates \(C_{L\,max}\) the least reliable of all the conceptual-design estimates, so treat every number in this chapter as a starting value [R §12.4].</p>
+<h3>5.2 Significance</h3>
+<p>It sets the debt. If the requirement is 2.4 and the clean wing gives 1.2, the devices owe 1.2; if poor section choice drops the clean value to 1.0, they owe 1.4, and perhaps a different class of flap.</p>
+<h3>5.3 Method</h3>
+<p>For a wing of high aspect ratio, moderate sweep and a large leading-edge radius, the wing follows the airfoil, reaching about 90 percent of the two-dimensional value at similar Reynolds number [R §12.4, Eq. 12.15]:</p>
+$$C_{L\,max}=0.9\,c_{\ell\,max}\cos\Lambda_{c/4}$$
+<p>Kundu states the cosine rule without the 0.9 [K Eq. 3.42]. With \(c_{\ell\,max}=1.6\) (a chosen value) and 30 deg of sweep, \(0.9\,(1.6)(0.866)=1.25\).</p>
+<p>The more general high-aspect-ratio form takes the ratio of wing to section maximum from a chart that depends on leading-edge sweep and on a sharpness parameter \(\Delta y\), and adds a correction for Mach number above the base value [R Eq. 12.16, Figs. 12.9, 12.10; N Eq. 9.5, Fig. 9.15]:</p>
+$$C_{L\,max}=\left(\frac{C_{L\,max}}{c_{\ell\,max}}\right)c_{\ell\,max}+\Delta C_{L\,max}$$
+<p>The stall angle follows from the straight part of the lift curve plus a chart increment for the rounding near the top [R Eq. 12.17, Fig. 12.11; N Eq. 9.6].</p>
+<div class="wp-derive">
+<p>Linear lift curve from the zero-lift angle</p>
+$$C_L=C_{L\alpha}\,(\alpha-\alpha_{0L})$$
+<p>Set the coefficient to its maximum and divide by the slope</p>
+$$\frac{C_{L\,max}}{C_{L\alpha}}=\alpha_{lin}-\alpha_{0L}$$
+<p>Solve for the angle the straight line would give</p>
+$$\alpha_{lin}=\frac{C_{L\,max}}{C_{L\alpha}}+\alpha_{0L}$$
+<p>Add the empirical correction for curvature near stall</p>
+$$\alpha_{stall}=\frac{C_{L\,max}}{C_{L\alpha}}+\alpha_{0L}+\Delta\alpha_{C_{L\,max}}$$
+</div>
+<p>Low-aspect-ratio wings are handled separately. Raymer classes a wing as low aspect ratio when \(A\le 3/[(C_1+1)\cos\Lambda_{LE}]\), with \(C_1\) from a chart, and then adds a vortex-driven increment to a base value for both the maximum lift and the angle at which it occurs [R Eqs. 12.18 to 12.20]. At transonic and supersonic speeds the question changes: buffet, controllability or structure usually limit the airplane before \(C_{L\,max}\) does [R §12.4].</p>
+<h3>5.4 Nose Sharpness</h3>
+<p>The parameter \(\Delta y\) is the vertical separation of the upper surface between the 0.15 percent and 6 percent chord stations [R Fig. 12.8, Table 12.1]. It captures how bluntly the nose rounds into the upper surface, which nose radius alone misses once camber is involved. It enters the charts for sweep, Mach correction and vortex lift.</p>
+<div class="wp-table"><table>
+<caption><b>Table 4.</b> Leading-edge sharpness parameter [R Table 12.1], with t/c as a fraction. Raymer prints no unit; the values read as percent of chord.</caption>
+<thead><tr><th scope="col">Airfoil type</th><th scope="col">Δy</th></tr></thead>
+<tbody>
+<tr><th scope="row">NACA 4-digit</th><td>26 t/c</td></tr>
+<tr><th scope="row">NACA 5-digit</th><td>26 t/c</td></tr>
+<tr><th scope="row">NACA 64 series</th><td>21.3 t/c</td></tr>
+<tr><th scope="row">NACA 65 series</th><td>19.3 t/c</td></tr>
+<tr><th scope="row">Biconvex</th><td>11.8 t/c</td></tr>
+</tbody>
+</table></div>
+<p>A sharper nose lowers the clean \(C_{L\,max}\), and whatever it loses the leading-edge device has to make up.</p>
+<h3>5.5 Sweep Penalty</h3>
+<p>Sweep costs twice. It lowers the clean wing roughly as \(\cos\Lambda\), and it lowers what a flap can deliver. Nicolai and Roskam give the second effect as a planform factor on the flap increment [N Fig. 9.23; RK6 Fig. 8.55]:</p>
+$$K_\Lambda=\left(1-0.08\cos^2\Lambda_{c/4}\right)\cos^{3/4}\Lambda_{c/4}$$
+<p>At the 35 deg quarter-chord sweep of the NASA Common Research Model, step by step:</p>
+$$\begin{aligned}\cos35^\circ&=0.8192\\[2pt]\cos^2 35^\circ&=0.6710\\[2pt]1-0.08\,(0.6710)&=0.9463\\[2pt]\cos^{3/4}35^\circ&=0.8610\\[2pt]K_\Lambda&=0.9463\,(0.8610)=0.815\end{aligned}$$
+<figure class="wp-figure" id="fig-sweep">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 3.</b> The clean-wing cosine factor [R Eq. 12.15] and the flap planform factor [N Fig. 9.23; RK6 Fig. 8.55] against quarter-chord sweep. Both are empirical fits to handbook data.</figcaption>
+</figure>
+<p>Trailing-edge flaps remain very effective to about 35 deg of sweep and lose effect beyond it [N §9.2]. On a swept wing, expect less than the straight-wing increment.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Using a tunnel \(c_{\ell\,max}\) from whatever Reynolds number the catalogue happens to show. Chapter 16 shows how far it can move.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The clean wing falls short. The oldest way to add lift is to bend the back of it.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="trailing">
+<h2>6. Trailing-Edge Devices</h2>
+<h3>6.1 Definition</h3>
+<p>A trailing-edge device changes the rear of the section to add effective camber, and in some forms adds chord and opens one or more slots. The family runs from a simple hinge to three separately moving elements [R Fig. 12.18; N Fig. 9.1; T 1982 Fig. 7-25].</p>
+<figure class="wp-figure" id="fig-te">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 4.</b> Trailing-edge devices in section, rear half of the airfoil, with the moving parts in blue. After the types shown in R Fig. 12.18, N Fig. 9.1 and T 1982 Fig. 7-25. Original schematic; positions and angles are illustrative only.</figcaption>
+</figure>
+<h3>6.2 Significance</h3>
+<p>These devices raise the lift at a given angle of attack, which is what an attitude-limited approach needs, and they raise the maximum. The price is drag, a nose-down pitching moment and mechanism, each of which rises with the number of elements.</p>
+<h3>6.3 Types</h3>
+<p>The <b>plain flap</b> is a hinged piece of the trailing edge, typically 30 percent of chord. It works by camber alone, and because the upper surface must turn a sharp corner it separates early. The gap is normally sealed against leakage. On airliners it survives as the drooped aileron, or flaperon [CR-4746; CR-202365].</p>
+<p>The <b>split flap</b> hinges only the lower surface. Its lift is near that of the plain flap, with more drag and much less change of pitching moment [R §12.5]. It was common on military airplanes and remains a good glide-path control, since it makes drag without dumping lift as a spoiler would [CR-4746].</p>
+<p>The <b>slotted flap</b> opens a passage from the lower surface. Air through the slot steadies the upper-surface boundary layer, and the flap starts a fresh one of its own [T 1982 §7.6.2]. The hinged form on a fixed pivot below the wing is common on light aircraft, but it develops little rearward travel.</p>
+<p>The <b>Fowler flap</b> slides aft on tracks or links as it deflects, adding wing area as well as camber [R §12.5]. It gives lift for little extra drag, which suits the climb requirement of a twin [T 1982]. The single-slotted Fowler flap is the simplest member of the Fowler family and the lightest and cheapest of them [CR-4746].</p>
+<p><b>Double- and triple-slotted flaps</b> add elements to delay separation on the flap itself. A fixed vane ahead of the main flap is only a little heavier and costlier than a single-slotted flap; making the vane retract, or putting an aft flap behind a main flap, buys more rearward travel and more complexity. Triple-slotted flaps give very high section lift but suffer large edge losses and very high nose-down moments [CR-4746].</p>
+<div class="wp-table"><table>
+<caption><b>Table 5.</b> Mechanism and limits of trailing-edge devices [R §12.5; T 1982 §7.6.2; T §10.9.1].</caption>
+<thead><tr><th scope="col">Device</th><th scope="col">How it works</th><th scope="col">Stated limit or use</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain</th><td>Hinged trailing edge adds camber; chord typically 30 percent</td><td>Maximum lift near 40 to 45 deg (R); with a sealed gap it separates past 10 to 15 deg (T 1982)</td></tr>
+<tr><th scope="row">Split</th><td>Only the lower surface hinges; lift near plain flap, more drag, much less moment change</td><td>Rarely used now (R); obsolete (T 1982)</td></tr>
+<tr><th scope="row">Single slotted</th><td>Slot admits air from below, steadies the upper boundary layer; flap starts a new one</td><td>Effective deflection up to 40 deg (T 1982); common on light aircraft with a fixed hinge</td></tr>
+<tr><th scope="row">Fowler</th><td>Slides aft on tracks, adds area and camber</td><td>Lift gain for little extra drag; suits twin-engine aircraft (T 1982)</td></tr>
+<tr><th scope="row">Double and triple slotted</th><td>Extra elements delay separation on the flap</td><td>Up to 50 deg (T); independent elements to 70 deg (T 1982); triple on transports of high wing loading</td></tr>
+</tbody>
+</table></div>
+<h3>6.4 Geometry</h3>
+<p>Rudolph records the proportions used on airliners, which are the nearest thing here to a first layout of slots [CR-4746, §1.3]. Stowed flap chord is mostly 20 to 35 percent of local chord, and the overlap with the structure ahead is generally about half the flap chord.</p>
+<div class="wp-table"><table>
+<caption><b>Table 6.</b> Typical airliner flap deflections and slot gaps, gaps as percent of local wing chord [CR-4746, §§1.1, 1.3].</caption>
+<thead><tr><th scope="col">Flap</th><th scope="col">Maximum deflection</th><th scope="col">Gaps</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain</th><td>About 20 deg before the upper surface separates</td><td>None</td></tr>
+<tr><th scope="row">Single slotted (Fowler)</th><td>30 to 40 deg</td><td>About 2</td></tr>
+<tr><th scope="row">Vane and main, double slotted</th><td>45 to 55 deg</td><td>About 2, then close to 1</td></tr>
+<tr><th scope="row">Main and aft, double slotted</th><td>Main 30 to 35 deg; aft up to 63 to 70 deg from the wing chord plane</td><td>About 2, then about 1</td></tr>
+<tr><th scope="row">Triple slotted</th><td>Aft element 65 to 80 deg</td><td>About 2 at the vane, 1 at main and aft</td></tr>
+</tbody>
+</table></div>
+<h3>6.5 Tunnel Evidence</h3>
+<p>It helps to see one controlled comparison. Wenzinger and Harris tested several flaps on the NACA 23012 section [NACA Report 664]. At an effective Reynolds number of about 8 million, their best slotted flap, of 25.66 percent chord, reached a maximum lift coefficient of 2.86; the comparison values were 2.54 for a split flap, 2.39 for a plain flap and 2.37 for an external-airfoil flap. The split and plain flaps compared in that report are of 20 percent chord, so the ranking mixes type with size. They found the increment from the slotted flap practically independent of Reynolds number over their range, that a Fowler flap gave slightly more maximum lift still, and that the best results came with the flap nose slightly ahead of and below a slot lip that directed air down over the flap. They also measured a cruise penalty: breaks in the surface for the slot raised drag even with the slot faired on top.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Quoting a flap's deflection limit without saying which form of the flap. A sealed plain flap, a vented one and a flap on an optimised track are three different devices, and the sources quote limits from 10 to 45 deg for what is loosely called "a plain flap".</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The types are named. Now put numbers on what each adds to a whole wing.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="increment">
+<h2>7. Flap Increments</h2>
+<h3>7.1 Definition</h3>
+<p>The flap increment \(\Delta C_{L\,max}\) is the change in wing maximum lift due to deflecting the device. Conceptual methods start from a section increment and dilute it by the fraction of the wing that carries the device and by sweep.</p>
+<h3>7.2 Significance</h3>
+<p>This is the step that turns a lift debt into a span and a chord. Flapped span and hinge sweep set the wing increment before any argument about device type begins.</p>
+<h3>7.3 Method</h3>
+<p>Raymer's two relations are [R §12.5, Eqs. 12.21, 12.22]:</p>
+$$\begin{aligned}\Delta C_{L\,max}&=0.9\,\Delta c_{\ell\,max}\,\frac{S_{flapped}}{S_{ref}}\\&\qquad\times\cos\Lambda_{HL}\end{aligned}$$
+$$\begin{aligned}\Delta\alpha_{0L}&=(\Delta\alpha_{0L})_{airfoil}\,\frac{S_{flapped}}{S_{ref}}\\&\qquad\times\cos\Lambda_{HL}\end{aligned}$$
+<p>\(\Lambda_{HL}\) is the sweep of the hinge line. \(S_{flapped}\) is the area of the <em>wing</em> that carries the flap, spanwise strip and all, not the area of the flap itself [R Fig. 12.21]. For the section zero-lift shift use about −15 deg with landing flaps and −10 deg with takeoff flaps.</p>
+<div class="wp-table"><table>
+<caption><b>Table 7.</b> Section maximum-lift increments, landing setting [R Table 12.2]. Use test data for the chosen airfoil when they exist.</caption>
+<thead><tr><th scope="col">Trailing-edge device</th><th scope="col">Δc<sub>ℓ max</sub></th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain and split</th><td>0.9</td></tr>
+<tr><th scope="row">Slotted</th><td>1.3</td></tr>
+<tr><th scope="row">Fowler</th><td>1.3 c′/c</td></tr>
+<tr><th scope="row">Double slotted</th><td>1.6 c′/c</td></tr>
+<tr><th scope="row">Triple slotted</th><td>1.9 c′/c</td></tr>
+</tbody>
+</table></div>
+<p>For a takeoff setting use 60 to 80 percent of these values [R §12.5]. The factor \(\cos\Lambda_{HL}\) makes a large difference by itself: with the whole wing flapped, \(\Delta C_{L\,max}/\Delta c_{\ell\,max}\) is 0.90 at no sweep, 0.85 at 20 deg, 0.74 at 35 deg and 0.64 at 45 deg, and it falls in direct proportion as the flapped-area ratio shrinks.</p>
+<p>Roskam's wing method is close kin but not identical: \(\Delta C_{L\,max}=\Delta c_{\ell\,max}(S_{wf}/S)K_\Lambda\), with the planform factor of chapter 5 in place of both the 0.9 and the cosine [RK6 §8.1.4.3, Eq. 8.29]. For plain flaps used as control surfaces, and for straight wings, Raymer gives a separate method in his Chapter 16 that weights section values by area and adjusts for sweep [R Ch. 16]; it is not reproduced here.</p>
+<h3>7.4 Flapped Area</h3>
+<p>For a straight-tapered wing the area ratio follows from geometry alone. Let the flap run from \(\eta_1\) to \(\eta_2\), as fractions of semi-span.</p>
+<div class="wp-derive">
+<p>Chord of the trapezoid at station \(\eta=2y/b\)</p>
+$$c(\eta)=c_r\,[1-(1-\lambda)\eta]$$
+<p>Area of the flapped strips on both wings, with \(dy=(b/2)\,d\eta\)</p>
+$$S_{flapped}=2\int_{\eta_1}^{\eta_2}c(\eta)\,\frac b2\,d\eta$$
+<p>Insert the chord</p>
+$$\begin{aligned}S_{flapped}&=b\,c_r\\&\quad\times\int_{\eta_1}^{\eta_2}[1-(1-\lambda)\eta]\,d\eta\end{aligned}$$
+<p>Integrate term by term</p>
+$$\begin{aligned}I&=(\eta_2-\eta_1)\\&\quad-\frac{1-\lambda}{2}(\eta_2^2-\eta_1^2)\end{aligned}$$
+<p>Factor the difference of squares</p>
+$$\begin{aligned}I&=(\eta_2-\eta_1)\\&\quad\times\left[1-\frac{1-\lambda}{2}(\eta_1+\eta_2)\right]\end{aligned}$$
+<p>Reference area of the trapezoid</p>
+$$S_{ref}=\frac{b\,c_r\,(1+\lambda)}{2}$$
+<p>Divide; \(b\,c_r\) cancels</p>
+$$\frac{S_{flapped}}{S_{ref}}=\frac{2I}{1+\lambda}$$
+</div>
+<p>A quick check: with \(\eta_1=0\) and \(\eta_2=1\), \(I=(1+\lambda)/2\) and the ratio is 1, as it must be. On a tapered wing an inboard flap covers more area than its share of span.</p>
+<p>The usual arrangement puts the ailerons at roughly 50 to 90 percent of semi-span and the flaps inboard of them. When a large \(C_{L\,max}\) is needed, make the flap span as large as possible, even giving up the ailerons and using spoilers for roll [R Ch. 6].</p>
+<h3>7.5 Sizing</h3>
+<p>Turn Eq. 12.21 round to find the flapped area that a required increment demands.</p>
+<div class="wp-derive">
+<p>Start from the increment</p>
+$$\begin{aligned}\Delta C_{L,req}&=0.9\,\Delta c_{\ell\,max}\\&\quad\times\frac{S_{flapped}}{S_{ref}}\cos\Lambda_{HL}\end{aligned}$$
+<p>Divide by everything except the area ratio</p>
+$$\frac{S_{flapped}}{S_{ref}}=\frac{\Delta C_{L,req}}{0.9\,\Delta c_{\ell\,max}\cos\Lambda_{HL}}$$
+</div>
+<p>Take a Fowler flap with \(c'/c=1.25\), a flapped-area ratio of 0.60 and 25 deg of hinge sweep (all chosen values):</p>
+$$\begin{aligned}\Delta c_{\ell\,max}&=1.3\,(1.25)=1.625\\[4pt]\Delta C_{L\,max}&=0.9\,(1.625)(0.60)(0.9063)\\[2pt]&=0.795\end{aligned}$$
+<p>If the requirement were an increment of 1.0 instead:</p>
+$$\begin{aligned}\frac{S_{flapped}}{S_{ref}}&=\frac{1.0}{0.9\,(1.625)(0.9063)}\\[2pt]&=0.754\end{aligned}$$
+<p>Three quarters of the wing area is a great deal to flap, and it would leave little room for ailerons. The honest responses are a stronger device, a leading-edge device or a larger wing.</p>
+<h3>7.6 Lift-Curve Slope</h3>
+<p>A flap that translates enlarges the lifting surface, while the reference area stays that of the clean wing. Lift per degree, as booked on the old area, therefore goes up [RK6 §8.1.4.2, Eq. 8.28; N §9.2].</p>
+<div class="wp-derive">
+<p>The strip of area \(S_{wf}\) has its chord stretched by \(c'/c\)</p>
+$$S'=(S-S_{wf})+\frac{c'}{c}\,S_{wf}$$
+<p>Collect the \(S_{wf}\) terms</p>
+$$S'=S+\left(\frac{c'}{c}-1\right)S_{wf}$$
+<p>Same slope on the larger area, referred to \(S\)</p>
+$$(C_{L\alpha})_\delta=C_{L\alpha}\,\frac{S'}{S}$$
+<p>Divide the expression for \(S'\) through by \(S\)</p>
+$$\begin{aligned}(C_{L\alpha})_\delta&=C_{L\alpha}\\&\quad\times\left[1+\left(\frac{c'}{c}-1\right)\frac{S_{wf}}{S}\right]\end{aligned}$$
+</div>
+<p>With \(c'/c=1.25\) and \(S_{wf}/S=0.60\), the slope ratio is \(1+0.25\,(0.60)=1.15\). Flaps that do not translate keep the flaps-up slope. Pepper and van Dam state the two-dimensional version, section slope scaled by \(c'/c\) [CR-202365, Eq. 3]. They also give a convenient picture of how translation builds with deflection in their method: for a single-slotted flap it follows \(\sin 2\delta\), reaching full travel at 45 deg.</p>
+<figure class="wp-figure wp-tool" id="fig-flap">
+  <div class="wp-controls">
+    <label>Chord ratio c′/c <output></output><input type="range" data-k="cc" min="1" max="1.4" step="0.01" value="1.25"></label>
+    <label>Hinge-line sweep, deg <output></output><input type="range" data-k="sw" min="0" max="45" step="1" value="25"></label>
+    <label>Flap inboard end, semi-span <output></output><input type="range" data-k="e1" min="0" max="0.3" step="0.01" value="0.1"></label>
+    <label>Flap outboard end, semi-span <output></output><input type="range" data-k="e2" min="0.4" max="1" step="0.01" value="0.65"></label>
+    <label>Taper ratio <output></output><input type="range" data-k="lam" min="0.2" max="1" step="0.01" value="0.4"></label>
+  </div>
+  <div class="wp-presets">
+    <button type="button" data-flap="plain">Plain or split</button>
+    <button type="button" data-flap="slotted">Slotted</button>
+    <button type="button" data-flap="fowler">Fowler</button>
+    <button type="button" data-flap="double">Double</button>
+    <button type="button" data-flap="triple">Triple</button>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 5.</b> Right half-wing with the flapped strip shaded, and the increments of R Eqs. 12.21, 12.22, Table 12.2 and RK6 Eq. 8.28. Aspect ratio 8 and a hinge at 70 percent chord are chosen for the drawing only. The chord ratio is ignored for plain and slotted flaps. The aileron band at 50 to 90 percent is the typical position in R Ch. 6.</figcaption>
+</figure>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Putting the flap's own area into \(S_{flapped}\). The quantity is the wing area that the flap serves. With flap chords of 20 to 35 percent, using the flap area understates the increment by a factor of roughly three to five.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Trailing-edge devices lift the curve but, as chapter 9 shows, bring the stall to a lower angle. Something has to protect the nose.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="leading">
+<h2>8. Leading-Edge Devices</h2>
+<h3>8.1 Definition</h3>
+<p>A leading-edge device modifies the nose: a slot through it, a drooped or hinged nose, a slat that moves forward and down, a Krueger flap swung out from underneath, or a strake that sheds a vortex [R Fig. 12.19; N Fig. 9.5; T 1982 Fig. 7-26].</p>
+<figure class="wp-figure" id="fig-le">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 6.</b> Leading-edge devices on the forward part of a section, moving parts in blue. After the types in R Fig. 12.19, N Fig. 9.5 and T 1982 Fig. 7-26. Original schematic, not to scale in its settings.</figcaption>
+</figure>
+<h3>8.2 Significance</h3>
+<p>These devices lower the suction peak at the nose and so carry the stall to a higher angle of attack [CR-202365; R §12.5]. A strong trailing-edge flap raises the upwash ahead of the wing and pushes the nose toward separation, so the two are designed as a pair: the stronger the flap, the larger and more steeply set the leading-edge device should be, and either without a properly matched partner is of limited use [CR-4746, §§1.5, 1.6]. A slat that stalls early takes the main wing with it.</p>
+<h3>8.3 Types</h3>
+<div class="wp-table"><table>
+<caption><b>Table 8.</b> Leading-edge devices, mechanism, use and section increment [R §12.5, Table 12.2; N §9.3; T 1982 §7.6.3; CR-4746].</caption>
+<thead><tr><th scope="col">Device</th><th scope="col">Mechanism and use</th><th scope="col">Δc<sub>ℓ max</sub> (R)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fixed slot</th><td>Air from below blows over the top; fixed, or with closing doors (R). Cruise drag penalty unacceptable except on slow aircraft (CR-4746)</td><td>0.2</td></tr>
+<tr><th scope="row">Leading-edge flap (droop)</th><td>Hinged nose adds camber; improves transonic manoeuvring of fighters (R). Optimum deflection 30 to 40 deg, usually on the outer half-span (N)</td><td>0.3</td></tr>
+<tr><th scope="row">Slat</th><td>Slotted leading-edge flap: camber, slot and added area; the most widely used (R). Best full span; protects the tip (N)</td><td>0.4 c′/c</td></tr>
+<tr><th scope="row">Krueger flap</th><td>A panel that stows in the lower surface. Lighter than a slat, more drag at low angle of attack, no break in the upper surface to disturb laminar flow (R); usually two positions (CR-4746)</td><td>0.3</td></tr>
+<tr><th scope="row">Strake or leading-edge extension</th><td>Vortex delays stall above 20 deg; does little at takeoff and landing angles and promotes pitch-up (R)</td><td>0.4 at high α</td></tr>
+</tbody>
+</table></div>
+<h3>8.4 Positions</h3>
+<p>The slat usually has three positions: stowed; an intermediate takeoff position at a shallow angle, sealed or nearly so for good \(L/D\); and a fully deployed landing position with an open slot [CR-4746; CR-202365]. Airliner practice is 15 to 20 deg for takeoff, and 21 to 38 deg for landing with a gap of 1 to 2 percent of local chord. Krueger flaps normally have two positions, are set at 70 to 85 deg when sealed and less when slotted, and are biased toward whichever of takeoff or landing governs [CR-4746; CR-202365]. A Krueger must open against the airstream, carries high and reversing actuation loads, and needs heavier actuators for it.</p>
+<h3>8.5 Wing Increment</h3>
+<p>For a slat or Krueger on a whole wing, Roskam gives [RK6 §8.1.4.3, Eq. 8.30]:</p>
+$$\begin{aligned}\Delta C_{L\,max}&=7.11\,\frac{c_f}{c}\left(\frac{b_{lef}}{b_e}\right)^{\!2}\\&\qquad\times\cos^2\Lambda_{c/4}\end{aligned}$$
+<p>The flap chord ratio and span ratio are as defined in his Figs. 8.56 and 8.57. For chosen values of \(c_f/c=0.15\), a span ratio of 0.90 and 25 deg of sweep:</p>
+$$\begin{aligned}\Delta C_{L\,max}&=7.11\,(0.15)(0.90)^2(0.906)^2\\[2pt]&=7.11\,(0.15)(0.81)(0.821)\\[2pt]&=0.71\end{aligned}$$
+<p>Torenbeek's older text gives a full-span slat 0.5 to 0.9 of added \(C_{L\,max}\) with little tail load or trim drag [T 1982 §7.6.3], so the example sits inside that band. Pepper and van Dam compute the section increment as the section lift slope times a shift in stall angle that depends only on the type of device and its chord, and that is the same with the trailing-edge flap stowed or deployed [CR-202365, Eq. 59]. Nicolai gives no method of his own and sends the designer to test data [N §9.4]; his sample is instructive.</p>
+<div class="wp-table"><table>
+<caption><b>Table 9.</b> Wing test data at 35 deg sweep and aspect ratio 5.76 [N Table 9.3]. Increments over the plain wing are computed.</caption>
+<thead><tr><th scope="col">Arrangement</th><th scope="col">C<sub>L max</sub></th><th scope="col">Increment</th><th scope="col">Stall α, deg</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain wing</th><td>0.90</td><td>0</td><td>16</td></tr>
+<tr><th scope="row">20 percent span split flap, 60 deg</th><td>1.45</td><td>0.55</td><td>10.6</td></tr>
+<tr><th scope="row">20 percent span slat</th><td>1.38</td><td>0.48</td><td>23.6</td></tr>
+<tr><th scope="row">20 percent span leading-edge flap</th><td>1.49</td><td>0.59</td><td>26.5</td></tr>
+<tr><th scope="row">Split flap and leading-edge flap</th><td>2.01</td><td>1.11</td><td>19.7</td></tr>
+</tbody>
+</table></div>
+<p>Read the last column. The split flap alone drops the stall angle by more than 5 deg; the nose devices raise it by about 8 to 11 deg; together the wing stalls above its clean angle with more than twice the lift.</p>
+<p>For fighters the nose device also earns its keep away from the runway: slats raised the usable lift of the F-4 by over 50 percent at Mach 0.9 [R §12.5], and the F/A-18 uses a leading-edge flap at 30 to 40 deg [N §9.3.3].</p>
+<figure class="wp-figure wp-tool" id="fig-lead">
+  <div class="wp-controls">
+    <label>Device chord ratio c<sub>f</sub>/c <output></output><input type="range" data-k="cf" min="0.05" max="0.2" step="0.005" value="0.15"></label>
+    <label>Span ratio b<sub>lef</sub>/b<sub>e</sub> <output></output><input type="range" data-k="br" min="0" max="1" step="0.01" value="0.9"></label>
+    <label>Quarter-chord sweep, deg <output></output><input type="range" data-k="sw" min="0" max="45" step="1" value="25"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 7.</b> Slat or Krueger wing increment from RK6 Eq. 8.30, with Torenbeek's full-span slat range shaded [T 1982 §7.6.3]. The inputs are chosen; take the ratio definitions from RK6 before using the result.</figcaption>
+</figure>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Mixing a section increment, a part-span wing test value and a full-span wing range as though they were one quantity. Raymer's \(0.4\,c'/c\), Nicolai's 0.48 and Torenbeek's 0.5 to 0.9 describe three different things.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> We have increments at the front and the back. The next step is to assemble them into a lift curve the airplane can actually fly.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="curves">
+<h2>9. Lift Curves</h2>
+<h3>9.1 Definition</h3>
+<p>The flapped lift curve is the plot of \(C_L\) against angle of attack with the devices set. It carries more information than \(C_{L\,max}\): the lift at the attitude flown, and the angle at which that lift runs out.</p>
+<h3>9.2 Significance</h3>
+<p>Landing gear length, tail clearance and cockpit vision all depend on the angle, not just the coefficient. The usable maximum is the one found at an angle the airplane can reach on the ground and on approach.</p>
+<h3>9.3 Method</h3>
+<p>Roskam builds the wing curve in four steps [RK6 §8.1.4.4, Fig. 8.58]:</p>
+<ol class="wp-steps">
+<li>Draw the flaps-up curve.</li>
+<li>Shift the zero-lift angle by \(\Delta\alpha_{0L}\) and, for translating flaps, steepen the slope.</li>
+<li>Add the increment of maximum lift.</li>
+<li>Find the new stall angle and round the top.</li>
+</ol>
+<p>The qualitative rules are these [R §12.5, Fig. 12.20; N Fig. 9.22]. A flap that does not extend moves the zero-lift angle to the left, keeps the slope and lowers the stall angle. An extending flap also raises the slope, by about the ratio of extended to original area. A bare slot only delays the stall. A drooped nose or a slat delays the stall and also moves the curve to the right, because drooping the nose reduces the effective angle of attack.</p>
+<p>Rudolph's example gives a sense of the angles on a transport section: the cruise airfoil stalls at about 13 to 14 deg, the slat carries that to about 21 deg, and with single-slotted or either form of double-slotted flap in the landing position the stall falls between 18 and 21 deg. Against the +5 deg approach limit of chapter 4, the main-and-aft double-slotted flap had 1 deg to spare, the vane-and-main nearly met it, and the single-slotted flap was about 2 deg short [CR-4746, Fig. 1.34].</p>
+<figure class="wp-figure wp-tool" id="fig-curve">
+  <div class="wp-controls">
+    <label>Clean C<sub>L max</sub> <output></output><input type="range" data-k="cl0" min="1" max="1.8" step="0.05" value="1.25"></label>
+    <label>Flapped-area ratio <output></output><input type="range" data-k="sf" min="0" max="0.8" step="0.01" value="0.6"></label>
+    <label>Chord ratio c′/c <output></output><input type="range" data-k="cc" min="1" max="1.35" step="0.01" value="1.25"></label>
+    <label>Hinge-line sweep, deg <output></output><input type="range" data-k="sw" min="0" max="40" step="1" value="25"></label>
+    <label>Nose-device increment <output></output><input type="range" data-k="le" min="0" max="0.9" step="0.05" value="0.5"></label>
+    <label>Approach angle limit, deg <output></output><input type="range" data-k="al" min="2" max="14" step="0.5" value="5"></label>
+  </div>
+  <div class="wp-presets">
+    <button type="button" data-set="land">Landing flaps</button>
+    <button type="button" data-set="to">Takeoff flaps</button>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 8.</b> Constructed lift curves for a Fowler flap: clean, flapped, and flapped with a nose device. Increments follow R Eqs. 12.21, 12.22, Table 12.2 and RK6 Eq. 8.28; takeoff uses a 70 percent increment (middle of Raymer's 60 to 80) and a −10 deg section shift. Chosen, not sourced: clean slope 0.08 per deg, clean zero-lift angle −2 deg, and all slider values. The curved top and the chart correction to stall angle in R Eq. 12.17 are omitted, as is the rightward shift from a drooped nose.</figcaption>
+</figure>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Flaps raise the stall angle." Aft flaps raise the lift but <em>lower</em> the stall angle; it is the leading-edge device that raises it [R §12.5; N §9.2].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Why should a gap, which looks like damage, make a wing lift more?</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="slot">
+<h2>10. Slot Flow</h2>
+<h3>10.1 Definition</h3>
+<p>A multi-element airfoil is two or more separate lifting bodies set close together, with each gap a slot. Each element has its own circulation and its own boundary layer, and each sits in the other's flow field.</p>
+<h3>10.2 Significance</h3>
+<p>The old explanation was that high-energy air squirts through the slot and blows the tired boundary layer back to life. A. M. O. Smith argued in 1975 that this is largely mistaken, and that the principal effect of a slot is to delay separation through inviscid interaction between the elements. His paper was not opened for this note; the account below follows its restatement by Pepper and van Dam [NASA CR-202365, §2.1.2].</p>
+<h3>10.3 Five Effects</h3>
+<figure class="wp-figure" id="fig-slot">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 9.</b> A slat, main element and flap, with numbered markers keyed to the list below [after CR-202365, §2.1.2]. Original schematic; streamlines are indicative and not computed.</figcaption>
+</figure>
+<ol class="wp-steps">
+<li><b>Slat effect.</b> The circulation of the forward element induces a velocity that lowers the peak suction on the element behind, so the pressure that must later be recovered is smaller.</li>
+<li><b>Circulation effect.</b> The rear element in turn raises the circulation of the forward one, whose trailing edge sits in the fast flow near the rear element's nose.</li>
+<li><b>Dumping effect.</b> Because that trailing edge is in fast flow, the forward element's boundary layer is released at high velocity, and it has had to sustain less pressure rise.</li>
+<li><b>Off-the-surface recovery.</b> The released wake goes on slowing down away from any wall, which is a much more efficient way to recover pressure than doing it against a surface.</li>
+<li><b>Fresh boundary layer.</b> Each element starts a new, thin layer at its own nose, and thin layers tolerate a stronger adverse pressure gradient before separating.</li>
+</ol>
+<h3>10.4 Gap and Overlap</h3>
+<p>The gap is a compromise. The inviscid effects favour small gaps, where the elements interact strongly; the viscous effects ask for larger ones, so that the wake of one element and the boundary layer of the next do not merge into a thick confluent layer [CR-202365]. The sources used here give no formula for the optimum. The airliner values in Table 6, around 2 percent of chord for the first slot and 1 percent for later ones, show where practice has landed [CR-4746]. Supports that cross the slot block it, bring on early separation and cost both lift and \(L/D\); they should be kept as far upstream as possible from the fast part of the slot [CR-4746, §1.4.2].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Opening the gap wider to "blow more air". The gap has an optimum; a mechanism that misses the position by a small amount loses the interaction the slot was there to provide.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The lift side is complete. Before the bill arrives, it is worth looking back.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="stepback">
+<h2>11. Midway Review</h2>
+<p>Step back for a moment from the individual pieces. The requirement came from speed limits, through one relation with the square of a speed margin in it. The clean wing supplied part of the answer, reduced by sweep. Trailing-edge devices supplied camber, area and fresh boundary layers, in proportion to the wing area they could reach. Leading-edge devices gave back the angle of attack that the flaps took away. And the slot, the part that does the most for maximum lift, works mostly by arranging pressures rather than by blowing.</p>
+<p>Two habits are worth carrying forward. First, always say what a number refers to: section or wing, takeoff or landing, trimmed or untrimmed, which area, which stall speed. Most arguments about \(C_{L\,max}\) are arguments about bookkeeping. Second, every increment so far has been free. None of them is. The next chapters price them in drag, moment, weight, parts and money.</p>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Start with the aerodynamic charges: drag and pitching moment.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="penalty">
+<h2>12. Drag and Moment</h2>
+<h3>12.1 Definition</h3>
+<p>Deploying a device changes three things besides lift: the profile drag of the sections, the induced drag of a span loading that now has a step in it, and the pitching moment, which the tail must balance at some further cost.</p>
+<div class="wp-table"><table>
+<caption><b>Table 10.</b> Penalties of deployed devices [T §10.9.2; T 1982 §7.6.2; R §12.5; CR-202365].</caption>
+<thead><tr><th scope="col">Penalty</th><th scope="col">Cause</th></tr></thead>
+<tbody>
+<tr><th scope="row">Profile drag</th><td>Every deployed device raises it; split and plain flaps are worst at small deflection</td></tr>
+<tr><th scope="row">Vortex drag</th><td>Part-span flaps distort the span loading</td></tr>
+<tr><th scope="row">Nose-down moment</th><td>Trailing-edge flaps; Fowler motion adds more</td></tr>
+<tr><th scope="row">Trim drag</th><td>Tail download that balances the flap moment</td></tr>
+<tr><th scope="row">Krueger drag</th><td>Higher than a slat at low angle of attack</td></tr>
+</tbody>
+</table></div>
+<h3>12.2 Significance</h3>
+<p>At takeoff drag decides whether the climb requirement is met, so the takeoff setting is drag-limited. At landing extra drag is often welcome, since it steepens the path and keeps engines spooled, and the landing setting is lift-limited. That is why the same flap has at least two positions. A higher landing \(L/D\) mainly reduces noise; it can help or hurt a go-around, since less thrust is needed to climb away but the engines have further to spool up from a lower setting [CR-4746, §4.3].</p>
+<h3>12.3 Flap Drag</h3>
+<p>Nicolai's first-order estimate for split, plain and slotted flaps is [N §9.5, Eq. 9.10]:</p>
+$$\Delta C_{D,flap}=k_1\,k_2\,\frac{S_{WF}}{S_W}$$
+<p>Here \(k_1\) depends on flap chord ratio and \(k_2\) on deflection, each with thickness ratio, and both are given only as charts [N Figs. 9.26, 9.27]. A further chart gives the first-order trend [N Fig. 9.25]. The charts are not digitised here, so no value of \(\Delta C_{D,flap}\) is computed. The linear dependence on flapped area is the useful lesson: every extra bit of flap span adds lift and drag together.</p>
+<p>Two measured numbers give scale. On a model-aircraft section, Lennon adds a profile-drag increment of 0.121 to a clean 0.015 for full-span slotted flaps, giving \(C_{D0}=0.136\), roughly a ninefold rise [L Figs. 5, 11]. And merely having the slot on a stowed flap is not free: Wenzinger and Harris measured 15 percent higher minimum drag on their wing with the slotted flap neutral than on the plain airfoil, and expected a drop of that order if the slot were perfectly sealed [NACA Report 664].</p>
+<h3>12.4 Slat Drag</h3>
+<p>Pepper and van Dam note that leading-edge drag depends so strongly on configuration, angle and gap that no general empirical method exists; their program uses computed data for one Douglas slat. The values below are increments to a section polar of the form \(c_d=c_{d\,min}+k_p\,(c_\ell-c_{\ell\,min})^2\), read from a scanned report [CR-202365, §7.1.2].</p>
+<div class="wp-table"><table>
+<caption><b>Table 11.</b> Section drag-polar increments for one slat, each multiplied by c′/c [CR-202365, Eqs. 29 to 34].</caption>
+<thead><tr><th scope="col">Setting</th><th scope="col">Δc<sub>d min</sub></th><th scope="col">Δc<sub>ℓ min</sub></th><th scope="col">Δk<sub>p</sub></th></tr></thead>
+<tbody>
+<tr><th scope="row">Takeoff, 20 deg</th><td>0.0013</td><td>0.46</td><td>0.00772</td></tr>
+<tr><th scope="row">Landing, 30 deg</th><td>0.0074</td><td>0.76</td><td>0.00381</td></tr>
+</tbody>
+</table></div>
+<p>The pattern is the one you would expect: the vented landing slat has nearly six times the minimum-drag increment of the takeoff setting, and its low-drag region sits at a higher section lift.</p>
+<h3>12.5 Spanwise Gaps</h3>
+<p>Interruptions are expensive. A gap in the flaps for a high-speed aileron or an engine thrust stream loses lift in proportion to the missing area, and then more, because the open flap ends shed vortices and the flow separates near them. A gap in the slat at an engine strut leaves the wing behind it unprotected and can start the stall early [CR-4746, §1.4.3]. Noise follows the same pattern.</p>
+<h3>12.6 Trim</h3>
+<p>Flaps push the centre of pressure aft and make a nose-down moment, and rearward travel makes it larger. Whatever balances the moment also lifts, up or down. The simplest statics shows the sign. This is bookkeeping with the centre of gravity placed at the wing aerodynamic centre, not a sourced design method.</p>
+<div class="wp-derive">
+<p>Nose-down wing moment of size \(|M|\), balanced by a tail download \(P\) at arm \(l_t\)</p>
+$$P\,l_t=|M|$$
+<p>Solve for the tail load</p>
+$$P=\frac{|M|}{l_t}$$
+<p>Vertical balance: the wing carries weight plus download</p>
+$$L_{wing}=W+P$$
+<p>The lift available to carry weight is therefore</p>
+$$W=L_{wing}-P$$
+<p>Insert \(|M|=|C_m|\,qS\bar c\) and divide by \(qS\)</p>
+$$C_{L,trim}=C_{L,wing}-|C_m|\,\frac{\bar c}{l_t}$$
+</div>
+<p>A download subtracts from usable lift; an upload would add to it, so the trim force raises or lowers maximum lift according to its direction [R §5.3]. Torenbeek's table of maximum values in the next chapter already refers to the trimmed airplane [T 1982 §7.6.1]. Pogosyan gives trimmed values as high as 2.5 to 3.0 for conventional wing-and-tail layouts with multi-slotted devices. Canard and tailless layouts cannot trim strong flaps so easily, their landing devices are limited, and wing area does more of the work [P].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Sizing the wing with the untrimmed \(C_{L\,max}\). The tail download is real weight as far as the wing is concerned.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Drag-limited takeoff and lift-limited landing call for two settings.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="settings">
+<h2>13. Flap Settings</h2>
+<h3>13.1 Definition</h3>
+<p>A flap setting is a chosen combination of deflection, rearward travel and slot state for one phase of flight. The two that size the system are takeoff and landing.</p>
+<h3>13.2 Significance</h3>
+<p>Takeoff flaps usually sit near half the maximum angle and give a maximum lift about 80 percent of the landing value [R §5.3]. Practice differs by class: transports take off with flaps, while general-aviation airplanes often take off clean. For the best takeoff \(L/D\) at high gross weight, airliner flaps of every slot count optimise at 10 to 20 deg with only one slot open and as much Fowler travel as can be had; at light weight and high thrust the takeoff setting may approach the landing one [CR-4746, §1.3]. The design call is plain: set takeoff flaps for climb \(L/D\) and landing flaps for \(C_{L\,max}\).</p>
+<h3>13.3 Typical Values</h3>
+<div class="wp-table"><table>
+<caption><b>Table 12.</b> Typical settings and maximum lift [T 1982 Table 7-2]. The coefficients are quoted as C<sub>L max</sub> divided by the cosine of quarter-chord sweep and apply to the trimmed airplane. The Fowler row is single slotted with varying chord extension.</caption>
+<thead><tr><th scope="col">Trailing-edge device</th><th scope="col">Takeoff angle, deg</th><th scope="col">Landing angle, deg</th><th scope="col">Takeoff C<sub>L max</sub>/cos Λ</th><th scope="col">Landing C<sub>L max</sub>/cos Λ</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain</th><td>20</td><td>60</td><td>1.40 to 1.60</td><td>1.70 to 2.00</td></tr>
+<tr><th scope="row">Single slotted</th><td>20</td><td>40</td><td>1.50 to 1.70</td><td>1.80 to 2.20</td></tr>
+<tr><th scope="row">Fowler</th><td>15</td><td>40</td><td>2.00 to 2.20</td><td>2.50 to 2.90</td></tr>
+<tr><th scope="row">Double slotted</th><td>20</td><td>50</td><td>1.70 to 1.95</td><td>2.30 to 2.70</td></tr>
+<tr><th scope="row">Triple slotted with slat</th><td>20</td><td>40</td><td>2.40 to 2.70</td><td>3.20 to 3.50</td></tr>
+</tbody>
+</table></div>
+<p>Taking mid-points, the takeoff-to-landing ratio runs from about 0.73 to 0.81 down the table, which agrees well with Raymer's 80 percent rule of thumb.</p>
+<figure class="wp-figure wp-tool" id="fig-settings">
+  <div class="wp-controls">
+    <label>Quarter-chord sweep, deg <output></output><input type="range" data-k="sw" min="0" max="45" step="1" value="25"></label>
+    <label>Required landing C<sub>L max</sub> <output></output><input type="range" data-k="req" min="1" max="3.5" step="0.05" value="2.3"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 10.</b> Table 12 multiplied by the cosine of your sweep, against a required landing value of your choosing. The dashed line is the requirement. These are typical ranges, not guarantees.</figcaption>
+</figure>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Reading Table 12 as the \(C_{L\,max}\) of a swept wing. The sweep cosine has been divided out and must be put back.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Choosing a row of the table is also choosing a machine to build and maintain.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="mechanism">
+<h2>14. Mechanisms and Complexity</h2>
+<p>Most of this chapter comes from Rudolph's 1996 contractor report, which is unusually frank about weight, parts and cost. His numbers are estimates built from published information for a study airplane, to be used with caution, and several judgments are explicitly his own opinion.</p>
+<h3>14.1 Definition</h3>
+<p>The mechanism holds each panel, guides it to the right places and drives it there. The basic elements are hinges, linkages and tracks, with each panel usually held at two spanwise stations; the best stations are about a quarter of the panel length in from the ends. <b>Fowler motion</b> is the figure of merit: the increase in developed chord, which for several elements is summed along each upstream element's chord plane. A "smart" mechanism delivers most of that travel early, at small angles, where takeoff wants it [CR-4746, §1.2].</p>
+<div class="wp-table"><table>
+<caption><b>Table 13.</b> Flap supports [CR-4746, §1.2.2; CR-202365].</caption>
+<thead><tr><th scope="col">Support</th><th scope="col">Character</th></tr></thead>
+<tbody>
+<tr><th scope="row">Simple hinge below the wing</th><td>Simplest, worst aerodynamically; travel grows only with angle, so little at takeoff; deep fairings; awkward on swept outboard wings</td></tr>
+<tr><th scope="row">Upright four-bar linkage</th><td>Fairing depth 30 to 35 percent less than a simple hinge, better travel schedule</td></tr>
+<tr><th scope="row">Upside-down four-bar linkage</th><td>High travel at small angles; can be buried as an end support; actuation power can be high</td></tr>
+<tr><th scope="row">Hooked track</th><td>Long used on airliners; complex to make, with roller and track wear from a short load couple</td></tr>
+<tr><th scope="row">Link and track</th><td>Rollers share load rather than react moments; low actuation loads; fairings can be very small</td></tr>
+</tbody>
+</table></div>
+<p>Drive may be by individual hydraulic actuators or by shafts from a central power drive unit turning screw jacks, rotary actuators or rack-and-pinion gears. The central shaft system synchronises the two wings, is essentially self-locking through its high gear ratios and is, in Rudolph's judgment, the safest against asymmetric failure. For slats, circular-arc tracks with rack-and-pinion drive, introduced on the Boeing 757, were widely copied.</p>
+<h3>14.2 Significance</h3>
+<p>The mechanism is where lift becomes weight, cost, maintenance and risk. Four failure modes must be considered: structural failure at high speed, structural failure at low speed, a device failing into the deployed state at high speed, and a failure into the clean state at low speed [CR-4746, §1.4.1]. Critical support members are duplicated to be fail-safe. An asymmetric failure outboard produces rolling moments the controls may not be able to hold. Chains of joints in series are to be avoided: Rudolph estimates one elaborate "walking beam" linkage to be 5 to 10 times more likely to suffer some failure than a simple four-bar.</p>
+<h3>14.3 Service Record</h3>
+<p>Complexity probably peaked on the Boeing 747, with its variable-camber Krueger flaps and triple-slotted trailing-edge flaps; since then the aim has been high lift from simpler devices to reduce acquisition and maintenance cost [CR-4746].</p>
+<div class="wp-table"><table>
+<caption><b>Table 14.</b> High-lift devices on airliners as surveyed in 1996 [CR-4746, Tables 2.1, 2.2].</caption>
+<thead><tr><th scope="col">Airplane</th><th scope="col">Leading edge</th><th scope="col">Trailing edge</th></tr></thead>
+<tbody>
+<tr><th scope="row">Boeing 707</th><td>Simple Krueger</td><td>Fixed vane and main, double slotted</td></tr>
+<tr><th scope="row">Boeing 727, 737</th><td>Three-position slats, Krueger inboard</td><td>Triple slotted</td></tr>
+<tr><th scope="row">Boeing 747</th><td>Variable-camber Krueger</td><td>Triple slotted</td></tr>
+<tr><th scope="row">Boeing 757</th><td>Three-position slats</td><td>Main and aft double slotted</td></tr>
+<tr><th scope="row">Boeing 767, 777</th><td>Three-position slats</td><td>Double slotted inboard, single outboard</td></tr>
+<tr><th scope="row">MD-80</th><td>Three-position slats</td><td>Fixed vane and main, double slotted</td></tr>
+<tr><th scope="row">DC-10, MD-11</th><td>Three-position slats</td><td>Articulating vane and main</td></tr>
+<tr><th scope="row">A310</th><td>Three-position slats</td><td>Articulating vane and main inboard, single outboard</td></tr>
+<tr><th scope="row">A320, A330, A340</th><td>Three-position slats</td><td>Single slotted</td></tr>
+<tr><th scope="row">A321</th><td>Three-position slats</td><td>Main and aft double slotted</td></tr>
+</tbody>
+</table></div>
+<p>The comparisons are more instructive than the list. The 747SP, with single-slotted flaps over only 48.5 percent of span, about 15 percent Fowler motion and a large inboard thrust gap, showed the lowest approach lift coefficient in his survey. The BAe146, also single slotted but covering 64 percent of span with about 32 percent combined motion, no thrust gap, a very blunt fixed nose and no leading-edge device, showed the highest. The type name tells you much less than span, chord, travel and continuity. He credits Airbus with four models flying on single-slotted flaps with adequate maximum lift, acceptable attitude and very good takeoff \(L/D\), and he found the 747's variable-camber Krueger only slightly better than a three-position slat, not enough to justify its complexity.</p>
+<h3>14.4 Weight and Parts</h3>
+<p>Rudolph estimates specific weights per square foot of nested flap area and a part count for the trailing-edge system of a study airplane of about 250,000 lb maximum gross weight with 330 ft² of flap [CR-4746, Tables 4.1, 4.3, 4.4, 4.6].</p>
+<div class="wp-table"><table>
+<caption><b>Table 15.</b> Trailing-edge system estimates, 250,000 lb study airplane. Cost is as printed, in millions of 1996-era dollars.</caption>
+<thead><tr><th scope="col">Flap and support</th><th scope="col">lb/ft²</th><th scope="col">Weight, lb</th><th scope="col">Parts</th><th scope="col">Cost, millions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Single slotted, link and track</th><td>6.3</td><td>2,080</td><td>1,140</td><td>0.542</td></tr>
+<tr><th scope="row">Single slotted, hooked track</th><td>8.9</td><td>2,940</td><td>1,540</td><td>0.945</td></tr>
+<tr><th scope="row">Fixed vane and main</th><td>9.4</td><td>3,100</td><td>1,715</td><td>1.075</td></tr>
+<tr><th scope="row">Articulating vane and main</th><td>10.75</td><td>3,550</td><td>1,800</td><td>1.273</td></tr>
+<tr><th scope="row">Main and aft double slotted</th><td>13.2</td><td>4,340</td><td>2,430</td><td>1.921</td></tr>
+<tr><th scope="row">Triple slotted</th><td>15.0</td><td>4,940</td><td>2,880</td><td>2.462</td></tr>
+</tbody>
+</table></div>
+<div class="wp-table"><table>
+<caption><b>Table 16.</b> Leading-edge system estimates for the same airplane, with 440 ft² of leading-edge area ahead of the front spar [CR-4746, Tables 4.2, 4.3, 4.5, 4.7].</caption>
+<thead><tr><th scope="col">Device</th><th scope="col">lb/ft²</th><th scope="col">Weight, lb</th><th scope="col">Parts</th><th scope="col">Cost, millions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Three-position slat, no slave tracks</th><td>5.8</td><td>2,550</td><td>2,190</td><td>0.964</td></tr>
+<tr><th scope="row">Three-position slat, slave tracks</th><td>6.0</td><td>2,640</td><td>2,700</td><td>1.142</td></tr>
+<tr><th scope="row">Fixed-camber Krueger</th><td>5.25</td><td>2,310</td><td>2,100</td><td>0.848</td></tr>
+<tr><th scope="row">Variable-camber Krueger</th><td>6.1</td><td>2,680</td><td>3,100</td><td>1.292</td></tr>
+</tbody>
+</table></div>
+<h3>14.5 Cost Model</h3>
+<p>His manufacturing cost model treats cost as linear in weight but weaker than linear in part count, since weight already accounts for much of the count [CR-4746, §4.4]:</p>
+$$\begin{aligned}\text{Cost}&=\text{Constant}\times\text{Weight}\\&\quad\times(\text{Part Count})^{0.7}\end{aligned}$$
+<p>The constants are calibrated on one flap and one slat, using an assumed 5 percent and 3 percent of airplane production cost:</p>
+<div class="wp-derive">
+<p>Solve the model for the constant</p>
+$$K=\frac{\text{Cost}}{\text{Weight}\times PC^{0.7}}$$
+<p>Trailing edge: 1.925 million dollars, 4,350 lb, 2,430 parts</p>
+$$K_{TE}=\frac{1{,}925{,}000}{4{,}350\,(2{,}430)^{0.7}}$$
+<p>Evaluate</p>
+$$K_{TE}=1.888$$
+<p>Leading edge: 1.155 million dollars, 2,640 lb, 2,700 parts</p>
+$$K_{LE}=\frac{1{,}155{,}000}{2{,}640\,(2{,}700)^{0.7}}$$
+<p>Evaluate</p>
+$$K_{LE}=1.734$$
+</div>
+<p>Specific weight changes little with airplane size, but part count does, in steps; he scales it with the fourth root of the gross-weight ratio.</p>
+<div class="wp-derive">
+<p>Part count scaling from the 250,000 lb airplane</p>
+$$PC=PC_{250}\left(\frac{W}{250{,}000}\right)^{0.25}$$
+<p>At 100,000 lb</p>
+$$\left(\frac{100}{250}\right)^{0.25}=0.795$$
+<p>At 800,000 lb</p>
+$$\left(\frac{800}{250}\right)^{0.25}=1.337$$
+</div>
+<figure class="wp-figure wp-tool" id="fig-cost">
+  <div class="wp-controls">
+    <label>Maximum gross weight, 1,000 lb <output></output><input type="range" data-k="gw" min="100" max="800" step="10" value="250"></label>
+    <label>Nested flap area, ft² <output></output><input type="range" data-k="a" min="100" max="1000" step="10" value="330"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 11.</b> Trailing-edge manufacturing cost from Rudolph's model: weight is specific weight times your area, part count is scaled with the fourth root of gross weight, and the constant is 1.8881. Flap area is a chosen input; only 330 ft² at 250,000 lb is his case. At 330 ft² the computed weights and costs differ from Table 15 by under 1 percent because the report rounds its weights. Dollar values are tied to his 1996 assumptions, so read the ratios rather than the amounts.</figcaption>
+</figure>
+<h3>14.6 What Simplicity Buys</h3>
+<p>The model gives a 51 percent flap-cost reduction in going from main-and-aft double slotted to single slotted on the same hooked track, close to the 50 percent Airbus advertised, and 22 percent from triple to double, against 33 percent advertised by Boeing. Almost three quarters of the further saving from the better mechanism comes from the smaller fairings. On a 777-size airplane, going from double slotted on hooked tracks to single slotted on link and track saves 5,050 lb, 60 percent from the flap type and 40 percent from the mechanism; with a sizing sensitivity of 1.5 to 2.5, takeoff weight could fall by 7,575 to 12,625 lb. On the 250,000 lb airplane, simplifying both edges saves 2,590 lb, about 12 passengers or 6.5 percent of payload, and up to 1.68 million dollars, 2.4 percent of an assumed 70 million dollar list price [CR-4746, §§4.2.4, 4.8].</p>
+<p>The aerodynamic side of the trade is just as sharp. Rudolph quotes a 1 percent change in takeoff \(L/D\) as worth 2,800 lb of payload, and a 1 percent change in maximum lift coefficient on the 777 as worth 4,400 lb at landing. He adds the caveat that the second matters on very few flights, since airplanes mostly land well below maximum weight on runways longer than they need.</p>
+<h3>14.7 Single-Slotted Flap</h3>
+<p>The two obstacles to the simple answer are a landing \(C_{L\,max}\) that is too low and a landing attitude that is too high. His remedies are to maximise flap deflection, increase wing incidence, maximise flap span and remove flap discontinuities [CR-4746, Ch. 5].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Sizing the high-lift system for the hardest mission anyone can imagine, such as a full-payload landing at a hot, high airfield with return fuel aboard. Rudolph's warning is that every operator flying the ordinary mission then carries the hardware.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Mechanical devices have a ceiling. Beyond it the engines have to help.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="powered">
+<h2>15. Powered Lift</h2>
+<h3>15.1 Definition</h3>
+<p>Powered lift uses engine thrust or an air supply to raise lift beyond what shape alone can give: by turning a stream with the flaps, by blowing over or through them, by energising the boundary layer, or by pointing thrust downward.</p>
+<h3>15.2 Significance</h3>
+<p>Mechanical devices top out near \(C_{L\,max}=4.0\), and powered lift extends the range to about 12.0 [N §6.4]. Nicolai's case for needing it is a 1,000 ft field. That calls for an approach near 50 kt (about 84.5 ft/s), a stall near 65 ft/s with the 1.3 factor, and a 7 deg glide [N §9.6, Example 9.1, Eq. 9.11].</p>
+<div class="wp-derive">
+<p>Stall speed from the approach speed</p>
+$$V_s=\frac{84.5}{1.3}=65\ \text{ft/s}$$
+<p>Dynamic pressure at sea level</p>
+$$\begin{aligned}q&=0.5\,(0.002377)(65)^2\\&=5.02\ \text{lb/ft}^2\end{aligned}$$
+<p>Wing loading allowed, from chapter 3</p>
+$$\frac{W}{S}=q\,C_{L\,max}\approx 5.0\,C_{L\,max}$$
+<p>At the mechanical limit</p>
+$$\frac{W}{S}=5.0\,(4.0)=20\ \text{lb/ft}^2$$
+</div>
+<p>Twenty pounds per square foot suits a light utility airplane and not a short-haul transport. The design call is that below a 1,000 ft field you buy lift with thrust, not with wing area.</p>
+<h3>15.3 Coefficients</h3>
+<p>Two coefficients measure how much help is given [N §9.6, Eqs. 9.12, 9.13]:</p>
+$$C_j=\frac{T}{q\,S_{ref}}\qquad C_\mu=\frac{\dot m\,V_e}{q\,S_{ref}}$$
+<p>Here \(\dot m\) is mass flow in slug/s and \(V_e\) exit velocity in ft/s. The first can be rewritten in the two sizing ratios, which shows why slow flight makes it large.</p>
+<div class="wp-derive">
+<p>Definition</p>
+$$C_j=\frac{T}{qS}$$
+<p>Multiply and divide by weight</p>
+$$C_j=\frac{T}{W}\cdot\frac{W}{qS}$$
+<p>Group the wing loading</p>
+$$C_j=\frac{(T/W)\,(W/S)}{q}$$
+</div>
+<p>Since the lift gain grows with \(C_j\), engine size and flap lift are one decision.</p>
+<figure class="wp-figure wp-tool" id="fig-stol">
+  <div class="wp-controls">
+    <label>Approach speed, kt <output></output><input type="range" data-k="va" min="40" max="100" step="1" value="50"></label>
+    <label>Maximum lift coefficient <output></output><input type="range" data-k="cl" min="1" max="12" step="0.1" value="4"></label>
+    <label>Thrust-to-weight ratio <output></output><input type="range" data-k="tw" min="0.2" max="0.8" step="0.01" value="0.42"></label>
+  </div>
+  <div class="wp-canvas"></div>
+  <dl class="wp-readout"></dl>
+  <figcaption><b>Figure 12.</b> Wing loading allowed by a stall speed of approach speed divided by 1.3, at sea level [N Eq. 9.11], with the 4.0 and 12.0 limits of N §6.4. The jet coefficient in the readout is evaluated at that stall speed with your thrust ratio; the speed and thrust ratio are chosen inputs.</figcaption>
+</figure>
+<h3>15.4 Concepts</h3>
+<figure class="wp-figure" id="fig-powered">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 13.</b> Four powered-lift concepts [after N Fig. 9.28], jet in amber and flap in blue. Original schematic.</figcaption>
+</figure>
+<div class="wp-table"><table>
+<caption><b>Table 17.</b> Powered and active lift [N §§9.3.1, 9.6.1 to 9.6.4, 9.7; R §12.5].</caption>
+<thead><tr><th scope="col">Concept</th><th scope="col">How it works</th><th scope="col">Data and trade</th></tr></thead>
+<tbody>
+<tr><th scope="row">Deflected slipstream</th><td>Slotted flaps turn the propeller slipstream or jet exhaust</td><td>Breguet 941: 48,000 lb, about 45 lb/ft², reversers and large brakes</td></tr>
+<tr><th scope="row">Upper surface blowing</th><td>Exhaust over wing and flap, turned by the Coanda effect</td><td>YC-14, CF6-50 engines: 160,000 lb, W/S 91 lb/ft², A 9.44, T/W 0.63</td></tr>
+<tr><th scope="row">Externally blown flap</th><td>Exhaust blown through a slotted flap; light and simple</td><td>YC-15, JT8D-15 engines: 150,000 lb, W/S 86 lb/ft², A 7.0, T/W 0.42. Hot flap structure; engine-out problem</td></tr>
+<tr><th scope="row">Internally blown flap</th><td>Exhaust ducted through the wing over the flap</td><td>Cross-over ducting solves engine-out; heavy and complicated</td></tr>
+<tr><th scope="row">Augmentor wing</th><td>Ducted air mixes with secondary air in a diffuser between flap sections</td><td>Thrust augmented by as much as a factor of 2</td></tr>
+<tr><th scope="row">Jet flap</th><td>A thin sheet of air leaves the trailing edge with no solid flap in it</td><td>No flap drag: a gain in manoeuvre, not in landing, where drag helps</td></tr>
+<tr><th scope="row">Suction or blowing boundary-layer control</th><td>Energises the layer to delay separation</td><td>Pump power, maintenance, rough-surface drag when off</td></tr>
+</tbody>
+</table></div>
+<p>Upper surface blowing relies on the Coanda effect: a fast jet stays attached to a convex surface provided its depth is small compared with the radius of the turn [N §9.6.1]. Vectored thrust for vertical or very short operation needs about 1.2 times the weight directed downward to hover [N §9.7].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Choosing the concept by the lift it promises with all engines running. Choose it by the engine-out case: the externally blown flap, light and simple on paper, carries an engine-out problem that internally ducted systems solve only with weight and complication.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Every method so far assumed that the section data were right for the flight condition. They may not be.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="scale">
+<h2>16. Reynolds and Mach Effects</h2>
+<h3>16.1 Definition</h3>
+<p>Maximum lift depends on the boundary layer, and so on Reynolds number, and on the local velocities at the suction peak, and so on Mach number even when the flight speed is modest.</p>
+<h3>16.2 Significance</h3>
+<p>A model tested or flown at one scale and an airplane at another can differ by a large fraction of the lift the devices were bought to provide.</p>
+<h3>16.3 Section Data</h3>
+<div class="wp-table"><table>
+<caption><b>Table 18.</b> Reynolds and Mach effects on maximum lift, as reported.</caption>
+<thead><tr><th scope="col">Effect</th><th scope="col">Data</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reynolds number, smooth GA(W)-1, M 0.15</th><td>c<sub>ℓ max</sub> about 1.64 at 2 million and 2.12 at 12 million; steepest between 2 and 6 million; no further change above 12 million</td><td>NASA TN D-7428</td></tr>
+<tr><th scope="row">Roughness, NLF(1)-0416</th><td>No significant effect on c<sub>ℓ max</sub> at any Reynolds number tested</td><td>NASA TP-1861</td></tr>
+<tr><th scope="row">Mach, GA(W)-1 at 6 million</th><td>From M 0.10 to 0.28, stall angle down about 2 deg and c<sub>ℓ max</sub> down about 5 percent</td><td>NASA TN D-7428</td></tr>
+<tr><th scope="row">Mach, NACA 6-series</th><td>From M 0.1 to 0.4, very small loss on the 65-006; 0.2 to 0.4 lost on thicker sections</td><td>NACA TN 2824</td></tr>
+<tr><th scope="row">Wing at higher Mach</th><td>Ratio of compressible to incompressible C<sub>L max</sub> falls to about 0.7</td><td>K Fig. 3.39</td></tr>
+</tbody>
+</table></div>
+<p>Raymer's Eq. 12.16 adds its Mach correction to a base value at Mach 0.2. NACA TN 2824 gives a further caution: in an atmospheric tunnel Mach number rises along with Reynolds number, so an apparent Reynolds effect depends on how Mach varied with it, and pressurised-tunnel data are needed to separate the two. The design call is to take section data at the flight Reynolds and Mach numbers, not at the tunnel's convenience. For multi-element wings the sources here give only one scrap on scaling, the finding of Report 664 that one slotted-flap increment was practically independent of Reynolds number over its range; no primary data on multi-element scaling were collected.</p>
+<h3>16.4 Low Reynolds Number</h3>
+<p>Models and small unmanned aircraft live where the laminar boundary layer separates and may or may not come back [Lissaman 1983; Selig et al. 1996].</p>
+<figure class="wp-figure" id="fig-re">
+  <div class="wp-canvas"></div>
+  <figcaption><b>Figure 14.</b> Chord Reynolds number regimes, on a logarithmic scale, after Lissaman (1983), Selig et al. (AIAA 96-0062) and TN D-7428. The boundaries are approximate and overlap because the studies differ. Original graphic.</figcaption>
+</figure>
+<p>Below a critical Reynolds number of about 70,000 a separation bubble cannot reattach. Near 100,000 a long bubble covers 20 to 30 percent of the chord. Short bubbles can burst as the angle rises, giving an abrupt stall and hysteresis. Selig and co-workers report a plateau from about 40,000 to 100,000 and hysteresis from about 80,000 to 150,000. Above about 500,000 the bubble can usually be avoided, and maximum lift then rises with Reynolds number up to roughly 6 to 12 million. At model scale the practical advice is to trip the boundary layer rather than rely on laminar flow.</p>
+<h3>16.5 Model-Scale Slots</h3>
+<p>Lennon's data on the Eppler E197 section show what devices can do at small scale. His sample wing flies at a Reynolds number of about 182,000 at 14 mph (20.5 ft/s) [L Ch. 3].</p>
+<div class="wp-table"><table>
+<caption><b>Table 19.</b> E197 with full-span slotted flaps and leading-edge slots [L Ch. 3, Figs. 4 to 11].</caption>
+<thead><tr><th scope="col">Case</th><th scope="col">C<sub>L max</sub></th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain wing</th><td>1.17</td></tr>
+<tr><th scope="row">Increment: 30 percent slotted flap with lip, and leading-edge slot, full span</th><td>1.25</td></tr>
+<tr><th scope="row">Total</th><td>2.42</td></tr>
+</tbody>
+</table></div>
+<p>Slotted flaps at 40 deg alone cut the stall angle by 4 deg, to 9.5 deg. Fixed leading-edge slots are credited with a gain of 9 deg, to 22.5 deg; the arithmetic shows that gain is measured from the 13.5 deg plain wing, not from the flapped 9.5 deg. The two together more than double the lift of most sections, enough to give a model stalling near 14 mph. The landing stall angle then sets landing gear design [L Ch. 16].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Scaling a model's measured \(C_{L\,max}\) straight up to the full-size airplane, or the reverse.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> With the physics and the prices in hand, look at what each class of airplane actually fits.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="classes">
+<h2>17. Class Practice</h2>
+<h3>17.1 Definition</h3>
+<p>Each class of airplane has a habitual answer, set by its thinnest section, its thrust-to-weight ratio and the angle it can reach on the ground.</p>
+<h3>17.2 Significance</h3>
+<p>These habits are a sanity check. A proposal far outside them may be inspired, but it should be able to say why.</p>
+<div class="wp-table"><table>
+<caption><b>Table 20.</b> High-lift practice by class [N §9.3.4; T §10.9.2; R §12.5; P].</caption>
+<thead><tr><th scope="col">Class</th><th scope="col">Practice stated in the sources</th></tr></thead>
+<tbody>
+<tr><th scope="row">Transports</th><td>Thick sections (about 10 percent or more) house the machinery; T/W below 0.35, so takeoff or landing sets C<sub>L max</sub>; landing angle 10 to 14 deg (N)</td></tr>
+<tr><th scope="row">Business jets, below M 0.70 to 0.75</th><td>Little sweep and thick airfoils; C<sub>L max</sub> up to 3.0 without slats, and doing without a slat system saves cost (T)</td></tr>
+<tr><th scope="row">Fighters</th><td>T/W above 0.5, so landing distance sets C<sub>L max</sub>; thin sections use split or plain flaps and droop; angle 12 to 16 deg (N)</td></tr>
+<tr><th scope="row">Fighter manoeuvre</th><td>Leading-edge flaps improve transonic manoeuvre; slats raised F-4 usable lift over 50 percent at Mach 0.9 (R)</td></tr>
+<tr><th scope="row">General aviation</th><td>Takeoff wing loading under 20 lb/ft², simple plain flaps; angle 8 to 12 deg (N)</td></tr>
+<tr><th scope="row">Canard and tailless</th><td>Landing devices limited; area does more of the work (P)</td></tr>
+</tbody>
+</table></div>
+<p>Achieved values vary with class far more than a catalogue of flap types would suggest. Nicolai's compilation puts transports at about 2.0 to 3.2, and shows that sweep, low aspect ratio and thin sections cap what a fighter's system can reach [N Table 9.1, Fig. 9.7].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Borrowing a transport's system for a thin-winged airplane. There may be nowhere to put it.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Finally, assemble the steps in order.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="procedure">
+<h2>18. Design Procedure</h2>
+<figure class="wp-figure wp-penrose">
+  <!-- @penrose diagrams/procedure -->
+  <ol class="wp-flow" aria-label="High-lift design procedure"><li>Required CL</li><li>Clean CL</li><li>Increment</li><li>Device choice</li><li>Span, chord</li><li>Checks</li></ol>
+  <p class="wp-flow-loop">A failed check loops back to the device choice.</p>
+  <figcaption><b>Figure 15.</b> A first-pass sizing procedure assembled from R §§5.3 and 12.5, N §§9.3.4 and 9.4 and RK6 §8.1.4.</figcaption>
+</figure>
+<ol class="wp-steps">
+<li><b>Required \(C_{L\,max}\)</b> from stall, takeoff and approach limits at the chosen wing loading and density.</li>
+<li><b>Clean \(C_{L\,max}\)</b> from airfoil data at the right Reynolds and Mach numbers, then the sweep factor.</li>
+<li><b>Increment</b> owed: \(\Delta C_{L,req}=C_{L,required}-C_{L,clean}\).</li>
+<li><b>Device</b>: the simplest whose deflection limit covers the landing setting and whose typical range in Table 12 covers the requirement.</li>
+<li><b>Span and chord</b> from Eq. 12.21, flaps inboard of the ailerons.</li>
+<li><b>Checks</b>: usable angle inside the over-nose vision and tip-back limits [N §9.3.4]; takeoff climb \(L/D\); trim; mechanism that fits inside the section.</li>
+</ol>
+<p>Iterate once on \(C_{L\,max}\) with the real flap geometry, then calibrate the whole estimate against a similar airplane that has flown.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Stopping at step 5. The check on angle of attack is the one that most often changes the device.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The summary gathers the working numbers in one place.</p></div>
+</section>
+
+<!-- ============================================================ -->
+<section id="result">
+<h2>19. Summary</h2>
+<div class="wp-table"><table>
+<caption><b>Table 21.</b> Working relations and values from this note.</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Relation or value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Required C<sub>L max</sub></th><td>k² (W/S) / (½ρV²), with k = V/V<sub>s</sub></td></tr>
+<tr><th scope="row">Clean wing</th><td>0.9 c<sub>ℓ max</sub> cos Λ<sub>c/4</sub>, high aspect ratio, moderate sweep</td></tr>
+<tr><th scope="row">Flap increment</th><td>0.9 Δc<sub>ℓ max</sub> (S<sub>flapped</sub>/S) cos Λ<sub>HL</sub></td></tr>
+<tr><th scope="row">Zero-lift shift, section</th><td>About −15 deg landing, −10 deg takeoff</td></tr>
+<tr><th scope="row">Takeoff increments</th><td>60 to 80 percent of landing</td></tr>
+<tr><th scope="row">Extended-chord slope</th><td>1 + (c′/c − 1) S<sub>wf</sub>/S times clean</td></tr>
+<tr><th scope="row">Slat or Krueger, wing</th><td>7.11 (c<sub>f</sub>/c)(b<sub>lef</sub>/b<sub>e</sub>)² cos² Λ<sub>c/4</sub></td></tr>
+<tr><th scope="row">Takeoff climb</th><td>G = T/W − 1/(L/D); 2.4, 2.7, 3.0 percent for two, three, four engines at V<sub>2</sub></td></tr>
+<tr><th scope="row">Mechanical and powered ceilings</th><td>About 4.0 and 12.0</td></tr>
+</tbody>
+</table></div>
+<p>The essential results are few. Maximum lift usually sizes the wing, so devices are how a cruise wing is allowed to stay small. Flaps give lift and take away stall angle; nose devices give the angle back. Slots work mainly by reshaping pressure fields. Takeoff is limited by drag and landing by lift and attitude. And the best system is the least complex one that meets the requirement.</p>
+<h3>19.1 Open Items</h3>
+<ul>
+<li>No source used here gives a numerical optimum for slat or flap gap and overlap beyond typical airliner values.</li>
+<li>The flap drag factors \(k_1\), \(k_2\) and Roskam's chart factors exist only as figures and were not digitised.</li>
+<li>Circulation control and vectored-thrust lift augmentation are not quantified.</li>
+<li>Achieved maximum lift by device type could not be tabulated from Rudolph's text.</li>
+<li>Reynolds-number scaling of multi-element maximum lift has no primary data collected here.</li>
+<li>No source quantifies high-lift practice for electric vertical takeoff, tilt-wing or ducted-fan aircraft.</li>
+<li>Whether a 61 kt stall ceiling survives anywhere in current Part 23 compliance material was not checked beyond §23.2110.</li>
+</ul>
+</section>
+
+<!-- ============================================================ -->
+<section id="disagree">
+<h2>20. Source Conflicts</h2>
+<p>High lift is an empirical subject, and the sources disagree often enough that it pays to record where.</p>
+<div class="wp-table"><table>
+<caption><b>Table 22.</b> Points on which the sources used here do not agree.</caption>
+<thead><tr><th scope="col">Topic</th><th scope="col">One says</th><th scope="col">Another says</th></tr></thead>
+<tbody>
+<tr><th scope="row">Approach lift coefficient</th><td>CR-4746: about C<sub>L max</sub>/1.54, or 0.65</td><td>Nicolai §6.4 chart: 0.8 C<sub>L max</sub></td></tr>
+<tr><th scope="row">Minimum approach speed factor</th><td>CR-4746: about 1.24 V<sub>s1g</sub>; CR-202365: 1.22</td><td>Raymer: 1.3 V<sub>stall</sub> civil; current §25.125: 1.23 V<sub>SR0</sub></td></tr>
+<tr><th scope="row">Twin takeoff climb gradient at V<sub>2</sub></th><td>CR-4746 prints 2.3 percent</td><td>14 CFR 25.121(b): 2.4 percent; use the rule</td></tr>
+<tr><th scope="row">Typical transport C<sub>L max</sub></th><td>Raymer: about 2.4 with flaps and slats, a quick estimate</td><td>Nicolai: 2.0 to 3.2 achieved; Torenbeek 1982: 3.20 to 3.50 for triple slotted with slat, trimmed, sweep divided out</td></tr>
+<tr><th scope="row">Low-aspect-ratio boundary</th><td>Raymer Eq. 12.18: 3/[(C<sub>1</sub>+1) cos Λ<sub>LE</sub>], checked on the page</td><td>Nicolai Eq. 9.4: text layer shows 4, not checked on the page. Raymer's 3 is used</td></tr>
+<tr><th scope="row">Sweep correction to flap increment</th><td>Raymer: 0.9 cos Λ<sub>HL</sub></td><td>Roskam VI: K<sub>Λ</sub> on quarter-chord sweep, without the 0.9</td></tr>
+<tr><th scope="row">Plain flap deflection limit</th><td>Raymer: maximum lift near 40 to 45 deg</td><td>Torenbeek 1982: sealed, separates past 10 to 15 deg; Rudolph: about 20 deg</td></tr>
+<tr><th scope="row">Multi-slotted deflection</th><td>Torenbeek 2013: up to 50 deg</td><td>Torenbeek 1982: independent elements to 70; Rudolph: 45 to 80 by type and element</td></tr>
+<tr><th scope="row">Slat against Krueger</th><td>Wedderspoon: vented slat chosen over a sealed bull-nose Krueger on the A320 for maximum lift</td><td>Woodward and Lean: Kruegers considerably higher. CR-202365 judges them similar if well designed; Raymer ranks them separately</td></tr>
+<tr><th scope="row">Slat increment</th><td>Raymer: 0.4 c′/c, a section value</td><td>Nicolai: 0.48 on a wing, 20 percent span; Torenbeek: 0.5 to 0.9 full span. Different quantities</td></tr>
+<tr><th scope="row">Nose device and the lift curve</th><td>Raymer: droop or slat also moves the curve right</td><td>Rudolph reports the common belief that nose devices extend the curve without a lateral shift</td></tr>
+<tr><th scope="row">Why slots work</th><td>Older account: boundary-layer control by blowing</td><td>Smith, via CR-202365: mainly inviscid interaction</td></tr>
+<tr><th scope="row">Lennon E197 increment</th><td>1.17 plus 1.25 gives 2.42 with slotted flaps and slots</td><td>A later drag example on the same page uses 1.17 plus 1.05 for a case not legible in the scan</td></tr>
+<tr><th scope="row">Slat with slave tracks, cost</th><td>Rudolph's calibration: 1.155 million dollars</td><td>His Table 4.7 prints 1.142 for the same weight and part count</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<!-- ============================================================ -->
+<p class="wp-related">Related notes in this series: <a href="{{base}}articles/airfoils/">Airfoils</a> · <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a> · <a href="{{base}}articles/stall/">Stall</a></p>
+
+<section id="sources" class="mn-sources">
+<h2>Sources</h2>
+<ol>
+<li>[R] Raymer, D. P., <em>Aircraft Design: A Conceptual Approach</em>, AIAA. §§5.3, 12.4, 12.5, Chs. 6, 16; Eqs. 5.5, 5.6, 5.27, 12.15 to 12.22; Tables 12.1, 12.2; Figs. 12.8 to 12.21.</li>
+<li>[N] Nicolai, L. M. and Carichner, G. E., <em>Fundamentals of Aircraft and Airship Design</em>, Vol. 1, AIAA. §§6.4, 9.1 to 9.7; Eqs. 9.4 to 9.6, 9.10 to 9.13; Tables 9.1, 9.3.</li>
+<li>[T] Torenbeek, E., <em>Advanced Aircraft Design</em>, Wiley, 2013. §§10.9.1, 10.9.2.</li>
+<li>[T 1982] Torenbeek, E., <em>Synthesis of Subsonic Airplane Design</em>, Delft University Press, 1982. §§7.6.1 to 7.6.3; Table 7-2; Figs. 7-23 to 7-26.</li>
+<li>[RK] Roskam, J., <em>Airplane Design</em>, Part I §3.1 (RK1) and Part VI §8.1.4 (RK6); Eqs. 3.1, 8.28 to 8.30; Figs. 8.55 to 8.58.</li>
+<li>[K] Kundu, A. K., <em>Aircraft Design</em>, Cambridge University Press. Ch. 3; Eq. 3.42; Fig. 3.39.</li>
+<li>[P] Pogosyan, <em>Aircraft Design</em>. Wing-tail layout and canard sections.</li>
+<li>[L] Lennon, <em>Basics of R/C Model Aircraft Design</em>. Chs. 3, 16.</li>
+<li>Rudolph, P. K. C., <a href="https://ntrs.nasa.gov/api/citations/19960052267/downloads/19960052267.pdf"><em>High-Lift Systems on Commercial Subsonic Airliners</em></a>, NASA CR-4746, 1996.</li>
+<li>Pepper, R. S. and van Dam, C. P., <a href="https://ntrs.nasa.gov/api/citations/19960054343/downloads/19960054343.pdf"><em>Design Methodology for Multi-Element High-Lift Systems on Subsonic Civil Transport Aircraft</em></a>, NASA CR-202365, 1996.</li>
+<li>Smith, A. M. O., "High-Lift Aerodynamics", <em>Journal of Aircraft</em> 12(6), 1975, pp. 501-530. Not opened; cited as restated in CR-202365.</li>
+<li>Wenzinger, C. J. and Harris, T. A., <a href="https://ntrs.nasa.gov/api/citations/19930091739/downloads/19930091739.pdf">NACA Report 664</a>, slotted flaps on the NACA 23012, 1939.</li>
+<li>14 CFR <a href="https://www.law.cornell.edu/cfr/text/14/25.103">25.103</a>, <a href="https://www.law.cornell.edu/cfr/text/14/25.107">25.107</a>, <a href="https://www.law.cornell.edu/cfr/text/14/25.121">25.121</a>, <a href="https://www.law.cornell.edu/cfr/text/14/25.125">25.125</a> and <a href="https://www.law.cornell.edu/cfr/text/14/23.2110">23.2110</a> (Cornell Legal Information Institute).</li>
+<li>NASA TN D-7428, GA(W)-1 Reynolds and Mach effects.</li>
+<li>Somers, NASA TP-1861, NLF(1)-0416.</li>
+<li>NACA TN 2824, Mach and Reynolds effects on maximum lift of 6-series sections.</li>
+<li>Lissaman, <em>Annual Review of Fluid Mechanics</em> 15, 1983, pp. 228-231.</li>
+<li>Selig et al., AIAA 96-0062, 1996.</li>
+</ol>
+</section>
+
+    </article>
+  </div>
+</main>
+<!-- @footer -->
+<script type="module" src="article.js"></script>
+</body>
+</html>

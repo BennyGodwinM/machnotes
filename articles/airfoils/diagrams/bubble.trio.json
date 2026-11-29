@@ -1,0 +1,7 @@
+{
+  "title": "Laminar separation bubble sequence: laminar layer, separation, transition in the shear layer, reattachment, turbulent layer",
+  "substance": "bubble.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "AirfoilBubble1"
+}

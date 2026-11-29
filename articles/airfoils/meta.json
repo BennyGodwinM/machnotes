@@ -1,0 +1,8 @@
+{
+  "title": "Airfoils",
+  "category": "aerodynamics/incompressible/airfoil-theory",
+  "date": "2026-11-28",
+  "excerpt": "Section geometry, pressure distributions, families, stall, thickness, drag rise and low Reynolds number behaviour, with every derivation worked and interactive charts to test each choice.",
+  "status": "published",
+  "accent": "#00dc82"
+}

@@ -1,0 +1,16 @@
+Step cl, tc, family, stall, moment, surface
+Flows(cl, tc)
+Flows(tc, family)
+Flows(family, stall)
+Flows(stall, moment)
+Flows(moment, surface)
+LoopsBack(surface, cl)
+Highlighted(cl)
+Highlighted(tc)
+Highlighted(family)
+Label cl "Design lift"
+Label tc "Thickness"
+Label family "Family"
+Label stall "Stall check"
+Label moment "Moment check"
+Label surface "Re, surface"

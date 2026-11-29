@@ -1,0 +1,7 @@
+{
+  "title": "Deep stall chain: wing stalls, tail enters wake, elevator weakens, second trim point, deep stall",
+  "substance": "deepstall.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "StallDeep1"
+}
