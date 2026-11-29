@@ -9,7 +9,7 @@
 <main class="wp">
   <header class="wp-hero">
     <!-- @byline -->
-    <p class="wp-lede">Every aerodynamic number on a drawing board came out of a model that left something out. A hand formula leaves out nearly everything, a Navier-Stokes solution leaves out less, and neither leaves out nothing. This note goes down the ladder of methods one rung at a time, derives each one far enough to see exactly what was thrown away, and sets out what it can and cannot predict.</p>
+    <p class="wp-lede">Every aerodynamic number used in design is obtained from a model in which something has been neglected. A hand formula neglects nearly everything and a Navier-Stokes solution neglects much less, but neither is complete. This note considers the levels of method one at a time. Each is derived far enough to show exactly what has been neglected, and a statement is given of what it can and cannot predict.</p>
   </header>
 
   <div class="wp-shell">
@@ -44,9 +44,9 @@
 <!-- ============================================================ -->
 <section id="hook">
 <h2>1. Overview</h2>
-<p>A student who has just run a panel code on a wing will often report the drag to four figures. The code returned a number, so it seemed fair to quote it. The trouble is that the equations inside that code contain no viscosity, and the larger part of the drag of a clean airplane at cruise comes from exactly the thing that was left out. The number was precise and it answered a different question.</p>
-<p>That is the recurring problem of aerodynamic analysis, and it does not go away when the computer gets bigger. A turbulence model is also a decision about what to leave out. So is a grid. What changes from rung to rung is how much physics is kept, what it costs to keep it, and how much geometry you must already know before the method can be run at all.</p>
-<p>Two habits are worth forming early. First, choose the cheapest method that still contains the physics which sets the answer, because cheap methods buy design iterations and iterations are what improve a design. Second, write down what the method cannot see before you read its output. This note is organised around those two habits.</p>
+<p>A student who has just run a panel code on a wing will often report the drag to four figures, on the grounds that the code has returned a number. However, the equations solved by that code contain no viscosity, whereas the larger part of the drag of a clean airplane at cruise is caused by precisely the effect that has been omitted. The number is therefore precise, but it is not an answer to the question that was asked.</p>
+<p>This is a recurring problem in aerodynamic analysis, and it is not removed by the use of a larger computer. The choice of a turbulence model is also a decision about what to neglect, as is the choice of a grid. The levels of method differ in the amount of physics that is retained, in the cost of retaining it, and in the extent to which the geometry must already be known before the method can be applied.</p>
+<p>Two practices should be adopted at an early stage. First, the cheapest method which still contains the physics that determines the result should be chosen, because inexpensive methods permit many design iterations, and it is by iteration that a design is improved. Secondly, the effects which the method cannot represent should be written down before its output is examined. This note is organised around these two practices.</p>
 <aside class="wp-notation">
 <h3>Nomenclature</h3>
 <dl>
@@ -99,17 +99,17 @@
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/ladder -->
   <ol class="wp-flow" aria-label="Successive simplifications of the flow equations"><li>Navier-Stokes</li><li>RANS</li><li>Euler</li><li>Full potential</li><li>Linearized</li><li>Lifting theory</li></ol>
-  <figcaption><b>Figure 1.</b> The ladder this note follows, after [R §12.7.2] and [M §2.6]. Each step to the right drops some physics and costs less to solve. The note climbs it in the opposite order, from the simplest methods upward, with boundary layer theory brought in to repair the main omission.</figcaption>
+  <figcaption><b>Figure 1.</b> The hierarchy of methods considered in this note, after [R §12.7.2] and [M §2.6]. Each step to the right drops some physics and costs less to solve. The methods are treated in the opposite order, from the simplest methods upward, with boundary layer theory brought in to repair the main omission.</figcaption>
 </figure>
-<p>The order of the chapters is the order in which the ideas build. Chapters 3 and 4 set out the equations and the single result that every lifting method shares. Chapters 5 to 9 are the linear methods: the thin section, the compressibility correction, the straight wing, the general planform and the real surface. After a review, chapters 11 and 12 put viscosity back through the boundary layer. Chapters 13 and 14 cover field methods and how far to believe them. Chapters 15 and 16 turn analysis around into design, and chapter 17 matches method to design stage and aircraft class.</p>
-<p>Conceptual design mostly does not need the upper rungs. Raymer presents his hand methods as suited to early conceptual studies and observes that most aerodynamic analysis today depends on computational fluid dynamics (CFD), which is now within reach even of homebuilders [R §12.7]. Both statements are true at once: the quick methods size the airplane, and the computational methods shape it.</p>
+<p>The chapters are arranged in the order in which the ideas are developed. Chapters 3 and 4 set out the equations and the single result that is common to all lifting methods. Chapters 5 to 9 are the linear methods: the thin section, the compressibility correction, the straight wing, the general planform and the real surface. After a review, chapters 11 and 12 reintroduce viscosity by way of the boundary layer. Chapters 13 and 14 cover field methods and the confidence that may be placed in them. Chapters 15 and 16 consider the use of analysis in design, and chapter 17 matches method to design stage and aircraft class.</p>
+<p>The more elaborate methods are for the most part not required in conceptual design. Raymer presents his hand methods as suited to early conceptual studies and observes that most aerodynamic analysis today depends on computational fluid dynamics (CFD), which is now within reach even of homebuilders [R §12.7]. Both statements are correct: the quick methods are used to size the airplane, and the computational methods to define its shape.</p>
 </section>
 
 <!-- ============================================================ -->
 <section id="models">
 <h2>3. Flow Models</h2>
 <h3>3.1 Definition</h3>
-<p>The top of the ladder resolves turbulence directly. <strong>Direct numerical simulation</strong> (DNS) captures every eddy size and so needs grids and time steps finer than the scales at which turbulence is dissipated. It is useful as a supplement to experiment and as a source for turbulence models, but it is prohibitively expensive at flight Reynolds numbers and is not used in design [K §14.6.1]. <strong>Large eddy simulation</strong> (LES) resolves the large, direction-dependent eddies and models the small, nearly isotropic ones [K §14.6.2]. <strong>Detached eddy simulation</strong> (DES) uses a Reynolds-averaged model near the wall and an LES-like model away from it [K §14.6.3].</p>
+<p>At the highest level, turbulence is resolved directly. <strong>Direct numerical simulation</strong> (DNS) captures every eddy size and so needs grids and time steps finer than the scales at which turbulence is dissipated. It is useful as a supplement to experiment and as a source for turbulence models, but it is prohibitively expensive at flight Reynolds numbers and is not used in design [K §14.6.1]. <strong>Large eddy simulation</strong> (LES) resolves the large, direction-dependent eddies and models the small, nearly isotropic ones [K §14.6.2]. <strong>Detached eddy simulation</strong> (DES) uses a Reynolds-averaged model near the wall and an LES-like model away from it [K §14.6.3].</p>
 <p>Below these, the <strong>Reynolds-averaged Navier-Stokes</strong> (RANS) equations average the turbulent fluctuations in time. The averaging leaves behind extra stresses, the Reynolds stresses, which must be supplied by a turbulence model [K §14.6.4]. The <strong>parabolized Navier-Stokes</strong> (PNS) equations drop the viscous terms in the streamwise direction and are used for supersonic work [R §12.7.2]. The <strong>Euler equations</strong> drop viscosity altogether [R §12.7.2; K §14.6.5]. The <strong>full potential equation</strong> further assumes that the flow is irrotational [K §14.6.6]. <strong>Linearized potential</strong> theory keeps only the first-order terms, and lifting-line theory follows by simplifying further still [R §12.7.2].</p>
 <div class="wp-table"><table>
 <caption><b>Table 1.</b> What each level neglects, what it still captures and where it fails [R §§12.7.1, 12.7.2, 12.7.4; K §14.6].</caption>
@@ -124,9 +124,9 @@
 </tbody>
 </table></div>
 <h3>3.2 Significance</h3>
-<p>The table is worth more than any single equation in this note, because it tells you which questions are even askable. Wave drag cannot come out of a method that has no shock. Maximum lift cannot come out of a method that cannot separate. A vortex rolling off a sharp swept leading edge cannot come out of a method that has forbidden rotation in the field.</p>
+<p>The table is of greater importance than any single equation in this note, because it indicates which questions can be addressed at all. Wave drag cannot be obtained from a method which contains no representation of shocks. Maximum lift cannot be obtained from a method which cannot represent separation. A vortex shed from a sharp swept leading edge cannot be obtained from a method in which rotation in the flow field has been excluded.</p>
 <h3>3.3 Method</h3>
-<p>It pays to see the last three steps happen. Mason writes the two-dimensional full potential equation for the total potential \(\Phi\) as follows, with \(a\) the local speed of sound [M §2.6].</p>
+<p>It is instructive to follow the last three steps in detail. Mason writes the two-dimensional full potential equation for the total potential \(\Phi\) as follows, with \(a\) the local speed of sound [M §2.6].</p>
 $$\begin{aligned}&\left(\frac{\Phi_x^2}{a^2}-1\right)\Phi_{xx}+\frac{2\Phi_x\Phi_y}{a^2}\Phi_{xy}\\&\quad+\left(\frac{\Phi_y^2}{a^2}-1\right)\Phi_{yy}=0\end{aligned}$$
 <p>Now suppose the body disturbs the stream only slightly, so that \(\Phi=Ux+\phi\) and the disturbance velocities \(u=\phi_x\) and \(v=\phi_y\) are small beside \(U\).</p>
 <div class="wp-derive">
@@ -151,8 +151,8 @@ $$(1-M^2)\,\phi_{xx}+\phi_{yy}=0$$
 $$\phi_{xx}+\phi_{yy}=0$$
 </div>
 <p>Laplace's equation is linear, so solutions may be added together. Every method in chapters 4 to 9 is built on that one property. Note also that for incompressible, irrotational flow Laplace's equation is exact; it needs no assumption that disturbances are small [M §2.6.5].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "We ran a Navier-Stokes code." Production codes do not solve the Navier-Stokes equations as written. Turbulence is handled by a separate, statistically calibrated model [R §12.7.2], and the answer carries that model's limitations with it.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The linear methods all compute one quantity first. Before meeting them, it helps to know why circulation is enough to give lift.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "We ran a Navier-Stokes code." The production codes used in practice do not solve the Navier-Stokes equations as written. Turbulence is handled by a separate, statistically calibrated model [R §12.7.2], and the answer is subject to the limitations of that model.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The linear methods all compute one quantity first. Before these methods are introduced, it is useful to establish why a knowledge of the circulation is sufficient to determine the lift.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -178,16 +178,16 @@ $$p_{low}-p_{up}=\tfrac12\rho\,(2V)(\gamma)=\rho V\gamma$$
 <p>Integrate the pressure difference along the sheet; the integral of \(\gamma\) is \(\Gamma\)</p>
 $$l=\int_0^c\rho V\gamma\,dx=\rho V\Gamma$$
 </div>
-<p>Potential theory has a gap at this point. It has a perfectly good solution for the flow past an airfoil for <em>any</em> value of \(\Gamma\). Something outside the theory has to choose. The <strong>Kutta condition</strong> does so: the flow must leave the sharp trailing edge smoothly [M §4.4; N §2.1]. In practice it means equal pressures above and below at the trailing edge [M §4.4].</p>
+<p>At this point potential theory is incomplete. It provides a valid solution for the flow past an airfoil for <em>any</em> value of \(\Gamma\), so that the value must be selected by a condition from outside the theory. This is the <strong>Kutta condition</strong>: the flow must leave the sharp trailing edge smoothly [M §4.4; N §2.1]. In practice it means equal pressures above and below at the trailing edge [M §4.4].</p>
 <figure class="wp-figure" id="fig-kutta">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 2.</b> The Kutta condition at a sharp trailing edge. Left, the departure that is rejected, with flow turning round the edge; right, the smooth departure that fixes the circulation. Original schematic, not a computed flow.</figcaption>
 </figure>
 <h3>4.3 Significance</h3>
-<p>Lift follows from \(\Gamma\) alone; the section shape enters only through the value of \(\Gamma\) it produces. Lifting line, vortex lattice and panel methods all work the same way: find the circulation, then apply Kutta-Joukowski [TN D-6142 p. 8; M §6.7]. Any method that fixes the circulation correctly gets the lift right. Drag needs much more.</p>
-<p>The trailing-edge condition is also extremely influential numerically. Because it determines the circulation, a solution is very sensitive to the details of the geometry and discretization near the trailing edge [M §4.4].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Treating the Kutta condition as a law of inviscid flow. It is a condition imposed on the inviscid model to stand in for a viscous fact, that a real fluid does not turn a sharp edge. Once the boundary layer separates ahead of the trailing edge, the real departure point has moved and the inviscid lift is too high. This is why inviscid theory cannot predict stall [N §2.4; M §4.5].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Spread the vorticity along a thin cambered line, demand that no flow crosses it, and apply the Kutta condition. The result is thin airfoil theory.</p></div>
+<p>Lift follows from \(\Gamma\) alone; the section shape enters only through the value of \(\Gamma\) it produces. Lifting line, vortex lattice and panel methods all work the same way: find the circulation, then apply Kutta-Joukowski [TN D-6142 p. 8; M §6.7]. Any method that fixes the circulation correctly gets the lift right. The determination of drag requires considerably more.</p>
+<p>The trailing-edge condition also has a very strong influence on numerical solutions. Because it determines the circulation, a solution is very sensitive to the details of the geometry and discretization near the trailing edge [M §4.4].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> The Kutta condition is not a law of inviscid flow. It is a condition imposed on the inviscid model to represent a viscous fact, namely that a real fluid does not turn a sharp edge. When the boundary layer separates ahead of the trailing edge, the actual point of departure has moved and the inviscid lift is too high. This is why inviscid theory cannot predict stall [N §2.4; M §4.5].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> If the vorticity is distributed along a thin cambered line, the condition that no flow crosses the line is imposed, and the Kutta condition is applied, the result is thin airfoil theory.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -302,9 +302,9 @@ $$\alpha_{0l}=-\frac{2h}{c},\qquad c_l=2\pi\left(\alpha+\frac{2h}{c}\right)$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 3.</b> Thin airfoil theory evaluated numerically for a four-digit mean line [S §6.1]. Upper plot: load \(\Delta C_p=2\gamma/V\) along the chord, from 80 Fourier terms. Lower plot: zero-lift angle and quarter-chord moment against camber position for the chosen camber. All inputs are chosen values. The leading-edge spike is real within the theory and is clipped by the frame.</figcaption>
 </figure>
-<p>With the slider defaults, 2 percent camber at 0.4 chord gives a zero-lift angle near \(-2.1\) degrees and a moment near \(-0.053\). Move the camber aft and both grow in size: aft camber buys a more negative zero-lift angle, and the price is paid in pitching moment that the tail must trim.</p>
+<p>With the slider defaults, 2 percent camber at 0.4 chord gives a zero-lift angle near \(-2.1\) degrees and a moment near \(-0.053\). When the camber is moved aft, both increase in magnitude: aft camber gives a more negative zero-lift angle, but at the cost of a pitching moment which must be trimmed by the tail.</p>
 <h3>5.7 Significance</h3>
-<p>The camber line alone sets the zero-lift angle and the moment, and that is the logic behind designing camber lines separately from thickness. Nicolai states that the theory predicts section lift and moment quite well up to moderate angles below stall [N §2.4]. Early NACA tests show how large the viscous and thickness departures can be; those figures are collected in the <a href="{{base}}articles/airfoils/">Airfoils</a> note.</p>
+<p>The zero-lift angle and the moment are determined by the camber line alone, and for this reason camber lines are designed separately from the thickness distribution. Nicolai states that the theory predicts section lift and moment quite well up to moderate angles below stall [N §2.4]. Early NACA tests show how large the viscous and thickness departures can be; those figures are collected in the <a href="{{base}}articles/airfoils/">Airfoils</a> note.</p>
 <div class="wp-table"><table>
 <caption><b>Table 2.</b> What thin airfoil theory can and cannot give.</caption>
 <thead><tr><th scope="col">Quantity</th><th scope="col">Thin airfoil theory</th><th scope="col">Reason</th></tr></thead>
@@ -317,8 +317,8 @@ $$\alpha_{0l}=-\frac{2h}{c},\qquad c_l=2\pi\left(\alpha+\frac{2h}{c}\right)$$
 <tr><th scope="row">Laminar separation bubbles</th><td>Not represented</td><td>Needs a coupled boundary layer and transition model [Drela 1989]</td></tr>
 </tbody>
 </table></div>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Copying a moment formula without testing it. Run any camber-moment relation on a parabolic arc first: positive camber must give a nose-down (negative) moment.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Everything so far assumed a Mach number of zero. The linear theory can be stretched to cover higher subsonic speeds with one transformation.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> A moment formula should not be copied without being tested. Any camber-moment relation may first be applied to a parabolic arc: positive camber must give a nose-down (negative) moment.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> All of the preceding analysis has assumed a Mach number of zero. The linear theory can be extended to higher subsonic speeds by means of a single transformation.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -379,7 +379,7 @@ $$C_{L\alpha}\to\frac{2\pi A}{A\beta}=\frac{2\pi}{\beta}$$
 <h3>6.4 Significance</h3>
 <p>The section factor is 1.25 at Mach 0.6 and 1.67 at Mach 0.8. Theory and experiment usually agree well for \(0\lt M\lt0.8\) and the agreement breaks down beyond that [N §2.5]. Treat 0.8 as an upper bound for thin sections at low lift rather than a guarantee: local flow can already be supersonic at free-stream Mach numbers of 0.20 to 0.25 on high-lift airfoils [M §4.1]. Mason also notes that the transformation is only approximately correct and that vortex lattice agreement at Mach 0.8 is poorer than at 0.2 [M §6.8].</p>
 <h3>6.5 Supersonic Linear Theory</h3>
-<p>Above Mach 1 the same linear equation changes character from elliptic, where every point influences every other, to hyperbolic, with discontinuities and limited zones of influence [M §4.1]. The surface pressure then depends only on the local flow inclination \(\theta_s\), positive in compression [N §2.19]:</p>
+<p>Above Mach 1 the character of the same linear equation changes from elliptic, where every point influences every other, to hyperbolic, with discontinuities and limited zones of influence [M §4.1]. The surface pressure then depends only on the local flow inclination \(\theta_s\), positive in compression [N §2.19]:</p>
 $$C_p=\frac{2\theta_s}{\sqrt{M^2-1}}$$
 <div class="wp-derive">
 <p>Flat plate at incidence \(\alpha\): the lower surface compresses and the upper surface expands</p>
@@ -387,15 +387,15 @@ $$C_{p,low}=\frac{2\alpha}{\sqrt{M^2-1}},\qquad C_{p,up}=\frac{-2\alpha}{\sqrt{M
 <p>The load is the difference, uniform along the chord, so it is also the lift coefficient [N Eq. 2.26]</p>
 $$c_l=C_{p,low}-C_{p,up}=\frac{4\alpha}{\sqrt{M^2-1}}$$
 </div>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Evaluating \(1/\sqrt{1-M^2}\) at a transonic cruise Mach number because the arithmetic still works. At Mach 0.85 it returns \(1/\sqrt{1-0.7225}=1.90\), a number outside the stated range and therefore not a prediction. The terms discarded to linearize the equations are the very ones that produce transonic shocks [R §12.7.1].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> So far the section has been infinitely long. A real wing ends, and the vorticity cannot simply stop at the tip.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to evaluate \(1/\sqrt{1-M^2}\) at a transonic cruise Mach number merely because the arithmetic can still be performed. At Mach 0.85 it returns \(1/\sqrt{1-0.7225}=1.90\), a number outside the stated range and therefore not a prediction. The terms discarded to linearize the equations are the very ones that produce transonic shocks [R §12.7.1].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The section has so far been assumed to be of infinite span. A real wing has tips, and the vorticity cannot simply terminate there.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="liftingline">
 <h2>7. Lifting-Line Theory</h2>
 <h3>7.1 Definition</h3>
-<p>A vortex line cannot begin or end in the fluid [M §6.3]. So when the bound circulation of a wing changes along the span, the difference must leave the wing as trailing vorticity. Prandtl's model puts a single bound vortex \(\Gamma(y)\) at about the quarter chord, sheds a flat sheet of strength \(d\Gamma/dy\) behind it, and lets each section behave as a two-dimensional airfoil at an angle reduced by the downwash the sheet produces [NACA TR-116; T 1982 App. F-2].</p>
+<p>A vortex line cannot begin or end in the fluid [M §6.3]. It follows that when the bound circulation of a wing changes along the span, the difference must leave the wing as trailing vorticity. Prandtl's model puts a single bound vortex \(\Gamma(y)\) at about the quarter chord, sheds a flat sheet of strength \(d\Gamma/dy\) behind it, and lets each section behave as a two-dimensional airfoil at an angle reduced by the downwash the sheet produces [NACA TR-116; T 1982 App. F-2].</p>
 <figure class="wp-figure" id="fig-llmodel">
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 5.</b> The lifting-line model in plan view, flow from the top down: a bound line of varying strength and trailing filaments whose strength equals the spanwise change in circulation. Original schematic.</figcaption>
@@ -490,7 +490,7 @@ $$D_i=\dot m\,\frac{V\varepsilon^2}{2}$$
 <p>Eliminate \(\varepsilon=L/(\dot mV)\)</p>
 $$D_i=\frac{L^2}{2\dot mV}=\frac{2L^2}{\pi\rho V^2b^2}=\frac{L^2}{\pi qb^2}$$
 </div>
-<p>For a given lift and dynamic pressure, induced drag depends on span, not on aspect ratio as such [T §4.2.3; S §8.1.1]. Torenbeek also points out the weakness of this model: it cannot say how the affected mass flow changes with wing shape [T §4.2.3]. Classical theory assumes a flat sheet in the plane of the stream, whereas the real sheet is curved and deflected downward [T §4.2.3]. Non-planar systems can exceed \(e_v=1\) [T §4.3.2]; see <a href="{{base}}articles/drag-compressibility-and-reduction/">drag reduction</a>.</p>
+<p>For a given lift and dynamic pressure, induced drag depends on span, not on aspect ratio as such [T §4.2.3; S §8.1.1]. Torenbeek also notes the weakness of this model: it cannot say how the affected mass flow changes with wing shape [T §4.2.3]. Classical theory assumes a flat sheet in the plane of the stream, whereas the real sheet is curved and deflected downward [T §4.2.3]. Non-planar systems can exceed \(e_v=1\) [T §4.3.2]; see <a href="{{base}}articles/drag-compressibility-and-reduction/">drag reduction</a>.</p>
 <p>Kundu gives the same angle as a downwash \(\varepsilon=C_L/(\pi A)\), divides by an efficiency factor \(e\le1\) for other planforms, and obtains \(C_{Di}=C_L\varepsilon=C_L^2/(e\pi A)\) [K Eqs. 3.26 to 3.29].</p>
 <h3>7.6 Computed Wings</h3>
 <figure class="wp-figure wp-tool" id="fig-ll">
@@ -502,7 +502,7 @@ $$D_i=\frac{L^2}{2\dot mV}=\frac{2L^2}{\pi\rho V^2b^2}=\frac{L^2}{\pi qb^2}$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 6.</b> The monoplane equation solved by collocation with 40 odd terms for an untwisted, straight-tapered, unswept wing with \(m_0=2\pi\). Upper plot: spanwise load divided by its mean, with the ellipse of equal area. Lower plot: span efficiency against taper at the chosen aspect ratio. Method after [N §2.6].</figcaption>
 </figure>
-<p>The curve has a broad maximum near a taper of 0.3 to 0.4 at aspect ratios of 6 to 10. A rectangular wing carries too much load outboard. A pointed wing loads the inboard span heavily while its tiny tip chords are asked for a high local \(c_l\), which matters for stall; see <a href="{{base}}articles/stall/">Stall</a>. The planform side of the choice is treated in <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a>.</p>
+<p>The curve has a broad maximum near a taper of 0.3 to 0.4 at aspect ratios of 6 to 10. A rectangular wing carries too much load outboard. A pointed wing is heavily loaded over the inboard span, while a high local \(c_l\) is required of its very small tip chords, which is important for stall; see <a href="{{base}}articles/stall/">Stall</a>. The planform side of the choice is treated in <a href="{{base}}articles/wing-planform-twist-thickness/">Wing Planform</a>.</p>
 <h3>7.7 Centre of Lift</h3>
 <p>Two published correlations estimate span efficiency from nothing but the spanwise position of the centre of lift on the semispan, \(\eta_c\). Torenbeek gives, for a symmetrical untwisted wing [T Eq. 4.13]:</p>
 $$e_v=\left\{4.5(\pi\eta_c)^2-12\pi\eta_c+9\right\}^{-1}$$
@@ -531,9 +531,9 @@ $$\frac1{e_v}=1+44.41\left(\eta_c-\frac{4}{3\pi}\right)^2$$
 <tr><th scope="row">1.0</th><td>0.459</td><td>0.937</td><td>0.950</td><td>0.948</td></tr>
 </tbody>
 </table></div>
-<p>At a taper of 0.4 both correlations report a perfect wing while the solution gives 0.987. A centroid cannot see the shape of the load: many loads share one centroid. Use these for screening.</p>
-<p>Torenbeek's own illustration shows how much the airplane around the wing matters. For the cases in his figure, a trapezoidal wing alone has \(e_v=0.976\), with fuselage interference 0.948, with fuselage-mounted engines 0.925, and with fuselage and engine interference 0.884; lift carry-over across the body raises cruise induced drag by about 5 percent [T §4.3.2, Fig. 4.4].</p>
-<p>The load shape also sets the root bending moment. Taper moves the centre of pressure inboard and reduces it, so structures prefer a more triangular load than the ellipse that minimises induced drag, and washout moves the same way [T §11.3.1].</p>
+<p>At a taper of 0.4 both correlations report a perfect wing while the solution gives 0.987. The shape of the load is not described by its centroid, since many different loads have the same centroid. These correlations should be used for screening only.</p>
+<p>The importance of the other parts of the airplane is shown by an illustration given by Torenbeek. For the cases in his figure, a trapezoidal wing alone has \(e_v=0.976\), with fuselage interference 0.948, with fuselage-mounted engines 0.925, and with fuselage and engine interference 0.884; lift carry-over across the body raises cruise induced drag by about 5 percent [T §4.3.2, Fig. 4.4].</p>
+<p>The shape of the load also determines the root bending moment. Taper moves the centre of pressure inboard and reduces it, so structures prefer a more triangular load than the ellipse that minimises induced drag, and washout moves the same way [T §11.3.1].</p>
 <h3>7.8 Limits</h3>
 <div class="wp-table"><table>
 <caption><b>Table 4.</b> Where lifting-line theory stops, and where to go instead.</caption>
@@ -547,8 +547,8 @@ $$\frac1{e_v}=1+44.41\left(\eta_c-\frac{4}{3\pi}\right)^2$$
 </tbody>
 </table></div>
 <p>The difference between span efficiency and the Oswald factor is treated in <a href="{{base}}articles/drag-polar-and-max-ld/">drag polar and maximum L/D</a>. For low aspect ratio the failure is not only quantitative. Below an aspect ratio of about 3 the lift curve is markedly nonlinear because flow separating at the edges rolls into vortices above the wing; linear lifting-surface theories underestimate that lift. Nicolai adds a term \(C_1\alpha^2\) taken from charts, with sharp edges giving about twice the nonlinear part of round ones [N §2.9, Eq. 2.14].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reading \(e_v\) from lifting line as the "e" for a performance estimate. It contains no viscosity, no fuselage and no trim, so it will flatter the airplane.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> One bound line cannot represent sweep or a short, wide wing. Put many vortices over the whole planform.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> The value of \(e_v\) obtained from lifting-line theory should not be taken as the "e" for a performance estimate. It includes no allowance for viscosity, the fuselage or trim, and will therefore give an optimistic result for the airplane.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A single bound line cannot represent sweep or a wing of low aspect ratio. For this purpose a large number of vortices is distributed over the complete planform.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -558,14 +558,14 @@ $$\frac1{e_v}=1+44.41\left(\eta_c-\frac{4}{3\pi}\right)^2$$
 <p>The planform is divided into panels and each panel carries one <strong>horseshoe vortex</strong>: a bound leg along the panel quarter-chord line and two trailing legs running streamwise to infinity. Flow tangency is enforced at one control point per panel, at three-quarters of the panel chord and midway across it. The circulations follow from a matrix equation, and Kutta-Joukowski then gives the loads [TN D-6142 pp. 8, 13, 14; M §6.7].</p>
 <p>The method of Margason and Lamar assumes steady, irrotational, inviscid, incompressible, attached flow, neglects thickness, represents compressibility through the Prandtl-Glauert rule applied to the planform, and neglects vertical displacement of wing and wake except in setting the boundary condition [TN D-6142 p. 8]. Camber and twist enter as the local angle at each control point [TN D-6142].</p>
 <h3>8.2 Control Point</h3>
-<p>Why three-quarters? Because it makes a single panel reproduce thin airfoil theory.</p>
+<p>The three-quarter position is chosen because with it a single panel reproduces the result of thin airfoil theory.</p>
 <div class="wp-derive">
 <p>One vortex \(\Gamma\) on a flat plate and one control point a distance \(d\) behind it. Tangency there requires</p>
 $$\frac{\Gamma}{2\pi d}=V\alpha$$
 <p>Demand the thin airfoil circulation \(\Gamma=\pi cV\alpha\)</p>
 $$\frac{\pi cV\alpha}{2\pi d}=V\alpha\ \Rightarrow\ d=\frac c2$$
 </div>
-<p>That fixes the spacing but not the position. Mason pins it down with a parabolic camber line [M §6.6].</p>
+<p>This result determines the spacing but not the position. Mason determines the position by considering a parabolic camber line [M §6.6].</p>
 <div class="wp-derive">
 <p>Vortex at station \(a\), control point at \(b_c\). Camber \(z=4\delta_c x(1-x/c)\), where \(\delta_c c\) is the maximum height</p>
 $$\frac{dz}{dx}=4\delta_c\left(1-\frac{2x}{c}\right)$$
@@ -582,7 +582,7 @@ $$-\frac{c}{b_c-a}=4\left(1-\frac{2b_c}{c}\right)$$
 <p>Use \(b_c-a=c/2\) on the left</p>
 $$-2=4-\frac{8b_c}{c}\ \Rightarrow\ \frac{b_c}{c}=\frac34,\quad\frac ac=\frac14$$
 </div>
-<p>This "quarter, three-quarter rule" is a placement that works rather than a theoretical law [M §6.6]. It also carries the Kutta condition with it: no separate trailing-edge equation is needed.</p>
+<p>This "quarter, three-quarter rule" is a placement that works rather than a theoretical law [M §6.6]. The rule also satisfies the Kutta condition, so that no separate trailing-edge equation is needed.</p>
 <h3>8.3 System of Equations</h3>
 <div class="wp-derive">
 <p>No flow through a flat wing at incidence [TN D-6142 Eq. 2]</p>
@@ -639,8 +639,8 @@ $$\sum_j\left(F_w-F_v\tan\Phi_d\right)_{ij}\Gamma_j=U\alpha_i$$
 <tr><th scope="row">PAN AIR panel method</th><td>15.50</td><td>15.30</td></tr>
 </tbody>
 </table></div>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Believing that a lattice laid on a cambered surface includes thickness. It does not; the surface is a sheet of zero thickness [TN D-6142 p. 8].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> To get thickness and real bodies, move the singularities onto the actual surface.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is incorrect to believe that a lattice laid on a cambered surface includes thickness. It does not; the surface is a sheet of zero thickness [TN D-6142 p. 8].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> In order to represent thickness and real bodies, the singularities are placed on the actual surface.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -662,7 +662,7 @@ $$\begin{aligned}\phi(P)={}&\frac1{4\pi}\oint_{S_0}\Big(\frac1r\nabla\phi \\[4pt
 <p>For the flow outside a body the same argument, with the normal pointing outward, gives sources \(\sigma\) and doublets \(\mu\) on the body and wake [M Eq. 4-21]</p>
 $$\phi(P)=\phi_\infty-\frac1{4\pi}\oint_{S_B}\left[\sigma\frac1r-\mu\frac{\partial}{\partial n}\left(\frac1r\right)\right]dS$$
 </div>
-<p>So the whole field is known once the surface strengths are known, and no grid is needed in the space around the airplane [M §4.3]. The price is a dense matrix: every panel influences every other.</p>
+<p>So the whole field is known once the surface strengths are known, and no grid is needed in the space around the airplane [M §4.3]. The disadvantage is that the matrix is dense, because every panel influences every other.</p>
 <h3>9.3 Hess and Smith Method</h3>
 <p>In two dimensions the surface becomes \(N\) straight segments. Each has its own constant source strength \(q_j\); one vortex strength \(\gamma\) is shared by all of them. Roughly, the sources enforce tangency and so account for thickness, and the shared vortex supplies the circulation required by the Kutta condition [M §4.4].</p>
 <div class="wp-derive">
@@ -697,7 +697,7 @@ $$\mathbf V\cdot\mathbf t_1=-\mathbf V\cdot\mathbf t_N$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 8.</b> A Hess-Smith panel method following [M §4.4], run in the page on a four-digit section [S §6.1] with cosine point spacing and a closed trailing edge. Inviscid and incompressible. Upper: the panelled section. Lower: pressure coefficient, plotted with suction upward. The moment is about the quarter chord. All inputs are chosen values.</figcaption>
 </figure>
-<p>Try three things. Raise the panel count and watch the lift settle; Mason finds that about 60 to 80 panels are enough for his airfoil code and shows how plotting a result against \(1/N\) extrapolates it to the limit [M §4.5]. Raise the thickness at fixed angle and watch the nose suction peak soften, an effect thin airfoil theory cannot show [M §4.6]. Finally note the drag: in two-dimensional incompressible inviscid flow it is zero, and any residue in a numerical solution is error [M §4.5].</p>
+<p>Three experiments are suggested. First, when the panel count is raised, the lift may be observed to settle; Mason finds that about 60 to 80 panels are enough for his airfoil code and shows how plotting a result against \(1/N\) extrapolates it to the limit [M §4.5]. Secondly, when the thickness is raised at a fixed angle, the nose suction peak becomes less pronounced, an effect which thin airfoil theory cannot show [M §4.6]. Thirdly, the drag should be noted: in two-dimensional incompressible inviscid flow it is zero, and any residue in a numerical solution is error [M §4.5].</p>
 <h3>9.4 Significance</h3>
 <p>Mason's comparisons with test data show good lift agreement while the flow is attached, deteriorating as incidence rises until the section stalls, which the inviscid method cannot reproduce. Pressure agreement is very good except near the trailing edge, where viscosity prevents the full pressure recovery. For a cambered section the measured moment can even trend opposite to the prediction [M §4.5].</p>
 <div class="wp-table"><table>
@@ -712,16 +712,16 @@ $$\mathbf V\cdot\mathbf t_1=-\mathbf V\cdot\mathbf t_N$$
 <tr><td>Incompressible Laplace solutions are essentially exact inviscid models only while the flow is everywhere low speed, say Mach 0.4 or less</td><td>[M §4.1]</td></tr>
 </tbody>
 </table></div>
-<p>Raymer's example is worth remembering. The CFM-56 engine of the revised Boeing 737 was much larger in diameter than the engine it replaced, and the old empirical rules for nacelle spacing could not be met with the available ground clearance. A nonlinear potential panel program showed that the "interference drag" of close nacelles was in fact an induced drag effect, something not established in 20 years of tunnel testing. The nacelle was then contoured to leave the wing's span load undisturbed [R §12.7.3, Fig. 12.41].</p>
-<p>Linear methods of this era were often used alongside the Harris wave drag code and the Sommer and Short skin friction code [R §12.7.1]. Raymer adds a caution that applies to all of them: such tools supplied numbers but did not say why a design had a problem or how to fix it [R §12.7.1].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Quoting a panel code's drag. It can give induced effects, and in some codes wave drag, but it says nothing about viscous drag.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The missing physics lives in a thin layer next to the surface. That layer can be computed on its own.</p></div>
+<p>An example given by Raymer is instructive. The CFM-56 engine of the revised Boeing 737 was much larger in diameter than the engine it replaced, and the old empirical rules for nacelle spacing could not be met with the available ground clearance. A nonlinear potential panel program showed that the "interference drag" of close nacelles was in fact an induced drag effect, something not established in 20 years of tunnel testing. The nacelle was then contoured to leave the wing's span load undisturbed [R §12.7.3, Fig. 12.41].</p>
+<p>Linear methods of this era were often used alongside the Harris wave drag code and the Sommer and Short skin friction code [R §12.7.1]. Raymer adds a caution that applies to all of them: such tools supplied numbers but did not indicate why a design had a problem or how it could be corrected [R §12.7.1].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> The drag given by a panel code should not be quoted without qualification. Such a code can give induced effects, and some codes also give wave drag, but it provides no information about viscous drag.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The physical effects which are missing are located in a thin layer adjacent to the surface. This layer can be computed separately.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="stepback">
 <h2>10. Midpoint Review</h2>
-<p>Stand back from the algebra. Five methods have been built, and they are one method in different clothes. Each places solutions of a linear equation in the flow, chooses their strengths so that nothing crosses a surface, uses the Kutta condition to fix the circulation, and reads the loads.</p>
+<p>It is useful to review the preceding chapters at this point. Five methods have been developed, and all are forms of one basic method. In each, solutions of a linear equation are placed in the flow, their strengths are selected so that no flow crosses a surface, the circulation is fixed by the Kutta condition, and the loads are then obtained.</p>
 <div class="wp-table"><table>
 <caption><b>Table 8.</b> The linear methods side by side.</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Where the singularities sit</th><th scope="col">Where tangency is applied</th><th scope="col">What is new</th></tr></thead>
@@ -733,7 +733,7 @@ $$\mathbf V\cdot\mathbf t_1=-\mathbf V\cdot\mathbf t_N$$
 <tr><th scope="row">Panel</th><td>Sources and vorticity on the true surface</td><td>Each surface panel</td><td>Thickness and bodies</td></tr>
 </tbody>
 </table></div>
-<p>And none of them has any viscosity. They cannot give friction drag, form drag, stall, maximum lift or a separation bubble. If the question is "how much lift at this small angle, and how is it spread?", stop here; you have what you need. If it is "how much drag?" or "when does it stall?", keep going.</p>
+<p>None of these methods contains any viscosity. They cannot give friction drag, form drag, stall, maximum lift or a separation bubble. If the question is "how much lift at this small angle, and how is it spread?", these methods are sufficient and no further level is needed. If the question is "how much drag?" or "when does it stall?", a more complete method must be used.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -769,7 +769,7 @@ $$\frac{d}{dx}\left(U_e^2\theta_m\right)+\delta^*U_eU_e'=\frac{\tau_w}{\rho}$$
 <p>Expand and divide by \(U_e^2\), with \(H=\delta^*/\theta_m\)</p>
 $$\frac{d\theta_m}{dx}+(H+2)\frac{\theta_m}{U_e}\frac{dU_e}{dx}=\frac{c_f}{2}$$
 </div>
-<p>This momentum integral shows directly why a rising pressure is dangerous: where \(U_e\) falls, the second term makes \(\theta_m\) grow. It is one equation with more than one unknown, so integral methods need closure relations and, in practice, a second equation.</p>
+<p>This momentum integral shows directly why a rising pressure is unfavourable: where \(U_e\) falls, the second term makes \(\theta_m\) grow. It is one equation with more than one unknown, so integral methods need closure relations and, in practice, a second equation.</p>
 <div class="wp-derive">
 <p>Flat plate: \(U_e\) is constant, so the equation reduces to</p>
 $$\frac{d\theta_m}{dx}=\frac{c_f}{2}$$
@@ -797,26 +797,26 @@ $$C_F=\frac1\ell\int_0^\ell c_f\,dx=\frac{2\,\theta_m(\ell)}{\ell}$$
   <figcaption><b>Figure 9.</b> Thickness of a flat plate layer from Table 9, switching abruptly at \(Re_x=5\times10^5\), which is a simplification: real transition occupies a region and depends on disturbances and pressure gradient. Reynolds number from the sea-level model rule \(Re=780\times\) chord (in) \(\times\) speed (mph) [L Ch. 2]. A flat plate, not an airfoil. Vertical scale is exaggerated.</figcaption>
 </figure>
 <h3>11.5 Significance</h3>
-<p>The laminar layer is delicate and changes early when it meets surface disturbances or a rising pressure [N §2.3]. At model scale this decides everything: a 10 inch chord at 25 to 60 mph runs at only 195,000 to 468,000 [L Ch. 2], so a turbulent flat plate estimate or a high Reynolds number section chart can be badly wrong. Low Reynolds number bubbles are treated in <a href="{{base}}articles/airfoils/">Airfoils</a>.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Assuming the whole airplane is turbulent, or the whole wing laminar, because a formula needs one or the other. Torenbeek warns that the usual fully turbulent assumption is not necessarily correct and that handbook form factors rest on a particular class of sections [T §4.3.1].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The layer needs the outer velocity, and the outer flow feels the layer's thickness. Solve the two together.</p></div>
+<p>The laminar layer is delicate and changes early when it meets surface disturbances or a rising pressure [N §2.3]. At model scale this is of decisive importance: a 10 inch chord at 25 to 60 mph operates at only 195,000 to 468,000 [L Ch. 2], so a turbulent flat plate estimate or a high Reynolds number section chart can be badly wrong. Low Reynolds number bubbles are treated in <a href="{{base}}articles/airfoils/">Airfoils</a>.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is a mistake to assume that the whole airplane is turbulent, or the whole wing laminar, merely because a formula requires one or the other. Torenbeek warns that the usual fully turbulent assumption is not necessarily correct and that handbook form factors rest on a particular class of sections [T §4.3.1].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The boundary layer calculation requires the velocity of the outer flow, and the outer flow is in turn affected by the thickness of the layer. The two must therefore be solved together.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="vii">
 <h2>12. Viscous Coupling</h2>
 <h3>12.1 Definition</h3>
-<p><strong>Viscous-inviscid interaction</strong> splits the flow. An inviscid solver supplies the edge velocity to a boundary layer calculation; the displacement thickness is then fed back, so that the inviscid solver sees a fattened body and a wake [K §14.6.5]:</p>
+<p><strong>Viscous-inviscid interaction</strong> splits the flow. An inviscid solver supplies the edge velocity to a boundary layer calculation; the displacement thickness is then returned to the inviscid solver, which thus treats a thickened body and a wake [K §14.6.5]:</p>
 $$y_{eff}=y_{surface}\pm\delta^*$$
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/coupling -->
   <ol class="wp-flow" aria-label="Viscous-inviscid interaction loop"><li>Surface shape</li><li>Inviscid solve</li><li>Edge velocity</li><li>Boundary layer</li><li>Displacement</li></ol>
-  <p class="wp-flow-loop">Add the displacement to the shape and solve again.</p>
+  <p class="wp-flow-loop">The displacement is added to the shape and the solution is repeated.</p>
   <figcaption><b>Figure 10.</b> The coupling loop, after [K §14.6.5]. The dashed return is shown as an iteration; a simultaneous solution closes the same loop in one system.</figcaption>
 </figure>
 <p>XFOIL is the familiar example, an interactive program for the design and analysis of isolated subsonic airfoils that combines a high-order panel method with a fully coupled viscous boundary layer method [S Ch. 11; Drela 1989]. Its formulation is reported as a linear-vorticity panel method with a Kármán-Tsien compressibility correction; a two-equation lagged-dissipation integral method for laminar and turbulent layers; an \(e^9\)-type transition criterion; and a global Newton method that solves the boundary layer, transition and inviscid equations together, in direct or mixed-inverse mode [Drela 1989].</p>
 <h3>12.2 Significance</h3>
-<p>This is the level at which a two-dimensional section's drag, transition location and separation bubbles come out in seconds. It is suited to low Reynolds number flows with transitional separation bubbles [Drela 1989], which makes it the natural tool for UAV, model and small rotor sections. Sobester observes that although whole-configuration three-dimensional CFD is increasingly used, two-dimensional analysis still has its place, particularly for unswept wings of high aspect ratio [S Ch. 11]. His worked session analyses a section at a Reynolds number of \(1.4\times10^6\) and Mach 0.1, then drives the program from a script over a sweep of shapes [S §§11.1, 11.2]. He also notes that two-dimensional drag from full potential codes with viscous corrections takes only a few seconds per design, fast enough to blanket a design space and pick off the best compromises of drag against thickness [S §2.7.2].</p>
+<p>At this level the drag, transition location and separation bubbles of a two-dimensional section are obtained in seconds. It is suited to low Reynolds number flows with transitional separation bubbles [Drela 1989], which makes it the natural tool for UAV, model and small rotor sections. Sobester observes that although whole-configuration three-dimensional CFD is increasingly used, two-dimensional analysis still has its place, particularly for unswept wings of high aspect ratio [S Ch. 11]. His worked session analyses a section at a Reynolds number of \(1.4\times10^6\) and Mach 0.1, then drives the program from a script over a sweep of shapes [S §§11.1, 11.2]. He also notes that two-dimensional drag from full potential codes with viscous corrections takes only a few seconds per design, fast enough to cover a design space and to select the best compromises of drag against thickness [S §2.7.2].</p>
 <h3>12.3 Method Cautions</h3>
 <div class="wp-table"><table>
 <caption><b>Table 10.</b> What coupled methods can be trusted with.</caption>
@@ -824,13 +824,13 @@ $$y_{eff}=y_{surface}\pm\delta^*$$
 <tbody>
 <tr><td>A boundary layer method with no separated-flow model kept computing a displacement thickness past predicted separation at 0.82 chord on a 25 percent thick airfoil; the author calls those results dubious</td><td>[TP-3260]</td></tr>
 <tr><td>Of two boundary layer options in an Euler code, a modified Stratford-Beavers method was less accurate than Nash-Macdonald but far more stable with small separated regions; viscous drag came from the Squire-Young relation</td><td>[TP-3260]</td></tr>
-<tr><td>A potential-flow panel code has no separation, so an optimizer will happily exploit the trailing edge and return a poor airfoil</td><td>[S §10.3]</td></tr>
+<tr><td>A potential-flow panel code has no separation, so an optimizer will readily exploit the trailing edge and return a poor airfoil</td><td>[S §10.3]</td></tr>
 <tr><td>Numerical noise in a viscous code's output can corrupt finite-difference gradients</td><td>[S Ch. 12]</td></tr>
 <tr><td>Scope of XFOIL is subcritical airfoils; swept and transonic problems need field methods</td><td>[Drela 1989; R §12.7.2]</td></tr>
 </tbody>
 </table></div>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reading maximum lift and post-stall behaviour off an integral boundary layer code as though it were measured. The code may converge and still be extrapolating beyond its model.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> For three dimensions, shocks, strong vortices and large separation, solve the field.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Maximum lift and post-stall behaviour obtained from an integral boundary layer code should not be regarded as measured values. The solution may converge even though the model is being applied beyond its range of validity.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> For three-dimensional flows, shocks, strong vortices and large separation, the flow field itself must be solved.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -852,7 +852,7 @@ $$y_{eff}=y_{surface}\pm\delta^*$$
 </table></div>
 <p>The inviscid assumption is good outside the boundary layer, so an Euler solution is adequate in many cases [R §12.7.2]. Raymer cites a Lockheed Euler code, TEAM, whose surface pressures closely matched measurements on a 75/62 degree double-delta wing-body at Mach 0.3 and 20 degrees angle of attack, vortex region included [R §12.7.3, Fig. 12.42]. A research example from Campbell is a two-dimensional nonconservative Euler code on a 161 by 33 C-grid with floating shock fitting and a displacement-thickness boundary layer. Because entropy in that code is generated only at the fitted shocks, wave drag can be found from the far-field entropy after Oswatitsch [TP-3260].</p>
 <h3>13.3 Reynolds Averaging</h3>
-<p>Averaging the fluctuations creates the Reynolds stresses, and modelling them is what "the turbulence model" means. Turbulence depends on the flow, so no model is generally applicable, and the analyst must know the strengths and failings of the one in use [K §14.6.4]. Results are very sensitive to the model, especially with separation. Integrated forces may not match experience even when the pressures look reasonable, and reproducing test data sometimes takes extensive calibration, so results stay suspect until checked against experiment for a similar configuration [R §12.7.4].</p>
+<p>Averaging the fluctuations gives rise to the Reynolds stresses, and the modelling of these stresses is what is meant by "the turbulence model". Turbulence depends on the flow, so no model is generally applicable, and the analyst must know the strengths and failings of the one in use [K §14.6.4]. Results are very sensitive to the model, especially with separation. Integrated forces may not match experience even when the pressures look reasonable, and reproducing test data sometimes takes extensive calibration, so results stay suspect until checked against experiment for a similar configuration [R §12.7.4].</p>
 <div class="wp-derive">
 <p>Where the extra stress comes from, for steady mean flow of constant density. Split each velocity into mean and fluctuation</p>
 $$u=\bar u+u',\qquad v=\bar v+v'$$
@@ -874,9 +874,9 @@ $$\tau_t=-\rho\,\overline{u'v'}$$
 <tr><td>Smooth-body separation remains very hard, which affects buffet-limited high-speed stall and low-speed high lift among others</td><td>§5.2</td></tr>
 </tbody>
 </table></div>
-<p>As to the higher rungs, the same study estimated that wall-modelled LES with then-existing algorithms could be turned round in 24 hours at a Reynolds number of about one million on geometries of unit aspect ratio [CR-2014-218178 §5.2]. Compare that with the tens of millions at which transports fly.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "CFD has replaced the wind tunnel." Raymer says it does not even much reduce tunnel hours, although it may stop their historical growth. Its gift is understanding the whole flow field, at full-scale Reynolds number, well enough to design a better airplane [R §12.7.3].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> A field solution depends on its grid as much as on its equations. How close does the combination come to a measured drag?</p></div>
+<p>With regard to the higher levels, the same study estimated that wall-modelled LES with then-existing algorithms could be turned round in 24 hours at a Reynolds number of about one million on geometries of unit aspect ratio [CR-2014-218178 §5.2]. This may be compared with the tens of millions at which transports fly.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "CFD has replaced the wind tunnel." This view is not supported. Raymer states that it does not even much reduce tunnel hours, although it may stop their historical growth. Its value lies in providing an understanding of the whole flow field, at full-scale Reynolds number, which is sufficient to design a better airplane [R §12.7.3].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A field solution depends on its grid as much as on its equations. The next question is how closely the combination of the two agrees with a measured drag.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -892,7 +892,7 @@ $$\tau_t=-\rho\,\overline{u'v'}$$
 <li>Grid refinement is seldom done in practice outside a few workshop cases, because uniform refinement is impractical in three dimensions; fixed best-practice grids may miss features such as shocks, shear layers and wakes whose position is not known beforehand [CR-2014-218178].</li>
 <li>Convergence of the solver itself can be problematic for complex cases such as high-lift configurations, and unconverged results need judgement [CR-2014-218178].</li>
 </ul>
-<p>The working procedure is create the geometry, grid the surface and the domain, set boundary conditions and solver options, run, check and refine, examine the results, and for any new setup verify and validate [K §14.4].</p>
+<p>The working procedure is as follows: create the geometry, grid the surface and the domain, set boundary conditions and solver options, run, check and refine, examine the results, and for any new setup verify and validate [K §14.4].</p>
 <h3>14.3 Drag Prediction Workshop</h3>
 <p>The first AIAA CFD Drag Prediction Workshop asked 18 participants using 14 codes to compute the DLR-F4 wing-body. The required case was Mach 0.75, \(C_L=0.5\), Reynolds number 3 million [AIAA 2002-0841]. One drag count is 0.0001.</p>
 <figure class="wp-figure" id="fig-dpw">
@@ -908,10 +908,10 @@ $$0.04998-0.02257=0.02741$$
 <p>So the average was 17.2 counts high and the range exceeded 270 counts, which the authors called quite unacceptable. They identified a few outliers, some caused by errors in the runs, without which most results were much closer. They also gave a reason for part of the offset: the computations were run fully turbulent while the tunnel model had some laminar flow ahead of the trip strips, worth an estimated 13 counts, leaving about 4.2 [AIAA 2002-0841].</p>
 <p>Other findings: no grid type or turbulence model was clearly more accurate; the codes tended to give too much lift at a given angle, needing an average offset of \(-0.41\) degrees to reach the target; induced drag slope agreed fairly well; and drag at high Mach number and high lift, where there is separation, was underpredicted [AIAA 2002-0841]. The authors concluded that the scatter was greater than desired, yet that well-validated RANS methods were accurate enough to make design decisions based on predicted drag, being useful for judging one configuration against another [AIAA 2002-0841].</p>
 <h3>14.4 Significance</h3>
-<p>Kundu reports Schmidt's view in an AGARD review that consistent, accurate absolute drag for aircraft was then beyond CFD [K §14.3]. The same chapter says increments from a perturbed geometry are well represented, which is how CFD earns its keep: compare options against a baseline whose values are known [K §14.2]. It also observes that industry used CFD to estimate inviscid drag components such as induced and wave drag rather than complete aircraft drag, and that excrescence drag from steps, gaps and waviness is not captured [K §14.3]. As a rule of thumb for a student project, CFD within 10 percent of a semi-empirical estimate may be considered good, and significant differences should be investigated [K §14.6.7].</p>
+<p>Kundu reports Schmidt's view in an AGARD review that consistent, accurate absolute drag for aircraft was then beyond CFD [K §14.3]. The same chapter says increments from a perturbed geometry are well represented, and this is the manner in which CFD is of most practical value: options are compared with a baseline whose values are known [K §14.2]. It also observes that industry used CFD to estimate inviscid drag components such as induced and wave drag rather than complete aircraft drag, and that excrescence drag from steps, gaps and waviness is not captured [K §14.3]. As a rule of thumb for a student project, CFD within 10 percent of a semi-empirical estimate may be considered good, and significant differences should be investigated [K §14.6.7].</p>
 <p>Torenbeek notes that no single method predicts all drag components for a complete configuration, and that conceptual design still rests largely on component build-up, which computational methods do not necessarily better [T §4.5]. For the complete transonic drag characteristics, however, he says there is no alternative to CFD [T §10.6.2].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reporting a CFD drag number with no mention of the grid, the turbulence model, the transition assumption or a refinement check. Without those it is at best an increment.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Analysis tells what a shape does. Design wants the reverse: what shape does what we want?</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> A CFD drag number should not be reported without a statement of the grid, the turbulence model, the transition assumption and a refinement check. Without these it is at best an increment.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Analysis determines the behaviour of a given shape. In design the reverse problem is also of interest, namely the determination of the shape that gives the desired behaviour.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -940,7 +940,7 @@ $$\Delta C=\frac{d(\Delta C_p)}{dx}\frac{\sqrt{M^2-1}}{2}\frac{1}{[1+(dy/dx)^2]^
 </div>
 <p>The relation is not valid below Mach 1; Campbell uses an effective Mach number of 1.01 there, and combines it with Eq. 1 when the computed pressure slopes already match the target, to move the pressure level more quickly. The updates march from leading to trailing edge on both surfaces. The method applies to any external surface with mainly attached flow; three-dimensional parts are done in strips roughly aligned with the local flow, and it has been used on wings, winglets and nacelles [TP-3260].</p>
 <h3>15.3 Target Pressures</h3>
-<p>The harder task is writing a good target, one that meets both the flow goals and the geometric ones. Campbell builds it from a few control points joined by simple curves [TP-3260 Fig. 4]. The thickness and lift parts at the second and third points are [Eqs. 6 to 9]:</p>
+<p>A more difficult task is the specification of a good target, one that meets both the flow goals and the geometric ones. Campbell builds it from a few control points joined by simple curves [TP-3260 Fig. 4]. The thickness and lift parts at the second and third points are [Eqs. 6 to 9]:</p>
 $$x_2=0.5\,t/c,\qquad C_{p,2\,or\,3}=C_{p,t}\pm C_{p,l}$$
 $$C_{p,t}=\frac{A_t\,(t/c)}{\sqrt{1-M^2}},\quad A_t=-3.3,\qquad C_{p,l}=-0.5\,c_l$$
 <p>The plus sign is for the upper surface, and \(x_2\) is reduced by 0.02 on the lower. The third point starts at 0.4 chord; with a shock it moves to \(x_3=M^2\), a nominal location that actual shocks miss by about \(\pm0.1c\) [Eq. 10]. The trailing edge is set by \(C_{p,7}=2\,t/c\) [Eq. 13]. Wave drag is estimated from the Mach number \(M_1\) ahead of the shock [Eqs. 11, 12]:</p>
@@ -997,9 +997,9 @@ $$\bar c_d=c_{d,w}+c_1|c_m|$$
 <tr><th scope="row">Constrained minimization, from NACA 0025</th><td>Mach 0.6, \(c_l=0.6\), 25 percent thick, \(c_1=0.01\)</td><td>\(c_l=0.600\), \(c_m=-0.010\), composite drag 0.0001, \(t/c=0.250\)</td></tr>
 </tbody>
 </table></div>
-<p>The constrained run took about the same computing time as the unconstrained one, roughly 143 processor seconds on a Cray Y-MP [TP-3260]. Treat the timing as a ratio, not as a modern figure. The last case also carries the separation warning of chapter 12.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Using \(-3.3\) and \(-6.0\) as if they were the same constant. One is the estimate of what the pressure level is; the other is a convergence gain applied to corrections.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Inverse design works when the designer knows what pressures to ask for. With many variables and a global goal, an optimizer needs gradients.</p></div>
+<p>The constrained run took about the same computing time as the unconstrained one, roughly 143 processor seconds on a Cray Y-MP [TP-3260]. The timing should be interpreted as a ratio and not as a figure representative of modern computers. The separation warning of chapter 12 also applies to the last case.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> The values \(-3.3\) and \(-6.0\) should not be treated as the same constant. The first is an estimate of the pressure level; the second is a convergence gain applied to corrections.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Inverse design is effective when the designer knows which pressures to specify. When there are many variables and a global objective, an optimizer is used, and it requires gradients.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1022,7 +1022,7 @@ $$f(x+ih)=f+ihf'-\frac{h^2}{2}f''-\frac{ih^3}{6}f'''+\dots$$
 <p>Take the imaginary part and divide by \(h\): the complex step [S Eq. 10.6]</p>
 $$f'=\frac{\operatorname{Im}f(x+ih)}{h}+\frac{h^2}{6}f'''+\dots$$
 </div>
-<p>With \(n\) variables the one-sided difference costs \(n+1\) analyses; Sobester counts \(2n+1\) for central differencing [S §10.1]. Subtractive cancellation limits how small \(h\) may be, and for mesh-based solutions a much larger step is needed even to get the sign right [S §10.1].</p>
+<p>With \(n\) variables the one-sided difference costs \(n+1\) analyses; Sobester counts \(2n+1\) for central differencing [S §10.1]. Subtractive cancellation imposes a lower limit on \(h\), and for mesh-based solutions a much larger step is needed even to get the sign right [S §10.1].</p>
 <p>Take Sobester's example: lift \(L=qSC_L\) with area \(S=x_0^2\) and \(C_L=2\pi x_1\), where \(x_1\) is the angle of attack [S Eqs. 10.1 to 10.3].</p>
 <div class="wp-derive">
 <p>Exact derivatives</p>
@@ -1065,7 +1065,7 @@ $$\bar v_0=\bar v_2\cdot2v_0$$
 <p>Both derivatives from one backward pass</p>
 $$\bar x_0=4\pi qx_0x_1,\qquad\bar x_1=2\pi qx_0^2$$
 </div>
-<p>Forward-mode cost rises with the number of inputs differentiated; reverse-mode cost scales with the number of outputs [S §§10.2.1, 10.2.2]. Design usually has many variables and few outputs.</p>
+<p>Forward-mode cost rises with the number of inputs differentiated; reverse-mode cost scales with the number of outputs [S §§10.2.1, 10.2.2]. Design problems usually have many variables and few outputs.</p>
 <h3>16.4 Adjoint Methods</h3>
 <p>The same idea applied to a flow solver as a whole is the <strong>adjoint</strong>. The derivation below is general calculus. Let \(J(u,a)\) be the objective, \(u\) the flow solution and \(R(u,a)=0\) the discrete flow equations.</p>
 <div class="wp-derive">
@@ -1079,8 +1079,8 @@ $$\left(\frac{\partial R}{\partial u}\right)^{T}\psi=\left(\frac{\partial J}{\pa
 $$\frac{dJ}{da}=\frac{\partial J}{\partial a}-\psi^{T}\frac{\partial R}{\partial a}$$
 </div>
 <p>One flow solution and one adjoint solution therefore serve any number of variables. Jameson's control theory formulation works with the continuous equations; each design iteration costs about two flow solutions [Jameson 1988]. He derived adjoint equations for transonic flow modelled by the potential, Euler and Navier-Stokes equations, and urges thinking in terms of free surfaces and the calculus of variations [S §10.3]. Sobester adds that without a free surface and its adjoint, a close inverse match is unlikely [S §10.4]. Raymer reports a Navier-Stokes control theory optimization of a transport wing that removed the wing shocks at Mach 0.83 and cut drag by 15 counts, or 8 percent [R §12.7.3].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Making the step smaller until the finite difference "converges". Past a certain point it gets worse. And an exact gradient of a model that cannot separate will still lead an optimizer into a design that separates [S §10.3].</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> With the whole ladder in view, the remaining question is which rung to stand on.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to reduce the step progressively until the finite difference "converges". Below a certain step size the accuracy deteriorates. Furthermore, even an exact gradient of a model which cannot represent separation will still lead an optimizer to a design on which the flow separates [S §10.3].</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> All the levels of method have now been described. The remaining question is which of them should be selected for a given task.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1088,11 +1088,11 @@ $$\frac{dJ}{da}=\frac{\partial J}{\partial a}-\psi^{T}\frac{\partial R}{\partial
 <h2>17. Fidelity Selection</h2>
 <h3>17.1 Method</h3>
 <ol class="wp-steps">
-<li>State the quantity wanted and the accuracy that would change a decision.</li>
-<li>Name the physics that sets it: span load, thickness, viscosity, shocks, vortices, separation.</li>
-<li>Take the lowest level in Table 1 that keeps that physics.</li>
-<li>Check that the geometry the method needs actually exists yet.</li>
-<li>Anchor absolute values to test data or a build-up, and use higher methods for differences between options.</li>
+<li>The quantity wanted is stated, together with the accuracy that would change a decision.</li>
+<li>The physics that determines it is identified: span load, thickness, viscosity, shocks, vortices, separation.</li>
+<li>The lowest level in Table 1 that retains that physics is selected.</li>
+<li>It is checked that the geometry required by the method actually exists at that stage.</li>
+<li>Absolute values are anchored to test data or a build-up, and higher methods are used for differences between options.</li>
 </ol>
 <h3>17.2 Design Stage</h3>
 <div class="wp-table"><table>
@@ -1122,8 +1122,8 @@ $$\frac{dJ}{da}=\frac{\partial J}{\partial a}-\psi^{T}\frac{\partial R}{\partial
 </tbody>
 </table></div>
 <p>The transonic wing design problem itself, choosing sweep and thickness for a design Mach number and lift coefficient, is a preliminary design task that can start from analytical relations [T §10.6.2]; see <a href="{{base}}articles/drag-compressibility-and-reduction/">drag at high speed</a>. For the blended wing body Torenbeek's concern is specific: the thick, inversely cambered centre sections on which feasibility depends must be verified by CFD early [T §5.5.3].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Moving up the ladder to look thorough. A field solution on a configuration that will change next week costs time that could have bought twenty lattice runs.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Move up one level only when the question needs the physics that the level below has dropped.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> A higher level of method should not be adopted merely to appear thorough. A field solution for a configuration that will change next week costs time that could have been used for twenty lattice runs.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> A higher level should be adopted only when the question requires physics which has been neglected at the level below.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1144,7 +1144,7 @@ $$\frac{dJ}{da}=\frac{\partial J}{\partial a}-\psi^{T}\frac{\partial R}{\partial
 <tr><th scope="row">Adjoint gradient</th><td>\(dJ/da=J_a-\psi^TR_a\)</td></tr>
 </tbody>
 </table></div>
-<p>The result, put in one paragraph. Potential methods give lift, its distribution and induced drag cheaply and well while the flow stays attached and subcritical. Thickness comes in with panels. Friction, transition and mild separation come in with a boundary layer. Shocks need at least the full potential equation, vortices at least Euler, and large separation is beyond what even RANS predicts reliably. Absolute drag is the hardest number on the list; differences between similar shapes are much easier.</p>
+<p>The conclusions may be summarized as follows. Potential methods give lift, its distribution and induced drag cheaply and well while the flow remains attached and subcritical. Thickness is introduced by panel methods. Friction, transition and mild separation are introduced by a boundary layer calculation. Shocks require at least the full potential equation and vortices at least the Euler equations, while large separation cannot be predicted reliably even by RANS. Absolute drag is the most difficult of these quantities to predict; differences between similar shapes are much more easily obtained.</p>
 <h3>18.1 Open Items</h3>
 <ul>
 <li>The printed pages of the lifting-line appendix of [T 1982], including Garner's coefficient, could not be checked against the original.</li>

@@ -9,7 +9,7 @@
 <main class="wp">
   <header class="wp-hero">
     <!-- @byline -->
-    <p class="wp-lede">No one asks for a lift coefficient of 0.5. Customers ask for a payload carried a certain distance, from a certain runway, at a certain speed, and regulators add conditions of their own. The aerodynamicist's first task is to turn those sentences into numbers that a wing can be designed against, and then to defend or give up each number as structure, fuel and cost push back. This note follows that translation from the requirement to the sizing chart, and lays down the bookkeeping that every later calculation relies on.</p>
+    <p class="wp-lede">The requirements for a new aircraft are not usually stated as aerodynamic quantities. A lift coefficient of 0.5 is not requested by a customer; what is specified is a payload to be carried a certain distance, from a certain runway, at a certain speed, to which the regulating authorities add conditions of their own. The first task of the aerodynamicist is to convert these statements into numbers against which a wing can be designed, and subsequently to defend or to concede each number as the consequences for structure, fuel and cost become apparent. This note follows that conversion from the requirement to the sizing chart, and it defines the bookkeeping on which all later calculations rely.</p>
   </header>
 
   <div class="wp-shell">
@@ -45,9 +45,9 @@
 <!-- ============================================================ -->
 <section id="hook">
 <h2>1. Overview</h2>
-<p>An aircraft begins as a list. So many passengers, so many miles, off a runway no longer than this, over mountains with one engine stopped, quietly enough to be allowed to operate. None of those sentences mentions an airfoil, a sweep angle or a drag count. Yet within a few weeks somebody must say that the wing will have a particular area, that it must reach a particular maximum lift coefficient with its flaps down, and that the whole airplane must achieve a particular lift-to-drag ratio in cruise. If those numbers are wrong, the most careful aerodynamic design that follows is careful work on the wrong airplane.</p>
-<p>The cost of being wrong early is not abstract. Pogosyan and Liseitsev give an example from passenger aircraft experience: for a design of about 397,000 lb takeoff weight (converted from 180 t), a 10 percent miscalculation of maximum lift coefficient, with payload held, means about 10 percent more runway, and if the runway cannot grow, about 25 percent less range [PG Ch. 1]. One coefficient, estimated in the first months, decides which airports the airplane can serve.</p>
-<p>This note has two halves. The first is the design task itself: the phases, the sources of requirements, the way they flow down, the sizing relations that turn them into wing loading and thrust loading, the trade against structure and volume, and the figures of merit that rank the answers. The second is the foundation underneath: coefficients, reference geometry, flow regimes, lift, moment and the drag polar. Where an earlier note in this series already works something through, this one states the result and links to it.</p>
+<p>The design of an aircraft starts from a list of requirements. It specifies the number of passengers, the range, a maximum runway length, the ability to cross mountains with one engine inoperative, and a noise level low enough for operation to be permitted. None of these statements mentions an airfoil, a sweep angle or a drag count. Nevertheless, within a few weeks it must be decided that the wing will have a particular area, that it must reach a particular maximum lift coefficient with its flaps down, and that the complete airplane must achieve a particular lift-to-drag ratio in cruise. If these numbers are wrong, even the most careful aerodynamic design that follows will be applied to the wrong airplane.</p>
+<p>The cost of an early error can be considerable. Pogosyan and Liseitsev give an example from passenger aircraft experience: for a design of about 397,000 lb takeoff weight (converted from 180 t), a 10 percent miscalculation of maximum lift coefficient, with payload held, means about 10 percent more runway, and if the runway cannot grow, about 25 percent less range [PG Ch. 1]. It follows that a single coefficient, estimated in the first months, may determine which airports the airplane can serve.</p>
+<p>This note consists of two halves. The first deals with the design task itself: the phases, the sources of requirements, the manner in which they flow down, the sizing relations that convert them into wing loading and thrust loading, the trade against structure and volume, and the figures of merit by which the results are ranked. The second deals with the underlying fundamentals: coefficients, reference geometry, flow regimes, lift, moment and the drag polar. Where an earlier note in this series has already treated a subject in detail, only the result is stated here, with a link to that note.</p>
 <aside class="wp-notation">
 <h3>Nomenclature</h3>
 <dl>
@@ -90,21 +90,21 @@
 <!-- ============================================================ -->
 <section id="map">
 <h2>2. Topic Map</h2>
-<p>The subject sits at the very front of aircraft design, upstream of every other note in this series. A requirement is first turned into a sizing parameter, mainly wing loading and thrust loading. The sizing parameter fixes an aerodynamic target. The target is then pursued with a wing, checked away from its design point, and finally judged by whatever the program counts as success. The arrow back to the start is not decoration: requirements are renegotiated when their price becomes visible.</p>
+<p>The subject lies at the very beginning of aircraft design, upstream of every other note in this series. A requirement is first converted into a sizing parameter, mainly wing loading and thrust loading. The sizing parameter determines an aerodynamic target. A wing is then designed to meet the target, it is checked away from its design point, and it is finally judged by the criterion of success adopted by the program. The return path to the start is a real part of the process, because requirements are renegotiated when their cost becomes apparent.</p>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/flowdown -->
   <ol class="wp-flow" aria-label="Flow-down from requirements to figure of merit"><li>Requirements</li><li>Sizing</li><li>Aero targets</li><li>Wing trade</li><li>Off-design</li><li>Merit</li></ol>
-  <p class="wp-flow-loop">A requirement that proves too costly goes back for negotiation.</p>
-  <figcaption><b>Figure 1.</b> The path this note follows, after the sizing logic of [R §2.1, Ch. 5] and [T §1.4]. Original diagram.</figcaption>
+  <p class="wp-flow-loop">A requirement that proves too costly is returned for negotiation.</p>
+  <figcaption><b>Figure 1.</b> The sequence followed in this note, after the sizing logic of [R §2.1, Ch. 5] and [T §1.4]. Original diagram.</figcaption>
 </figure>
-<p>Chapters 3 to 6 describe the process: phases, requirements, flow-down and the iteration loop. Chapters 7 to 10 are the sizing relations. After a pause in chapter 11, chapters 12 to 14 set the aerodynamic answer against structure, fuel volume, off-design behaviour and merit. Chapters 15 to 18 are the foundations. A reader who is rusty on coefficients and polars may prefer to read those four first.</p>
+<p>Chapters 3 to 6 describe the process: phases, requirements, flow-down and the iteration loop. Chapters 7 to 10 present the sizing relations. Following a review in chapter 11, chapters 12 to 14 consider the aerodynamic solution in relation to structure, fuel volume, off-design behaviour and merit. Chapters 15 to 18 treat the fundamentals. A reader who is not familiar with coefficients and polars may prefer to read these four chapters first.</p>
 </section>
 
 <!-- ============================================================ -->
 <section id="phases">
 <h2>3. Design Phases</h2>
 <h3>3.1 Definition</h3>
-<p>Aircraft design is usually divided into three phases: conceptual, preliminary and detail [R §2.2; N §1.6; T §1.3]. The division is one of questions more than of calendar. Conceptual design asks whether any affordable aircraft can meet the requirements. Preliminary design takes the one concept that survived and refines it until the company is prepared to commit to it. Detail design produces the parts that will actually be built [R §2.2].</p>
+<p>Aircraft design is usually divided into three phases: conceptual, preliminary and detail [R §2.2; N §1.6; T §1.3]. The phases are distinguished by the questions to be answered more than by the calendar. In conceptual design it is determined whether any affordable aircraft can meet the requirements. In preliminary design the single concept that has been retained is refined until the company is prepared to commit to it. In detail design the parts that will actually be built are produced [R §2.2].</p>
 <div class="wp-table"><table>
 <caption><b>Table 1.</b> What happens in each phase, compiled from [R §2.2], [N §1.6 and Fig. 1.14], [T §1.3] and [K §2.1].</caption>
 <thead><tr><th scope="col">Item</th><th scope="col">Conceptual</th><th scope="col">Preliminary</th><th scope="col">Detail</th></tr></thead>
@@ -117,14 +117,14 @@
 <tr><th scope="row">Technology readiness level reached</th><td>2 to 3 [N]</td><td>4 to 5 [N]</td><td>6 to 7 [N]</td></tr>
 </tbody>
 </table></div>
-<p>The technology readiness levels in the last row follow the scale that NASA and the Department of Defense use, running from level 1, basic principles observed, through level 6, a model or prototype demonstrated in a relevant environment, to level 9, a system proven in operation [R §2.3]. A design study that assumes a technology has to say how mature it is, because an optimistic assumption yields a light, cheap airplane on paper and a risky one in fact.</p>
+<p>The technology readiness levels in the last row follow the scale that NASA and the Department of Defense use, running from level 1, basic principles observed, through level 6, a model or prototype demonstrated in a relevant environment, to level 9, a system proven in operation [R §2.3]. A design study that assumes the use of a technology must state its maturity, because an optimistic assumption leads to an airplane that appears light and inexpensive on paper but is in fact a risky one.</p>
 <figure class="wp-figure" id="fig-phases">
   <div class="wp-canvas"></div>
-  <figcaption><b>Figure 2.</b> Typical phase durations quoted by [T §1.3]. Solid bar to the lower figure, lighter extension to the upper. The bars show each phase on its own and are not a schedule: phases overlap in practice.</figcaption>
+  <figcaption><b>Figure 2.</b> Typical phase durations quoted by [T §1.3]. The solid bar extends to the lower figure and the lighter extension to the upper. Each phase is shown separately and the bars do not represent a schedule, since in practice the phases overlap.</figcaption>
 </figure>
-<p>Torenbeek puts the whole span from first concept study to certification at about three years for a light business aircraft and six for a clean-sheet wide-body, with first delivery five to eight years after the initial design effort [T §1.3]. Nicolai notes that from the decision to build to production is typically about ten years for a government program and five for a commercial one, because the builder controls the commercial tempo [N §1.6].</p>
+<p>According to Torenbeek, the total time from the first concept study to certification is about three years for a light business aircraft and six for a clean-sheet wide-body, with first delivery five to eight years after the initial design effort [T §1.3]. Nicolai notes that from the decision to build to production is typically about ten years for a government program and five for a commercial one, because the builder controls the commercial tempo [N §1.6].</p>
 <h3>3.2 Significance</h3>
-<p>The phases matter because freedom and information move in opposite directions. At the start almost anything can be changed and almost nothing is known. At the end everything is known and nothing can be changed. Pogosyan and Liseitsev call this mismatch the central difficulty of staged design, and compare an early mistake to buttoning a jacket from the wrong first button [PG Ch. 1].</p>
+<p>The phases are important because design freedom and the available information vary in opposite directions. At the start almost any feature can be changed, although very little is known. At the end almost everything is known, but nothing can be changed. Pogosyan and Liseitsev call this mismatch the central difficulty of staged design, and compare an early mistake to buttoning a jacket from the wrong first button [PG Ch. 1].</p>
 <div class="wp-table"><table>
 <caption><b>Table 2.</b> How much is committed early.</caption>
 <thead><tr><th scope="col">Statement</th><th scope="col">Source</th></tr></thead>
@@ -136,22 +136,22 @@
 <tr><td>A change costs little in conceptual design and a great deal once drawings reach the shop floor</td><td>[N §1.6]</td></tr>
 </tbody>
 </table></div>
-<p>Wing loading, sweep, aspect ratio and the high-lift concept are all chosen in those first months. They carry that leverage, which is why the aerodynamic effort belongs early, while it can still move the design.</p>
+<p>Wing loading, sweep, aspect ratio and the high-lift concept are all selected in these first months. Because these choices have so large an influence, the aerodynamic effort should be applied early, while it can still affect the design.</p>
 <h3>3.3 Method</h3>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/phases -->
   <ol class="wp-flow" aria-label="Design phases in order"><li>Conceptual</li><li>Preliminary</li><li>Detail</li><li>Fabrication</li></ol>
   <figcaption><b>Figure 3.</b> The three phases and what follows them, after [R §2.2, Fig. 2.2]. Original diagram.</figcaption>
 </figure>
-<p>The working rule is to match the fidelity of the method to the phase. In conceptual design the tools are semi-empirical and of low to medium fidelity, calibrated against statistics, handbooks and historical trends, with allowance for new technology [T §1.3.1]. A few promising concepts are carried forward. The geometry is provisional, and the interactions between wing, fuel tank, spar and landing gear matter more than the exact shape of any one of them. Torenbeek's judgement is that a comprehensive optimisation at this stage is of little value, since the best available model of a novel idea may change faster than it can be exploited [T §1.3.1]. Raymer makes the practical point that CFD, finite elements, six-degree-of-freedom simulation and wind-tunnel testing become affordable once there is only one concept to apply them to [R §2.3].</p>
-<p>Three kinds of trade are run in conceptual design and continued, harder, in preliminary design [N §1.6, §25.1]:</p>
+<p>As a working rule, the fidelity of the method should be matched to the design phase. In conceptual design the tools are semi-empirical and of low to medium fidelity, calibrated against statistics, handbooks and historical trends, with allowance for new technology [T §1.3.1]. A few promising concepts are carried forward. The geometry is provisional, and the interactions between wing, fuel tank, spar and landing gear matter more than the exact shape of any one of them. In Torenbeek's judgement a comprehensive optimisation at this stage is of little value, since the best available model of a novel idea may change faster than it can be exploited [T §1.3.1]. Raymer notes the practical point that CFD, finite elements, six-degree-of-freedom simulation and wind-tunnel testing become affordable when there is only one concept to which they have to be applied [R §2.3].</p>
+<p>Three kinds of trade study are made in conceptual design and are continued, more intensively, in preliminary design [N §1.6, §25.1]:</p>
 <ul>
-<li><strong>Design trades</strong> choose the combination of features: wing loading, sweep, aspect ratio, thickness ratio, engine match.</li>
-<li><strong>Mission trades</strong> vary each performance requirement, to show what each one costs in size, weight and money. The customer is shown those penalties.</li>
-<li><strong>Technology trades</strong> show the sensitivity to each assumed technology, its maturity and the consequence if it falls short.</li>
+<li><strong>Design trades</strong> are used to select the combination of features: wing loading, sweep, aspect ratio, thickness ratio, engine match.</li>
+<li><strong>Mission trades</strong> vary each performance requirement in turn, in order to show what each one costs in size, weight and money. These penalties are presented to the customer.</li>
+<li><strong>Technology trades</strong> show the sensitivity of the design to each assumed technology, its maturity and the consequence if it falls short.</li>
 </ul>
 <h3>3.4 Phase Names and the Freeze</h3>
-<p>The names and gates are less standard than the three-phase picture suggests. Kundu says outright that terminology varies between organisations [K §2.3], and Torenbeek says the same of schedules [T §1.3].</p>
+<p>The names of the phases and the decision gates are less standardized than the three-phase description suggests. Kundu states explicitly that terminology varies between organisations [K §2.3], and Torenbeek states the same of schedules [T §1.3].</p>
 <div class="wp-table"><table>
 <caption><b>Table 3.</b> Terminology and the point at which the configuration is frozen.</caption>
 <thead><tr><th scope="col">Source</th><th scope="col">Phase names</th><th scope="col">Freeze or gate</th></tr></thead>
@@ -163,26 +163,26 @@
 <tr><th scope="row">Pogosyan</th><td>Requirements, technical proposal (pre-project), conceptual design, detailed engineering</td><td>A state mock-up committee reviews the conceptual design [PG Ch. 1]</td></tr>
 </tbody>
 </table></div>
-<p>Note that "conceptual design" in the last row includes wind-tunnel models and a mock-up, work that the American usage would place in preliminary design. When reading across sources, identify a gate by what has been delivered, not by its name.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "Conceptual design should use the highest-fidelity CFD available." A tool that costs weeks per geometry is the wrong tool when the geometry changes weekly. A method good to about 5 percent is the correct method at this stage, provided it is applied to many alternatives and everyone knows its error band.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The first thing a design phase consumes is a set of requirements. They deserve more suspicion than they usually get.</p></div>
+<p>Note that "conceptual design" in the last row includes wind-tunnel models and a mock-up, work that the American usage would place in preliminary design. When different sources are compared, a gate should therefore be identified by what has been delivered rather than by its name.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Conceptual design should use the highest-fidelity CFD available." A method whose cost is measured in weeks per geometry is unsuitable when the geometry changes weekly. A method with an accuracy of about 5 percent is the correct method at this stage, provided that it is applied to many alternatives and that its error band is known to all concerned.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The first input to a design phase is a set of requirements. These should be examined more critically than is often the case.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="requirements">
 <h2>4. Requirements</h2>
 <h3>4.1 Definition</h3>
-<p>A requirement is a condition the aircraft must meet to be acceptable. Raymer sorts the sources into three families [R §2.1]. First come the customer's mission and performance needs: range, payload, speed, sometimes signature or a dimension limit. His example of the last is the Advanced Tactical Fighter, whose designs had to fit existing hardened shelters, capping the span, in some cases below the best value. Second come the legal and contractual specifications. For civil aircraft these are the Federal Aviation Regulations, chiefly Parts 23 and 25, and the European certification specifications, which share the numbering. Military programs draw on specifications and standards covering aerodynamics, stability and control, flying qualities, loads and strength. Third comes company experience, written into design handbooks and best practice.</p>
-<p>Nicolai widens the list [N §1.3]. Alongside mission performance (payload and range or radius, speed and manoeuvre, field length for vertical, short or conventional operation, signature) there are cost requirements (development, acquisition, operation and support, life cycle), maintenance and support requirements (maintenance hours per flight hour, ground equipment, support levels) and schedule. His Table 1.4 records that MIL-HDBK-1797, on flying qualities of piloted airplanes, replaced MIL-F-8785C; older texts cite the earlier military specifications.</p>
+<p>A requirement is a condition the aircraft must meet to be acceptable. Raymer sorts the sources into three families [R §2.1]. The first family consists of the customer's mission and performance needs: range, payload, speed, sometimes signature or a dimension limit. His example of the last is the Advanced Tactical Fighter, whose designs had to fit existing hardened shelters, capping the span, in some cases below the best value. The second consists of the legal and contractual specifications. For civil aircraft these are the Federal Aviation Regulations, chiefly Parts 23 and 25, and the European certification specifications, which share the numbering. Military programs draw on specifications and standards covering aerodynamics, stability and control, flying qualities, loads and strength. The third is company experience, which is recorded in design handbooks and best practice.</p>
+<p>Nicolai gives a more extensive list [N §1.3]. Alongside mission performance (payload and range or radius, speed and manoeuvre, field length for vertical, short or conventional operation, signature) there are cost requirements (development, acquisition, operation and support, life cycle), maintenance and support requirements (maintenance hours per flight hour, ground equipment, support levels) and schedule. His Table 1.4 records that MIL-HDBK-1797, on flying qualities of piloted airplanes, replaced MIL-F-8785C; older texts cite the earlier military specifications.</p>
 <p>Civil requirements are usually set by the manufacturer from market analysis, then judged by the customers; military requirements arrive in a request for proposal [R §2.1; N §1.3.5]. A requirement may be a pull, a need looking for a solution, or a push, a new technology such as the jet engine or stealth looking for a use. Military requirements usually come with a concept of operations describing how the aircraft will be deployed and supported [N §1.3.5].</p>
 <h3>4.2 Significance</h3>
-<p>Each requirement reaches the aircraft through a particular route. Payload and range largely set takeoff weight, through the sizing calculation. Maximum speed, stall speed, rate of climb and takeoff distance largely set wing area and engine size [R §2.1]. The aerodynamicist therefore reads the list asking, for every line, which aerodynamic number it fixes.</p>
-<p>It also matters because requirements can simply be wrong. Nicolai's advice is to study them, question them and negotiate them, and where one cannot be met or is unrealistic, to petition for a waiver [N §1.3.6, §1.6]. He gives three histories. A 1932 airline specification called for a three-engine all-metal transport; Douglas offered a two-engine design, which won. The 1985 Advanced Tactical Fighter request was withdrawn and reissued after Lockheed argued that its signature level was too modest. The 1995 request for a standoff missile was first written around a derivative of an existing weapon, to meet a unit cost, and was later opened to clean-sheet designs.</p>
+<p>Each requirement affects the aircraft in a particular manner. Payload and range largely set takeoff weight, through the sizing calculation. Maximum speed, stall speed, rate of climb and takeoff distance largely set wing area and engine size [R §2.1]. The aerodynamicist should therefore examine each item on the list to establish which aerodynamic number it fixes.</p>
+<p>The matter is also important because the requirements themselves may be wrong. Nicolai's advice is to study them, question them and negotiate them, and where one cannot be met or is unrealistic, to petition for a waiver [N §1.3.6, §1.6]. He gives three historical examples. A 1932 airline specification called for a three-engine all-metal transport; Douglas offered a two-engine design, which won. The 1985 Advanced Tactical Fighter request was withdrawn and reissued after Lockheed argued that its signature level was too modest. The 1995 request for a standoff missile was first written around a derivative of an existing weapon, to meet a unit cost, and was later opened to clean-sheet designs.</p>
 <h3>4.3 Two Historical Lists</h3>
-<p>It helps to see real lists. The 1932 airline specification, as reproduced by Nicolai, included 12 passengers, 1,000 miles range, 185 mph top speed and 145 mph cruise at sea level, 65 mph landing speed, 21,000 ft service ceiling, 1,200 ft/min climb and 14,200 lb maximum gross weight [N Fig. 1.7]. A mid-1950s US Air Force request for a utility jet asked for 1,500 nautical miles, 45,000 ft cruise ceiling, 15,000 ft engine-out service ceiling, 5,000 ft critical field length, 2,500 ft landing roll at half fuel and Mach 0.76 cruise [N §1.3.5]. It produced the T-39, with a takeoff wing loading of 55 lb/ft², aspect ratio 5.77 and quarter-chord sweep of 28 deg 33 min [N Table 1.1].</p>
-<p>Take the landing speed in the first list as a worked reading. Suppose, as an assumption for illustration, that 65 mph were the stalling speed. That is \(65\times 5280/3600 = 95.3\) ft/s, and at sea level</p>
+<p>It is instructive to consider actual lists. The 1932 airline specification, as reproduced by Nicolai, included 12 passengers, 1,000 miles range, 185 mph top speed and 145 mph cruise at sea level, 65 mph landing speed, 21,000 ft service ceiling, 1,200 ft/min climb and 14,200 lb maximum gross weight [N Fig. 1.7]. A mid-1950s US Air Force request for a utility jet asked for 1,500 nautical miles, 45,000 ft cruise ceiling, 15,000 ft engine-out service ceiling, 5,000 ft critical field length, 2,500 ft landing roll at half fuel and Mach 0.76 cruise [N §1.3.5]. The resulting aircraft was the T-39, with a takeoff wing loading of 55 lb/ft², aspect ratio 5.77 and quarter-chord sweep of 28 deg 33 min [N Table 1.1].</p>
+<p>The landing speed in the first list may be used as a worked example. Let it be assumed, for illustration, that 65 mph is the stalling speed. This is equal to \(65\times 5280/3600 = 95.3\) ft/s, and at sea level</p>
 $$\begin{aligned}q&=\tfrac12(0.002377)(95.3)^2\\[4pt]&=10.8\ \text{lb/ft}^2\end{aligned}$$
-<p>Each unit of maximum lift coefficient then buys 10.8 lb/ft² of wing loading. One line of a specification has already tied the wing area to the flap system.</p>
+<p>Each unit of maximum lift coefficient then permits 10.8 lb/ft² of wing loading. Thus a single line of a specification already establishes a relation between the wing area and the flap system.</p>
 <h3>4.4 Transport Requirements</h3>
 <p>For a jet transport Torenbeek lists a typical set of top-level requirements and objectives [T §2.1.3]: the certification code; payload and cabin standards; range (for example 3,000 nautical miles for US continental or 7,600 transpacific, with reserve policy stated); minimum cruise speed or Mach number, often with a minimum initial altitude, and a one-engine ceiling; field length, engine-out climb gradients and approach speed, possibly hot and high; airfield class, which limits span, length, gear track and pavement loading; noise and emissions; and structural life. Many airliners are conceived as families, so derivatives are examined from the start.</p>
 <div class="wp-table"><table>
@@ -198,20 +198,20 @@ $$\begin{aligned}q&=\tfrac12(0.002377)(95.3)^2\\[4pt]&=10.8\ \text{lb/ft}^2\end{
 </tbody>
 </table></div>
 <h3>4.5 Measure of Merit</h3>
-<p>Beside the requirements stands something that is often not written down at all. The measure of merit, or figure of merit, is the quantity the customer will use to choose between designs that all meet the requirements. Nicolai's way of putting it is that meeting the requirements earns a place in the competition and the measure of merit decides it [N §1.3.7]. In the Advanced Tactical Fighter contest, Lockheed judged that the customer wanted above all a pilot's airplane, and accepted some compromise of supercruise Mach number and radar signature to get manoeuvrability, including pitch thrust vectoring that was never required. Chapter 14 returns to this.</p>
+<p>In addition to the requirements there is a criterion that is often not written down at all. The measure of merit, or figure of merit, is the quantity the customer will use to choose between designs that all meet the requirements. As Nicolai expresses it, meeting the requirements earns a place in the competition and the measure of merit decides it [N §1.3.7]. In the Advanced Tactical Fighter contest, Lockheed judged that the customer wanted above all a pilot's airplane, and accepted some compromise of supercruise Mach number and radar signature to get manoeuvrability, including pitch thrust vectoring that was never required. This subject is considered further in Chapter 14.</p>
 <h3>4.6 Writing Specifications</h3>
-<p>Quality function deployment, usually drawn as the "house of quality", is a structured way to turn wishes into engineering targets [U Ch. 6]. Its rooms are filled in eight steps: (1) who the customers are; (2) what they want; (3) who cares about what; (4) how the problem is solved now, and how well; (5) how each want will be measured, which are the engineering specifications; (6) how strongly each specification relates to each want; (7) how much, the target values; and (8) how the specifications interact with one another [U Fig. 6.3].</p>
-<p>Ullman's tests for a good specification translate directly into aerodynamics [U §6.6]. Every parameter must be measurable and therefore carry units; if no unit can be found, it cannot be measured and the want behind it is not yet understood. Each has a sense: more is better, less is better, or a target value is best. And the nouns in it should be inspected, because each may smuggle in a solution. "Adequate slat effectiveness" has already decided on a slat. The NASA systems engineering guidance agrees on the essentials: a requirement should be stated so that it can be verified, with quantified performance, and its rationale and assumptions recorded alongside it [NASA SE §4.2].</p>
-<p>Raymer adds a caution about the scoring tools [R §2.1]. Used in moderation early on they have merit, but when they amount to experts scoring, on a one-to-ten scale, how important high aspect ratio is to long range, before any airplane has been drawn, they consolidate guesswork. His remedy is to get to an initial layout quickly, compute real numbers on it, and use those to set relative importance and finalise the requirements.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "The landing configuration needs \(C_{L\,max}\) of 2.4." Not yet a specification. At what weight? Which flap setting? Referenced to which wing area? With what margin between the stall and the approach speed, and in what atmosphere? A target without its context will be met on paper by one person and missed in flight by another.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> With requirements stated measurably, each one can be traced to a sizing parameter and from there to an aerodynamic target.</p></div>
+<p>Quality function deployment, usually drawn as the "house of quality", is a structured method for converting the wishes of customers into engineering targets [U Ch. 6]. Its rooms are completed in eight steps: (1) who the customers are; (2) what they want; (3) who cares about what; (4) how the problem is solved now, and how well; (5) how each want will be measured, which are the engineering specifications; (6) how strongly each specification relates to each want; (7) how much, the target values; and (8) how the specifications interact with one another [U Fig. 6.3].</p>
+<p>Ullman's tests for a good specification may be applied directly to aerodynamics [U §6.6]. Every parameter must be measurable and therefore carry units; if no unit can be found, it cannot be measured and the want behind it is not yet understood. Each parameter also has a sense: more is better, less is better, or a target value is best. Furthermore, the nouns in a specification should be examined, because any of them may implicitly prescribe a solution. For example, "Adequate slat effectiveness" presupposes that a slat will be used. The NASA systems engineering guidance agrees on the essential points: a requirement should be stated so that it can be verified, with quantified performance, and its rationale and assumptions recorded alongside it [NASA SE §4.2].</p>
+<p>Raymer adds a caution concerning the scoring tools [R §2.1]. Used in moderation early on they have merit, but when they amount to experts scoring, on a one-to-ten scale, how important high aspect ratio is to long range, before any airplane has been drawn, they consolidate guesswork. The remedy he proposes is to prepare an initial layout quickly, to compute actual values for it, and to use these to establish relative importance and to finalise the requirements.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "The landing configuration needs \(C_{L\,max}\) of 2.4." This is not yet a specification. The weight, the flap setting, the reference wing area, the margin between the stall and the approach speed, and the atmosphere all remain to be stated. A target quoted without its context may be met on paper by one person and yet be missed in flight by another.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> When the requirements have been stated in measurable terms, each one can be traced to a sizing parameter and hence to an aerodynamic target.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="flowdown">
 <h2>5. Flow-Down</h2>
 <h3>5.1 Definition</h3>
-<p>Flow-down is the allocation of a top-level requirement to the lower-level quantities that must deliver it. Nicolai describes the requirements being passed to the design group in a document of design guidelines, a living document that also records measures of merit, selection criteria and technology assumptions [N §1.6]. In aerodynamics the chain is short: requirement, sizing parameter, aerodynamic target.</p>
+<p>Flow-down is the allocation of a top-level requirement to the lower-level quantities that must deliver it. Nicolai describes the requirements being passed to the design group in a document of design guidelines, a living document that also records measures of merit, selection criteria and technology assumptions [N §1.6]. In aerodynamics the sequence is short: requirement, sizing parameter, aerodynamic target.</p>
 <div class="wp-table"><table>
 <caption><b>Table 5.</b> The chain from requirement to target, after [R §2.1, Ch. 5] and [T §1.4].</caption>
 <thead><tr><th scope="col">Requirement</th><th scope="col">Sizing parameter</th><th scope="col">Aerodynamic target</th></tr></thead>
@@ -223,7 +223,7 @@ $$\begin{aligned}q&=\tfrac12(0.002377)(95.3)^2\\[4pt]&=10.8\ \text{lb/ft}^2\end{
 </tbody>
 </table></div>
 <h3>5.2 Significance</h3>
-<p>It follows that aerodynamics owns several coupled numbers, not a single lift-to-drag ratio. Each has a different parent and a different way of failing.</p>
+<p>It follows that the aerodynamicist is responsible for several coupled numbers, and not merely for a single lift-to-drag ratio. Each of these originates in a different requirement and may fail in a different manner.</p>
 <div class="wp-table"><table>
 <caption><b>Table 6.</b> What the aerodynamic design has to deliver. The gust speed is converted from 12.5 m/s.</caption>
 <thead><tr><th scope="col">Target</th><th scope="col">Set by</th><th scope="col">Governing relation or limit</th><th scope="col">Source</th></tr></thead>
@@ -237,7 +237,7 @@ $$\begin{aligned}q&=\tfrac12(0.002377)(95.3)^2\\[4pt]&=10.8\ \text{lb/ft}^2\end{
 </tbody>
 </table></div>
 <h3>5.3 Method</h3>
-<p>Write each aerodynamic target next to the requirement that produced it, with its flight condition. When a target has two parents, say which one is active. When it has none, ask why it is in the list. The trim row in Table 6 shows why this is worth doing: Torenbeek's balancing step compares the CG range the operator needs with the range the aerodynamics and control power can accept, and if it does not fit, the remedies are to move the wing, change its sweep, relocate equipment or enlarge the tail, with loading restrictions as the unwelcome last resort [T §1.4.3]. An aerodynamic choice made for lift can therefore be forced by balance.</p>
+<p>Each aerodynamic target should be recorded together with the requirement from which it originates and with its flight condition. When a target originates in two requirements, it should be stated which one is active. When it originates in none, its presence in the list should be questioned. The value of this practice is illustrated by the trim row in Table 6: In Torenbeek's balancing step a comparison is made between the CG range the operator needs and the range the aerodynamics and control power can accept, and if it does not fit, the remedies are to move the wing, change its sweep, relocate equipment or enlarge the tail, with loading restrictions as the unwelcome last resort [T §1.4.3]. An aerodynamic choice made on the basis of lift can therefore be forced by considerations of balance.</p>
 <h3>5.4 Concept Selection</h3>
 <p>Where several concepts could meet the targets, Ullman describes Pugh's decision matrix [U §8.5]:</p>
 <ol class="wp-steps">
@@ -248,9 +248,9 @@ $$\begin{aligned}q&=\tfrac12(0.002377)(95.3)^2\\[4pt]&=10.8\ \text{lb/ft}^2\end{
 <li>Score each alternative against one chosen as the datum: better (+), the same (S) or worse (−).</li>
 <li>Total the plain and weighted scores, then iterate, perhaps with the leader as the new datum.</li>
 </ol>
-<p>Ullman warns that the totals are guidance, not absolute values. Raymer's version of the same discipline is harder-edged: if the requirements seem to point to a canard, draw the canard, and also several aft-tail concepts and perhaps a tailless one, and let the computed numbers choose [R §2.2].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Treating a weighted score of 7.4 against 7.1 as a result. The inputs were judgements on a three-level scale. Use the matrix to find weak criteria and weak concepts, then confirm the winner with sized numbers.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The chain has been drawn as if it ran one way. In practice it is a loop, and the aerodynamic estimate sits inside it.</p></div>
+<p>Ullman warns that the totals are guidance, not absolute values. Raymer states the same discipline in stricter terms: if the requirements appear to point to a canard, the canard should be drawn, and also several aft-tail concepts and perhaps a tailless one, and the choice should be made by the computed numbers [R §2.2].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is a mistake to treat a weighted score of 7.4 against 7.1 as a result. The inputs were judgements on a three-level scale. The matrix should be used to identify weak criteria and weak concepts, after which the preferred concept should be confirmed by means of sized numbers.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The chain has so far been presented as if it proceeded in one direction only. In practice it is a loop, and the aerodynamic estimate forms part of it.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -261,24 +261,24 @@ $$\begin{aligned}q&=\tfrac12(0.002377)(95.3)^2\\[4pt]&=10.8\ \text{lb/ft}^2\end{
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/loop -->
   <ol class="wp-flow" aria-label="Conceptual design loop"><li>Concept sketch</li><li>First sizing</li><li>Layout</li><li>Analysis</li><li>Mission sizing</li><li>Optimise</li></ol>
-  <p class="wp-flow-loop">Optimisation returns a revised layout, and analysis starts again.</p>
+  <p class="wp-flow-loop">Optimisation yields a revised layout, for which the analysis is repeated.</p>
   <figcaption><b>Figure 4.</b> The design loop, after [R Fig. 2.4] and [T Fig. 1.5]. Original diagram.</figcaption>
 </figure>
 <h3>6.2 Significance</h3>
-<p>Raymer's phrase is that you never build the "Dash-One": the first drawing exists to produce the second, and a fiftieth revision before the design is locked is not unheard of [R §2.3]. Every revision changes wetted area, span, tail size or interference, so the aerodynamic estimate must be rebuilt, not carried forward.</p>
+<p>Raymer remarks that the "Dash-One" is never built: the purpose of the first drawing is to produce the second, and a fiftieth revision before the design is locked is not unheard of [R §2.3]. Every revision changes wetted area, span, tail size or interference, so that the aerodynamic estimate must be prepared anew rather than carried forward.</p>
 <h3>6.3 Method</h3>
-<p>Nicolai's order of work for one pass is a useful checklist [N §1.7]: find the driving requirement; estimate takeoff weight and fuel; choose takeoff wing loading; select airfoil and planform; size the fuselage; estimate the tail; estimate \(C_{D0}\), \(C_{L\alpha}\) and \(K\) against Mach number and check them against existing aircraft; size engines and inlets; then refine fuel, weights and balance and compare. Torenbeek remarks that the baseline which first closes is feasible, not optimum, though for a conventional layout the combined action of the active constraints usually puts it close to the best feasible design [T §1.3.1].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Keeping the \(C_{D0}\) of the first sketch while the fuselage grows, a tail is enlarged and a pod is added. The numbers still agree with one another, which is exactly why nobody notices.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Inside the loop, two ratios carry most of the load: wing loading and thrust loading. Each requirement draws a line between them.</p></div>
+<p>The order of work given by Nicolai for one iteration is a useful checklist [N §1.7]: find the driving requirement; estimate takeoff weight and fuel; choose takeoff wing loading; select airfoil and planform; size the fuselage; estimate the tail; estimate \(C_{D0}\), \(C_{L\alpha}\) and \(K\) against Mach number and check them against existing aircraft; size engines and inlets; then refine fuel, weights and balance and compare. Torenbeek remarks that the baseline which first closes is feasible, not optimum, though for a conventional layout the combined action of the active constraints usually puts it close to the best feasible design [T §1.3.1].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is a common error to retain the \(C_{D0}\) of the first sketch while the fuselage grows, a tail is enlarged and a pod is added. The numbers remain consistent with one another, and for this very reason the error is not noticed.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Within the loop, two ratios are of particular importance: wing loading and thrust loading. Each requirement defines a boundary in terms of these two quantities.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="stall">
 <h2>7. Stall and Field Length</h2>
 <h3>7.1 Definition</h3>
-<p><strong>Wing loading</strong> is weight divided by reference area. <strong>Thrust loading</strong>, or thrust-to-weight ratio, is installed thrust divided by weight. Unless something else is said, both refer to takeoff: maximum takeoff weight and, for thrust, sea-level static maximum thrust on a standard day [R §5.2]. Raymer uses the full reference trapezoid for \(S\) here [R §5.3]. The two are chosen together; each requirement is a line or a region in the plane they span [R Ch. 5; N Ch. 6; RK Ch. 3].</p>
+<p><strong>Wing loading</strong> is weight divided by reference area. <strong>Thrust loading</strong>, or thrust-to-weight ratio, is installed thrust divided by weight. Unless something else is said, both refer to takeoff: maximum takeoff weight and, for thrust, sea-level static maximum thrust on a standard day [R §5.2]. Raymer uses the full reference trapezoid for \(S\) here [R §5.3]. The two are selected together; each requirement is represented by a line or a region in the plane they define [R Ch. 5; N Ch. 6; RK Ch. 3].</p>
 <h3>7.2 Significance</h3>
-<p>The lines convert requirements into maximum lift and L/D targets before any wing has been drawn. The aerodynamic inputs are few: \(C_{L\,max}\) for stall and field length; \(C_{D0}\) and \(e\) for cruise, climb and turn.</p>
+<p>By means of these lines the requirements are converted into targets for maximum lift and L/D before any wing has been drawn. Only a few aerodynamic inputs are needed: \(C_{L\,max}\) for stall and field length; \(C_{D0}\) and \(e\) for cruise, climb and turn.</p>
 <h3>7.3 Stall Speed</h3>
 <div class="wp-derive">
 <p>At the stall, take level flight: lift equals weight at maximum lift coefficient [R Eq. 5.5]</p>
@@ -290,7 +290,7 @@ $$V_s^2=\frac{2\,(W/S)}{\rho\,C_{L\,max}}$$
 <p>Take the positive root</p>
 $$V_s=\sqrt{\frac{2\,(W/S)}{\rho\,C_{L\,max}}}$$
 </div>
-<p>Wing loading is quadratic in stall speed and linear in maximum lift coefficient. Raymer uses \(\rho = 0.00238\) slug/ft³ at sea level and 0.00189 for a 5,000 ft hot day, for fields such as Denver in summer [R §5.3]. Civil approach speed must be at least 1.3 times stall speed and military at least 1.2, so a stated approach speed is divided by that factor to find the stall speed. He quotes 61 kt as the FAR 23 limit for certificated aircraft under 12,500 lb (with exceptions for some twins) and about 50 kt as the sensible ceiling for trainers [R §5.3]. The present 14 CFR 23.2110 requires the stall speed to be determined but states no numerical ceiling, so read 61 kt as belonging to the older rule.</p>
+<p>Wing loading is quadratic in stall speed and linear in maximum lift coefficient. Raymer uses \(\rho = 0.00238\) slug/ft³ at sea level and 0.00189 for a 5,000 ft hot day, for fields such as Denver in summer [R §5.3]. Civil approach speed must be at least 1.3 times stall speed and military at least 1.2, so a stated approach speed is divided by that factor to find the stall speed. He quotes 61 kt as the FAR 23 limit for certificated aircraft under 12,500 lb (with exceptions for some twins) and about 50 kt as the sensible ceiling for trainers [R §5.3]. The present 14 CFR 23.2110 requires the stall speed to be determined but states no numerical ceiling, so 61 kt should be regarded as belonging to the older rule.</p>
 <p>At 61 kt, which is \(61\times1.688 = 102.96\) ft/s, sea-level dynamic pressure is \(\tfrac12(0.00238)(102.96)^2 = 12.6\) lb/ft². The permitted wing loading is then 20.2, 25.2 or 30.3 lb/ft² for \(C_{L\,max}\) of 1.6, 2.0 or 2.4, and every 0.1 of lift coefficient is worth 1.26 lb/ft². The hot-and-high density lowers all of these by about a fifth.</p>
 <figure class="wp-figure wp-tool" id="fig-stall">
   <div class="wp-controls">
@@ -300,10 +300,10 @@ $$V_s=\sqrt{\frac{2\,(W/S)}{\rho\,C_{L\,max}}}$$
   </div>
   <div class="wp-canvas"></div>
   <dl class="wp-readout"></dl>
-  <figcaption><b>Figure 5.</b> Wing loading permitted by stall speed, from [R Eq. 5.6]. The three dashed curves are fixed values of \(C_{L\,max}\) at your density; the sliders are chosen inputs.</figcaption>
+  <figcaption><b>Figure 5.</b> Wing loading permitted by stall speed, from [R Eq. 5.6]. The three dashed curves are fixed values of \(C_{L\,max}\) at your density; the values set by the sliders are chosen inputs.</figcaption>
 </figure>
 <h3>7.4 Lift Targets by Class</h3>
-<p>What maximum lift can be assumed? Roskam's statistics are the usual starting point.</p>
+<p>The maximum lift that may be assumed is usually first estimated from Roskam's statistics.</p>
 <div class="wp-table"><table>
 <caption><b>Table 7.</b> Typical maximum lift coefficients [RK Table 3.1], reflecting the flap practice of the 1980s. Checked against the reproduction by Scholz (HAW Hamburg), not against the original page.</caption>
 <thead><tr><th scope="col">Type</th><th scope="col">Clean</th><th scope="col">Takeoff</th><th scope="col">Landing</th></tr></thead>
@@ -322,7 +322,7 @@ $$V_s=\sqrt{\frac{2\,(W/S)}{\rho\,C_{L\,max}}}$$
 <tr><th scope="row">Supersonic cruise</th><td>1.2 to 1.8</td><td>1.6 to 2.0</td><td>1.8 to 2.2</td></tr>
 </tbody>
 </table></div>
-<p>Raymer's quick values sit alongside: about 1.2 to 1.5 for a plain wing; 1.6 to 2.0 with part-span flaps; about 2.4 for a transport with flaps and slats; around 3.0 for short-takeoff designs; and up to 5.0 with large flaps in the propeller or jet stream. For a wing of aspect ratio above about 5 without flaps he estimates \(0.9\,c_{l\,max}\), reduced by the cosine of quarter-chord sweep; takeoff flap gives roughly 80 percent of the landing value [R §5.3]. How those values are built up is the subject of <a href="{{base}}articles/high-lift/#required">High Lift</a>.</p>
+<p>Raymer's approximate values may be considered alongside these: about 1.2 to 1.5 for a plain wing; 1.6 to 2.0 with part-span flaps; about 2.4 for a transport with flaps and slats; around 3.0 for short-takeoff designs; and up to 5.0 with large flaps in the propeller or jet stream. For a wing of aspect ratio above about 5 without flaps he estimates \(0.9\,c_{l\,max}\), reduced by the cosine of quarter-chord sweep; takeoff flap gives roughly 80 percent of the landing value [R §5.3]. How those values are built up is the subject of <a href="{{base}}articles/high-lift/#required">High Lift</a>.</p>
 <h3>7.5 Landing Distance</h3>
 <p>For a first estimate of the landing wing loading Raymer gives [R Eq. 5.11]</p>
 $$S_{land}=80\,\frac{W}{S}\,\frac{1}{\sigma\,C_{L\,max}}+S_a$$
@@ -359,10 +359,10 @@ $$\begin{aligned}\frac{6000}{1.67}-1000&=2593\ \text{ft}\\[4pt]\left(\frac{W}{S}
 <h3>7.6 Takeoff Distance</h3>
 <p>Takeoff is estimated statistically through a takeoff parameter, read from a chart for the required ground roll, obstacle distance or balanced field length [R Fig. 5.4]. The allowable wing loading is then [R Eqs. 5.8, 5.9]</p>
 $$\begin{aligned}\text{jet:}\quad\frac{W}{S}&=TOP\;\sigma\,C_{L_{TO}}\frac{T}{W}\\[4pt]\text{propeller:}\quad\frac{W}{S}&=TOP\;\sigma\,C_{L_{TO}}\frac{hp}{W}\end{aligned}$$
-<p>For the ground-roll and obstacle lines \(C_{L_{TO}}\) is the takeoff maximum divided by 1.21, because liftoff is at about 1.1 times stall speed and \(1.1^2=1.21\); the tail-down angle allowed by the gear, typically not more than 15 deg, can also limit it [R §5.3]. Be careful with the phrase "takeoff distance": ground roll, distance over an obstacle (50 ft, or 35 ft for jet transports) and balanced field length with an engine failure at the worst moment are three different numbers. Twins have the longest balanced field for a given total thrust because they lose half of it.</p>
-<p>Nicolai uses the same grouping, \(TOP=(W/S)/(\sigma C_{L\,max}\,T/W)\), with a landing parameter \((W/S)/(\sigma C_{L\,max})\), and defines takeoff as acceleration to 1.2 times stall speed and over a 50 ft obstacle [N §6.4]. The two books' charts are built on different definitions, so do not take a parameter from one and a chart from the other.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Solving the stall equation at sea level for an airplane that must operate from a high, hot field. The density in the requirement is part of the requirement.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Stall and landing limit wing loading from above and say nothing about thrust. The thrust lines come from drag.</p></div>
+<p>For the ground-roll and obstacle lines \(C_{L_{TO}}\) is the takeoff maximum divided by 1.21, because liftoff is at about 1.1 times stall speed and \(1.1^2=1.21\); the tail-down angle allowed by the gear, typically not more than 15 deg, can also limit it [R §5.3]. It should be noted that care is required with the phrase "takeoff distance": ground roll, distance over an obstacle (50 ft, or 35 ft for jet transports) and balanced field length with an engine failure at the worst moment are three different numbers. Twins have the longest balanced field for a given total thrust because they lose half of it.</p>
+<p>Nicolai uses the same grouping, \(TOP=(W/S)/(\sigma C_{L\,max}\,T/W)\), with a landing parameter \((W/S)/(\sigma C_{L\,max})\), and defines takeoff as acceleration to 1.2 times stall speed and over a 50 ft obstacle [N §6.4]. The charts in the two books are based on different definitions, and a parameter taken from one should therefore not be used with a chart taken from the other.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> An error is made if the stall equation is solved at sea level for an airplane that must operate from a high, hot field. The density in the requirement is part of the requirement.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The stall and landing requirements impose upper limits on wing loading and state nothing about thrust. The thrust boundaries are derived from the drag.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -384,7 +384,7 @@ $$\left(\frac{T}{W}\right)_{climb}=\frac{1}{(L/D)_{climb}}+\frac{V_{vert}}{V}$$
 </div>
 <p>For this first use Raymer takes cruise L/D of a propeller aircraft as its maximum and of a jet as 86.6 percent of maximum, on the assumption that the cruise altitude is near the best one [R §5.2]. L/D in the climb may well be lower, with gear and flaps still out.</p>
 <h3>8.2 Significance</h3>
-<p>These two ratios decide engine size, which the aerodynamicist does not choose but strongly influences: each count of drag appears directly in the thrust required. A climb requirement often sets an engine so large that it must be throttled far back in cruise, where it is inefficient [R §5.2].</p>
+<p>These two ratios determine the engine size, which is not selected by the aerodynamicist but is strongly influenced by aerodynamic design: each count of drag appears directly in the thrust required. A climb requirement often sets an engine so large that it must be throttled far back in cruise, where it is inefficient [R §5.2].</p>
 <h3>8.3 General Constraint</h3>
 <div class="wp-derive">
 <p>Climb gradient is excess thrust over weight [R Eq. 5.27]</p>
@@ -419,9 +419,9 @@ $$\frac{x\,n^2}{q\,\pi A e}=n\sqrt{\frac{C_{D0}}{\pi A e}}$$
 <p>The two are equal; add them [R Eqs. 5.26, 5.31]</p>
 $$\frac{T}{W}-G\;\ge\;2n\sqrt{\frac{C_{D0}}{\pi A e}}$$
 </div>
-<p>No wing loading, however chosen, can do better than that. A very clean airplane that cruises fast on little thrust may for the same reason climb poorly [R §5.3].</p>
+<p>No choice of wing loading can reduce the requirement below this value. A very clean airplane that cruises fast on little thrust may for the same reason climb poorly [R §5.3].</p>
 <h3>8.4 Wing Loading from Thrust</h3>
-<p>The same equation can be turned round to give the wing loadings that just meet a requirement with the thrust available [R Eqs. 5.25, 5.30].</p>
+<p>The same equation may be solved in the reverse sense to give the wing loadings that just meet a requirement with the thrust available [R Eqs. 5.25, 5.30].</p>
 <div class="wp-derive">
 <p>Multiply the general constraint by \(x\), writing \(\tau=T/W-G\)</p>
 $$\tau x=qC_{D0}+\frac{n^2}{q\pi A e}\,x^2$$
@@ -447,9 +447,9 @@ $$\frac{W}{S}=\frac{q\,C_{L\,max}}{n}$$
 <p>For the sustained case, \(T=D\) and \(L=nW\) [R Eq. 5.21]</p>
 $$n=\frac{L}{W}=\frac{L}{D}\cdot\frac{T}{W}$$
 </div>
-<p>\(\dot\psi\) is in radians per second; multiply by 57.3 for degrees. A turn-rate advantage of 2 deg/s is usually significant. For first estimates Raymer takes combat \(C_{L\,max}\) of about 0.6 to 0.8 for a fighter with a simple trailing-edge flap and 1.0 to 1.5 with a full manoeuvring flap system, and combat weight about 0.85 of takeoff. He warns that the effective \(e\) can fall by 30 percent or more at high angle of attack, so turn results far from historical wing loadings should be distrusted [R §5.3].</p>
+<p>\(\dot\psi\) is in radians per second; multiply by 57.3 for degrees. A turn-rate advantage of 2 deg/s is usually significant. For first estimates Raymer takes combat \(C_{L\,max}\) of about 0.6 to 0.8 for a fighter with a simple trailing-edge flap and 1.0 to 1.5 with a full manoeuvring flap system, and combat weight about 0.85 of takeoff. He warns that the effective \(e\) can fall by 30 percent or more at high angle of attack, so turn results far from historical wing loadings should be regarded with distrust [R §5.3].</p>
 <h3>8.6 Flap and Gear Increments</h3>
-<p>The polar changes with configuration. Until better data exist, Raymer's increments are: takeoff flap, \(C_{D0}\) up by about 0.02 and \(e\) down about 5 percent; landing flap, up about 0.07 and down about 10 percent; gear down, \(C_{D0}\) up about 0.02. His clean values are \(C_{D0}\approx0.015\) for a jet, 0.02 for a clean propeller aircraft and 0.03 for one with fixed gear, with cruise \(e\) of about 0.6 to 0.8 for a fighter and 0.8 for others [R §5.3].</p>
+<p>The polar changes with configuration. Until better data are available, the increments given by Raymer may be used: takeoff flap, \(C_{D0}\) up by about 0.02 and \(e\) down about 5 percent; landing flap, up about 0.07 and down about 10 percent; gear down, \(C_{D0}\) up about 0.02. His clean values are \(C_{D0}\approx0.015\) for a jet, 0.02 for a clean propeller aircraft and 0.03 for one with fixed gear, with cruise \(e\) of about 0.6 to 0.8 for a fighter and 0.8 for others [R §5.3].</p>
 <figure class="wp-figure wp-tool" id="fig-constraint">
   <div class="wp-controls">
     <label>\(C_{D0}\) <output></output><input type="range" data-k="cd0" min="0.012" max="0.04" step="0.001" value="0.018"></label>
@@ -463,7 +463,7 @@ $$n=\frac{L}{W}=\frac{L}{D}\cdot\frac{T}{W}$$
   </div>
   <div class="wp-canvas"></div>
   <dl class="wp-readout"></dl>
-  <figcaption><b>Figure 7.</b> Constraint lines from [R Eqs. 5.6, 5.24]. The feasible region lies above the curves and left of the stall line. Defaults for \(C_{D0}\), \(A\), \(e\) and \(q\) are from [N Example 6.2]; the rest are chosen. The climb line is evaluated at 1.3 times the stall speed at sea level. No flap or gear increments are added, and nothing is yet ratioed to takeoff weight or thrust, so compare shapes rather than treating this as a sized design.</figcaption>
+  <figcaption><b>Figure 7.</b> Constraint lines from [R Eqs. 5.6, 5.24]. The feasible region lies above the curves and left of the stall line. Defaults for \(C_{D0}\), \(A\), \(e\) and \(q\) are from [N Example 6.2]; the rest are chosen. The climb line is evaluated at 1.3 times the stall speed at sea level. No flap or gear increments are added, and nothing is yet ratioed to takeoff weight or thrust, so the chart should be used to compare shapes and should not be treated as a sized design.</figcaption>
 </figure>
 <h3>8.7 Ratios to Takeoff</h3>
 <p>Every point on a constraint chart must refer to the same condition before lines can be compared. Weight has fallen with fuel burn and thrust has changed with speed and altitude [R §5.2].</p>
@@ -538,18 +538,18 @@ $$\frac{hp}{W}=\frac{T}{W}\,\frac{V}{550\,\eta_p}$$
 </tbody>
 </table></div>
 </div>
-<p>For a first layout Raymer takes the higher of the statistical value and the thrust-matching value, both referred to takeoff [R §5.2].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Plotting a cruise thrust ratio and a takeoff thrust ratio on the same axes without conversion. With cruise thrust only a quarter of static thrust, the error is a factor of four before weight is even considered.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The minimum found above is for thrust required. Range and endurance have their own optima, and they are not all at the same place.</p></div>
+<p>For a first layout Raymer selects the higher of the statistical value and the thrust-matching value, both referred to takeoff [R §5.2].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is incorrect to plot a cruise thrust ratio and a takeoff thrust ratio on the same axes without conversion. With cruise thrust only a quarter of static thrust, the error is a factor of four before weight is even considered.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The minimum found above applies to the thrust required. Range and endurance have optima of their own, which do not all occur at the same condition.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="cruise">
 <h2>9. Wing Loading Optima</h2>
 <h3>9.1 Definition</h3>
-<p>Holding speed and altitude fixed, one can ask which wing loading makes a given phase of flight most efficient. The answer is a condition on how parasite drag compares with drag due to lift [R §5.3].</p>
+<p>For fixed speed and altitude, the wing loading that makes a given phase of flight most efficient may be determined. The result takes the form of a condition on the ratio of parasite drag to drag due to lift [R §5.3].</p>
 <h3>9.2 Significance</h3>
-<p>These optima say what the airplane would like. They are usually much higher than the stall and field limits allow, and Raymer insists they are aerodynamic optimisations, not firm requirements; where they give absurd values they can be ignored [R §5.4]. They still show the price of the compromise, and may argue for better flaps.</p>
+<p>These optima indicate the values that would be preferred from the point of view of the airplane alone. They are usually much higher than the stall and field limits allow, and Raymer insists they are aerodynamic optimisations, not firm requirements; where they give absurd values they may be ignored [R §5.4]. Nevertheless, they show the price of the compromise, and may provide an argument for better flaps.</p>
 <h3>9.3 Method</h3>
 <div class="wp-derive">
 <p>Propeller range: parasite drag equals induced drag [R Eq. 5.12]</p>
@@ -581,7 +581,7 @@ $$\frac{W}{S}=q\sqrt{3\,\pi A e\,C_{D0}}$$
 <tr><th scope="row">Propeller loiter, minimum power</th><td>Induced = 3 × parasite</td><td>\(\sqrt{3C_{D0}/K}\)</td><td>\(q\sqrt{3\pi AeC_{D0}}\)</td></tr>
 </tbody>
 </table></div>
-<p>How much L/D is given up at these points follows from the polar. Write \(C_L^2=C_{D0}/(mK)\), where \(m\) is the ratio of parasite to induced drag.</p>
+<p>The loss of L/D at these points follows from the polar. Let \(C_L^2=C_{D0}/(mK)\), where \(m\) is the ratio of parasite to induced drag.</p>
 <div class="wp-derive">
 <p>Drag coefficient at that lift coefficient</p>
 $$C_D=C_{D0}+\frac{C_{D0}}{m}=C_{D0}\,\frac{m+1}{m}$$
@@ -623,16 +623,16 @@ $$\sqrt{\frac{0.018}{3\times0.0549}}=0.331,\quad\frac{W}{S}=93$$
   <figcaption><b>Figure 8.</b> Level-flight thrust ratio against wing loading with the three jet points marked [R Eq. 5.24; N Table 3.2]. Defaults are the inputs of [N Example 6.2]. The values are at the cruise condition, not referred to takeoff.</figcaption>
 </figure>
 <h3>9.5 Two More Examples</h3>
-<p><strong>A cruise missile.</strong> At maximum range and constant altitude with \(C_D=0.035+0.059\,C_L^2\), the lift coefficient is \(\sqrt{0.035/(3\times0.059)}=0.44\), and with \(q=725\) lb/ft² the launch wing loading is 319 lb/ft² [N Example 6.1]. Maximum L/D is 11 and cruise L/D is \(0.866\times11=9.5\). The lesson of the example is that the missile cannot slow or climb, so as fuel burns \(C_L\) falls to 0.27 and L/D to 6.9. A design sized on 9.5 for the whole mission closed too light; the average of about 8.2 recovers the real weight.</p>
+<p><strong>A cruise missile.</strong> At maximum range and constant altitude with \(C_D=0.035+0.059\,C_L^2\), the lift coefficient is \(\sqrt{0.035/(3\times0.059)}=0.44\), and with \(q=725\) lb/ft² the launch wing loading is 319 lb/ft² [N Example 6.1]. Maximum L/D is 11 and cruise L/D is \(0.866\times11=9.5\). The example shows that the missile cannot slow or climb, so as fuel burns \(C_L\) falls to 0.27 and L/D to 6.9. A design sized on 9.5 for the whole mission closed too light; the average of about 8.2 recovers the real weight.</p>
 <p><strong>A high-altitude unmanned aircraft.</strong> Nicolai sizes the Global Hawk for loiter at Mach 0.6 and 55,000 ft, \(q=48\) lb/ft². He quotes an optimum \(C_L\) of 0.91, giving \(0.91\times48=43.7\) lb/ft², against an actual takeoff loading of \(25{,}600/540=47\) lb/ft² [N Example 6.4]. The printed polar inputs do not reproduce that lift coefficient; see chapter 20.</p>
 <h3>9.6 High Altitude</h3>
 <p>At 100,000 ft and Mach 0.8 the dynamic pressure is only about 10 lb/ft². The minimum-power condition may then call for an impractically light wing, so Raymer compares it with the loading needed to fly at a chosen lift coefficient, \(W/S=qC_L\) [R Eqs. 5.32, 5.33]. For efficient high-altitude cruise \(C_L\) should be near the section design value, about 0.5 for a typical airfoil and as high as 0.95 to 1.0 for new high-lift sections.</p>
 <h3>9.7 Combat and Acceleration</h3>
-<p>Nicolai reaches the same minimum-drag relation, \(W/S=(q/n)\sqrt{C_{D0}/K}\), by maximising specific excess power at fixed thrust [N §6.5]. With F-4C data at Mach 0.8 and 25,000 ft (\(q=352\), \(C_{D0}=0.022\), \(K=0.169\)):</p>
+<p>Nicolai reaches the same minimum-drag relation, \(W/S=(q/n)\sqrt{C_{D0}/K}\), by maximising the specific excess power at fixed thrust [N §6.5]. With F-4C data at Mach 0.8 and 25,000 ft (\(q=352\), \(C_{D0}=0.022\), \(K=0.169\)):</p>
 $$\begin{aligned}n=1:&\quad 352\sqrt{0.022/0.169}=127\\[4pt]n=5:&\quad 127/5=25.4\ \text{lb/ft}^2\end{aligned}$$
-<p>The book prints 127 for the interceptor and 27 for the air-combat case [N Examples 6.5, 6.6]. Either way the lesson stands: acceleration wants a small wing, hard turning a large one. Nicolai notes that a designer would pick more than the turning optimum, because of wing weight and cruise performance, and that transonic manoeuvring is limited by buffet, usually to \(C_L\) below 1.</p>
+<p>The book prints 127 for the interceptor and 27 for the air-combat case [N Examples 6.5, 6.6]. With either set of values the conclusion is the same: acceleration calls for a small wing, and hard turning for a large one. Nicolai notes that a designer would pick more than the turning optimum, because of wing weight and cruise performance, and that transonic manoeuvring is limited by buffet, usually to \(C_L\) below 1.</p>
 <div class="mn-callout trap"><p><strong>Trap.</strong> "Pick the wing loading that maximises cruise L/D and size the flaps afterwards." The cruise optimum is a target. Landing, field length and engine-out climb are constraints, and any of them may demand a larger wing.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> There are now several answers for the same number. Something has to choose between them.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Several different values have now been obtained for the same quantity. A procedure is required for choosing among them.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -652,11 +652,11 @@ $$\begin{aligned}n=1:&\quad 352\sqrt{0.022/0.169}=127\\[4pt]n=5:&\quad 127/5=25.
 <tr><th scope="row">Low-altitude ride quality</th><td>High, above 100 lb/ft², with low lift-curve slope</td></tr>
 </tbody>
 </table></div>
-<p>Ride quality deserves a word, because it is easily forgotten. Above about 250 kt near the ground, gusts can make occupants sick. The government discomfort index depends strongly on wing loading and lift-curve slope, and is improved by a high wing loading, low aspect ratio or sweep [N §6.8].</p>
+<p>Ride quality requires some explanation, because it is easily overlooked. Above about 250 kt near the ground, gusts can make occupants sick. The government discomfort index depends strongly on wing loading and lift-curve slope, and is improved by a high wing loading, low aspect ratio or sweep [N §6.8].</p>
 <h3>10.2 Significance</h3>
-<p>Wing loading sizes the wing and locks in the dominant performance features of the aircraft [N §6.1]. Reducing it usually improves field performance and manoeuvre, but the larger wing adds drag and empty weight, and the sizing equation magnifies that into a more than proportional growth of takeoff weight [R §5.3].</p>
+<p>Wing loading determines the size of the wing and fixes the dominant performance features of the aircraft [N §6.1]. Reducing it usually improves field performance and manoeuvre, but the larger wing adds drag and empty weight, and the sizing equation magnifies that into a more than proportional growth of takeoff weight [R §5.3].</p>
 <h3>10.3 Typical Values</h3>
-<p>Start from the class, then let the constraint lines move the value.</p>
+<p>The procedure is to start from the typical value for the class and then to adjust it according to the constraint lines.</p>
 <div class="wp-table"><table>
 <caption><b>Table 14.</b> Takeoff wing loading by dominant requirement [N Table 6.1].</caption>
 <thead><tr><th scope="col">Dominant requirement</th><th scope="col">\((W/S)_{TO}\), lb/ft²</th><th scope="col">Example</th></tr></thead>
@@ -690,26 +690,26 @@ $$\begin{aligned}n=1:&\quad 352\sqrt{0.022/0.169}=127\\[4pt]n=5:&\quad 127/5=25.
 <tr><th scope="row">Jet transport or bomber</th><td>120</td></tr>
 </tbody>
 </table></div>
-<p>As a check on how such a table is used, NASA's F/A-18 High Alpha Research Vehicle had a 400 ft² reference wing and weighed 31,980 lb in its first phase and 36,099 lb in its later phases, in the clean configuration at about 60 percent fuel [TM-4772 Table 1]. These give 80.0 and 90.2 lb/ft². With a span of 37.4 ft the aspect ratio is \(37.4^2/400=3.50\). The first value sits at the top of the air-to-air band. These are research test weights, not takeoff weights of a service airplane.</p>
+<p>As an illustration of the use of such a table, NASA's F/A-18 High Alpha Research Vehicle had a 400 ft² reference wing and weighed 31,980 lb in its first phase and 36,099 lb in its later phases, in the clean configuration at about 60 percent fuel [TM-4772 Table 1]. These give 80.0 and 90.2 lb/ft². With a span of 37.4 ft the aspect ratio is \(37.4^2/400=3.50\). The first value sits at the top of the air-to-air band. These are research test weights, not takeoff weights of a service airplane.</p>
 <h3>10.4 Method</h3>
 <ol class="wp-steps">
-<li>Compute the wing loading demanded by each requirement.</li>
-<li>Divide each by the weight fraction at that point, to refer all of them to takeoff weight.</li>
-<li>Take the lowest of the limits, so that the wing is large enough in every condition [R §5.3].</li>
-<li>If one condition alone drives the value very low, meet it another way: flaps for stall, more thrust for takeoff or climb, or ask whether the requirement is right [R §§5.3, 5.4].</li>
-<li>Recheck thrust loading with the chosen wing loading, and recompute both once a real layout exists.</li>
+<li>The wing loading demanded by each requirement is computed.</li>
+<li>Each is divided by the weight fraction at that point, to refer all of them to takeoff weight.</li>
+<li>The lowest of the limits is selected, so that the wing is large enough in every condition [R §5.3].</li>
+<li>If one condition alone drives the value very low, it should be met in another way: by flaps for stall, or by more thrust for takeoff or climb; alternatively it should be asked whether the requirement is right [R §§5.3, 5.4].</li>
+<li>The thrust loading is rechecked with the chosen wing loading, and both are recomputed once a real layout exists.</li>
 </ol>
-<p>Nicolai states the matching rule from the other side: give priority to the dominant mission phase, then confirm that performance in all the others is acceptable; there is no single right answer [N §6.1]. Raymer doubts that elaborate pre-layout optimisation repays its time and prefers to reach a first layout quickly. These starting values are replaced once it exists [R §5.4].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Taking the lowest of values that refer to different weights. A landing limit quoted at landing weight is not comparable with a cruise optimum quoted at start of cruise until both are ratioed to takeoff.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> A low wing loading forced by one requirement is usually a signal to buy maximum lift, not wing area. To know what area costs, structure and fuel have to enter.</p></div>
+<p>Nicolai states the matching rule from the opposite point of view: priority is given to the dominant mission phase, after which it is confirmed that performance in all the others is acceptable; there is no single right answer [N §6.1]. Raymer doubts that elaborate pre-layout optimisation repays its time and prefers to reach a first layout quickly. These starting values are replaced once it exists [R §5.4].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to take the lowest of values that refer to different weights. A landing limit quoted at landing weight is not comparable with a cruise optimum quoted at start of cruise until both are ratioed to takeoff.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> When one requirement forces a low wing loading, this is usually an indication that additional maximum lift, rather than additional wing area, should be sought. To establish the cost of wing area, structure and fuel have to be taken into account.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="stepback">
 <h2>11. Midpoint Review</h2>
-<p>It is worth pausing, because the argument has changed character. Up to here each requirement has been handled on its own, with a short equation and a clean answer. A stall speed gives a largest wing loading. A climb gradient gives a smallest thrust. A cruise condition gives a preferred wing loading. The chart in Figure 7 stacks those results.</p>
-<p>Three things are missing from it. First, <strong>weight</strong>: nothing so far knows that span costs structure, so the induced-drag term will always reward more aspect ratio. Second, <strong>volume</strong>: nothing knows that fuel has to go somewhere. Third, <strong>behaviour away from the design point</strong>: nothing knows that a transonic wing sized for a high cruise lift coefficient may shake when the pilot banks or a gust arrives.</p>
-<p>There is also a bookkeeping assumption running underneath every line: that \(S\), \(C_L\), \(C_{D0}\), \(e\) and \(q\) mean the same thing to everyone who uses them. Chapters 12 to 14 supply the missing physics and the judgement; chapters 15 to 18 return to the definitions.</p>
+<p>It is useful to pause at this point, because the nature of the argument has changed. Up to here each requirement has been treated separately, by means of a short equation which gives a definite result. A stall speed gives a largest wing loading. A climb gradient gives a smallest thrust. A cruise condition gives a preferred wing loading. The chart in Figure 7 combines these results.</p>
+<p>Three matters are not represented in it. The first is <strong>weight</strong>: nothing so far accounts for the fact that span has a cost in structure, so the induced-drag term will always favour a higher aspect ratio. The second is <strong>volume</strong>: nothing takes account of the space required for the fuel. The third is <strong>behaviour away from the design point</strong>: nothing indicates that a transonic wing sized for a high cruise lift coefficient may shake when the pilot banks or a gust is encountered.</p>
+<p>In addition, a bookkeeping assumption underlies every line of the chart, namely that \(S\), \(C_L\), \(C_{D0}\), \(e\) and \(q\) have the same meaning for everyone who uses them. Chapters 12 to 14 supply the missing physics and the judgement; chapters 15 to 18 return to the definitions.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -732,7 +732,7 @@ $$\frac{C_L}{A}=\frac{W}{qS}\cdot\frac{S}{b^2}$$
 <p>The area cancels [T Eq. 10.28]</p>
 $$\frac{C_L}{A}=\frac{W_{MTO}}{q\,b^2}$$
 </div>
-<p>It is a straight line through the origin on the lift and aspect-ratio chart. Longer span lowers vortex drag and takeoff distance but raises structure weight, and airfield classes cap it outright [T §10.2.2]. The best point on the line is derived in <a href="{{base}}articles/wing-planform-twist-thickness/#constraints">Wing Planform</a>.</p>
+<p>It is a straight line through the origin on the lift and aspect-ratio chart. Longer span lowers vortex drag and takeoff distance but raises structure weight, and airfield classes impose a direct upper limit on it [T §10.2.2]. The best point on the line is derived in <a href="{{base}}articles/wing-planform-twist-thickness/#constraints">Wing Planform</a>.</p>
 <h3>12.4 Fuel Volume</h3>
 <p>For civil aircraft it is often required that all fuel be carried in the wing. A first estimate of the volume available is [T Eq. 10.30]</p>
 $$V_{tank}=0.90\,\eta_{tank}\,(t/c)\,S^{1.5}A^{-0.5}$$
@@ -748,7 +748,7 @@ $$V_{tank}=0.90\,\eta_{tank}\,(t/c)\,S^{1.5}A^{-0.5}$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 9.</b> Wing tank volume against aspect ratio [T Eq. 10.30]. The defaults borrow the area, aspect ratio and exposed-wing average thickness of the Common Research Model as convenient inputs; the result is not a published tank capacity.</figcaption>
 </figure>
-<p>What does volume do to wing loading? Set the volume available equal to the volume needed.</p>
+<p>The effect of volume on wing loading is found by equating the volume available to the volume needed.</p>
 <div class="wp-derive">
 <p>Fuel volume needed, in proportion to takeoff weight at given range and L/D</p>
 $$V_{need}=k\,W$$
@@ -763,8 +763,8 @@ $$k\propto A^{-0.5}$$
 <p>Substitute: the aspect ratio cancels</p>
 $$\begin{aligned}\frac{W}{S}&\propto \left(A^{-0.5}\right)^{-2/3}W^{1/3}A^{-1/3}\\[4pt]&=A^{1/3}A^{-1/3}\,W^{1/3}=W^{1/3}\end{aligned}$$
 </div>
-<p>In words: raising aspect ratio shrinks the tank, but it also shrinks the fuel needed in the same proportion, so the volume-limited wing loading is nearly independent of aspect ratio [T §10.5.2]. It is the <em>required</em> fuel, proportional to the reciprocal of maximum L/D, that matches the \(1/\sqrt A\) of the tank; maximum L/D itself rises as \(\sqrt A\). The argument holds only to the extent that cruise stays near maximum L/D and the fuel fraction is unchanged.</p>
-<p>The volume limit bites mainly on small long-range aircraft. Remedies are a higher cruise altitude, which brings a larger optimum area and less fuel at the price of more installed thrust, or, in several business jets, tanks in the rear fuselage [T §10.5.2].</p>
+<p>Expressed in words, raising the aspect ratio reduces the tank volume, but it also reduces the fuel needed in the same proportion, so the volume-limited wing loading is nearly independent of aspect ratio [T §10.5.2]. It is the <em>required</em> fuel, proportional to the reciprocal of maximum L/D, that matches the \(1/\sqrt A\) of the tank; maximum L/D itself rises as \(\sqrt A\). The argument holds only to the extent that cruise stays near maximum L/D and the fuel fraction is unchanged.</p>
+<p>The volume limit is restrictive mainly for small long-range aircraft. Remedies are a higher cruise altitude, which brings a larger optimum area and less fuel at the price of more installed thrust, or, in several business jets, tanks in the rear fuselage [T §10.5.2].</p>
 <h3>12.5 Weight Fraction and Load Factor</h3>
 <p>Torenbeek also allows a ceiling on the fraction of weight in wing and tail, which becomes an upper limit on aspect ratio [T Eq. 10.32]; see the <a href="{{base}}articles/wing-planform-twist-thickness/#constraints">derivation</a>. A subtler limit concerns the design load factor. A lightly loaded wing responds more to gusts. For a gust alleviation factor of 0.8, the manoeuvre case remains critical only while [T Eqs. 10.53, 10.54]</p>
 <div class="wp-derive">
@@ -777,10 +777,10 @@ $$\frac{W}{S}\ge\frac{0.4\,\rho_{SL}UV_CC_{L\alpha}}{n_m-1}$$
 </div>
 <p>Below that wing loading the gust sets the structural design load, and the simple weight function that assumed otherwise no longer applies [T §10.7.3].</p>
 <h3>12.6 Method</h3>
-<p>Draw the objective as contours over design lift coefficient and aspect ratio, add every boundary, and only then pick the point. In Torenbeek's freighter example the baseline had a slightly higher aspect ratio and 10 percent less wing loading than the unconstrained optimum; it used 2 percent less mission fuel, had better field performance and weighed 0.4 percent more at takeoff [T §10.5.4]. In his transonic study the constrained optimum fell at \(C_L=0.54\), aspect ratio 10, and a preferred modification at \(C_L=0.50\) and 10 offered a useful fuel saving for less than 1 percent more takeoff weight than the unconstrained optimum [T §10.7.2]. If no feasible region exists, the choices are another engine, better technology or a relaxed requirement.</p>
+<p>The recommended procedure is to draw the objective as contours over design lift coefficient and aspect ratio, to add every boundary, and only then to select the design point. In Torenbeek's freighter example the baseline had a slightly higher aspect ratio and 10 percent less wing loading than the unconstrained optimum; it used 2 percent less mission fuel, had better field performance and weighed 0.4 percent more at takeoff [T §10.5.4]. In his transonic study the constrained optimum fell at \(C_L=0.54\), aspect ratio 10, and a preferred modification at \(C_L=0.50\) and 10 offered a useful fuel saving for less than 1 percent more takeoff weight than the unconstrained optimum [T §10.7.2]. If no feasible region exists, the choices are another engine, better technology or a relaxed requirement.</p>
 <p>The objective itself, the wing penalty function, is developed in <a href="{{base}}articles/wing-planform-twist-thickness/#penalty">Wing Planform</a>, and the weight side in <a href="{{base}}articles/drag-compressibility-and-reduction/#weight">Compressibility</a>.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "Raising aspect ratio at fixed area is free once the induced drag saving is booked." It lowers tank volume, raises bending moment and structure weight, and runs into pitch-up and airport span limits.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Every boundary so far could be computed at the design point or at low speed. The next one lives just beyond the design point.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "Raising aspect ratio at fixed area is free once the induced drag saving is booked." In addition to saving induced drag, an increase of aspect ratio lowers tank volume, raises bending moment and structure weight, and runs into pitch-up and airport span limits.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Every boundary considered so far could be computed at the design point or at low speed. The next one lies just beyond the design point.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -788,7 +788,7 @@ $$\frac{W}{S}\ge\frac{0.4\,\rho_{SL}UV_CC_{L\alpha}}{n_m-1}$$
 <h2>13. Off-Design Limits</h2>
 <h3>13.1 Definition</h3>
 <p><strong>Buffet</strong> is the shaking felt when shocks and shock-induced separation make the flow, and the wake that strikes the tail, unsteady. Torenbeek states the usual requirement: freedom from buffet up to a manoeuvre load factor of at least 1.30, or a vertical gust of 41.0 ft/s (converted from 12.5 m/s), from the trimmed condition [T §10.7.2]. For transport certification, 14 CFR 25.251(e) requires airplanes with a dive Mach number above 0.6 or a maximum operating altitude above 25,000 ft to have their buffet-onset load factors determined; it states no numerical margin itself.</p>
-<p><strong>Pitch-up</strong> is the opposite of the wanted response: as incidence rises, the airplane should tend to pitch nose-down. If the outer wing separates, the centre of pressure moves forward and inboard and the downwash at the tail grows, and the airplane pitches further up [T §10.7.2].</p>
+<p><strong>Pitch-up</strong> is the opposite of the desired response: as incidence rises, the airplane should tend to pitch nose-down. If the outer wing separates, the centre of pressure moves forward and inboard and the downwash at the tail grows, and the airplane pitches further up [T §10.7.2].</p>
 <h3>13.2 Significance</h3>
 <div class="wp-derive">
 <p>Lift in a manoeuvre at the same speed and altitude</p>
@@ -802,9 +802,9 @@ $$C_{L,cr}\le\frac{C_{L,buffet}}{1.30}$$
 <h3>13.3 Gust Criterion</h3>
 <p>The gust version can be put in the same form. Dividing the gust increment of [T Eq. 10.53] by \(W/(qS)\), with \(q=\tfrac12\rho_{SL}V_e^2\) written in equivalent airspeed, gives an added lift coefficient</p>
 $$\Delta C_L=K_g\,C_{L\alpha}\,\frac{U_e}{V_e}$$
-<p>Whether the 41.0 ft/s of the buffet rule is meant as an equivalent or a true speed, and what alleviation factor goes with it, is not stated in the passage read. The two readings differ by almost a factor of two at cruise altitude, so the gust case is left unevaluated here.</p>
+<p>Whether the 41.0 ft/s of the buffet rule is meant as an equivalent or a true speed, and what alleviation factor goes with it, is not stated in the passage read. The two readings differ by almost a factor of two at cruise altitude, and the gust case is therefore not evaluated here.</p>
 <h3>13.4 Method</h3>
-<p>Buffet onset is difficult to predict in preliminary design and is usually derived from wind-tunnel and flight tests [T §10.7.2]. Carry it as an assumed boundary with a stated basis and replace it when data arrive. For pitch-up, a maximum aspect ratio depending on sweep and taper is imposed; Torenbeek takes 10 for a wing swept 30 degrees, consistent with current civil aircraft. Section behaviour behind both limits is discussed in <a href="{{base}}articles/stall/#buffet">Stall</a>.</p>
+<p>Buffet onset is difficult to predict in preliminary design and is usually derived from wind-tunnel and flight tests [T §10.7.2]. It should be carried as an assumed boundary with a stated basis, and replaced when data become available. For pitch-up, a maximum aspect ratio depending on sweep and taper is imposed; Torenbeek takes 10 for a wing swept 30 degrees, consistent with current civil aircraft. Section behaviour behind both limits is discussed in <a href="{{base}}articles/stall/#buffet">Stall</a>.</p>
 <figure class="wp-figure wp-tool" id="fig-buffet">
   <div class="wp-controls">
     <label>Wing loading in cruise, lb/ft² <output></output><input type="range" data-k="ws" min="60" max="150" step="1" value="120"></label>
@@ -816,8 +816,8 @@ $$\Delta C_L=K_g\,C_{L\alpha}\,\frac{U_e}{V_e}$$
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 10.</b> The 1 g and manoeuvre lift coefficients against altitude, using \(q/M^2\) from [AG pp. 9-10, 9-11] and the margin of [T §10.7.2]. The buffet boundary is held constant, which is a simplification: it varies with Mach number and must come from test. Wing loading is a chosen input.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reading buffet-onset lift from a conceptual-stage CFD run and treating it as data. Torenbeek's 0.80 is an assumption about what current technology can achieve, stated as such.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> With every constraint drawn there are still many feasible designs. A measure of merit ranks them.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is a mistake to read buffet-onset lift from a conceptual-stage CFD run and to treat it as data. Torenbeek's 0.80 is an assumption about what current technology can achieve, stated as such.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Even when every constraint has been drawn, many feasible designs remain. A measure of merit is used to rank them.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -836,7 +836,7 @@ $$\Delta C_L=K_g\,C_{L\alpha}\,\frac{U_e}{V_e}$$
 </tbody>
 </table></div>
 <h3>14.2 Significance</h3>
-<p>An aerodynamic gain is worth what it does to the program's measure after the aircraft has been resized around it. Ten drag counts bought with a heavier wing may raise L/D and still raise takeoff weight. Cost matters too: Nicolai notes that for military aircraft about two thirds of life cycle cost is operation and support [N §1.3].</p>
+<p>An aerodynamic gain is worth what it does to the program's measure after the aircraft has been resized around it. A saving of ten drag counts obtained at the price of a heavier wing may raise L/D and yet also raise the takeoff weight. Cost is also important: Nicolai notes that for military aircraft about two thirds of life cycle cost is operation and support [N §1.3].</p>
 <p>His comparison of two bombers of the same era shows that one aerodynamic number can be reached in opposite ways [N Example 6.3, Fig. 6.2].</p>
 <div class="wp-table"><table>
 <caption><b>Table 17.</b> Boeing B-47 and Avro Vulcan B-1 [N Fig. 6.2].</caption>
@@ -854,10 +854,10 @@ $$\Delta C_L=K_g\,C_{L\alpha}\,\frac{U_e}{V_e}$$
 <tr><th scope="row">Wetted over reference area</th><td>7.9</td><td>2.8</td></tr>
 </tbody>
 </table></div>
-<p>One has a slender wing on a body, with high zero-lift drag on its small reference area and low \(K\); the other a blended low-aspect-ratio wing with low zero-lift drag and high \(K\). Applying \(1/(2\sqrt{C_{D0}K})\) gives 17.2 and 17.0. The coefficients alone would have suggested a very unequal contest.</p>
+<p>One has a slender wing on a body, with high zero-lift drag on its small reference area and low \(K\); the other a blended low-aspect-ratio wing with low zero-lift drag and high \(K\). Applying \(1/(2\sqrt{C_{D0}K})\) gives 17.2 and 17.0. On the basis of the coefficients alone, the two would have appeared very unequal.</p>
 <h3>14.3 Method</h3>
 <p>A <strong>carpet plot</strong> shows several variables at constant mission. In Nicolai's strike fighter example (4,500 lb payload, 400 nautical mile radius, with acceleration and 4.5 g sustained-turn requirements), aspect ratio is held while thrust and wing loading are iterated to the lightest airplane that just meets the mission; this is repeated for other aspect ratios, and the minimum weights are plotted against aspect ratio to find the best [N §25.2]. A <strong>knothole</strong> plot goes further and draws rings of constant takeoff weight or range with the constraint lines over them; his transport case, 4,500 nautical miles, 60,000 lb payload and Mach 0.85 at aspect ratio 8, is bounded by noise, buffet, approach speed and field lengths.</p>
-<p>The computer performs the iterations, but it cannot be asked to choose the final design: some measures of merit are qualitative and change with time, and the designer stays in the loop [N §25.2].</p>
+<p>The iterations are performed by the computer, but it cannot be asked to choose the final design: some measures of merit are qualitative and change with time, and the designer stays in the loop [N §25.2].</p>
 <h3>14.4 Vehicle Classes</h3>
 <div class="wp-table"><table>
 <caption><b>Table 18.</b> What leads in each class, compiled from [K §§2.1, 2.2], [N §6.1, Table 6.1] and [R §5.3].</caption>
@@ -870,9 +870,9 @@ $$\Delta C_L=K_g\,C_{L\alpha}\,\frac{U_e}{V_e}$$
 <tr><th scope="row">Civil against military development</th><td>Verified against aspirational design space [K]</td><td>Proven technology against unproven, with demonstration before go-ahead</td></tr>
 </tbody>
 </table></div>
-<p>The reading of the sources opened here gives no rule for weighting takeoff weight against life cycle cost against operating cost; that choice belongs to the program.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Reporting an aerodynamic trade in drag counts only. Counts are an intermediate result. State the change in the measure of merit after resizing, or say that resizing has not been done.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> Every number so far has rested on coefficients and reference quantities. The remaining chapters pin down what they mean.</p></div>
+<p>The sources consulted here give no rule for weighting takeoff weight against life cycle cost against operating cost; that choice belongs to the program.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is not sufficient to report an aerodynamic trade in drag counts only. Counts are an intermediate result. The change in the measure of merit after resizing should be stated, or it should be stated that resizing has not been done.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> Every number so far has depended on coefficients and reference quantities. The remaining chapters define precisely what these mean.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -887,7 +887,7 @@ $$\begin{aligned}L&=qSC_L,\qquad D=qSC_D\\[4pt]q&=\tfrac12\rho V^2,\qquad C_{M_A
   <figcaption><b>Figure 11.</b> Resolution of the aerodynamic force on a section into lift and drag relative to the oncoming air. Original drawing, after [R §12.3] and [N Fig. 2.3].</figcaption>
 </figure>
 <h3>15.2 Significance</h3>
-<p>A coefficient is not a property of a shape alone. Its value depends on the area, chord and moment point used to form it. Change the convention and every coefficient changes, with no change to the airplane.</p>
+<p>A coefficient is not a property of a shape alone. Its value depends on the area, chord and moment point used to form it. If the convention is changed, every coefficient changes, although the airplane itself is unaltered.</p>
 <h3>15.3 Reference Area</h3>
 <div class="wp-table"><table>
 <caption><b>Table 19.</b> Statements about reference area.</caption>
@@ -904,16 +904,16 @@ $$\begin{aligned}L&=qSC_L,\qquad D=qSC_D\\[4pt]q&=\tfrac12\rho V^2,\qquad C_{M_A
   <div class="wp-canvas"></div>
   <figcaption><b>Figure 12.</b> Two ways of carrying a tapered wing through the fuselage. Solid blue: edges extended straight to the centreline. Dashed amber: the side-of-body chord carried across. Original drawing, after [K Fig. 3.30].</figcaption>
 </figure>
-<p>The Common Research Model shows that the difference is not trivial: its reference area is 4,130 ft² by the Wimpress definition, while the plain trapezoid is 4,000 ft², and its aspect ratio of 9.0 belongs to the former: \(192.8^2/4130=9.00\), but \(192.8^2/4000=9.29\) [AIAA 2008-6919 Table 1].</p>
+<p>The Common Research Model shows that the difference is significant: its reference area is 4,130 ft² by the Wimpress definition, while the plain trapezoid is 4,000 ft², and its aspect ratio of 9.0 belongs to the former: \(192.8^2/4130=9.00\), but \(192.8^2/4000=9.29\) [AIAA 2008-6919 Table 1].</p>
 <h3>15.4 Reference Trapezoid</h3>
 <p>Area, aspect ratio, taper ratio and one sweep angle fix the reference trapezoid [R Fig. 4.15]. With \(A=b^2/S\) and \(\lambda=c_t/c_r\):</p>
 $$\begin{aligned}b&=\sqrt{AS},\qquad c_r=\frac{2S}{b(1+\lambda)}\\[4pt]\bar c&=\tfrac23c_r\,\frac{1+\lambda+\lambda^2}{1+\lambda}\\[4pt]\bar Y&=\frac b6\,\frac{1+2\lambda}{1+\lambda}\\[4pt]\tan\Lambda_n&=\tan\Lambda_m-\frac{4(n-m)}{A}\,\frac{1-\lambda}{1+\lambda}\end{aligned}$$
 <p>Here \(m\) and \(n\) are chord fractions from the leading edge, \(\bar Y\) is the spanwise station of the mean aerodynamic chord, and its leading edge lies \(\bar Y\tan\Lambda_{LE}\) behind the apex [AG p. 9-5; R Fig. 4.17]. All four are derived line by line in <a href="{{base}}articles/wing-planform-twist-thickness/#trapezoid">Wing Planform</a>. For a vertical tail, which is only half a wing, double the aspect ratio before converting sweep and double \(\bar Y\) [R §4.3]. Leading-edge sweep is what matters against the Mach cone in supersonic flight; quarter-chord sweep is most related to subsonic flight [R §4.3], while the lift-curve and compressibility relations often want the maximum-thickness or mid-chord line. The subsonic aerodynamic centre of the wing is near \(0.25\,\bar c\), which is where the designer positions it.</p>
 <p>Typical ranges: a best taper ratio of 0.3 to 0.6 [K §3.16.5]; aspect ratio 9 to 13 for subsonic civil wings and 7 to 10 for transonic ones, the latter with 15 to 40 degrees of quarter-chord sweep [T §10.2].</p>
 <h3>15.5 Method</h3>
-<p>Quote every coefficient with its \(S\), \(\bar c\), moment point and configuration. Before comparing two aircraft, put both on the same area convention.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Comparing the \(C_{L\,max}\) or \(C_{D0}\) of two aircraft taken from two sources without asking how each drew the wing through the body.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> With geometry fixed, the character of the flow is set by two numbers, Mach and Reynolds.</p></div>
+<p>Every coefficient should be quoted with its \(S\), \(\bar c\), moment point and configuration. Before two aircraft are compared, both should be referred to the same area convention.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Errors arise when the \(C_{L\,max}\) or \(C_{D0}\) of two aircraft, taken from two sources, are compared without establishing how each source drew the wing through the body.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> When the geometry has been fixed, the character of the flow is determined by two numbers, the Mach number and the Reynolds number.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -932,7 +932,7 @@ $$\begin{aligned}b&=\sqrt{AS},\qquad c_r=\frac{2S}{b(1+\lambda)}\\[4pt]\bar c&=\
 </table></div>
 <p>Sweep, its limits and the velocity decomposition are treated in <a href="{{base}}articles/wing-planform-twist-thickness/#sweep">Wing Planform</a>.</p>
 <h3>16.2 Drag Divergence</h3>
-<p>Drag divergence is not a physical event with one Mach number. It is a defined point on the drag rise, and the definition must be named.</p>
+<p>Drag divergence is not a physical event that occurs at a unique Mach number. It is a defined point on the drag rise, and the definition used must be stated.</p>
 <div class="wp-table"><table>
 <caption><b>Table 21.</b> Definitions of drag-divergence Mach number.</caption>
 <thead><tr><th scope="col">Definition</th><th scope="col">Criterion</th><th scope="col">Relation to the others</th><th scope="col">Source</th></tr></thead>
@@ -951,8 +951,8 @@ $$Re=\frac{\rho V\ell}{\mu}$$
 <p>The length \(\ell\) is total length for a fuselage and mean aerodynamic chord for a wing or tail. A boundary layer is laminar, turbulent or separated; separation begins where the velocity gradient at the wall vanishes. On a smooth flat plate transition comes near a local Reynolds number of \(5\times10^5\), but surface disturbances or rising pressure bring it earlier. Thickness grows as \(5.2x/Re_x^{0.5}\) when laminar and \(0.37x/Re_x^{0.2}\) when turbulent [N §2.3]. On a smooth wing, transition usually occurs just behind the minimum-pressure point, near maximum thickness [R §12.5.3].</p>
 <h3>16.4 Skin Friction</h3>
 <p>Flat-plate coefficients are \(1.328/\sqrt{Re}\) for laminar flow and \(0.455/(\log_{10}Re)^{2.58}\) for turbulent flow, incompressible [N Eqs. 2.21, 2.22; R Eq. 12.26]. For thin wings and streamlined bodies, zero-lift drag is 70 to 80 percent skin friction [N §2.10]. Turbulent flow can literally double skin-friction drag; tripping the flow at the leading edge raised whole-airplane cruise drag by 25 percent on the VariEze, Long-EZ and Skyrocket in NASA tests [R §12.5.3].</p>
-<p>Roughness is handled by limiting Reynolds number, not by multiplying the coefficient: \(R_{cut}=38.21(\ell/k)^{1.053}\) subsonically, \(44.62(\ell/k)^{1.053}M^{1.16}\) transonically or supersonically, with the cutoff used when it is below the flight value [R Eqs. 12.28, 12.29]. The roughness table and the friction laws at work are in <a href="{{base}}articles/drag-bookkeeping-and-zero-lift/#friction">Zero-Lift Drag</a>. One caution: in the 6th edition of Raymer, the smooth molded composite row reads \(0.7\times10^{-5}\) ft but \(0.052\times10^{-5}\) m, and the metric value converts to \(0.17\times10^{-5}\) ft.</p>
-<p>How much laminar flow can be assumed is a judgement. Raymer's guesses, as percentages of wetted area, follow.</p>
+<p>Roughness is handled by limiting Reynolds number, not by multiplying the coefficient: \(R_{cut}=38.21(\ell/k)^{1.053}\) subsonically, \(44.62(\ell/k)^{1.053}M^{1.16}\) transonically or supersonically, with the cutoff used when it is below the flight value [R Eqs. 12.28, 12.29]. The roughness table and the friction laws at work are in <a href="{{base}}articles/drag-bookkeeping-and-zero-lift/#friction">Zero-Lift Drag</a>. It should be noted that in the 6th edition of Raymer, the smooth molded composite row reads \(0.7\times10^{-5}\) ft but \(0.052\times10^{-5}\) m, and the metric value converts to \(0.17\times10^{-5}\) ft.</p>
+<p>The extent of laminar flow that can be assumed is a matter of judgement. Raymer's guesses, expressed as percentages of wetted area, are given below.</p>
 <div class="wp-table"><table>
 <caption><b>Table 22.</b> Attainable laminar flow, percent of wetted area [R Table 12.4].</caption>
 <thead><tr><th scope="col">Case</th><th scope="col">Fuselage</th><th scope="col">Wing and tails</th></tr></thead>
@@ -971,7 +971,7 @@ $$Re=\frac{\rho V\ell}{\mu}$$
 </tbody>
 </table></div>
 <h3>16.5 Small Aircraft</h3>
-<p>Model and small unmanned aircraft live at Reynolds numbers that a full-size wing never sees. Lennon uses \(Rn=V\,c\,K\), with speed in mph, chord in inches, and \(K=780\) at sea level, 690 at 5,000 ft and 610 at 10,000 ft [L Ch. 1]. The constant is just unit conversion divided by kinematic viscosity, which can be checked against the standard atmosphere [AG p. 9-10]:</p>
+<p>Model and small unmanned aircraft operate at Reynolds numbers that are never encountered by a full-size wing. Lennon uses \(Rn=V\,c\,K\), with speed in mph, chord in inches, and \(K=780\) at sea level, 690 at 5,000 ft and 610 at 10,000 ft [L Ch. 1]. The constant is just unit conversion divided by kinematic viscosity, which can be checked against the standard atmosphere [AG p. 9-10]:</p>
 <div class="wp-derive">
 <p>Convert mph and inches inside \(Re=Vc/\nu\)</p>
 $$Re=\frac{(1.4667\,V_{mph})(c_{in}/12)}{\nu}$$
@@ -990,8 +990,8 @@ $$K=687,\qquad K=607$$
 </tbody>
 </table></div>
 <p>Low Reynolds number degrades both section lift and drag and lowers the stall angle, most on narrow tips and small tail chords [L Ch. 1]. See <a href="{{base}}articles/airfoils/#scale">Airfoils</a>.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Assuming laminar flow for the drag estimate and turbulent flow for nothing. If the surface will carry bugs, rivets or camouflage paint, the laminar percentage is not available, and the performance guarantee built on it will not be met.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The boundary layer limits lift as well as setting friction. Lift itself comes next, with its moment.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to assume laminar flow for the drag estimate without regard to the actual surface. If the surface will carry bugs, rivets or camouflage paint, the laminar percentage is not available, and the performance guarantee built on it will not be met.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The boundary layer limits the lift as well as determining the friction. The lift and its associated moment are considered next.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1004,7 +1004,7 @@ $$c_l=m_0(\alpha-\alpha_{0l}),\qquad m_0=2\pi\ \text{per rad}$$
 $$\alpha_{0l}=-\frac1\pi\int_0^\pi\frac{dz}{dx}(\cos\theta-1)\,d\theta$$
 <p>and the moment about the aerodynamic centre is</p>
 $$c_{m,ac}=\frac12\int_0^\pi\frac{dz}{dx}(\cos2\theta-\cos\theta)\,d\theta$$
-<p>Nicolai Eq. 2.5 prints this with a leading minus sign. A one-line test settles it.</p>
+<p>Nicolai Eq. 2.5 prints this with a leading minus sign. The correct sign may be established by a simple test.</p>
 <div class="wp-derive">
 <p>Take a parabolic camber line of height \(h\) on unit chord</p>
 $$z=4hx(1-x),\qquad\frac{dz}{dx}=4h(1-2x)$$
@@ -1025,7 +1025,7 @@ $$\alpha_{0l}=-\frac{4h}{\pi}\cdot\frac\pi2=-2h\ \text{rad}$$
 <h3>17.3 Compressibility</h3>
 <p>The Prandtl-Glauert correction raises the section slope [N Eq. 2.7]; thin supersonic theory gives another form [R Fig. 12.6; R Eq. 12.12].</p>
 $$\begin{aligned}(m_0)_M&=\frac{(m_0)_{M=0}}{\sqrt{1-M^2}}\\[4pt]C_{L\alpha}&=\frac{4}{\sqrt{M^2-1}}\quad(M>1)\end{aligned}$$
-<p>Theory and experiment usually agree well up to Mach 0.8 and part company above it [N §2.5]. Neither curve's infinity at Mach 1 happens: real wings follow a transonic transition, and a thick unswept wing loses extra lift to shocks where a thin swept one does not [R §12.4].</p>
+<p>Theory and experiment usually agree well up to Mach 0.8 and diverge above it [N §2.5]. The infinite value indicated by either curve at Mach 1 does not occur: real wings follow a transonic transition, and a thick unswept wing loses extra lift to shocks where a thin swept one does not [R §12.4].</p>
 <h3>17.4 Finite Wings</h3>
 <p>Trailing vortices tilt the flow down at the wing, so a finite wing needs more incidence for the same lift [N §2.6].</p>
 <div class="wp-derive">
@@ -1079,9 +1079,9 @@ $$-c_l\frac{x_{cp}}{c}=c_{m,ac}-c_l\frac{x_{ac}}{c}$$
 <p>Divide by \(-c_l\)</p>
 $$\frac{x_{cp}}{c}=\frac{x_{ac}}{c}-\frac{c_{m,ac}}{c_l}$$
 </div>
-<p>With negative \(c_{m,ac}\) the c.p. lies behind the a.c. and moves forward toward it as lift rises; as lift falls to zero it runs off to infinity. That is why loads and stability are referred to the a.c. together with \(c_{m,ac}\), never to the c.p. Only symmetrical sections, or those designed for it, have zero moment at the a.c. as well as zero moment slope [R §4.2].</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> "The moment about the quarter chord is zero." Its derivative is nearly zero. The value is zero only for special sections, and the tail has to trim whatever it is.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> The remaining force is drag, restated here in the form the sizing relations used.</p></div>
+<p>With negative \(c_{m,ac}\) the c.p. lies behind the a.c. and moves forward toward it as lift rises; as lift falls to zero it runs off to infinity. For this reason loads and stability are referred to the a.c. together with \(c_{m,ac}\), never to the c.p. Only symmetrical sections, or those designed for it, have zero moment at the a.c. as well as zero moment slope [R §4.2].</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> "The moment about the quarter chord is zero." It is the derivative of the moment that is nearly zero. The value is zero only for special sections, and whatever its value, it has to be trimmed by the tail.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> The remaining force is the drag, which is restated here in the form used in the sizing relations.</p></div>
 </section>
 
 <!-- ============================================================ -->
@@ -1116,7 +1116,7 @@ $$\left(\frac LD\right)_{max}=\tfrac12\sqrt{\frac{\pi A e}{C_{D0}}}$$
 <p>With \(C_{D0}=C_{fe}S_{wet}/S\) and \(A=b^2/S\), the reference area cancels</p>
 $$\left(\frac LD\right)_{max}=\tfrac12\sqrt{\frac{\pi e\,b^2}{C_{fe}\,S_{wet}}}$$
 </div>
-<p>The last line is the most useful one for configuration work: at fixed surface quality and efficiency, L/D is bought with span and low wetted area. Graphically, the maximum is where a line from the origin touches the polar, not where drag is least [R §12.3]. For the C-141A values \(C_{D0}=0.016\) and \(A=7.9\): \(e=0.85\) gives \(K=0.0474\), \(C_{L,opt}=0.58\) and L/D of 18.2; \(e=0.70\) gives \(K=0.0576\), 0.53 and 16.5. The offset-polar optima and the characteristic speeds are in <a href="{{base}}articles/drag-polar-and-max-ld/#speeds">Drag Polar</a>.</p>
+<p>The last line is the most useful one for configuration work: for a given surface quality and efficiency, a high L/D is obtained by means of span and low wetted area. Graphically, the maximum is where a line from the origin touches the polar, not where drag is least [R §12.3]. For the C-141A values \(C_{D0}=0.016\) and \(A=7.9\): \(e=0.85\) gives \(K=0.0474\), \(C_{L,opt}=0.58\) and L/D of 18.2; \(e=0.70\) gives \(K=0.0576\), 0.53 and 16.5. The offset-polar optima and the characteristic speeds are in <a href="{{base}}articles/drag-polar-and-max-ld/#speeds">Drag Polar</a>.</p>
 <h3>18.4 Estimating the Two Inputs</h3>
 <p>For early work \(C_{D0}=C_{fe}\,S_{wet}/S\), where the equivalent skin-friction coefficient includes friction and separation drag [R Eq. 12.23]: about 0.0026 for a civil transport, 0.0030 bomber, 0.0035 to 0.0040 fighter, 0.0025 clean supersonic, 0.0055 light single and 0.0045 light twin [R Table 12.3]; the full table is in <a href="{{base}}articles/drag-bookkeeping-and-zero-lift/#cfe">Zero-Lift Drag</a>. Nicolai's rule is \((C_{D0})=1.25\,C_{DF}\), skin friction plus allowance for pressure drag and 5 percent interference [N Eq. 2.24].</p>
 <p>The Oswald factor is typically 0.7 to 0.85 [R §12.6.1]. Raymer's statistical forms are</p>
@@ -1149,7 +1149,7 @@ $$e=\frac{e_v}{1+k_LC_{D0}\,\pi Ae_v}$$
 <tr><th scope="row">40,000</th><td>−69.7</td><td>5.851</td><td>0.2462</td><td>573.4</td><td>274.4</td></tr>
 </tbody>
 </table></div>
-<p>Sea-level static pressure is 14.70 lb/in². From 36,089 ft to the end of the table at 65,000 ft, temperature and speed of sound stay constant. Size cruise on \(q/M^2\) at altitude, not on a sea-level dynamic pressure.</p>
+<p>Sea-level static pressure is 14.70 lb/in². From 36,089 ft to the end of the table at 65,000 ft, temperature and speed of sound stay constant. Cruise should be sized on the value of \(q/M^2\) at altitude and not on a sea-level dynamic pressure.</p>
 <h3>18.6 Class Starting Values</h3>
 <div class="wp-table"><table>
 <caption><b>Table 25.</b> Foundation numbers by class, as the sources state them.</caption>
@@ -1163,26 +1163,26 @@ $$e=\frac{e_v}{1+k_LC_{D0}\,\pi Ae_v}$$
 <tr><th scope="row">Radio-control and small unmanned</th><td>Chords of order 10 in [L]</td><td>Not given</td><td>Re about 195,000 to 468,000</td></tr>
 </tbody>
 </table></div>
-<p>No equivalent friction coefficient or Oswald factor for small unmanned or electric vertical-takeoff aircraft, or for flying wings and box wings, was found in the passages read. Start each class from its own values and replace them with a component build-up as soon as there is geometry to build up.</p>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Fitting a parabola near zero lift and then using it at cruise. Fit near the lift coefficient you intend to fly, and say over what range the fit was made.</p></div>
-<div class="mn-callout key"><p><strong>Bridge.</strong> That closes the loop: \(C_{D0}\), \(e\) and \(C_{L\,max}\) are what the sizing relations consumed. Producing them reliably is the work of the other notes.</p></div>
+<p>No equivalent friction coefficient or Oswald factor for small unmanned or electric vertical-takeoff aircraft, or for flying wings and box wings, was found in the passages read. Each class should be started from its own values, which should be replaced by a component build-up as soon as the necessary geometry exists.</p>
+<div class="mn-callout trap"><p><strong>Trap.</strong> It is an error to fit a parabola near zero lift and then to use it at cruise. The fit should be made near the lift coefficient at which it is intended to fly, and the range over which it was made should be stated.</p></div>
+<div class="mn-callout key"><p><strong>Bridge.</strong> This completes the loop: \(C_{D0}\), \(e\) and \(C_{L\,max}\) are the quantities used in the sizing relations. The reliable determination of these quantities is the subject of the other notes.</p></div>
 </section>
 
 <!-- ============================================================ -->
 <section id="result">
 <h2>19. Summary</h2>
 <ul>
-<li>Match the method to the phase. Most decisions are taken while least is known, so spend aerodynamic effort early.</li>
-<li>A requirement becomes usable when it has units, a sense and a flight condition. Question it; ask what it costs.</li>
+<li>The method should be matched to the phase. Most decisions are taken while least is known, and aerodynamic effort should therefore be spent early.</li>
+<li>A requirement becomes usable when it has units, a sense and a flight condition. It should be questioned, and its cost established.</li>
 <li>Stall: \(W/S=\tfrac12\rho V_s^2C_{L\,max}\). Landing and takeoff add distance relations built on \((W/S)/(\sigma C_{L\,max})\).</li>
 <li>Thrust: \(T/W=G+qC_{D0}/(W/S)+(W/S)\,n^2/(q\pi Ae)\), with a floor of \(G+2n\sqrt{C_{D0}/(\pi Ae)}\).</li>
-<li>Cruise and loiter optima are \(q\sqrt{\pi AeC_{D0}/m}\), with \(m\) the ratio of parasite to induced drag. They are targets, not limits.</li>
-<li>Refer everything to takeoff weight and thrust, then take the most restrictive wing loading. If one requirement alone forces it down, look for another way to meet it.</li>
+<li>Cruise and loiter optima are \(q\sqrt{\pi AeC_{D0}/m}\), with \(m\) the ratio of parasite to induced drag. These are targets rather than limits.</li>
+<li>All values should be referred to takeoff weight and thrust, after which the most restrictive wing loading is selected. If one requirement alone forces it down, another way of meeting that requirement should be sought.</li>
 <li>The best feasible wing often lies on a boundary: span loading, tank volume, weight fraction, buffet or pitch-up.</li>
-<li>Rank the survivors by the program's measure of merit after resizing.</li>
-<li>State \(S\), \(\bar c\), moment point and drag-divergence definition with every number.</li>
+<li>The remaining designs are ranked by the program's measure of merit after resizing.</li>
+<li>The \(S\), \(\bar c\), moment point and drag-divergence definition should be stated with every number.</li>
 </ul>
-<p>The design number to take away is not any one value but the chain behind it. If somebody asks why the wing is that big, the answer should name a requirement, an equation and an assumption, and each of the three should be open to challenge.</p>
+<p>The result to be retained is not any single design value but the chain of reasoning behind it. If it is asked why the wing has a particular size, the answer should name a requirement, an equation and an assumption, and each of the three should be open to challenge.</p>
 </section>
 
 <!-- ============================================================ -->
