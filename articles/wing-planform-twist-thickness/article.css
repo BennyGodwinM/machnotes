@@ -30,6 +30,12 @@
 .wp-notation { margin: 2rem 0 0; padding: 1.25rem 1.5rem; border: 1px solid var(--mn-border); border-radius: var(--mn-radius); font-size: 0.95rem; }
 .wp-body .wp-notation h3 { margin: 0 0 0.5rem; font-size: 1rem; }
 .wp-notation p:last-child { margin-bottom: 0; }
+.wp-notation dl { columns: 2; column-gap: 3rem; column-rule: 1px solid var(--mn-border); margin: 0 0 1rem; line-height: 1.5; }
+.wp-notation dl > div { display: grid; grid-template-columns: 7.5rem 1rem minmax(0, 1fr); column-gap: 0.5rem; padding: 0.2rem 0; break-inside: avoid; }
+.wp-notation dl > div::before { content: "="; grid-area: 1 / 2; text-align: center; }
+.wp-notation dt { grid-area: 1 / 1; color: var(--mn-text-strong); font-weight: 400; }
+.wp-notation dd { grid-area: 1 / 3; margin: 0; }
+@media (max-width: 48rem) { .wp-notation dl { columns: 1; } }
 
 /* derivations: caption, then equation, step by step */
 .wp-derive { margin: 1.5rem 0; padding: 1rem 1.5rem; background: var(--mn-bg-muted); border-radius: var(--mn-radius); }
