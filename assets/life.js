@@ -19,7 +19,7 @@ const make = (tag, cls, parent) => {
 const credit = (host, p) => {
   const link = make("a", "", host);
   link.href = p.source;
-  link.textContent = `Photo: ${p.credit}`;
+  link.textContent = `${p.src.endsWith(".webm") ? "Video" : "Photo"}: ${p.credit}`;
   link.rel = "noopener";
   host.append(", ");
   if (p.licenseUrl) {
@@ -89,7 +89,17 @@ function progress() {
   set();
 }
 
-/* ---------- photographs ---------- */
+/* ---------- photographs and video ---------- */
+// Muted, looping, and playing only while on screen. Nothing is fetched until
+// it is near, and reduced-motion readers start it themselves.
+function video(fig, p) {
+  const v = make("video", "", fig);
+  Object.assign(v, { muted: true, loop: true, playsInline: true, controls: true, preload: "none", width: p.width, height: p.height });
+  v.setAttribute("aria-label", p.alt);
+  v.src = p.src;
+  if (still) v.preload = "metadata";
+  else new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.4 }).observe(v);
+}
 // Each photo follows the first paragraph of the section whose h2 begins "n.".
 function photos() {
   const heads = [...document.querySelectorAll("main h2")];
@@ -100,10 +110,13 @@ function photos() {
     while (after.nextElementSibling && after.tagName !== "P") after = after.nextElementSibling;
     const fig = document.createElement("figure");
     fig.className = "life-shot";
-    const img = make("img", "", fig);
-    Object.assign(img, { alt: p.alt, loading: "lazy", decoding: "async" });
-    if (p.width) { img.width = p.width; img.height = p.height; }
-    img.src = p.src;
+    if (p.src.endsWith(".webm")) video(fig, p);
+    else {
+      const img = make("img", "", fig);
+      Object.assign(img, { alt: p.alt, loading: "lazy", decoding: "async" });
+      if (p.width) { img.width = p.width; img.height = p.height; }
+      img.src = p.src;
+    }
     const cap = make("figcaption", "", fig);
     cap.append(p.caption);
     credit(make("small", "", cap), p);

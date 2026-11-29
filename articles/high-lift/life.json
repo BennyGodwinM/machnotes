@@ -4,5 +4,18 @@
     "#4ade80",
     "#38bdf8"
   ],
-  "photos": []
+  "photos": [
+    {
+      "section": "6",
+      "caption": "A Boeing 737-800 landing at Madrid Barajas, seen from the cabin: flaps extended on the approach, then spoilers raised after touchdown.",
+      "alt": "A Boeing 737-800 landing at Madrid Barajas, seen from the cabin: flaps extended on the approach, then spoilers raised after touchdown.",
+      "src": "media/flaps-737.webm",
+      "width": 640,
+      "height": 480,
+      "credit": "Xosema",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Flaps_Spoilers_-_Ryanair_Boeing_737-800_-_Barajas_Airport.ogv"
+    }
+  ]
 }

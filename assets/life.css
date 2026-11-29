@@ -18,7 +18,7 @@
 .life-h2.life-wait::after { transform: scaleX(0); }
 
 .life-shot { margin: 0.5rem 0 1.5rem; max-width: 40rem; }
-.life-shot img { display: block; width: 100%; height: auto; border-radius: var(--mn-radius); border: 1px solid var(--mn-border); }
+.life-shot img, .life-shot video { display: block; width: 100%; height: auto; border-radius: var(--mn-radius); border: 1px solid var(--mn-border); }
 .life-shot figcaption { margin-top: 0.5rem; font-size: 0.8rem !important; line-height: 1.5; color: var(--mn-text-muted); text-align: left; }
 .life-shot figcaption small { display: block; color: var(--mn-text-dim); }
 @media (min-width: 80rem) { .life-shot { float: right; clear: right; width: 24rem; margin: 0.35rem 0 1.25rem 2rem; } }
