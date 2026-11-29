@@ -460,17 +460,17 @@ $$\begin{aligned}\Delta C_{L\,max}&=7.11\,\frac{c_f}{c}\left(\frac{b_{lef}}{b_e}
 $$\begin{aligned}\Delta C_{L\,max}&=7.11\,(0.15)(0.90)^2(0.906)^2\\[2pt]&=7.11\,(0.15)(0.81)(0.821)\\[2pt]&=0.71\end{aligned}$$
 <p>Torenbeek's older text gives a full-span slat 0.5 to 0.9 of added \(C_{L\,max}\) with little tail load or trim drag [T 1982 §7.6.3], so the example sits inside that band. Pepper and van Dam compute the section increment as the section lift slope times a shift in stall angle that depends only on the type of device and its chord, and that is the same with the trailing-edge flap stowed or deployed [CR-202365, Eq. 59]. Nicolai gives no method of his own and sends the designer to test data [N §9.4]; his sample is instructive.</p>
 <div class="wp-table"><table>
-<caption><b>Table 9.</b> Wing test data at 35 deg sweep and aspect ratio 5.76 [N Table 9.3]. Increments over the plain wing are computed.</caption>
+<caption><b>Table 9.</b> Wing test data at 35 deg sweep, aspect ratio 5.76, taper 0.54, 10 percent symmetrical section; every device is full span [N Table 9.3]. Increments over the plain wing are computed.</caption>
 <thead><tr><th scope="col">Arrangement</th><th scope="col">C<sub>L max</sub></th><th scope="col">Increment</th><th scope="col">Stall α, deg</th></tr></thead>
 <tbody>
 <tr><th scope="row">Plain wing</th><td>0.90</td><td>0</td><td>16</td></tr>
-<tr><th scope="row">20 percent span split flap, 60 deg</th><td>1.45</td><td>0.55</td><td>10.6</td></tr>
-<tr><th scope="row">20 percent span slat</th><td>1.38</td><td>0.48</td><td>23.6</td></tr>
-<tr><th scope="row">20 percent span leading-edge flap</th><td>1.49</td><td>0.59</td><td>26.5</td></tr>
+<tr><th scope="row">20 percent split flap, 60 deg</th><td>1.45</td><td>0.55</td><td>10.6</td></tr>
+<tr><th scope="row">20 percent slat</th><td>1.38</td><td>0.48</td><td>23.6</td></tr>
+<tr><th scope="row">20 percent leading-edge flap</th><td>1.49</td><td>0.59</td><td>26.5</td></tr>
 <tr><th scope="row">Split flap and leading-edge flap</th><td>2.01</td><td>1.11</td><td>19.7</td></tr>
 </tbody>
 </table></div>
-<p>Read the last column. The split flap alone drops the stall angle by more than 5 deg; the nose devices raise it by about 8 to 11 deg; together the wing stalls above its clean angle with more than twice the lift.</p>
+<p>Read the last column. The split flap alone drops the stall angle by more than 5 deg; the nose devices raise it by about 8 to 11 deg; together the wing stalls above its clean angle with more than twice the lift. The same table gives an unswept comparison (aspect ratio 4, no taper, NACA 0010, full-span devices): the plain wing reaches 0.80 and stalls at 13 deg, a 30 percent split flap at 40 deg gives 1.52 at 10 deg, and a 20 percent slat gives 1.36 at 24 deg.</p>
 <p>For fighters the nose device also earns its keep away from the runway: slats raised the usable lift of the F-4 by over 50 percent at Mach 0.9 [R §12.5], and the F/A-18 uses a leading-edge flap at 30 to 40 deg [N §9.3.3].</p>
 <figure class="wp-figure wp-tool" id="fig-lead">
   <div class="wp-controls">
@@ -482,7 +482,7 @@ $$\begin{aligned}\Delta C_{L\,max}&=7.11\,(0.15)(0.90)^2(0.906)^2\\[2pt]&=7.11\,
   <dl class="wp-readout"></dl>
   <figcaption><b>Figure 7.</b> Slat or Krueger wing increment from RK6 Eq. 8.30, with Torenbeek's full-span slat range shaded [T 1982 §7.6.3]. The inputs are chosen; take the ratio definitions from RK6 before using the result.</figcaption>
 </figure>
-<div class="mn-callout trap"><p><strong>Trap.</strong> Mixing a section increment, a part-span wing test value and a full-span wing range as though they were one quantity. Raymer's \(0.4\,c'/c\), Nicolai's 0.48 and Torenbeek's 0.5 to 0.9 describe three different things.</p></div>
+<div class="mn-callout trap"><p><strong>Trap.</strong> Mixing a section increment, one wing test and a general wing range as though they were one quantity. Raymer's \(0.4\,c'/c\) is a section value; Nicolai's 0.48 is a single test of a full-span slat on a 35 deg swept wing; Torenbeek's 0.5 to 0.9 is a range for full-span slats in general.</p></div>
 <div class="mn-callout key"><p><strong>Bridge.</strong> We have increments at the front and the back. The next step is to assemble them into a lift curve the airplane can actually fly.</p></div>
 </section>
 
@@ -952,7 +952,7 @@ $$C_j=\frac{(T/W)\,(W/S)}{q}$$
 <tr><th scope="row">Plain flap deflection limit</th><td>Raymer: maximum lift near 40 to 45 deg</td><td>Torenbeek 1982: sealed, separates past 10 to 15 deg; Rudolph: about 20 deg</td></tr>
 <tr><th scope="row">Multi-slotted deflection</th><td>Torenbeek 2013: up to 50 deg</td><td>Torenbeek 1982: independent elements to 70; Rudolph: 45 to 80 by type and element</td></tr>
 <tr><th scope="row">Slat against Krueger</th><td>Wedderspoon: vented slat chosen over a sealed bull-nose Krueger on the A320 for maximum lift</td><td>Woodward and Lean: Kruegers considerably higher. CR-202365 judges them similar if well designed; Raymer ranks them separately</td></tr>
-<tr><th scope="row">Slat increment</th><td>Raymer: 0.4 c′/c, a section value</td><td>Nicolai: 0.48 on a wing, 20 percent span; Torenbeek: 0.5 to 0.9 full span. Different quantities</td></tr>
+<tr><th scope="row">Slat increment</th><td>Raymer: 0.4 c′/c, a section value</td><td>Nicolai: 0.48 in one full-span test at 35 deg sweep; Torenbeek: 0.5 to 0.9 for full span in general. Not the same quantity as Raymer's</td></tr>
 <tr><th scope="row">Nose device and the lift curve</th><td>Raymer: droop or slat also moves the curve right</td><td>Rudolph reports the common belief that nose devices extend the curve without a lateral shift</td></tr>
 <tr><th scope="row">Why slots work</th><td>Older account: boundary-layer control by blowing</td><td>Smith, via CR-202365: mainly inviscid interaction</td></tr>
 <tr><th scope="row">Lennon E197 increment</th><td>1.17 plus 1.25 gives 2.42 with slotted flaps and slots</td><td>A later drag example on the same page uses 1.17 plus 1.05 for a case not legible in the scan</td></tr>
