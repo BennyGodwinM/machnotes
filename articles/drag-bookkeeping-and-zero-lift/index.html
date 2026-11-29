@@ -132,7 +132,7 @@
   $$ S_{wet} = \frac{f}{C_{fe}} = \frac{5.60}{0.0055} \approx 1{,}020\ \text{ft}^2 $$
   <p>Note that these are the wetted areas <em>implied</em> by the tabulated coefficients, not measured values; we could not confirm a published wetted area for either airplane. The comparison of drag areas is nevertheless instructive. The transport has a reference area some thirty times that of the Skyhawk, but its parasite drag area is less than fourteen times as large.</p>
   <div class="mn-callout trap"><p><strong>Trap.</strong> <s>Use 0.003 for anything subsonic.</s> The tabulated values differ by a factor of 2.6. Each applies to a class of aircraft with a typical amount of landing gear, bracing and cooling flow, and a typical surface finish, all of which are implicit in the value.</p></div>
-  <div class="mn-callout key"><p><strong>Bridge.</strong> The coefficient $C_{fe}$ gives the total drag but not its sensitivity to changes of shape or size. This requires a build-up by components, beginning with skin friction.</p></div>
+  <div class="mn-callout key"><p><strong>Bridge.</strong> The coefficient $C_{fe}$ gives the zero-lift drag but not its sensitivity to changes of shape or size. This requires a build-up by components, beginning with skin friction.</p></div>
 
   <h2 id="friction">4. Skin Friction</h2>
   <h3>4.1 Definition</h3>
@@ -263,7 +263,7 @@
     <li><strong>Leakage and protuberance.</strong> Air flows into the airplane through gaps where the pressure is high and out where it is low. Antennas, lights, vents, hinges, rivets and imperfect skin joints protrude into the flow. These details are not shown in a conceptual layout and cannot be computed item by item.</li>
   </ul>
   <h3>6.2 Significance</h3>
-  <p>These corrections are by no means small. According to Torenbeek (§4.5.2), roughness and excrescences account for some 15% of the zero-lift drag of a large jetliner, and 30% or more for a small propeller transport.</p>
+  <p>These corrections are by no means small. According to Torenbeek (§4.5.2), roughness and excrescences may add some 15% to the zero-lift drag of a large jetliner, and 30% or more for a small propeller transport.</p>
   <h3>6.3 Method</h3>
   <figure class="tbl">
     <figcaption><span class="fig">TBL 1.5</span> Interference factors, Raymer, 6th ed., §12.5.</figcaption>
@@ -313,7 +313,7 @@
   <div class="mn-callout key"><p><strong>Bridge.</strong> All contributions have now been defined and can be added.</p></div>
 
   <div class="stepback">
-    <p><strong>Step back.</strong> The equivalent friction coefficient gave the total drag from the wetted area alone. It has now been replaced by its separate contributions. Flat plate formulas give the level of friction as a function of Reynolds number, form factors account for the effect of shape, and the allowances for interference, miscellaneous items and leakage account for the difference between an idealized assembly and the airplane as built.</p>
+    <p><strong>Step back.</strong> The equivalent friction coefficient gave the zero-lift drag from the wetted area alone. It has now been replaced by its separate contributions. Flat plate formulas give the level of friction as a function of Reynolds number, form factors account for the effect of shape, and the allowances for interference, miscellaneous items and leakage account for the difference between an idealized assembly and the airplane as built.</p>
   </div>
 
   <h2 id="buildup">7. Component Build-up</h2>
@@ -360,7 +360,7 @@
     <p class="note">Model: Eqs. 12.24, 12.27, 12.28 and the selected form factors, with the laminar weighting of section 4. Lifting surfaces use $(x/c)_m = 0.3$ below Mach 0.5 and 0.5 above, with the entered sweep. Sea level: $\nu = 1.572\times10^{-4}$ ft²/s. 35,000 ft: $\nu = 4.02\times10^{-4}$ ft²/s. Wave drag is not included.</p>
   </section>
 
-  <p>Three experiments are suggested. First, change the form factor method and observe how much the total drag changes although the airplane has not. Second, assume some laminar flow on the wing, and consider how confident you are that it can be achieved. Third, add the drag area of one unfaired item to the miscellaneous drag and compare its bar with that of the complete tail.</p>
+  <p>Three experiments are suggested. First, change the form factor method and observe how much the zero-lift drag changes although the airplane has not. Second, assume some laminar flow on the wing, and consider how confident you are that it can be achieved. Third, add the drag area of one unfaired item to the miscellaneous drag and compare its bar with that of the complete tail.</p>
 
   <h3>A Quasi-Analytical Method</h3>
   <p>Torenbeek (§4.5.4) presents a method which is intermediate between the single coefficient and the full build-up. One friction coefficient is applied to the complete airplane, based on a mean plate length $S_{wet}/b$, where $b$ is the wing span. A factor $r$ (4.0 for propeller aircraft, 3.5 for jets) is applied to the total frontal area $S_{front}$, and a multiplier $k_{nid} = C_{f_{eq}}/C_{f_{id}}$ accounts for all non-ideal drag.</p>
