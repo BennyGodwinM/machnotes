@@ -1,23 +1,39 @@
 // Renders Penrose trios (.trio.json) to SVG strings in Node.
 // @penrose/core expects a browser DOM (MathJax labels) and a canvas (text
-// measuring), so we install jsdom globals and @napi-rs/canvas before loading it.
+// measuring), so we install jsdom globals and a stand-in canvas before loading it.
+// Text is measured from a fixed width table, not from system fonts: the build
+// machine does not have the page's web fonts, and a CI runner can report zero
+// width, which collapses every box that is sized to its label.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { JSDOM } from "jsdom";
 
 let core;
 
+// Advance widths in em for a Public Sans-like face, rounded up so that a box
+// sized from them is never narrower than the rendered label.
+const EM = [[/[ijl.,:;'|!]/, 0.31], [/[ ]/, 0.28], [/[frtI()\[\]\-\/]/, 0.43], [/[mw]/, 0.9], [/[MW]/, 0.96], [/[A-Z]/, 0.72], [/[0-9]/, 0.63]];
+const emWidth = (ch) => EM.find(([re]) => re.test(ch))?.[1] ?? 0.6;
+
+function textContext() {
+  return {
+    font: "10px sans-serif",
+    textBaseline: "alphabetic",
+    measureText(text) {
+      const size = Number(/([\d.]+)px/.exec(this.font)?.[1] ?? 10);
+      const bold = /\b(bold|[6-9]00)\b/.test(this.font) ? 1.06 : 1;
+      const width = [...String(text)].reduce((sum, ch) => sum + emWidth(ch), 0) * size * bold;
+      return { width, actualBoundingBoxLeft: 0, actualBoundingBoxRight: width, actualBoundingBoxAscent: size * 0.76, actualBoundingBoxDescent: size * 0.22 };
+    }
+  };
+}
+
 async function loadCore() {
   if (core) return core;
-  const { createCanvas } = await import("@napi-rs/canvas");
   const dom = new JSDOM("<!doctype html><html><body></body></html>");
   const w = dom.window;
-  // Give jsdom canvases a real 2D context for Penrose's text measurement.
-  w.HTMLCanvasElement.prototype.getContext = function (type) {
-    if (type !== "2d") return null;
-    if (!this.__ctx) this.__ctx = createCanvas(this.width || 300, this.height || 150).getContext("2d");
-    return this.__ctx;
-  };
+  // jsdom has no canvas; Penrose only uses one to measure text.
+  w.HTMLCanvasElement.prototype.getContext = (type) => (type === "2d" ? textContext() : null);
   globalThis.window = w;
   globalThis.document = w.document;
   globalThis.DOMParser = w.DOMParser;
