@@ -16,14 +16,5 @@
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:EI-RJU_Cityjet_British_Aerospace_Avro_RJ85,_takeoff_from_Schiphol_(EHAM-AMS)_runway_36L_pic1.JPG"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1117,
-    "alt": "A C-130 Hercules taking off with rocket assistance",
-    "credit": "Photographer's Mate 2nd Class Mark A. Ebert, U.S. Navy",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:C-130_Herculues_with_JATO.jpg"
-  }
+  ]
 }

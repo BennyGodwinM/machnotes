@@ -28,14 +28,5 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source": "https://commons.wikimedia.org/wiki/File:CFD_visualisation_of_leading-edge_vortex_breakdown_over_a_65%C2%B0_delta_wing.png"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1280,
-    "alt": "Oil flow visualization on a hybrid wing body model",
-    "credit": "NASA Langley/Preston Martin",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Hwb_oil_visualization_larc_2013.jpg"
-  }
+  ]
 }

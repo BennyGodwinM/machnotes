@@ -4,15 +4,5 @@
     "#00dc82",
     "#60a5fa"
   ],
-  "photos": [],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1280,
-    "alt": "NASA Global Hawk, a long, slender-winged aircraft, outside its hangar at Wallops",
-    "credit": "NASA Goddard Space Flight Center",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Global_Hawk_(8009107910).jpg"
-  }
+  "photos": []
 }

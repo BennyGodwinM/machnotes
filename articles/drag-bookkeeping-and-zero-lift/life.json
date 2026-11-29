@@ -17,16 +17,5 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Cessna_172_Skyhawk_AGC.jpg"
     }
-  ],
-  "hero": {
-    "src": "photos/1.jpg",
-    "width": 960,
-    "height": 638,
-    "alt": "The prototype Boeing 747 displayed at the Museum of Flight",
-    "credit": "4300streetcar",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Boeing_747-100_prototype_N7470_%22City_of_Everett%22_at_Museum_of_Flight_September_2011_1.jpg",
-    "position": "50% 35%"
-  }
+  ]
 }

@@ -28,14 +28,5 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Beechcraft_Starship_(52464791389).jpg"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1536,
-    "alt": "The X-48B blended wing body research aircraft banking in flight",
-    "credit": "NASA/Carla Thomas",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:The_X-48B_Blended_Wing_Body_research_aircraft_banks_smartly_in_this_Block_2_flight_phase_image_(ED08-0092-02).jpg"
-  }
+  ]
 }

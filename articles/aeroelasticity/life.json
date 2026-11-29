@@ -27,14 +27,5 @@
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:The_upper_wing_surfaces_of_the_Active_Aeroelastic_Wing_F-A-18_test_aircraft_are_covered_with_accelerometers_and_other_sensors_during_ground_vibration_tests_at_NASA_Dryden_Flight_Research_Center_(EC02-0203-46).jpg"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1536,
-    "alt": "NASA X-53 Active Aeroelastic Wing F/A-18 in flight",
-    "credit": "NASA/Jim Ross",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:X-53_Active_Aeroelastic_Wing_NASA_test_aircraft_EC03-0039-1.jpg"
-  }
+  ]
 }

@@ -29,14 +29,5 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Streaks_on_the_nacelle_of_an_IAE_V2500_turbofan.jpg"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1531,
-    "alt": "An SR-71 taking off with shock diamonds in its exhaust",
-    "credit": "NASA",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:SR-71_Takeoff_with_Afterburner_Showing_Shock_Diamonds_in_Exhaust.jpg"
-  }
+  ]
 }

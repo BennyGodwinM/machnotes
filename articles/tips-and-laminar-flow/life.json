@@ -28,14 +28,5 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Boeing_757-300_United_merged_colors_with_winglets_(6991922740).jpg"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1561,
-    "alt": "Coloured smoke shows the wake vortex of an agricultural airplane",
-    "credit": "NASA Langley",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Airplane_vortex_edit.jpg"
-  }
+  ]
 }

@@ -27,14 +27,5 @@
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:X-31_in_Flight_with_F-18_chase_aircraft.jpg"
     }
-  ],
-  "hero": {
-    "src": "photos/1.jpg",
-    "width": 1489,
-    "height": 1024,
-    "alt": "An F/A-18 at high angle of attack with vortices from its leading-edge extensions",
-    "credit": "NASA",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:FA18_LEX.jpg"
-  }
+  ]
 }

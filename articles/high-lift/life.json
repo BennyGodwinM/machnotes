@@ -4,14 +4,5 @@
     "#4ade80",
     "#38bdf8"
   ],
-  "photos": [],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1525,
-    "alt": "NASA's powered-lift QSRA flying with the C-8A augmentor wing airplane",
-    "credit": "NASA/Roger Brimmer",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:QSRA_and_C-8A.jpg"
-  }
+  "photos": []
 }

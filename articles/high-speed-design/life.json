@@ -28,14 +28,5 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Concorde_maiden_flight_cleaned.png"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1080,
-    "alt": "An SR-71 in flight with afterburners lit",
-    "credit": "NASA",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:SR-71_Blackbird_afterburn.jpg"
-  }
+  ]
 }

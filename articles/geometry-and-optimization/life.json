@@ -27,14 +27,5 @@
       "license": "Public domain",
       "source": "https://commons.wikimedia.org/wiki/File:Researchers_from_NASA_and_JAXA_tested_a_scale_model_of_the_X-59_experimental_aircraft_in_a_supersonic_wind_tunnel_located_in_Chofu,_Japan.jpg"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1196,
-    "alt": "NASA's X-59 with an F/A-18 chase airplane",
-    "credit": "NASA/Jim Ross",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:X-59_First_Flight_with_F-A-18_Chase_Aircraft_(x-59-lbfd-first-flight).jpg"
-  }
+  ]
 }

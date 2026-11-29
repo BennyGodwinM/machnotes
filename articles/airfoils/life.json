@@ -28,14 +28,5 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Aircraft_F-104G_flaps_slats.jpg"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1282,
-    "alt": "Looking into the throat of the NACA full-scale wind tunnel",
-    "credit": "NACA",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Looking_down_the_throat_of_a_Wind_Tunnel_GPN-2000-001762.jpg"
-  }
+  ]
 }

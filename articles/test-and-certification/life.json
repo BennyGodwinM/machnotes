@@ -17,15 +17,5 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "source": "https://commons.wikimedia.org/wiki/File:The_80_by_120_foot_wind_tunnel_At_NASA_Ames.JPG"
     }
-  ],
-  "hero": {
-    "src": "photos/0.jpg",
-    "width": 1920,
-    "height": 1280,
-    "alt": "Inside the 80 by 120 foot wind tunnel at NASA Ames",
-    "credit": "Oleg Alexandrov",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Inside_the_80_by_120_foot_wind_tunnel_at_NASA_Ames.jpg"
-  }
+  ]
 }

@@ -36,14 +36,6 @@ function banner() {
   if (!main) return;
   const hero = document.createElement("div");
   hero.className = "life-hero";
-  let img;
-  if (cfg.hero) {
-    img = make("img", "life-photo-bg", hero);
-    img.src = cfg.hero.src;
-    img.alt = cfg.hero.alt;
-    if (cfg.hero.position) img.style.objectPosition = cfg.hero.position;
-    if (!still) img.animate([{ scale: "1" }, { scale: "1.1" }], { duration: 24000, iterations: Infinity, direction: "alternate", easing: "ease-in-out" });
-  }
   const cv = make("canvas", "", hero);
   cv.setAttribute("aria-hidden", "true");
   const text = make("div", "life-hero-text", hero);
@@ -51,26 +43,18 @@ function banner() {
     const n = main.querySelector(sel);
     if (n) text.appendChild(n);
   }
-  if (cfg.hero) {
-    const line = make("div", "life-hero-credit", hero);
-    credit(line, cfg.hero);
-    line.append(" (cropped)");
-  }
   main.before(hero);
-  animate(hero, cv, img);
+  animate(hero, cv);
 }
 
-function animate(hero, cv, img) {
+function animate(hero, cv) {
   const draw = motifs[cfg.motif];
   const g = cv.getContext("2d");
   if (!draw || !g) return;
   let w = 0, h = 0, visible = true, frame = 0, t = still ? 6 : 0, last = 0;
   const paint = () => {
     g.clearRect(0, 0, w, h);
-    g.save();
-    g.globalAlpha = img ? 0.25 : 1;
     draw(g, { w, h, t, a, b });
-    g.restore();
   };
   const tick = (now) => {
     t += Math.min(0.05, Math.max(0, (now - last) / 1000));
@@ -94,7 +78,6 @@ function animate(hero, cv, img) {
   }).observe(hero);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(hero);
   document.addEventListener("visibilitychange", run);
-  if (img && !still) window.addEventListener("scroll", () => { if (visible) img.style.translate = `0 ${window.scrollY * 0.25}px`; }, { passive: true });
 }
 
 /* ---------- reading progress ---------- */
