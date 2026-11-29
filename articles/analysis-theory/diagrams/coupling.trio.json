@@ -1,0 +1,7 @@
+{
+  "title": "Viscous-inviscid loop: shape, inviscid solve, edge velocity, boundary layer, displacement, back to shape",
+  "substance": "coupling.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "Couple1"
+}

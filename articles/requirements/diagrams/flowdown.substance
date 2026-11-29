@@ -1,0 +1,15 @@
+Step req, size, target, wing, off, merit
+Flows(req, size)
+Flows(size, target)
+Flows(target, wing)
+Flows(wing, off)
+Flows(off, merit)
+LoopsBack(merit, req)
+Highlighted(size)
+Highlighted(target)
+Label req "Requirements"
+Label size "Sizing"
+Label target "Aero targets"
+Label wing "Wing trade"
+Label off "Off-design"
+Label merit "Merit"

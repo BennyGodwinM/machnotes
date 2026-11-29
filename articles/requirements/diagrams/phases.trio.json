@@ -1,0 +1,7 @@
+{
+  "title": "Design phases: conceptual, preliminary and detail design, then fabrication",
+  "substance": "phases.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "ReqPhase1"
+}

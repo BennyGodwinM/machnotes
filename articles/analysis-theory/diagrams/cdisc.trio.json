@@ -1,0 +1,7 @@
+{
+  "title": "Constrained design loop: target, analysis, shape update, geometry check, target adjustment, back to analysis",
+  "substance": "cdisc.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "Cdisc1"
+}

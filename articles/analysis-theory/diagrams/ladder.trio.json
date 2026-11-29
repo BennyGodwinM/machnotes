@@ -1,0 +1,7 @@
+{
+  "title": "Successive simplifications: Navier-Stokes, RANS, Euler, full potential, linearized potential, lifting theory",
+  "substance": "ladder.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "Ladder1"
+}

@@ -1,0 +1,14 @@
+Step ns, rans, euler, full, lin, lift
+Flows(ns, rans)
+Flows(rans, euler)
+Flows(euler, full)
+Flows(full, lin)
+Flows(lin, lift)
+Highlighted(rans)
+Highlighted(euler)
+Label ns "Navier-Stokes"
+Label rans "RANS"
+Label euler "Euler"
+Label full "Full potential"
+Label lin "Linearized"
+Label lift "Lifting theory"

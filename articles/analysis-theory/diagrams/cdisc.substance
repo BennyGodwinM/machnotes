@@ -1,0 +1,13 @@
+Step target, flow, shape, geom, adjust
+Flows(target, flow)
+Flows(flow, shape)
+Flows(shape, geom)
+Flows(geom, adjust)
+LoopsBack(adjust, flow)
+Highlighted(geom)
+Highlighted(adjust)
+Label target "Set target"
+Label flow "Analyze flow"
+Label shape "Update shape"
+Label geom "Check geometry"
+Label adjust "Adjust target"

@@ -1,0 +1,7 @@
+{
+  "title": "Order of tip design questions: span limit, load constraint, tip shape, tip device, loads and flutter, net trade, looping back when the trade is poor",
+  "substance": "tipsequence.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "TipSeq1"
+}

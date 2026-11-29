@@ -143,3 +143,6 @@
   .wp-derive { padding: 0.75rem; }
   .wp-body h2 { font-size: 1.5rem; margin-top: 3rem; }
 }
+
+/* keep KaTeX's hidden, absolutely positioned MathML inside its scroll box */
+.wp-table, .wp-body .katex-display, .wp-body .wp-derive { position: relative; }

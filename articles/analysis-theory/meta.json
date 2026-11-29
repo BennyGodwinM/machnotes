@@ -1,0 +1,8 @@
+{
+  "title": "Analysis Theory",
+  "category": "aerodynamics/incompressible/potential-flow",
+  "date": "2026-11-28",
+  "excerpt": "What each aerodynamic analysis method assumes, predicts and misses: thin airfoil theory, lifting line, vortex lattice, panels, boundary layers, compressibility corrections and CFD, with every derivation worked and live solvers to test them.",
+  "status": "published",
+  "accent": "#00dc82"
+}

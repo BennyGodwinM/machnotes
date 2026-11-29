@@ -1,0 +1,7 @@
+{
+  "title": "Order of laminar flow decisions: sweep and Reynolds number, instability, concept, surface limits, protection, turbulent fallback, returning to the concept if the fallback fails",
+  "substance": "laminar.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "LaminarSeq1"
+}

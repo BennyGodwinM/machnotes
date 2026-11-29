@@ -1,0 +1,7 @@
+{
+  "title": "Requirement flow-down: requirement, sizing parameter, aerodynamic target, wing trade, off-design check and figure of merit, looping back when a check fails",
+  "substance": "flowdown.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "ReqFlow1"
+}

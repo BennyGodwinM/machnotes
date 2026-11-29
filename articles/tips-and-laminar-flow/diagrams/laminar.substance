@@ -1,0 +1,15 @@
+Step flight, mode, concept, surface, protect, fallback
+Flows(flight, mode)
+Flows(mode, concept)
+Flows(concept, surface)
+Flows(surface, protect)
+Flows(protect, fallback)
+LoopsBack(fallback, concept)
+Highlighted(mode)
+Highlighted(concept)
+Label flight "Sweep, Reynolds"
+Label mode "Instability"
+Label concept "NLF or suction"
+Label surface "Surface limits"
+Label protect "Protection"
+Label fallback "Turbulent case"

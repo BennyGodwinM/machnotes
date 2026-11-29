@@ -1,0 +1,9 @@
+Step concept, prelim, detail, fab
+Flows(concept, prelim)
+Flows(prelim, detail)
+Flows(detail, fab)
+Highlighted(concept)
+Label concept "Conceptual"
+Label prelim "Preliminary"
+Label detail "Detail"
+Label fab "Fabrication"

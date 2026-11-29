@@ -1,0 +1,15 @@
+Step limit, constraint, shape, device, loads, trade
+Flows(limit, constraint)
+Flows(constraint, shape)
+Flows(shape, device)
+Flows(device, loads)
+Flows(loads, trade)
+LoopsBack(trade, limit)
+Highlighted(limit)
+Highlighted(constraint)
+Label limit "Span limit"
+Label constraint "Load constraint"
+Label shape "Tip shape"
+Label device "Tip device"
+Label loads "Loads, flutter"
+Label trade "Net trade"

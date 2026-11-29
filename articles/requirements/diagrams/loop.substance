@@ -1,0 +1,14 @@
+Step sketch, size, layout, analysis, mission, opt
+Flows(sketch, size)
+Flows(size, layout)
+Flows(layout, analysis)
+Flows(analysis, mission)
+Flows(mission, opt)
+LoopsBack(opt, layout)
+Highlighted(analysis)
+Label sketch "Concept sketch"
+Label size "First sizing"
+Label layout "Layout"
+Label analysis "Analysis"
+Label mission "Mission sizing"
+Label opt "Optimise"

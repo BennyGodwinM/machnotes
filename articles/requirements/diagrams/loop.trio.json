@@ -1,0 +1,7 @@
+{
+  "title": "Conceptual design loop: concept sketch, first sizing, layout, analysis, mission sizing and optimisation, looping back to a revised layout",
+  "substance": "loop.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "ReqLoop1"
+}

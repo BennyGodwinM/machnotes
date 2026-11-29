@@ -1,0 +1,12 @@
+Step shape, inviscid, edge, layer, disp
+Flows(shape, inviscid)
+Flows(inviscid, edge)
+Flows(edge, layer)
+Flows(layer, disp)
+LoopsBack(disp, shape)
+Highlighted(layer)
+Label shape "Surface shape"
+Label inviscid "Inviscid solve"
+Label edge "Edge velocity"
+Label layer "Boundary layer"
+Label disp "Displacement"
