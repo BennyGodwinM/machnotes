@@ -36,6 +36,11 @@ const TERMS = [
   [/\briblets?\b/i, "Very fine streamwise grooves that reduce turbulent skin friction."],
   [/\bwinglets?\b/i, "Small canted lifting surface at a wing tip that reduces vortex drag."],
   [/\barea rul(e|ing)\b/i, "Shaping so that total cross-sectional area varies smoothly, to reduce transonic wave drag."],
+  [/\bvolume ratio\b/i, "Useful volume in the wing divided by total useful volume."],
+  [/\bblended wing body\b/i, "Layout with the cabin inside a thick lifting centre body blended into the outer wings."],
+  [/\bcanard\b/i, "Layout with the stabilizing surface ahead of the wing."],
+  [/\bjoined wing\b/i, "Two wings joined to form diamond shapes in plan and front view."],
+  [/\btechnical measure\b/i, "A tracked quantity showing how a program is performing against its targets."],
   [/\bupsweep\b/i, "Upward slope of the aft fuselage centreline."],
   [/\bexcrescences?\b/i, "Small items and imperfections that stand out from the surface."],
   [/\bsubcritical\b/i, "Flight in which the flow is subsonic everywhere."],
@@ -68,6 +73,9 @@ const ITEMS = {
   "Torenbeek 4.31": "Form factor from frontal area over wetted area.",
   "Torenbeek 4.33": "Quasi-analytical zero-lift drag area.",
   "Torenbeek 4.36": "Drag-to-lift ratio at the take-off safety speed.",
+  "Torenbeek 4.37": "Minimum drag in span, wetted area, friction and Oswald factor.",
+  "Torenbeek 5.5": "Zero-lift drag against volume ratio.",
+  "Torenbeek 5.16": "Maximum L/D against volume ratio.",
   "Torenbeek 10.39": "Profile drag of wing and tail with thickness and sweep.",
   "Torenbeek 10.46": "Korn's equation for a section.",
   "Torenbeek 10.47": "Korn-type relation for second-generation supercritical sections.",
@@ -139,6 +147,9 @@ const SYMBOLS = {
   "V_{md}": "Airspeed for minimum drag.",
   "C_{L,md}": "Lift coefficient for minimum drag.",
   "D_i": "Induced drag, lb.",
+  "X": "Volume ratio: useful wing volume over total useful volume.",
+  "k_{bw}": "Body to wing parasite drag ratio at equal volume.",
+  "D_{min}": "Minimum drag, lb.",
   "h/b": "Wing height above ground divided by span.",
   "M_{dd}": "Drag-divergence Mach number.",
   "M_{crit}": "Critical Mach number.",
@@ -230,7 +241,7 @@ function markCitations(root) {
     }
   }
   // Equation references on their own, as in "(Eq. 4.31)".
-  const bare = /\b(?:Eqs?\.|Equation) (4|10|12)\.(\d+)/;
+  const bare = /\b(?:Eqs?\.|Equation) (4|5|10|12)\.(\d+)/;
   for (let node of textNodes(root)) {
     let found;
     while ((found = bare.exec(node.nodeValue))) {

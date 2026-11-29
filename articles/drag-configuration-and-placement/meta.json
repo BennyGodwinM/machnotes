@@ -1,0 +1,9 @@
+{
+  "title": "Configuration",
+  "category": "aerodynamics/viscous/drag-buildup",
+  "date": "2026-11-28",
+  "excerpt": "Drag, part 4 of 4: configurations compared, where each component goes, drag of unmanned aircraft and how a drag estimate is carried through reviews.",
+  "status": "published",
+  "accent": "#00dc82",
+  "order": 4
+}
