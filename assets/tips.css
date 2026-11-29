@@ -1,0 +1,28 @@
+/* Hover explanations (see tips.js). */
+.tip { cursor: help; }
+.tip-term { text-decoration: underline dotted var(--mn-text-dim); text-underline-offset: 0.2em; }
+.tip-cite { text-decoration: underline dotted var(--mn-primary); text-underline-offset: 0.2em; }
+.tip-symbol { border-bottom: 1px dotted var(--mn-text-dim); }
+.tip:hover, .tip:focus-visible { color: var(--mn-text-strong); }
+.tip:focus-visible { outline: 2px solid var(--mn-primary); outline-offset: 2px; border-radius: 2px; }
+
+.katex-display.has-symbols { position: relative; padding-right: 6rem; }
+.katex-display > button.tip-button {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  font: 400 0.7rem/1 var(--mn-mono); color: var(--mn-text-muted); background: transparent;
+  border: 1px solid var(--mn-border); border-radius: 999px; padding: 0.4rem 0.6rem; white-space: nowrap;
+}
+
+#mn-tip {
+  position: absolute; z-index: 60; max-width: min(22rem, calc(100vw - 1rem));
+  padding: 0.625rem 0.75rem; border-radius: 0.5rem; background: var(--mn-bg-accented);
+  border: 1px solid #3a475c; color: var(--mn-text-strong); white-space: pre-line;
+  font: 400 0.85rem/1.5 var(--mn-font); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+#mn-tip[hidden] { display: none; }
+
+/* With a pointer, the symbols button stays out of the way until the equation is hovered or focused. */
+@media (hover: hover) {
+  .katex-display > button.tip-button { opacity: 0; }
+  .katex-display:hover > button.tip-button, .katex-display > button.tip-button:focus-visible { opacity: 1; }
+}

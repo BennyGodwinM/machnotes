@@ -1,0 +1,311 @@
+// Hover explanations for terms, symbols and citations in MachNotes articles.
+// Include with tips.css. Works on text inside `.content`; no per-word markup.
+// Opens on hover, keyboard focus or tap; closes with Escape.
+
+// [pattern, explanation]. The first match of each pattern in a chapter is marked.
+const TERMS = [
+  [/\bzero-lift drag\b/i, "Drag that remains when the airplane produces no lift. Its coefficient is written C_D0."],
+  [/\bparasite drag\b/i, "Skin friction plus form drag, plus interference and roughness: drag not caused by generating lift."],
+  [/\binduced drag\b/i, "Drag caused by generating lift on a finite span. At subcritical speed it equals vortex drag."],
+  [/\bvortex drag\b/i, "The cost of the rotational energy left in the vortices shed behind a finite wing."],
+  [/\bform drag\b/i, "Drag from the fore-and-aft pressure imbalance that the boundary layer creates."],
+  [/\bwave drag\b/i, "Drag from the entropy rise through shock waves."],
+  [/\bboundary layers?\b/i, "The thin layer next to the surface in which viscosity slows the air from the free-stream speed to zero."],
+  [/\blaminar\b/i, "Smooth, layered boundary-layer flow. Low friction, but easily disturbed."],
+  [/\bturbulent\b/i, "Mixed, fluctuating boundary-layer flow. Higher friction; the normal state on most airplane surfaces."],
+  [/\bwetted area\b/i, "All external surface in contact with the airflow."],
+  [/\bform factors?\b/i, "Ratio of a body's parasite drag to the friction drag of a flat plate with the same wetted area."],
+  [/\bfineness ratio\b/i, "Length of a body divided by its equivalent diameter."],
+  [/\bdrag area\b/i, "D/q in square feet. Drag expressed without a reference area."],
+  [/\bdynamic pressure\b/i, "q = ½ρV², the pressure scale of the flow."],
+  [/\bmean aerodynamic chord\b/i, "The representative chord of a wing, used as its length for Reynolds number."],
+  [/\bReynolds number\b/i, "Re = Vℓ/ν, the ratio of inertial to viscous effects."],
+  [/\bOswald factor\b/i, "The efficiency factor e that makes a two-term polar fit. It also absorbs lift-dependent parasite drag."],
+  [/\bspan efficiency( factor)?\b/i, "How close the spanwise lift distribution is to the ideal elliptical one, for vortex drag only."],
+  [/\baspect ratio\b/i, "Span squared divided by wing area, b²/S."],
+  [/\bdrag polar\b/i, "Drag coefficient written as a function of lift coefficient."],
+  [/\bspan loading\b/i, "Weight (or lift) divided by span, in lb/ft."],
+  [/\bwing loading\b/i, "Weight divided by wing area, in lb/ft²."],
+  [/\bdownwash\b/i, "The downward deflection of the flow behind a lifting wing."],
+  [/\btrim drag\b/i, "Extra drag from the forces needed to balance pitching moment, mainly at the tail."],
+  [/\bground effect\b/i, "Reduction of drag due to lift when the wing flies close to the ground."],
+  [/\bleading-edge suction\b/i, "Forward-acting low pressure around a rounded leading edge that offsets drag."],
+  [/\bupsweep\b/i, "Upward slope of the aft fuselage centreline."],
+  [/\bexcrescences?\b/i, "Small items and imperfections that stand out from the surface."],
+  [/\bsubcritical\b/i, "Flight in which the flow is subsonic everywhere."],
+];
+
+const SOURCES = {
+  Torenbeek: "Torenbeek, Advanced Aircraft Design, Wiley, 2013.",
+  Raymer: "Raymer, Aircraft Design: A Conceptual Approach, 6th ed., AIAA, 2018.",
+  Loftin: "Loftin, Quest for Performance, NASA SP-468, 1985.",
+};
+
+// What each cited equation or table gives.
+const ITEMS = {
+  "Torenbeek 4.6": "Prandtl-Schlichting turbulent friction law.",
+  "Torenbeek 4.7": "Power-law turbulent friction fit at Mach 0.5.",
+  "Torenbeek 4.8": "Flat plate analogy: parasite drag area from friction, form factor and wetted area.",
+  "Torenbeek 4.11": "Induced drag of an elliptically loaded planar monoplane.",
+  "Torenbeek 4.12": "Induced drag with a span efficiency factor.",
+  "Torenbeek 4.21": "Lift dependence of parasite drag.",
+  "Torenbeek 4.28": "Maximum L/D of the two-term polar.",
+  "Torenbeek 4.13": "Span efficiency from the spanwise position of the centre of lift.",
+  "Torenbeek 4.14": "Offset parabola for induced drag of a twisted wing.",
+  "Torenbeek 4.16": "Prandtl's biplane induced drag.",
+  "Torenbeek 4.20": "Two-term drag polar.",
+  "Torenbeek 4.22": "Oswald factor from span efficiency and lift-dependent parasite drag.",
+  "Torenbeek 4.23": "Polar coefficients recovered from the maximum L/D point.",
+  "Torenbeek 4.24": "Three-term (offset) drag polar.",
+  "Torenbeek 4.29": "Maximum L/D in span, wetted area, friction and Oswald factor.",
+  "Torenbeek 4.30": "Reynolds number on the average wetted length.",
+  "Torenbeek 4.31": "Form factor from frontal area over wetted area.",
+  "Torenbeek 4.33": "Quasi-analytical zero-lift drag area.",
+  "Raymer 12.23": "Equivalent skin friction estimate of zero-lift drag.",
+  "Raymer 12.24": "Component build-up of subsonic parasite drag.",
+  "Raymer 12.26": "Laminar flat-plate friction coefficient.",
+  "Raymer 12.27": "Turbulent flat-plate friction coefficient.",
+  "Raymer 12.28": "Roughness cutoff Reynolds number, subsonic.",
+  "Raymer 12.30": "Form factor for wing, tail, strut and pylon.",
+  "Raymer 12.31": "Form factor for fuselage and smooth canopy.",
+  "Raymer 12.36": "Upsweep drag.",
+  "Raymer 12.37": "Subsonic base drag.",
+  "Raymer 12.47": "Drag-due-to-lift factor K = 1/(πAe).",
+  "Raymer 12.48": "Oswald factor for straight-wing aircraft.",
+  "Raymer 12.49": "Oswald factor for swept-wing aircraft.",
+  "Raymer 12.57": "Leading-edge suction method for K.",
+  "Raymer 12.60": "Ground effect factor on drag due to lift.",
+  "Raymer Table 12.3": "Equivalent skin friction coefficients by aircraft class.",
+  "Raymer Table 12.5": "Skin roughness heights.",
+  "Raymer Table 12.6": "Miscellaneous and landing-gear component drags.",
+  "Raymer Table 12.8": "Leakage and protuberance allowances.",
+};
+
+// Keyed by the TeX source of an inline formula.
+const SYMBOLS = {
+  "D": "Drag, lb.",
+  "L": "Lift, lb.",
+  "W": "Gross weight, lb.",
+  "T": "Thrust, lb.",
+  "L/D": "Lift-to-drag ratio, the aerodynamic efficiency.",
+  "S": "Reference wing area, ft².",
+  "b": "Wing span, ft.",
+  "A": "Aspect ratio, b²/S.",
+  "q": "Dynamic pressure ½ρV², lb/ft².",
+  "V": "True airspeed, ft/s.",
+  "M": "Mach number.",
+  "\\rho": "Air density, slug/ft³.",
+  "\\nu": "Kinematic viscosity, ft²/s.",
+  "\\ell": "Characteristic length, ft.",
+  "Re": "Reynolds number, Vℓ/ν.",
+  "k": "Skin roughness height, ft.",
+  "r": "Torenbeek's form factor constant.",
+  "e": "Oswald efficiency factor.",
+  "e_v": "Span efficiency factor (vortex drag only).",
+  "K": "Drag-due-to-lift factor, 1/(πAe).",
+  "k_L": "Lift dependence of parasite drag (Torenbeek Eq. 4.21).",
+  "C_L": "Lift coefficient, L/(qS).",
+  "C_D": "Drag coefficient, D/(qS).",
+  "C_{D_0}": "Zero-lift drag coefficient.",
+  "C_{D_p}": "Parasite drag coefficient.",
+  "C_{fe}": "Equivalent skin friction coefficient on total wetted area.",
+  "C_{f_{eq}}": "Torenbeek's symbol for the equivalent skin friction coefficient.",
+  "C_f": "Flat-plate skin friction coefficient.",
+  "S_{wet}": "Wetted area, ft².",
+  "S_{front}": "Frontal area, ft².",
+  "F_p": "Parasite drag area, ft².",
+  "Q": "Interference factor.",
+  "FF": "Form factor (Raymer's symbol).",
+  "FF - 1": "The pressure-drag part of the form factor.",
+  "\\Phi_f": "Form factor (Torenbeek's symbol).",
+  "k_{lam}": "Fraction of the surface with laminar flow.",
+  "k_{nid}": "Multiplier for non-ideal drag: roughness, excrescences, interference.",
+  "t/c": "Thickness-to-chord ratio.",
+  "u": "Upsweep angle, radians.",
+  "A_{max}": "Maximum fuselage cross-section area, ft².",
+  "V_{md}": "Airspeed for minimum drag.",
+  "C_{L,md}": "Lift coefficient for minimum drag.",
+  "D_i": "Induced drag, lb.",
+  "h/b": "Wing height above ground divided by span.",
+};
+
+const SKIP = "a, h1, h2, h3, h4, .katex, .tip, .calc, .toc, .series, .mn-sources, button, input, select, th, code, svg";
+
+let box, current, timer;
+
+function show(target) {
+  clearTimeout(timer);
+  if (current && current !== target) current.removeAttribute("aria-describedby");
+  current = target;
+  box.textContent = target.dataset.tip;
+  box.hidden = false;
+  target.setAttribute("aria-describedby", box.id);
+  const r = target.getBoundingClientRect();
+  const b = box.getBoundingClientRect();
+  const left = Math.min(Math.max(8, r.left + r.width / 2 - b.width / 2), document.documentElement.clientWidth - b.width - 8);
+  // Above the word unless the sticky header would cover it.
+  const top = r.top - b.height - 8 > 72 ? r.top - b.height - 8 : r.bottom + 8;
+  box.style.left = `${left + scrollX}px`;
+  box.style.top = `${top + scrollY}px`;
+}
+
+function hide() {
+  clearTimeout(timer);
+  box.hidden = true;
+  current?.removeAttribute("aria-describedby");
+  current = null;
+}
+
+// Short delay so the pointer can travel into the box.
+const later = () => {
+  clearTimeout(timer);
+  timer = setTimeout(hide, 150);
+};
+
+function bind(el, text, kind) {
+  el.classList.add("tip", `tip-${kind}`);
+  el.dataset.tip = text;
+  el.tabIndex = 0;
+  el.addEventListener("pointerenter", () => show(el));
+  el.addEventListener("pointerleave", later);
+  el.addEventListener("focus", () => show(el));
+  el.addEventListener("blur", later);
+  el.addEventListener("click", () => show(el));
+}
+
+function textNodes(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.nodeValue.trim() && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const out = [];
+  while (walker.nextNode()) out.push(walker.currentNode);
+  return out;
+}
+
+function wrap(node, start, length, text, kind) {
+  const match = node.splitText(start);
+  const rest = match.splitText(length);
+  const span = document.createElement("span");
+  match.replaceWith(span);
+  span.append(match);
+  bind(span, text, kind);
+  return rest;
+}
+
+function citation(found) {
+  const [, author, kind, number] = found;
+  const label = kind === "Table" ? `${author} Table ${number}` : `${author} ${number}`;
+  const what = kind?.startsWith("§") || found[0].includes("§") ? "" : ITEMS[label];
+  return [what, SOURCES[author]].filter(Boolean).join(" ");
+}
+
+function markCitations(root) {
+  // "Raymer Eq. 12.27", "Torenbeek §4.5.4", "(Raymer §12.5)", "Raymer, 6th ed., Table 12.3", or a bare author name.
+  const pattern = /\b(Torenbeek|Raymer|Loftin)(?:(?:, 6th ed\.,)? (?:(Eqs?\.|Table|§) ?)([\d.]*\d))?/;
+  for (let node of textNodes(root)) {
+    let found;
+    while ((found = pattern.exec(node.nodeValue))) {
+      node = wrap(node, found.index, found[0].length, citation(found), "cite");
+    }
+  }
+  // Equation references on their own, as in "(Eq. 4.31)".
+  const bare = /\b(?:Eqs?\.|Equation) (4|12)\.(\d+)/;
+  for (let node of textNodes(root)) {
+    let found;
+    while ((found = bare.exec(node.nodeValue))) {
+      const author = found[1] === "4" ? "Torenbeek" : "Raymer";
+      const text = [ITEMS[`${author} ${found[1]}.${found[2]}`], SOURCES[author]].filter(Boolean).join(" ");
+      node = wrap(node, found.index, found[0].length, text, "cite");
+    }
+  }
+}
+
+function markTerms(root) {
+  const used = new Set();
+  let chapter = 0;
+  for (const block of root.children) {
+    if (block.tagName === "H2") {
+      chapter++;
+      used.clear();
+    }
+    TERMS.forEach(([pattern, text], i) => {
+      if (used.has(i)) return;
+      for (const node of textNodes(block)) {
+        const found = pattern.exec(node.nodeValue);
+        if (found) {
+          wrap(node, found.index, found[0].length, text, "term");
+          used.add(i);
+          break;
+        }
+      }
+    });
+  }
+}
+
+function markSymbols(root) {
+  for (const math of root.querySelectorAll(".katex")) {
+    if (math.closest(".katex-display, .calc, h1, h2, h3, h4")) continue;
+    const tex = math.querySelector("annotation")?.textContent.trim();
+    if (tex && SYMBOLS[tex]) bind(math, SYMBOLS[tex], "symbol");
+  }
+  // Displayed equations get one button listing the symbols they use.
+  const keys = Object.keys(SYMBOLS).filter((key) => key.length > 1 || /[A-Za-z]/.test(key)).sort((a, b) => b.length - a.length);
+  for (const display of root.querySelectorAll(".katex-display")) {
+    let tex = display.querySelector("annotation")?.textContent ?? "";
+    tex = tex.replace(/\\(?:text|mathrm)\{[^}]*\}/g, " ");
+    const found = [];
+    const take = (key, pattern) => {
+      if (!pattern.test(tex)) return;
+      found.push(`${plain(key)}: ${SYMBOLS[key]}`);
+      tex = tex.replace(new RegExp(pattern.source, "g"), " ");
+    };
+    const escape = (key) => key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    // Longer symbols first, so that C_{D_0} is not read as C and D.
+    for (const key of keys.filter((k) => k.length > 1)) take(key, new RegExp(`${escape(key)}(?![A-Za-z_])`));
+    // Then single letters: drop commands and any other subscripted names, after
+    // which adjacent letters such as qS are separate symbols.
+    tex = tex
+      .replace(/\\[A-Za-z]+/g, " ")
+      .replace(/[A-Za-z]_(\{(?:[^{}]|\{[^{}]*\})*\}|[A-Za-z0-9])/g, " ");
+    for (const key of keys.filter((k) => k.length === 1)) take(key, new RegExp(escape(key)));
+    if (!found.length) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "symbols";
+    button.setAttribute("aria-label", "Symbols in this equation");
+    display.classList.add("has-symbols");
+    display.append(button);
+    bind(button, found.join("\n"), "button");
+  }
+}
+
+// Readable form of a TeX key for the symbol list.
+function plain(key) {
+  return key
+    .replace(/\\rho/g, "ρ")
+    .replace(/\\nu/g, "ν")
+    .replace(/\\ell/g, "ℓ")
+    .replace(/\\Phi/g, "Φ")
+    .replace(/[{}]/g, "");
+}
+
+function init() {
+  const root = document.querySelector(".content");
+  if (!root) return;
+  box = document.createElement("div");
+  box.id = "mn-tip";
+  box.setAttribute("role", "tooltip");
+  box.hidden = true;
+  box.addEventListener("pointerenter", () => clearTimeout(timer));
+  box.addEventListener("pointerleave", later);
+  document.body.append(box);
+  markSymbols(root);
+  markCitations(root);
+  markTerms(root);
+  addEventListener("keydown", (e) => e.key === "Escape" && hide());
+  addEventListener("pointerdown", (e) => !e.target.closest(".tip, #mn-tip") && hide());
+}
+
+// KaTeX renders from a deferred script, so wait until the page has loaded.
+if (document.readyState === "complete") init();
+else addEventListener("load", init);

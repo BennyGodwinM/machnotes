@@ -96,3 +96,5 @@
   .series ol { grid-template-columns: repeat(2, 1fr); }
   .calc { padding: 1rem; }
 }
+
+.series a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
