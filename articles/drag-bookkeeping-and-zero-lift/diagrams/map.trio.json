@@ -1,7 +1,0 @@
-{
-  "title": "Where the four-part drag series sits in conceptual design",
-  "substance": "map.substance",
-  "style": "../../../diagrams/lib/flow.style",
-  "domain": "../../../diagrams/lib/flow.domain",
-  "variation": "MachFlow1"
-}

@@ -51,17 +51,19 @@ function friction(Re, M, length, k, laminar) {
 function load(name) {
   const p = PRESETS[name];
   for (const key of ["V", "alt", "S", "k", "misc", "lp"]) $(key).value = p[key];
+  // Column headings are repeated on each cell for the narrow, stacked layout.
+  const heads = [...document.querySelectorAll("#comps th")].map((th) => th.textContent);
   tbody.innerHTML = p.comps
     .map(([label, type, ...values]) => {
-      const names = ["wetted area", "length", "thickness or fineness", "sweep", "Q", "laminar percent"];
       const cells = values
         .map((v, i) =>
           type === "body" && i === 3
             ? "<td></td>"
-            : `<td><input type="number" step="any" min="0" value="${v}" data-i="${i}" aria-label="${label} ${names[i]}"></td>`
+            : `<td data-h="${heads[i + 1]}"><input type="number" inputmode="decimal" step="any" min="0" value="${v}" data-i="${i}" aria-label="${label}, ${heads[i + 1]}"></td>`
         )
         .join("");
-      return `<tr data-type="${type}" data-label="${label}"><td>${label}</td>${cells}<td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr>`;
+      const outputs = heads.slice(7).map((h) => `<td class="n" data-h="${h}"></td>`).join("");
+      return `<tr data-type="${type}" data-label="${label}"><td>${label}</td>${cells}${outputs}</tr>`;
     })
     .join("");
   update();
@@ -112,7 +114,7 @@ function update() {
 
   const max = Math.max(...items.map(([, f]) => f), 1e-9);
   $("bars").innerHTML = items
-    .map(([label, f]) => `<div class="bar"><span>${label}</span><span><i style="width:${(100 * Math.max(f, 0)) / max}%"></i></span><b>${f.toFixed(2)} ft²</b></div>`)
+    .map(([label, f]) => `<div class="bar"><span>${label}</span><span class="track"><i style="width:${(100 * Math.max(f, 0)) / max}%"></i></span><b>${f.toFixed(2)}</b></div>`)
     .join("");
 }
 

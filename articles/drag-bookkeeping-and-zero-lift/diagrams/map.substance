@@ -1,9 +1,0 @@
-Step zero, induced, comp, config
-Flows(zero, induced)
-Flows(induced, comp)
-Flows(comp, config)
-Highlighted(zero)
-Label zero "1. Zero-lift drag"
-Label induced "2. Polar and max L/D"
-Label comp "3. Mach and reduction"
-Label config "4. Configuration"
