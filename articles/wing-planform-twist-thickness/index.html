@@ -57,6 +57,8 @@
 <p>It helps to know where we are going. Torenbeek divides the wing design job into three activities: the basic planform (area, span, taper, sweep), the distribution of airfoil shape and twist, and the high-lift devices and controls [T 10.1.1]. The first two decide cruise performance and flying qualities. The third decides what the airplane can do at low speed, and is the subject of a later note.</p>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/chain -->
+  <ol class="wp-flow" aria-label="Order of design decisions"><li>Mission</li><li>Wing loading</li><li>Aspect ratio</li><li>Sweep, t/c</li><li>Taper, twist</li><li>Off-design</li></ol>
+  <p class="wp-flow-loop">Off-design limits loop back to wing loading.</p>
   <figcaption><b>Figure 1.</b> The order in which this note takes the decisions. The dashed return is the part that matters: off-design limits frequently send the designer back to change wing loading.</figcaption>
 </figure>
 <p>The mission comes first because it fixes cruise Mach number, and cruise Mach number very nearly picks the class of wing before any optimisation has been run. Torenbeek's two civil classes are a good place to anchor your intuition [T 10.2].</p>
@@ -134,7 +136,7 @@ $$\tan\Lambda_m=\tan\Lambda_{LE}-\frac{4m}{A}\,\frac{1-\lambda}{1+\lambda}$$
 $$\tan\Lambda_n=\tan\Lambda_m-\frac{4(n-m)}{A}\,\frac{1-\lambda}{1+\lambda}$$
 </div>
 <p>On the CRM, going from the quarter chord forward to the leading edge:</p>
-$$\tan\Lambda_{LE}=\tan35^\circ+\frac{4(0.25)}{9.0}\cdot\frac{0.725}{1.275}=0.7002+0.0632=0.7634,\quad\Lambda_{LE}=37.4^\circ$$
+$$\begin{aligned}\tan\Lambda_{LE}&=\tan35^\circ+\frac{4(0.25)}{9.0}\cdot\frac{0.725}{1.275} \\[4pt] &=0.7002+0.0632=0.7634 \\[4pt] \Lambda_{LE}&=37.4^\circ\end{aligned}$$
 
 <figure class="wp-figure wp-tool" id="fig-planform">
   <div class="wp-controls">
@@ -187,7 +189,7 @@ $$C_{L,des}=\frac{W/S}{M^2\,(q/M^2)},\qquad \frac{q}{M^2}=\tfrac12\gamma p$$
 </figure>
 <p>Move the sliders and the lesson is plain. At fixed Mach number and wing loading, climbing raises the required lift coefficient, because the air is thinner. A high wing loading and a high cruise altitude both push the same way, so the two must be chosen together. Between 30,000 and 40,000 ft the value of \(q/M^2\) falls by roughly 38 percent.</p>
 <p>A check on the arithmetic at 36,089 ft, \(M=0.78\), \(W/S=120\) lb/ft²:</p>
-$$C_L=\frac{120}{(0.78)^2(331.2)}=\frac{120}{(0.6084)(331.2)}=\frac{120}{201.5}=0.596$$
+$$\begin{aligned}C_L&=\frac{120}{(0.78)^2(331.2)} \\[4pt] &=\frac{120}{(0.6084)(331.2)} \\[4pt] &=\frac{120}{201.5}=0.596\end{aligned}$$
 <div class="mn-callout trap"><p><strong>Trap.</strong> "Pick the wing loading that maximises cruise L/D and size the flaps afterwards." The cruise optimum is an aerodynamic result, not a requirement. Field length, stall speed and climb with an engine out may each demand a larger wing, and Raymer's advice is to take the lowest wing loading among all the requirements after converting them to a common weight [R §5.4].</p></div>
 <div class="mn-callout key"><p><strong>Bridge.</strong> With area in hand the remaining first-order question is how far to spread it.</p></div>
 </section>
@@ -234,7 +236,7 @@ $$\frac{C_{Dp}}{C_L^2}=\frac{1}{\pi A e}$$
 <p>Solve for the lift coefficient</p>
 $$C_{L,ref}=\sqrt{C_{Dp}\,\pi A e}$$
 <p>Substitute back; the two terms become equal</p>
-$$\left(\frac{C_D}{C_L}\right)_{ref}=\frac{C_{Dp}}{\sqrt{C_{Dp}\pi Ae}}+\frac{\sqrt{C_{Dp}\pi Ae}}{\pi Ae}=2\sqrt{\frac{C_{Dp}}{\pi A e}}$$
+$$\begin{aligned}\left(\frac{C_D}{C_L}\right)_{ref}&=\frac{C_{Dp}}{\sqrt{C_{Dp}\pi Ae}}+\frac{\sqrt{C_{Dp}\pi Ae}}{\pi Ae} \\[4pt] &=2\sqrt{\frac{C_{Dp}}{\pi A e}}\end{aligned}$$
 </div>
 <p>Torenbeek is careful to distinguish this reference value from the minimum-drag lift coefficient of a finished airplane, \(C_{L,MD}=\sqrt{C_{D0}\pi Ae}\) (his Eq. 10.6). The algebra is identical. The question is not: in the first case the geometry is being chosen and the flight condition is fixed, and in the second the airplane exists and the flight condition is being chosen. Neither is an optimum for the aircraft as a system, which is the point of the next section.</p>
 <h3>5.4 Statistical Values</h3>
@@ -304,9 +306,9 @@ $$C_L^{7/2}=\frac{(1.5K)^{5/2}}{1.5\,\Phi_1\,G^{3/2}}$$
 <p>Raise both sides to the power \(2/7\)</p>
 $$C_L=(1.5)^{3/7}K^{5/7}G^{-3/7}\Phi_1^{-2/7}$$
 <p>Restore \(G=F_{prop}/(\pi e)\) and write \(k=K/F_{prop}=C_{Dp}+\Phi_2/F_{prop}\)</p>
-$$C_L^{*}=\left(C_{Dp}+\frac{\Phi_2}{F_{prop}}\right)^{5/7}(1.5\,\pi e)^{3/7}\left(\frac{F_{prop}}{\Phi_1}\right)^{2/7}\qquad\text{[T 10.19]}$$
+$$\begin{aligned}C_L^{*}={}&\left(C_{Dp}+\frac{\Phi_2}{F_{prop}}\right)^{5/7} \\[4pt] &\times(1.5\,\pi e)^{3/7} \\[4pt] &\times\left(\frac{F_{prop}}{\Phi_1}\right)^{2/7}\quad\text{[T 10.19]}\end{aligned}$$
 <p>Substitute into \(A=C_L^2/(1.5\,\pi e\,k)\)</p>
-$$A^{*}=\left(C_{Dp}+\frac{\Phi_2}{F_{prop}}\right)^{3/7}(1.5\,\pi e)^{-1/7}\left(\frac{F_{prop}}{\Phi_1}\right)^{4/7}\qquad\text{[T 10.20]}$$
+$$\begin{aligned}A^{*}={}&\left(C_{Dp}+\frac{\Phi_2}{F_{prop}}\right)^{3/7} \\[4pt] &\times(1.5\,\pi e)^{-1/7} \\[4pt] &\times\left(\frac{F_{prop}}{\Phi_1}\right)^{4/7}\quad\text{[T 10.20]}\end{aligned}$$
 </div>
 <p>The minimum value follows almost free. At the optimum \(W_s=\tfrac23T\) and \(K/C_L=\tfrac23T\), so</p>
 <div class="wp-derive">
@@ -315,7 +317,7 @@ $$F_{min}=\tfrac23T+\tfrac23T+T=\tfrac73 T$$
 <p>Express through \(K/C_L\) using \(T=\tfrac32K/C_L\)</p>
 $$F_{min}=\tfrac73\cdot\tfrac32\,\frac{K}{C_L}=3.5\,\frac{K}{C_L}$$
 <p>Insert the optimum \(C_L\)</p>
-$$F_{min}=3.5\left(\frac{F_{prop}}{1.5\,\pi e}\right)^{3/7}\left\{\Phi_1\left(C_{Dp}F_{prop}+\Phi_2\right)\right\}^{2/7}\qquad\text{[T 10.23]}$$
+$$\begin{aligned}F_{min}={}&3.5\left(\frac{F_{prop}}{1.5\,\pi e}\right)^{3/7} \\[4pt] &\times\left\{\Phi_1\left(C_{Dp}F_{prop}+\Phi_2\right)\right\}^{2/7} \\[4pt] &\text{[T 10.23]}\end{aligned}$$
 </div>
 <p>One more consequence is worth having. Divide the structural terms by the fuel and engine terms at the optimum:</p>
 <div class="wp-derive">
@@ -335,7 +337,7 @@ $$=\frac{2F_{prop}C_{Dp}+4\Phi_2}{5F_{prop}C_{Dp}+3\Phi_2}\qquad\text{[T 10.22]}
   </div>
   <div class="wp-canvas"></div>
   <dl class="wp-readout"></dl>
-  <figcaption><b>Figure 5.</b> Contours of the penalty function over aspect ratio and design lift coefficient, labelled as percent above the minimum. Computed from T Eqs. 10.14, 10.19, 10.20 and 10.29 with Φ₁ = 0.0020 and Φ₂ = 0.025. The values of F<sub>prop</sub>, C<sub>Dp</sub>, e and the constraint are chosen inputs, so read the shape, not the numbers.</figcaption>
+  <figcaption><b>Figure 5.</b> Contours of the penalty function over aspect ratio and design lift coefficient, stepping outward through 1, 3, 6, 10, 20 and 35 percent above the minimum (labelled where space allows). Computed from T Eqs. 10.14, 10.19, 10.20 and 10.29 with Φ₁ = 0.0020 and Φ₂ = 0.025. The values of F<sub>prop</sub>, C<sub>Dp</sub>, e and the constraint are chosen inputs, so read the shape, not the numbers.</figcaption>
 </figure>
 <p>The most useful thing in this picture is how flat it is. Torenbeek reports that moving \(C_L\) by 20 percent either side of the optimum changes takeoff weight by only about 1.5 percent [T §10.4.2]. A flat optimum is good news: it leaves you free to satisfy the things the equation does not know about. He also notes that for his study cases the optimum structure weight comes out at 50 to 60 percent of mission fuel weight, that longer range (a larger \(F_{prop}\)) favours both higher \(C_L\) and higher \(A\), and that laminar flow, by lowering profile drag, moves both optima down.</p>
 <p>Set \(\Phi_2=0\) and the optimum reduces neatly. Then \(k=C_{Dp}\) and \(C_L^2 = 1.5\,\pi e\,A\,C_{Dp}\), so \(C_L^{*}=\sqrt{1.5}\;C_{L,ref}=1.22\,C_{L,ref}\). The weight-optimal wing flies about 22 percent above its own minimum drag-to-lift coefficient, because a somewhat smaller wing saves more structure than it costs in drag.</p>
@@ -400,7 +402,7 @@ $$V_n = V\cos\Lambda,\qquad V_t = V\sin\Lambda,\qquad M_n = M\cos\Lambda$$
 <p>The idea is older than the airplanes that needed it. Busemann presented sweep for supersonic wings in 1935, and R. T. Jones developed the argument independently in the United States in 1945 [Jones, NACA Report 863]. Jones's reasoning is worth keeping in your head because it is so physical: take an infinitely long cylinder of airfoil section and slide it lengthwise. In a frictionless fluid nothing happens, because no part of the surface pushes the air out of its way. So the sliding component of velocity cannot create pressure, and only the component across the leading edge counts. He noted in the same report that the flow near the centre section and near the tips departs from this simple picture, which is exactly where a modern transonic wing spends much of its design effort.</p>
 <h3>8.3 Significance</h3>
 <p>If the drag rise belongs to the normal Mach number, then sweeping the wing lets the airplane fly faster than its section could manage alone. The same factor works against you elsewhere. Kundu gives the simple pair [K Eqs. 3.41, 3.42]:</p>
-$$M_{div,swept}=\frac{M_{div,unswept}}{\cos\Lambda_{1/4}},\qquad C_{L\,max,swept}=C_{L\,max,unswept}\cos\Lambda_{1/4}$$
+$$\begin{aligned}M_{div,swept}&=\frac{M_{div,unswept}}{\cos\Lambda_{1/4}} \\[4pt] C_{L\,max,swept}&=C_{L\,max,unswept}\cos\Lambda_{1/4}\end{aligned}$$
 <p>Treat both as first estimates. A real wing is neither infinite nor of constant section: at the root and at the tip the isobars cannot stay parallel to the planform lines, so the benefit there is less than the cosine promises. A good deal of the art of transonic wing design is the effort to recover it near the root.</p>
 <h3>8.4 Selection</h3>
 <p>For transports and executive jets Torenbeek finds that, statistically, \(M_{des}\cos\Lambda\) comes out near 0.70 [T §10.6.4]. For a design Mach number of 0.82, \(\cos\Lambda = 0.70/0.82 = 0.854\), or about 31 deg of mid-chord sweep. The CRM gives \(0.85\cos35^\circ = 0.696\), a close agreement, with the caution that 35 deg is its quarter-chord sweep and not its mid-chord sweep.</p>
@@ -433,7 +435,7 @@ $$\Lambda_{LE}=90^\circ-\arcsin\!\left(\frac1M\right)$$
 <h2>9. Thickness</h2>
 <h3>9.1 Drag Rise</h3>
 <p>Torenbeek writes wing drag at the design point as the sum of profile drag, drag due to lift and compressibility drag [T §10.6.2, Eqs. 10.39 to 10.42]:</p>
-$$C_{Dw}=C_{Dp}+C_{DL}+C_{Dc},\qquad C_{Dp}\approx 2\,d_{w+h}\left\{1+r_\Phi\,(t/c)\cos^2\Lambda\right\}C_f$$
+$$\begin{aligned}C_{Dw}&=C_{Dp}+C_{DL}+C_{Dc} \\[4pt] C_{Dp}&\approx 2\,d_{w+h}\,C_f \\[4pt] &\quad\times\left\{1+r_\Phi\,(t/c)\cos^2\Lambda\right\}\end{aligned}$$
 <p>with \(r_\Phi\) from 2.5 to 3.5 for thickness up to 0.15, and \(d_{w+h}\) from 1.2 to 1.3 to bring in the horizontal tail. The design Mach number is placed a little below the drag divergence Mach number, \(M_{dd}=M_{des}+\Delta M\) with \(\Delta M\) from 0 to 0.05, so that compressibility drag stays near 5 to 10 counts. Be careful when comparing values of \(M_{dd}\): NASA defines it where \(dC_D/dM=0.10\), Torenbeek also quotes a definition at \(C_{Dc}=0.0020\), and Kundu a 20-count rise.</p>
 <h3>9.2 Korn Relation</h3>
 <p>The designer needs a quick answer to the question: how thick may the wing be, at this sweep, lift coefficient and Mach number? The Korn relation, calibrated on second-generation supercritical sections, gives it for a section [T Eq. 10.47]:</p>
@@ -444,11 +446,11 @@ $$M_{dd}+\frac tc+0.10\,c_l^{1.5}=M^{*},\qquad M^{*}\approx0.935$$
 $$M_{dd}\cos\Lambda+\frac{t/c}{\cos\Lambda}+0.10\left(\frac{1.1\,C_L}{\cos^2\Lambda}\right)^{1.5}=M^{*}$$
 <div class="wp-derive">
 <p>Multiply every term by \(\cos^3\Lambda\)</p>
-$$M_{dd}\cos^4\Lambda+(t/c)\cos^2\Lambda+0.10\,(1.1\,C_L)^{1.5}=M^{*}\cos^3\Lambda$$
+$$\begin{aligned}&M_{dd}\cos^4\Lambda+(t/c)\cos^2\Lambda \\[4pt] &\quad+0.10\,(1.1\,C_L)^{1.5}=M^{*}\cos^3\Lambda\end{aligned}$$
 <p>Note that \((\cos^2\Lambda)^{1.5}=\cos^3\Lambda\), which is why the lift term lost its cosine. Isolate the thickness group</p>
-$$(t/c)\cos^2\Lambda=\cos^3\Lambda\left(M^{*}-M_{dd}\cos\Lambda\right)-0.10\,(1.1)^{1.5}C_L^{1.5}$$
+$$\begin{aligned}(t/c)\cos^2\Lambda={}&\cos^3\Lambda\left(M^{*}-M_{dd}\cos\Lambda\right) \\[4pt] &-0.10\,(1.1)^{1.5}C_L^{1.5}\end{aligned}$$
 <p>Evaluate \(0.10\times1.1^{1.5}=0.1154\)</p>
-$$(t/c)\cos^2\Lambda=\cos^3\Lambda\left(M^{*}-M_{dd}\cos\Lambda\right)-0.115\,C_L^{1.5}\qquad\text{[T 10.49]}$$
+$$\begin{aligned}(t/c)\cos^2\Lambda={}&\cos^3\Lambda\left(M^{*}-M_{dd}\cos\Lambda\right) \\[4pt] &-0.115\,C_L^{1.5}\quad\text{[T 10.49]}\end{aligned}$$
 </div>
 <h3>9.3 Optimum Sweep</h3>
 <p>The right-hand side does not rise forever with sweep. Let \(c=\cos\Lambda\) and look for its turning point.</p>
@@ -475,7 +477,7 @@ $$4M_{dd}c^2-3M^{*}c+2\tau=0$$
 <p>Apply the quadratic formula</p>
 $$c=\frac{3M^{*}\pm\sqrt{9M^{*2}-32\,M_{dd}\,\tau}}{8M_{dd}}$$
 <p>Take the larger root and factor out \(3M^{*}\)</p>
-$$\cos\Lambda=\frac{3M^{*}}{8M_{dd}}\left\{1+\sqrt{1-\frac{32\,\tau\,M_{dd}}{9M^{*2}}}\right\}\qquad\text{[T 10.51]}$$
+$$\begin{aligned}\cos\Lambda={}&\frac{3M^{*}}{8M_{dd}} \\[4pt] &\times\left\{1+\sqrt{1-\frac{32\,\tau\,M_{dd}}{9M^{*2}}}\right\} \\[4pt] &\text{[T 10.51]}\end{aligned}$$
 </div>
 <p>This asks for more sweep than the weight optimum, and the wing it describes weighs more at takeoff. For a study wing with \(M_{dd}=0.825\) and \(A=9\), Torenbeek finds the minimum penalty function near 31 deg, against a baseline of 30 deg, and advises choosing a few degrees less sweep still: the penalty is slight, low-speed behaviour improves, and the pitch-up limit allows more aspect ratio [T §10.6.4, 10.6.5].</p>
 
@@ -495,8 +497,7 @@ $$\cos\Lambda=\frac{3M^{*}}{8M_{dd}}\left\{1+\sqrt{1-\frac{32\,\tau\,M_{dd}}{9M^
 <p>Optimum sweep</p>
 $$\cos\Lambda=\frac{0.75(0.935)}{0.80}=0.8766,\qquad\Lambda=28.8^\circ$$
 <p>Thickness group from Eq. 10.49</p>
-$$(t/c)\cos^2\Lambda=(0.8766)^3\,[0.935-0.80(0.8766)]-0.1154(0.55)^{1.5}$$
-$$=(0.6735)(0.2337)-(0.1154)(0.4079)=0.1574-0.0471=0.1104$$
+$$\begin{aligned}(t/c)\cos^2\Lambda={}&(0.8766)^3\,[0.935-0.80(0.8766)] \\[4pt] &-0.1154(0.55)^{1.5} \\[4pt] ={}&(0.6735)(0.2337) \\[4pt] &-(0.1154)(0.4079) \\[4pt] ={}&0.1574-0.0471=0.1104\end{aligned}$$
 <p>Divide by \(\cos^2\Lambda=0.7684\)</p>
 $$t/c=\frac{0.1104}{0.7684}=0.144$$
 </div>
@@ -596,6 +597,7 @@ $$C_{L,cruise}\le\frac{C_{L,buffet}}{1.30}$$
 <p>The second limit is geometric. Above a certain combination of aspect ratio and sweep, the outer wing breaks down first and the airplane noses up of its own accord.</p>
 <figure class="wp-figure wp-penrose">
   <!-- @penrose diagrams/pitchup -->
+  <ol class="wp-flow" aria-label="Pitch-up chain of events"><li>Outer wing stalls</li><li>Lift moves forward</li><li>Downwash grows</li><li>Tail load drops</li><li>Pitch-up</li></ol>
   <figcaption><b>Figure 11.</b> The chain of events in pitch-up, as described in T §10.7.2.</figcaption>
 </figure>
 <p>The classic boundary of aspect ratio against quarter-chord sweep comes from Shortal and Maggin's low-speed, wing-alone tests [NACA TN 1093, 1946], and Raymer reproduces its trend. The report states that at about 40 deg of sweep the aspect ratio must be below 3.5 to stay stable near the stall, and at 60 deg below 1.5. Read from their Fig. 41, and therefore only approximate, the boundary runs through roughly these points:</p>

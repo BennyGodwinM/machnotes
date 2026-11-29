@@ -55,8 +55,16 @@
 /* figures */
 .wp-figure { margin: 2.25rem 0; padding: 1.5rem; border: 1px solid var(--mn-border); border-radius: var(--mn-radius); background: var(--mn-bg-muted); }
 .wp-figure figcaption { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--mn-border); color: var(--mn-text-muted); font-size: 0.85rem; line-height: 1.55; }
-.wp-penrose { overflow-x: auto; }
-.wp-penrose svg.penrose { width: 100%; min-width: 36rem; }
+/* flow diagrams: Penrose when there is room, a stacked list when there is not */
+.wp-penrose svg.penrose { width: 100%; height: auto; }
+.wp-body .wp-flow, .wp-body .wp-flow-loop { display: none; }
+@container (max-width: 44rem) {
+  .wp-penrose svg.penrose { display: none; }
+  .wp-body .wp-flow { display: flex; flex-direction: column; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .wp-flow li { position: relative; padding: 0.6rem 1rem; text-align: center; color: var(--mn-text-strong); font-size: 0.95rem; border: 1px solid var(--mn-primary); border-radius: 0.6rem; background: var(--mn-primary-soft); }
+  .wp-flow li + li::before { content: "↓"; position: absolute; left: 50%; top: -1.5rem; transform: translateX(-50%); line-height: 1.5rem; color: var(--mn-text-muted); }
+  .wp-body .wp-flow-loop { display: block; margin: 0.75rem 0 0; font-size: 0.875rem; color: var(--mn-amber); text-align: center; }
+}
 .wp-canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
 .wp-canvas svg text { font-family: var(--mn-font); }
 
@@ -121,5 +129,11 @@
 @media (min-width: 64rem) {
   .wp-derive { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); column-gap: 2rem; row-gap: 0.25rem; align-items: center; padding: 1.25rem 1.75rem; }
   .wp-body .wp-derive > p { grid-column: 1; margin: 0; font-size: 0.95rem; }
-  .wp-derive > .katex-display { grid-column: 2; min-width: 0; }
+  .wp-derive > span, .wp-derive > .katex-display { grid-column: 2; min-width: 0; }
+}
+
+@media (max-width: 40rem) {
+  .wp-body { font-size: 1.0625rem; line-height: 1.75; }
+  .wp-derive { padding: 0.75rem; }
+  .wp-body h2 { font-size: 1.5rem; margin-top: 3rem; }
 }

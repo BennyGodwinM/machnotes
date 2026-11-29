@@ -34,7 +34,7 @@ function arrow(svg, x1, y1, x2, y2, stroke, width = 2) {
   path(svg, [[x2, y2], [x2 - h * Math.cos(a - 0.42), y2 - h * Math.sin(a - 0.42)], [x2 - h * Math.cos(a + 0.42), y2 - h * Math.sin(a + 0.42)]], { stroke, fill: stroke, width: 1, close: true });
 }
 function canvas(host, height, title) {
-  const width = Math.max(300, host.clientWidth);
+  const width = Math.max(220, host.clientWidth);
   return { svg: el("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": title }, host), width, height };
 }
 function legend(host, items) {
@@ -48,7 +48,7 @@ function legend(host, items) {
 let clipId = 0;
 function plot(host, { x, y, xlabel, ylabel, xticks, yticks, height = 380, title, xfmt = String, yfmt = String }) {
   const { svg, width } = canvas(host, height, title);
-  const m = { l: 60, r: 20, t: 16, b: 52 };
+  const m = { l: width < 420 ? 56 : 60, r: 28, t: 16, b: 52 };
   const sx = (v) => m.l + ((v - x[0]) / (x[1] - x[0])) * (width - m.l - m.r);
   const sy = (v) => height - m.b - ((v - y[0]) / (y[1] - y[0])) * (height - m.t - m.b);
   const skip = width < 520 ? 2 : 1;
@@ -63,7 +63,7 @@ function plot(host, { x, y, xlabel, ylabel, xticks, yticks, height = 380, title,
   line(svg, m.l, height - m.b, width - m.r, height - m.b);
   line(svg, m.l, m.t, m.l, height - m.b);
   label(svg, (m.l + width - m.r) / 2, height - 8, xlabel, { anchor: "middle", fill: C.text });
-  label(svg, 16, (m.t + height - m.b) / 2, ylabel, { anchor: "middle", fill: C.text, rotate: -90 });
+  label(svg, 12, (m.t + height - m.b) / 2, ylabel, { anchor: "middle", fill: C.text, rotate: -90 });
   const id = `wp-clip-${++clipId}`;
   const clip = el("clipPath", { id }, el("defs", {}, svg));
   el("rect", { x: m.l, y: m.t, width: width - m.l - m.r, height: height - m.t - m.b }, clip);
@@ -124,7 +124,7 @@ function geometry({ S, A, lam, sw }) {
 const planform = figure("fig-planform", (host, v) => {
   const g = geometry(v);
   legend(host, [["Reference wing", C.text], ["Quarter-chord line", C.primary, true], ["Mean aerodynamic chord", C.amber]]);
-  const { svg, width, height } = canvas(host, 360, "Plan view of the reference trapezoidal wing");
+  const { svg, width, height } = canvas(host, Math.min(360, Math.max(240, host.clientWidth * 0.7)), "Plan view of the reference trapezoidal wing");
   const half = g.b / 2, tle = Math.tan(rad(g.le));
   const xs = [0, g.cr, tle * half, tle * half + g.ct];
   const xmin = Math.min(...xs), xmax = Math.max(...xs);
@@ -218,13 +218,17 @@ figure("fig-penalty", (host, { fp, cdp, e, lam }) => {
   legend(host, [["Penalty contours, % above minimum", C.blue], ["Span-loading constraint", C.amber], ["Unconstrained optimum", C.primary]]);
   const p = plot(host, { x: [3, 20], y: [0.2, 1.4], xticks: range(4, 20, 2), yticks: range(0.2, 1.4, 0.2), height: 440, xlabel: "Aspect ratio", ylabel: "Design lift coefficient", title: "Contours of the wing penalty function", yfmt: (v) => v.toFixed(1) });
   const xs = range(3, 20, 0.17), ys = range(0.2, 1.4, 0.012);
+  let lastX = p.sx(ao);
   [1, 3, 6, 10, 20, 35].forEach((pct, n) => {
     const segs = contour(F, xs, ys, fmin * (1 + pct / 100));
     el("path", { d: segs.map(([a, b]) => `M${p.sx(a[0])},${p.sy(a[1])}L${p.sx(b[0])},${p.sy(b[1])}`).join(""), stroke: C.blue, "stroke-width": 1.5, opacity: 1 - n * 0.1, fill: "none" }, p.g);
     // label each contour where it crosses the optimum lift coefficient, left side
     let a = ao;
     while (a > 3 && F(a, clo) < fmin * (1 + pct / 100)) a -= 0.02;
-    if (a > 3.3 && pct > 1) label(p.g, p.sx(a), p.sy(clo) - 4, `${pct}%`, { anchor: "middle", fill: C.ink, size: 11 });
+    if (a > 3.3 && lastX - p.sx(a) >= 32) {
+      lastX = p.sx(a);
+      label(p.g, lastX, p.sy(clo) - 4, `${pct}%`, { anchor: "middle", fill: C.ink, size: 11 });
+    }
   });
   p.curve([[3, 3 * lam], [20, 20 * lam]], { stroke: C.amber, width: 2.5 });
   p.dot(ao, clo, C.primary, 6);
@@ -239,7 +243,7 @@ figure("fig-penalty", (host, { fp, cdp, e, lam }) => {
 figure("fig-sweep", (host, { sw, M }) => {
   const L = rad(sw);
   legend(host, [["Freestream", C.ink], ["Normal to the wing", C.primary], ["Along the wing", C.amber], ...(M > 1 ? [["Mach cone", C.red, true]] : [])]);
-  const { svg, width, height } = canvas(host, 420, "Velocity components on a swept wing");
+  const { svg, width, height } = canvas(host, Math.min(420, Math.max(300, host.clientWidth * 0.9)), "Velocity components on a swept wing");
   const cx = width / 2, ay = 120, chord = 70;
   const span = Math.min(width / 2 - 24, (height - ay - chord - 16) / Math.max(Math.tan(L), 0.001));
   const tipy = ay + span * Math.tan(L);
@@ -261,7 +265,7 @@ figure("fig-sweep", (host, { sw, M }) => {
   label(svg, tail[0], tail[1] - 8, "V", { anchor: "middle", fill: C.ink, weight: 600, size: 15 });
   if (sw > 8) {
     label(svg, (tail[0] + foot[0]) / 2 - 10, (tail[1] + foot[1]) / 2, "V cos Λ", { anchor: "end", fill: C.primary });
-    label(svg, (px + foot[0]) / 2, (py + foot[1]) / 2 + 20, "V sin Λ", { anchor: "middle", fill: C.amber });
+    label(svg, (px + foot[0]) / 2 - 6, (py + foot[1]) / 2 + 22, "V sin Λ", { anchor: "end", fill: C.amber });
   }
   const cone = M > 1 ? 90 - deg(Math.asin(1 / M)) : null;
   return [
@@ -359,13 +363,13 @@ figure("fig-thick", (host) => {
   p.curve([[0, 1.25], [0.15, 1.14], [0.32, 0.96], [0.4, 0.92], [0.7, 0.9], [1, 0.89]], { width: 3 });
   line(p.g, p.sx(0.35), p.sy(0), p.sx(0.35), p.sy(1.45), C.axis, 1, "4 5");
   label(p.svg, p.sx(0.04), p.sy(1.4), "Thick root", { fill: C.text });
-  label(p.svg, p.sx(0.35) + 8, p.sy(1.4), "Kink", { fill: C.text });
+  label(p.svg, p.sx(0.35) + 8, p.sy(0.45), "Kink", { fill: C.text });
   label(p.svg, p.sx(0.72), p.sy(1.05), "Nearly constant", { anchor: "middle", fill: C.text });
 });
 
 figure("fig-stall", (host) => {
   legend(host, [["Stall tends to begin here", C.red]]);
-  const wide = host.clientWidth >= 640, w = Math.max(300, host.clientWidth);
+  const wide = host.clientWidth >= 640, w = Math.max(220, host.clientWidth);
   const cols = wide ? 3 : 1, cw = w / cols, ch = 180;
   const { svg } = canvas(host, wide ? ch : ch * 3, "Stall onset on three planforms");
   // right half-wing outlines: [leading edge root, tip, trailing edge tip, root]
@@ -385,7 +389,7 @@ figure("fig-stall", (host) => {
 });
 
 figure("fig-position", (host) => {
-  const wide = host.clientWidth >= 640, w = Math.max(300, host.clientWidth);
+  const wide = host.clientWidth >= 640, w = Math.max(220, host.clientWidth);
   const cols = wide ? 3 : 1, cw = w / cols, ch = 170;
   const { svg } = canvas(host, wide ? ch : ch * 3, "High, mid and low wing in front view");
   [["High wing", -32, -3], ["Mid wing", 0, 2], ["Low wing", 32, 6]].forEach(([name, dy, dihedral], i) => {
@@ -397,6 +401,22 @@ figure("fig-position", (host) => {
     label(svg, cx, cy + 78, name, { anchor: "middle", fill: C.ink, weight: 600 });
   });
 });
+
+/* ---------- fit wide equations to the screen ---------- */
+// Shrink a display equation to its column (never below 60 %); past that it scrolls.
+function fitMath() {
+  for (const d of document.querySelectorAll(".wp-body .katex-display")) {
+    const k = d.querySelector(":scope > .katex");
+    if (!k) continue;
+    k.style.fontSize = "";
+    const need = k.scrollWidth, have = d.clientWidth;
+    if (need > have && have > 0) k.style.fontSize = `${(1.21 * Math.max(0.6, (have / need) * 0.97)).toFixed(3)}em`;
+  }
+}
+let fitTimer;
+const refit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitMath, 120); };
+window.addEventListener("load", () => document.fonts.ready.then(fitMath));
+window.addEventListener("resize", refit);
 
 /* ---------- table of contents highlight ---------- */
 const links = new Map([...document.querySelectorAll(".wp-toc a")].map((a) => [a.hash.slice(1), a]));
