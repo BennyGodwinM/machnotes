@@ -1,0 +1,10 @@
+Step lift, bend, tip, more
+Flows(lift, bend)
+Flows(bend, tip)
+Flows(tip, more)
+LoopsBack(more, bend)
+Highlighted(tip)
+Label lift "Lift rises"
+Label bend "Wing bends up"
+Label tip "Tip incidence rises"
+Label more "Tip lift rises"

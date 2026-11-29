@@ -1,0 +1,7 @@
+{
+  "title": "Order of topics: wing stiffness, static twist, static limits, flutter, flight loads, structural weight, looping back to stiffness",
+  "substance": "map.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "AeroMap1"
+}

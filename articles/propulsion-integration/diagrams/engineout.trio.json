@@ -1,0 +1,7 @@
+{
+  "title": "Engine-out check: failure, yawing moment, fin side force, rudder sufficient, resize or move, then check the fin again",
+  "substance": "engineout.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "PropOut1"
+}

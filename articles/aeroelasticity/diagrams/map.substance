@@ -1,0 +1,15 @@
+Step stiff, twist, limits, flutter, loads, weight
+Flows(stiff, twist)
+Flows(twist, limits)
+Flows(limits, flutter)
+Flows(flutter, loads)
+Flows(loads, weight)
+LoopsBack(weight, stiff)
+Highlighted(limits)
+Highlighted(flutter)
+Label stiff "Wing stiffness"
+Label twist "Static twist"
+Label limits "Static limits"
+Label flutter "Flutter"
+Label loads "Flight loads"
+Label weight "Structural weight"

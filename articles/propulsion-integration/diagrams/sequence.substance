@@ -1,0 +1,16 @@
+Step book, place, inlet, nozzle, prop, out
+Flows(book, place)
+Flows(place, inlet)
+Flows(inlet, nozzle)
+Flows(nozzle, prop)
+Flows(prop, out)
+LoopsBack(out, place)
+Highlighted(place)
+Highlighted(inlet)
+Highlighted(nozzle)
+Label book "Bookkeeping"
+Label place "Placement"
+Label inlet "Inlet"
+Label nozzle "Nozzle"
+Label prop "Propeller"
+Label out "Engine-out"

@@ -1,0 +1,14 @@
+Step fail, yaw, fin
+Decision check
+Step fix
+Flows(fail, yaw)
+Flows(yaw, fin)
+Flows(fin, check)
+Flows(check, fix)
+LoopsBack(fix, fin)
+Highlighted(fin)
+Label fail "Engine fails"
+Label yaw "Yaw moment"
+Label fin "Fin force"
+Label check "Rudder enough?"
+Label fix "Resize, move"

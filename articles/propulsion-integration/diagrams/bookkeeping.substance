@@ -1,0 +1,12 @@
+Step bare, corr, inst, drag, net
+Flows(bare, corr)
+Flows(corr, inst)
+Flows(inst, drag)
+Flows(drag, net)
+Highlighted(inst)
+Highlighted(net)
+Label bare "Uninstalled thrust"
+Label corr "Correct engine"
+Label inst "Installed thrust"
+Label drag "Subtract drags"
+Label net "Net force"

@@ -1,0 +1,7 @@
+{
+  "title": "Order of installation questions: bookkeeping, placement, inlet, nozzle, propeller, engine-out, looping back to placement",
+  "substance": "sequence.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "PropSeq1"
+}

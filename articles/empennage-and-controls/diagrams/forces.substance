@@ -1,0 +1,11 @@
+Step shape, coef, float, np, force
+Flows(shape, coef)
+Flows(coef, float)
+Flows(float, np)
+Flows(np, force)
+Highlighted(coef)
+Label shape "Balance shape"
+Label coef "Hinge coefficients"
+Label float "Floating angle"
+Label np "Free neutral point"
+Label force "Force gradient"

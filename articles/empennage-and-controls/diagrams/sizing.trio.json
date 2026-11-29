@@ -1,0 +1,7 @@
+{
+  "title": "Order of tail sizing work: arrangement, volume estimate, stability limit, trim limit, fin and rudder, hinge moments, looping back to the volume estimate",
+  "substance": "sizing.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "TailSizing1"
+}

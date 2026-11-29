@@ -1,0 +1,15 @@
+Step arr, vol, stab, trim, fin, hinge
+Flows(arr, vol)
+Flows(vol, stab)
+Flows(stab, trim)
+Flows(trim, fin)
+Flows(fin, hinge)
+LoopsBack(hinge, vol)
+Highlighted(stab)
+Highlighted(trim)
+Label arr "Arrangement"
+Label vol "Volume estimate"
+Label stab "Stability limit"
+Label trim "Trim limit"
+Label fin "Fin, rudder"
+Label hinge "Hinge moments"

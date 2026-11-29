@@ -1,0 +1,7 @@
+{
+  "title": "Thrust bookkeeping: uninstalled thrust, engine corrections, installed thrust, installation drags, net propulsive force",
+  "substance": "bookkeeping.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "PropBook1"
+}

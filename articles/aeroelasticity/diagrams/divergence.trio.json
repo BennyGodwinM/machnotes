@@ -1,0 +1,7 @@
+{
+  "title": "Divergence loop of a forward-swept wing: lift bends the wing, tip incidence rises, tip lift rises and bends it further",
+  "substance": "divergence.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "AeroDiv1"
+}
