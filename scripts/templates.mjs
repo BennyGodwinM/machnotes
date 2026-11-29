@@ -13,7 +13,7 @@ const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.22/dist";
 
 export function head(site, ctx = {}) {
   const title = ctx.title ? `${esc(ctx.title)} · ${esc(site.title)}` : esc(site.title);
-  const desc = esc(ctx.excerpt || site.description);
+  const desc = esc(ctx.excerpt || "");
   const math = ctx.math === false ? "" : `
 <link rel="stylesheet" href="${KATEX}/katex.min.css">
 <script defer src="${KATEX}/katex.min.js"></script>
@@ -21,9 +21,7 @@ export function head(site, ctx = {}) {
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-<meta name="description" content="${desc}">
-<meta property="og:title" content="${esc(ctx.title || site.title)}">
-<meta property="og:description" content="${desc}">
+${desc ? `<meta name="description" content="${desc}">\n` : ""}<meta property="og:title" content="${esc(ctx.title || site.title)}">${desc ? `\n<meta property="og:description" content="${desc}">` : ""}
 <link rel="icon" href="${site.base}assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +88,6 @@ export function home(site, { articles, topLevel, card, subtreeArticles }) {
     `<section class="mn-hero">
   <div class="mn-wrap">
     <div class="mn-hero-logo">${LOGO}<span>${esc(site.title)}</span></div>
-    <p>${esc(site.description)}</p>
   </div>
 </section>
 <section class="mn-wrap mn-section">
