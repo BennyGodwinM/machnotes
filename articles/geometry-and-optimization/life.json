@@ -1,0 +1,40 @@
+{
+  "motif": "spline",
+  "colors": [
+    "#c084fc",
+    "#22d3ee"
+  ],
+  "photos": [
+    {
+      "section": "18",
+      "caption": "A truss-braced wing model under wind tunnel test. The configuration couples aerodynamics and structure closely.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 640,
+      "alt": "A truss-braced wing model under wind tunnel test. The configuration couples aerodynamics and structure closely.",
+      "credit": "QinetiQ",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA,_Boeing_Advance_Truss-Braced_Wing_Research_in_Test.jpg"
+    },
+    {
+      "section": "4",
+      "caption": "A scale model of the X-59 in a supersonic wind tunnel in Chofu, Japan. Its long, shaped nose is aimed at a quieter sonic boom.",
+      "src": "photos/2.jpg",
+      "width": 960,
+      "height": 640,
+      "alt": "A scale model of the X-59 in a supersonic wind tunnel in Chofu, Japan. Its long, shaped nose is aimed at a quieter sonic boom.",
+      "credit": "JAXA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Researchers_from_NASA_and_JAXA_tested_a_scale_model_of_the_X-59_experimental_aircraft_in_a_supersonic_wind_tunnel_located_in_Chofu,_Japan.jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1196,
+    "alt": "NASA's X-59 with an F/A-18 chase airplane",
+    "credit": "NASA/Jim Ross",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:X-59_First_Flight_with_F-A-18_Chase_Aircraft_(x-59-lbfd-first-flight).jpg"
+  }
+}

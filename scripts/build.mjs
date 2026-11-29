@@ -25,7 +25,7 @@ const baseArg = args.find((a) => a.startsWith("--base="));
 site.base = (baseArg ? baseArg.slice(7) : process.env.BASE ?? site.base).replace(/\/?$/, "/");
 
 // Files that are sources, not published output.
-const SOURCE_FILE = /\.(tex|bib|substance|style|domain|trio\.json|md)$|^meta\.json$|^\.|\.log$|\.aux$/;
+const SOURCE_FILE = /\.(tex|bib|substance|style|domain|trio\.json|md)$|^meta\.json$|^life\.json$|^\.|\.log$|\.aux$/;
 
 export const slugify = (s) =>
   s.toLowerCase().replace(/&/g, "and").replace(/\+/g, "-plus-").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -77,10 +77,18 @@ async function walk(dir) {
   return out;
 }
 
+// Banner, scroll motion and photos for articles that have a life.json.
+const lifeHead = (life) =>
+  life
+    ? `\n<link rel="stylesheet" href="${site.base}assets/life.css">
+<script type="application/json" id="life-config">${JSON.stringify(life).replace(/</g, "\\u003c")}</script>
+<script type="module" src="${site.base}assets/life.js"></script>`
+    : "";
+
 // Replace the article page's build markers with the shared chrome.
 function fillPage(html, ctx) {
   return html
-    .replace(/<!--\s*@head\s*-->/, () => T.head(site, ctx))
+    .replace(/<!--\s*@head\s*-->/, () => T.head(site, ctx) + lifeHead(ctx.life))
     .replace(/<!--\s*@header\s*-->/, () => T.header(site))
     .replace(/<!--\s*@footer\s*-->/, () => T.footer(site))
     .replace(/<!--\s*@byline\s*-->/, () => T.byline(site, ctx))
@@ -110,7 +118,9 @@ async function buildArticle(a) {
     console.log(`  penrose  ${a.slug}/${rel}.svg`);
   }
   // 2. Pages and assets
-  const ctx = { ...a, diagrams, crumbs: ancestors(a.cat) };
+  const lifePath = path.join(a.dir, "life.json");
+  const life = existsSync(lifePath) ? JSON.parse(await readFile(lifePath, "utf8")) : null;
+  const ctx = { ...a, diagrams, life, crumbs: ancestors(a.cat) };
   for (const f of files) {
     const rel = path.relative(a.dir, f);
     if (SOURCE_FILE.test(path.basename(f))) continue;

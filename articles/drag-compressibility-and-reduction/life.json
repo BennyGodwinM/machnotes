@@ -1,0 +1,30 @@
+{
+  "motif": "machCone",
+  "colors": [
+    "#fb7185",
+    "#fbbf24"
+  ],
+  "photos": [
+    {
+      "section": "2",
+      "caption": "NASA's F-8 Supercritical Wing research airplane, used to test a section shaped to delay drag rise.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 761,
+      "alt": "NASA's F-8 Supercritical Wing research airplane, used to test a section shaped to delay drag rise.",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA_F-8A_Crusader_Supercritical_Wing_Aircraft_-_GPN-2000-002001.jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1278,
+    "alt": "An F/A-18F in high subsonic flight with a condensation cloud",
+    "credit": "CBeli001",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Transonic_F_A-18_F_at_Wings_Over_Camarillo_2023.jpg"
+  }
+}

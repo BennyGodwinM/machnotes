@@ -1,0 +1,41 @@
+{
+  "motif": "joukowski",
+  "colors": [
+    "#38bdf8",
+    "#00dc82"
+  ],
+  "photos": [
+    {
+      "section": "10",
+      "caption": "Spray system trials in the NASA icing research tunnel, 1949.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 720,
+      "alt": "Spray system trials in the NASA icing research tunnel, 1949.",
+      "credit": "NASA Glenn Research Center",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Spray_System_Trials_in_the_Icing_Research_Tunnel_(GRC-1949-C-24017).jpg"
+    },
+    {
+      "section": "3",
+      "caption": "A Lockheed F-104G wing on museum display, with leading- and trailing-edge flaps. The section is very thin.",
+      "src": "photos/2.jpg",
+      "width": 960,
+      "height": 539,
+      "alt": "A Lockheed F-104G wing on museum display, with leading- and trailing-edge flaps. The section is very thin.",
+      "credit": "Jaypee",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Aircraft_F-104G_flaps_slats.jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1282,
+    "alt": "Looking into the throat of the NACA full-scale wind tunnel",
+    "credit": "NACA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Looking_down_the_throat_of_a_Wind_Tunnel_GPN-2000-001762.jpg"
+  }
+}

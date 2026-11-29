@@ -1,0 +1,41 @@
+{
+  "motif": "shocks",
+  "colors": [
+    "#fb923c",
+    "#60a5fa"
+  ],
+  "photos": [
+    {
+      "section": "3",
+      "caption": "Shock waves around a T-38C in supersonic flight, made visible by background-oriented schlieren.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 535,
+      "alt": "Shock waves around a T-38C in supersonic flight, made visible by background-oriented schlieren.",
+      "credit": "NASA and U.S. Air Force",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Shockwave_pattern_around_a_T-38C_observed_with_Background-Oriented_Schlieren_photography_(1).jpg"
+    },
+    {
+      "section": "13",
+      "caption": "Concorde taking off on its first flight, Toulouse, 1969: a slender ogival delta.",
+      "src": "photos/2.png",
+      "width": 960,
+      "height": 660,
+      "alt": "Concorde taking off on its first flight, Toulouse, 1969: a slender ogival delta.",
+      "credit": "JacobTheRox",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Concorde_maiden_flight_cleaned.png"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1080,
+    "alt": "An SR-71 in flight with afterburners lit",
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:SR-71_Blackbird_afterburn.jpg"
+  }
+}

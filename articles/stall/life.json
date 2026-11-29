@@ -1,0 +1,40 @@
+{
+  "motif": "stall",
+  "colors": [
+    "#38bdf8",
+    "#f87171"
+  ],
+  "photos": [
+    {
+      "section": "14",
+      "caption": "Smoke shows the forebody vortices of the F-18 High Alpha Research Vehicle at 42° angle of attack.",
+      "src": "photos/0.jpg",
+      "width": 1536,
+      "height": 1321,
+      "alt": "Smoke shows the forebody vortices of the F-18 High Alpha Research Vehicle at 42° angle of attack.",
+      "credit": "NASA Glenn Research Center",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:F-18_HARV_forebody_vortex_flow_visualization_at_42_degree_angle_of_attack_DVIDS694434.jpg"
+    },
+    {
+      "section": "13",
+      "caption": "The X-31, built to study controlled flight beyond the stall, with an F/A-18 chase airplane.",
+      "src": "photos/2.jpg",
+      "width": 960,
+      "height": 750,
+      "alt": "The X-31, built to study controlled flight beyond the stall, with an F/A-18 chase airplane.",
+      "credit": "Unknown author",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:X-31_in_Flight_with_F-18_chase_aircraft.jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/1.jpg",
+    "width": 1489,
+    "height": 1024,
+    "alt": "An F/A-18 at high angle of attack with vortices from its leading-edge extensions",
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:FA18_LEX.jpg"
+  }
+}

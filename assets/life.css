@@ -1,0 +1,29 @@
+/* Article "life": top banner, scroll motion, photographs. Per-article colour
+   comes from --life-a / --life-b, set by life.js from the article's life.json. */
+.life-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: clamp(19rem, 52vh, 32rem); overflow: hidden; border-bottom: 1px solid var(--mn-border);
+  background: radial-gradient(120% 90% at 80% 0%, color-mix(in srgb, var(--life-a) 26%, #000), transparent 65%), radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--life-b) 18%, #000), transparent 70%), #02040a; }
+.life-hero > .life-photo-bg, .life-hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.life-hero > .life-photo-bg { object-fit: cover; z-index: -3; }
+.life-hero > canvas { z-index: -2; }
+.life-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.72) 26%, rgba(0,0,0,0.05) 68%); }
+.life-hero-text { width: min(100% - 2.5rem, 96rem); margin-inline: auto; padding: 4rem 0 1.75rem; text-shadow: 0 2px 12px #000; }
+.life-hero-text .mn-title { font-size: clamp(2.2rem, 6vw, 4rem); margin: 0; overflow-wrap: break-word; }
+.life-hero-text .mn-date { margin: 0.5rem 0 0; color: var(--mn-text-muted); }
+.life-hero-text .mn-crumbs { margin-bottom: 0.75rem; }
+.life-hero-credit { position: absolute; right: 0.75rem; bottom: 0.5rem; max-width: 60%; font-size: 0.7rem; line-height: 1.4; text-align: right; color: var(--mn-text-muted); }
+.life-hero-credit a { color: inherit; text-decoration: underline; }
+.wp-hero > .wp-lede:first-child { margin-top: 0; }
+
+.life-progress { position: fixed; left: 0; top: 0; z-index: 60; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--life-b), var(--life-a)); }
+
+/* heading rule that draws itself */
+.life-h2::after { content: ""; display: block; height: 2px; width: 4.5rem; margin-top: 0.5rem; background: linear-gradient(90deg, var(--life-a), transparent); transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(.2,.7,.2,1); }
+.life-h2.life-wait::after { transform: scaleX(0); }
+
+.life-shot { margin: 0.5rem 0 1.5rem; max-width: 40rem; }
+.life-shot img { display: block; width: 100%; height: auto; border-radius: var(--mn-radius); border: 1px solid var(--mn-border); }
+.life-shot figcaption { margin-top: 0.5rem; font-size: 0.8rem !important; line-height: 1.5; color: var(--mn-text-muted); text-align: left; }
+.life-shot figcaption small { display: block; color: var(--mn-text-dim); }
+@media (min-width: 80rem) { .life-shot { float: right; clear: right; width: 24rem; margin: 0.35rem 0 1.25rem 2rem; } }
+
+@media print { .life-hero > canvas, .life-progress { display: none; } }

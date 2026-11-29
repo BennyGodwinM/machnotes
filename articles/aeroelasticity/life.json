@@ -1,0 +1,40 @@
+{
+  "motif": "flutter",
+  "colors": [
+    "#f472b6",
+    "#a78bfa"
+  ],
+  "photos": [
+    {
+      "section": "4",
+      "caption": "A Boeing 787-9. The wing tips rise noticeably under flight load, bending that on a swept wing also changes the local incidence.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 640,
+      "alt": "A Boeing 787-9. The wing tips rise noticeably under flight load, bending that on a swept wing also changes the local incidence.",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:VN-A819_Boeing_787-9_Bamboo_Airways_LHR_23.3.22.jpg"
+    },
+    {
+      "section": "12",
+      "caption": "Ground vibration test of the Active Aeroelastic Wing F/A-18. Accelerometers on the wing measure the modes that a flutter analysis depends on.",
+      "src": "photos/2.jpg",
+      "width": 960,
+      "height": 768,
+      "alt": "Ground vibration test of the Active Aeroelastic Wing F/A-18. Accelerometers on the wing measure the modes that a flutter analysis depends on.",
+      "credit": "NASA/Tom Tschida",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:The_upper_wing_surfaces_of_the_Active_Aeroelastic_Wing_F-A-18_test_aircraft_are_covered_with_accelerometers_and_other_sensors_during_ground_vibration_tests_at_NASA_Dryden_Flight_Research_Center_(EC02-0203-46).jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1536,
+    "alt": "NASA X-53 Active Aeroelastic Wing F/A-18 in flight",
+    "credit": "NASA/Jim Ross",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:X-53_Active_Aeroelastic_Wing_NASA_test_aircraft_EC03-0039-1.jpg"
+  }
+}

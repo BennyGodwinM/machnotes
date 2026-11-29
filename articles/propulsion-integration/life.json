@@ -1,0 +1,42 @@
+{
+  "motif": "jet",
+  "colors": [
+    "#f97316",
+    "#fde047"
+  ],
+  "photos": [
+    {
+      "section": "14",
+      "caption": "An Airbus A400M, whose propeller slipstreams wash much of the wing.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 640,
+      "alt": "An Airbus A400M, whose propeller slipstreams wash much of the wing.",
+      "credit": "Airwolfhound",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:A400M_-_RIAT_2017_(36011044763).jpg"
+    },
+    {
+      "section": "6",
+      "caption": "The nacelle of an IAE V2500 turbofan, with flow streaks on its upper surface.",
+      "src": "photos/2.jpg",
+      "width": 960,
+      "height": 640,
+      "alt": "The nacelle of an IAE V2500 turbofan, with flow streaks on its upper surface.",
+      "credit": "Olivier Cleynen",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Streaks_on_the_nacelle_of_an_IAE_V2500_turbofan.jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1531,
+    "alt": "An SR-71 taking off with shock diamonds in its exhaust",
+    "credit": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:SR-71_Takeoff_with_Afterburner_Showing_Shock_Diamonds_in_Exhaust.jpg"
+  }
+}

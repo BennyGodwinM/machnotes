@@ -26,6 +26,8 @@ can have a layout, look and interactive graphics that suit it.
 ```
 articles/<slug>/        one folder per article
   meta.json             title, category path, date, excerpt, status, accent
+  life.json             banner animation, colours, banner photo and cited photos
+  photos/               freely licensed photos, credited in life.json
   source.tex            Overleaf source (not published)
   index.html            the page (build fills <!-- @head --> etc.)
   article.css / .js     this article's own styling and interactives

@@ -1,0 +1,30 @@
+{
+  "motif": "planform",
+  "colors": [
+    "#00dc82",
+    "#60a5fa"
+  ],
+  "photos": [
+    {
+      "section": "14",
+      "caption": "The NASA AD-1 oblique wing research airplane on museum display.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 450,
+      "alt": "The NASA AD-1 oblique wing research airplane on museum display.",
+      "credit": "Balon Greyjoy",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Oblique_Wing_UdvarHazy.jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1536,
+    "alt": "A B-52B carrying the X-43A and its booster under the wing",
+    "credit": "NASA/Tony Landis",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:X-43A_and_its_booster_rocket_tucked_under_B-52B_wing_(4857948029).jpg"
+  }
+}

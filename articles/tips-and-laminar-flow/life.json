@@ -1,0 +1,41 @@
+{
+  "motif": "vortices",
+  "colors": [
+    "#2dd4bf",
+    "#818cf8"
+  ],
+  "photos": [
+    {
+      "section": "18",
+      "caption": "The F-16XL No. 2 research airplane, used for supersonic laminar flow control experiments with a suction panel on the left wing.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 747,
+      "alt": "The F-16XL No. 2 research airplane, used for supersonic laminar flow control experiments with a suction panel on the left wing.",
+      "credit": "NASA/Jim Ross",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:F-16XL_Ship_-2_-_GPN-2000-000170.jpg"
+    },
+    {
+      "section": "7",
+      "caption": "A Boeing 757-300 with blended winglets.",
+      "src": "photos/2.jpg",
+      "width": 960,
+      "height": 585,
+      "alt": "A Boeing 757-300 with blended winglets.",
+      "credit": "Bill Abbott",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Boeing_757-300_United_merged_colors_with_winglets_(6991922740).jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1561,
+    "alt": "Coloured smoke shows the wake vortex of an agricultural airplane",
+    "credit": "NASA Langley",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Airplane_vortex_edit.jpg"
+  }
+}

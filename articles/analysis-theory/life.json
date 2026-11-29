@@ -1,0 +1,41 @@
+{
+  "motif": "lattice",
+  "colors": [
+    "#a78bfa",
+    "#60a5fa"
+  ],
+  "photos": [
+    {
+      "section": "11",
+      "caption": "Ludwig Prandtl in 1904 with his water channel in Hannover, the year he introduced the boundary layer.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 683,
+      "alt": "Ludwig Prandtl in 1904 with his water channel in Hannover, the year he introduced the boundary layer.",
+      "credit": "Unknown author",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Ludwig_Prandtl_1904.jpg"
+    },
+    {
+      "section": "13",
+      "caption": "Computed vortex breakdown over a 65° delta wing at three angles of attack (a computer visualization, not a photograph).",
+      "src": "photos/2.png",
+      "width": 960,
+      "height": 829,
+      "alt": "Computed vortex breakdown over a 65° delta wing at three angles of attack (a computer visualization, not a photograph).",
+      "credit": "Vilhelm.s",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:CFD_visualisation_of_leading-edge_vortex_breakdown_over_a_65%C2%B0_delta_wing.png"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "Oil flow visualization on a hybrid wing body model",
+    "credit": "NASA Langley/Preston Martin",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hwb_oil_visualization_larc_2013.jpg"
+  }
+}

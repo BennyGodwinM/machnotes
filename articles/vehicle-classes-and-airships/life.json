@@ -1,0 +1,41 @@
+{
+  "motif": "airship",
+  "colors": [
+    "#7dd3fc",
+    "#fcd34d"
+  ],
+  "photos": [
+    {
+      "section": "3",
+      "caption": "USS Macon over New York Harbor in the 1930s.",
+      "src": "photos/1.jpg",
+      "width": 960,
+      "height": 745,
+      "alt": "USS Macon over New York Harbor in the 1930s.",
+      "credit": "U.S. Naval Historical Center",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:NH43901-enhanced.jpg"
+    },
+    {
+      "section": "22",
+      "caption": "The Dornier Do 31 experimental jet VTOL transport in flight, 1968.",
+      "src": "photos/2.jpg",
+      "width": 960,
+      "height": 655,
+      "alt": "The Dornier Do 31 experimental jet VTOL transport in flight, 1968.",
+      "credit": "NACA Ames Research Center",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Dornier_Do-31_experimental_VTOL_transport_in_flight,_23_July_1968_(A-42712-2).jpg"
+    }
+  ],
+  "hero": {
+    "src": "photos/0.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "A Zeppelin NT airship in flight",
+    "credit": "Kecko",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:German_Zeppelin_NT_over_the_St.Gallen-Altenrhein_Airport.jpg"
+  }
+}
