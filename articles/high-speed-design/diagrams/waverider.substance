@@ -1,0 +1,11 @@
+Step shock, upper, cones, trace, lower
+Flows(shock, upper)
+Flows(upper, cones)
+Flows(cones, trace)
+Flows(trace, lower)
+Highlighted(shock)
+Label shock "Shock shape"
+Label upper "Upper contour"
+Label cones "Osculating cones"
+Label trace "Trace streamlines"
+Label lower "Lower surface"

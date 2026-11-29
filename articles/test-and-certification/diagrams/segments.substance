@@ -1,0 +1,9 @@
+Step a, b, c, d
+Flows(a, b)
+Flows(b, c)
+Flows(c, d)
+Highlighted(b)
+Label a "First segment"
+Label b "Second segment"
+Label c "Accelerate"
+Label d "Final segment"

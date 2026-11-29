@@ -1,0 +1,13 @@
+Step vars, geom, flow, score, opt
+Flows(vars, geom)
+Flows(geom, flow)
+Flows(flow, score)
+Flows(score, opt)
+LoopsBack(opt, vars)
+Highlighted(vars)
+Highlighted(opt)
+Label vars "Design variables"
+Label geom "Build geometry"
+Label flow "Run analysis"
+Label score "Score design"
+Label opt "Optimizer"

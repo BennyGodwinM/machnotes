@@ -1,0 +1,7 @@
+{
+  "title": "Series chain: targets, shape, integration, proof, records, with a loop back to targets",
+  "substance": "closure.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "Closure1"
+}

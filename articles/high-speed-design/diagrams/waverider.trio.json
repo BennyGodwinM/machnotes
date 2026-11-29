@@ -1,0 +1,7 @@
+{
+  "title": "Osculating cones design: shock shape, upper contour, cones, streamline tracing, lower surface",
+  "substance": "waverider.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "HighSpeedWave1"
+}

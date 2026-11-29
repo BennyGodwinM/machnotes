@@ -1,0 +1,16 @@
+Step mission, class, loading, layout, penalty
+Decision check
+Flows(mission, class)
+Flows(class, loading)
+Flows(loading, layout)
+Flows(layout, penalty)
+Flows(penalty, check)
+LoopsBack(check, layout)
+Highlighted(class)
+Highlighted(penalty)
+Label mission "Mission"
+Label class "Vehicle class"
+Label loading "Typical loading"
+Label layout "Layout"
+Label penalty "Hidden penalty"
+Label check "Trade study"

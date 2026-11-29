@@ -1,0 +1,7 @@
+{
+  "title": "Reconciliation: tunnel runs, corrected data, CFD comparison, flight data, margin",
+  "substance": "reconcile.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "Reconcile1"
+}

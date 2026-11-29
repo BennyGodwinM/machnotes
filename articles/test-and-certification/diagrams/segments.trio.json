@@ -1,0 +1,7 @@
+{
+  "title": "Engine-out takeoff path: first segment, second segment, acceleration, final segment",
+  "substance": "segments.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "Segments1"
+}

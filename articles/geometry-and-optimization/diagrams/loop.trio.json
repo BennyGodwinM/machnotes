@@ -1,0 +1,7 @@
+{
+  "title": "Computational design loop: design variables, geometry, analysis, score, optimizer, back to design variables",
+  "substance": "loop.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "DesignLoop1"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Airship conceptual sizing chain: gross weight, envelope volume, hull shape, drag build-up, tail size, trim and control, looping back to weight",
+  "substance": "sizing.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "VehSize1"
+}

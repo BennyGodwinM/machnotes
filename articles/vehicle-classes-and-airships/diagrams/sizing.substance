@@ -1,0 +1,15 @@
+Step weight, volume, hull, drag, tail, control
+Flows(weight, volume)
+Flows(volume, hull)
+Flows(hull, drag)
+Flows(drag, tail)
+Flows(tail, control)
+LoopsBack(control, weight)
+Highlighted(volume)
+Highlighted(drag)
+Label weight "Gross weight"
+Label volume "Envelope volume"
+Label hull "Hull shape"
+Label drag "Drag build-up"
+Label tail "Tail size"
+Label control "Trim, control"

@@ -1,0 +1,7 @@
+{
+  "title": "Order of design questions: cruise Mach, sweep and thickness, area plot, leading edge, then boom and heating, which can loop back to cruise Mach",
+  "substance": "sequence.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "HighSpeedSequence1"
+}

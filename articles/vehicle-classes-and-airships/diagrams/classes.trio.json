@@ -1,0 +1,7 @@
+{
+  "title": "Order of class and layout choice: mission, vehicle class, typical loading, layout, hidden penalty, trade study, looping back to layout",
+  "substance": "classes.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "VehClass1"
+}

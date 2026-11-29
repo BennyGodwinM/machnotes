@@ -1,0 +1,8 @@
+{
+  "title": "Geometry and Optimization",
+  "category": "aerodynamics/computational-and-experimental/cfd",
+  "date": "2026-11-28",
+  "excerpt": "How shapes become design variables and how those variables are searched: splines, class-shape functions, free-form deformation, adjoints, inverse design, Kriging, expected improvement and multidisciplinary design, with every derivation worked.",
+  "status": "published",
+  "accent": "#00dc82"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Efficient global optimization loop: sample plan, simulation, model fit, validation, maximize expected improvement, back to simulation",
+  "substance": "ego.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "EgoLoop1"
+}

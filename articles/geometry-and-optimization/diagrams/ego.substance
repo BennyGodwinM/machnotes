@@ -1,0 +1,13 @@
+Step plan, run, fit, check, pick
+Flows(plan, run)
+Flows(run, fit)
+Flows(fit, check)
+Flows(check, pick)
+LoopsBack(pick, run)
+Highlighted(fit)
+Highlighted(pick)
+Label plan "Sample plan"
+Label run "Run simulation"
+Label fit "Fit model"
+Label check "Validate fit"
+Label pick "Maximize EI"

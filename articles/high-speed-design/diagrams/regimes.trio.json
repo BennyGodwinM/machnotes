@@ -1,0 +1,7 @@
+{
+  "title": "Speed regimes in order: subsonic, transonic, supersonic, hypersonic",
+  "substance": "regimes.substance",
+  "style": "../../../diagrams/lib/flow.style",
+  "domain": "../../../diagrams/lib/flow.domain",
+  "variation": "HighSpeedRegimes1"
+}

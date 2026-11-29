@@ -1,0 +1,14 @@
+Step mach, sweep, area, edge, limits
+Flows(mach, sweep)
+Flows(sweep, area)
+Flows(area, edge)
+Flows(edge, limits)
+LoopsBack(limits, mach)
+Highlighted(sweep)
+Highlighted(area)
+Highlighted(edge)
+Label mach "Cruise Mach"
+Label sweep "Sweep, t/c"
+Label area "Area plot"
+Label edge "Leading edge"
+Label limits "Boom, heating"
