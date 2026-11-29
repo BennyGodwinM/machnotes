@@ -30,6 +30,12 @@ const TERMS = [
   [/\btrim drag\b/i, "Extra drag from the forces needed to balance pitching moment, mainly at the tail."],
   [/\bground effect\b/i, "Reduction of drag due to lift when the wing flies close to the ground."],
   [/\bleading-edge suction\b/i, "Forward-acting low pressure around a rounded leading edge that offsets drag."],
+  [/\bcritical Mach number\b/i, "Mach number at which flow first becomes locally supersonic."],
+  [/\bdrag-divergence Mach number\b/i, "Mach number, by a stated definition, at which drag begins to rise steeply."],
+  [/\bsupercritical\b/i, "Wing sections shaped to carry a large supersonic region ending in a weak shock."],
+  [/\briblets?\b/i, "Very fine streamwise grooves that reduce turbulent skin friction."],
+  [/\bwinglets?\b/i, "Small canted lifting surface at a wing tip that reduces vortex drag."],
+  [/\barea rul(e|ing)\b/i, "Shaping so that total cross-sectional area varies smoothly, to reduce transonic wave drag."],
   [/\bupsweep\b/i, "Upward slope of the aft fuselage centreline."],
   [/\bexcrescences?\b/i, "Small items and imperfections that stand out from the surface."],
   [/\bsubcritical\b/i, "Flight in which the flow is subsonic everywhere."],
@@ -61,6 +67,13 @@ const ITEMS = {
   "Torenbeek 4.30": "Reynolds number on the average wetted length.",
   "Torenbeek 4.31": "Form factor from frontal area over wetted area.",
   "Torenbeek 4.33": "Quasi-analytical zero-lift drag area.",
+  "Torenbeek 4.36": "Drag-to-lift ratio at the take-off safety speed.",
+  "Torenbeek 10.39": "Profile drag of wing and tail with thickness and sweep.",
+  "Torenbeek 10.46": "Korn's equation for a section.",
+  "Torenbeek 10.47": "Korn-type relation for second-generation supercritical sections.",
+  "Torenbeek 10.48": "The same relation for a swept wing.",
+  "Torenbeek 10.49": "Upper limit of the thickness ratio.",
+  "Torenbeek 10.50": "Sweep that gives the greatest thickness limit.",
   "Raymer 12.23": "Equivalent skin friction estimate of zero-lift drag.",
   "Raymer 12.24": "Component build-up of subsonic parasite drag.",
   "Raymer 12.26": "Laminar flat-plate friction coefficient.",
@@ -127,6 +140,14 @@ const SYMBOLS = {
   "C_{L,md}": "Lift coefficient for minimum drag.",
   "D_i": "Induced drag, lb.",
   "h/b": "Wing height above ground divided by span.",
+  "M_{dd}": "Drag-divergence Mach number.",
+  "M_{crit}": "Critical Mach number.",
+  "\\Delta C_{D_c}": "Compressibility drag coefficient.",
+  "\\Lambda": "Sweep angle.",
+  "\\kappa": "Aerofoil technology factor.",
+  "M^\\star": "Technology factor in the Korn-type relation.",
+  "c_l": "Section lift coefficient.",
+  "C_{L_2}": "Lift coefficient at take-off safety speed.",
 };
 
 const SKIP = "a, h1, h2, h3, h4, .katex, .tip, .calc, .toc, .series, .mn-sources, button, input, select, th, code, svg";
@@ -209,11 +230,11 @@ function markCitations(root) {
     }
   }
   // Equation references on their own, as in "(Eq. 4.31)".
-  const bare = /\b(?:Eqs?\.|Equation) (4|12)\.(\d+)/;
+  const bare = /\b(?:Eqs?\.|Equation) (4|10|12)\.(\d+)/;
   for (let node of textNodes(root)) {
     let found;
     while ((found = bare.exec(node.nodeValue))) {
-      const author = found[1] === "4" ? "Torenbeek" : "Raymer";
+      const author = found[1] === "12" ? "Raymer" : "Torenbeek";
       const text = [ITEMS[`${author} ${found[1]}.${found[2]}`], SOURCES[author]].filter(Boolean).join(" ");
       node = wrap(node, found.index, found[0].length, text, "cite");
     }
@@ -286,6 +307,10 @@ function plain(key) {
     .replace(/\\nu/g, "ν")
     .replace(/\\ell/g, "ℓ")
     .replace(/\\Phi/g, "Φ")
+    .replace(/\\Delta/g, "Δ")
+    .replace(/\\Lambda/g, "Λ")
+    .replace(/\\kappa/g, "κ")
+    .replace(/\^\\star/g, "*")
     .replace(/[{}]/g, "");
 }
 
